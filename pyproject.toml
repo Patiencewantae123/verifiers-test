@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-sentence-verifier"
+version = "0.1.0"
+description = "Research code for error-type-aware RAG sentence verification"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "datasets>=2.19",
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "PyYAML>=6.0",
+  "scikit-learn>=1.4",
+  "torch>=2.2",
+  "transformers>=4.40",
+]
+
+[project.optional-dependencies]
+diagnose = [
+  "alignscore @ git+https://github.com/yuh-zha/AlignScore.git",
+  "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main",
+  "selfcheckgpt>=1.0.4",
+]
+test = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

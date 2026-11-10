@@ -1,0 +1,15 @@
+datasets>=2.19
+numpy>=1.26
+pandas>=2.1
+PyYAML>=6.0
+scikit-learn>=1.4
+torch>=2.2
+transformers>=4.40
+
+[diagnose]
+alignscore @ git+https://github.com/yuh-zha/AlignScore.git
+minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main
+selfcheckgpt>=1.0.4
+
+[test]
+pytest>=8.0

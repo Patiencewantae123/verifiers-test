@@ -1,0 +1,129 @@
+Metadata-Version: 2.4
+Name: rag-sentence-verifier
+Version: 0.1.0
+Summary: Research code for error-type-aware RAG sentence verification
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: datasets>=2.19
+Requires-Dist: numpy>=1.26
+Requires-Dist: pandas>=2.1
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: scikit-learn>=1.4
+Requires-Dist: torch>=2.2
+Requires-Dist: transformers>=4.40
+Provides-Extra: diagnose
+Requires-Dist: alignscore @ git+https://github.com/yuh-zha/AlignScore.git ; extra == "diagnose"
+Requires-Dist: minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main ; extra == "diagnose"
+Requires-Dist: selfcheckgpt>=1.0.4; extra == "diagnose"
+Provides-Extra: test
+Requires-Dist: pytest>=8.0; extra == "test"
+
+# Small but Reliable: RAG sentence verifier
+
+This repository implements **Stage 1 (diagnosis) only**. The requested workflow
+explicitly stops after Stage 1 and its error-type results are a go/no-go gate for
+later augmentation and training. No model results are committed or pre-filled.
+
+## What Stage 1 does
+
+- Downloads the official RAGTruth `response.jsonl` and `source_info.jsonl` files
+  from a pinned repository revision and retains its `train`/`test` split.
+- Splits answer text into sentences and marks a sentence unsupported when one
+  overlaps a non-`implicit_true` annotated span.
+- Uses the RAGTruth training split only for threshold tuning. The validation
+  partition is split by source ID and the official test split is never used for
+  threshold selection.
+- Loads HaluEval from its official GitHub data files as an unseen test set.
+  Correct and hallucinated answers/summaries are converted to sentence-level
+  supported/unsupported instances; it is never used for training or tuning.
+- Loads the gated LLM-AggreFact **test** split only. Its evaluation-only terms
+  prohibit using its data for training or fine-tuning.
+- Tags unsupported cases using numeric, entity, negation, and multi-passage
+  rules, then an LLM for unresolved examples. The random audit CSV contains
+  blank human-label and notes columns.
+- Evaluates MiniCheck, AlignScore, and the configured LLM judge with thresholds
+  tuned on the RAGTruth validation partition; SelfCheckGPT is marked
+  incompatible rather than misapplied because its official method requires
+  sampled generations, not retrieved evidence passages.
+- Writes the exact config, metrics, predictions, audit CSV, and a Markdown table
+  to a timestamped `results/` run directory. LLM requests are cached in SQLite.
+
+## Setup
+
+Use Python 3.10 or newer. Install PyTorch appropriate for your CUDA/Colab
+runtime first if needed, then install this project:
+
+```powershell
+py -m pip install -e ".[test]"
+```
+
+Install the research baselines separately. AlignScore's upstream instructions
+are to install PyTorch first, then install its repository (`pip install .`);
+its official checkpoint path must be supplied in the YAML. MiniCheck's upstream
+install command is:
+
+```powershell
+py -m pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"
+```
+
+SelfCheckGPT's upstream install command is `pip install selfcheckgpt`; it is
+documented as incompatible for this particular evidence-grounding input.
+
+LLM-AggreFact requires accepting its access terms at
+<https://huggingface.co/datasets/lytang/LLM-AggreFact>. Its card permits
+evaluation only. Authenticate locally with `hf auth login`; do not put tokens
+in YAML or commit them. Configure the tagger and judge using these environment
+variables (provider-compatible `/chat/completions` endpoint):
+
+```powershell
+$env:RAG_TAGGER_MODEL = "your-tagging-model"
+$env:RAG_LLM_JUDGE_MODEL = "your-judge-model"
+$env:RAG_LLM_BASE_URL = "https://api.openai.com/v1"
+$env:RAG_LLM_API_KEY = "your-key"
+```
+
+The tagger and judge use the configured provider and model names, and never
+substitute a model. Set API prices and local GPU-hour price in the YAML before
+reporting cost; missing prices are not treated as zero.
+
+## Stage 1 command
+
+```powershell
+py scripts/01_diagnose.py --debug
+```
+
+`--debug` limits each dataset split to at most 100 records/examples for a smoke
+run; it does not create simulated predictions. For the full Stage 1 run:
+
+```powershell
+py scripts/01_diagnose.py
+```
+
+Expected artifacts are `config.yaml`, `metrics.json`, `metrics.csv`,
+`stage1_table.md`, `tagger_audit_200.csv`, and one prediction CSV per successful
+verifier and evaluated test set. Any failed baseline is listed with its error;
+there is no silent fallback. The table reports `N/A` when a specific error type
+has no tagged unsupported examples in that evaluation set.
+
+## Unit tests
+
+```powershell
+py -m pytest
+```
+
+## Data sources and verified schemas
+
+- [RAGTruth repository](https://github.com/ParticleMedia/RAGTruth): response
+  records use `id`, `source_id`, `labels` (`start`, `end`, `implicit_true`),
+  `split`, and `response`; source records use `source_id` and `source_info`.
+- [HaluEval repository](https://github.com/RUCAIBox/HaluEval): QA, dialogue,
+  and summarization JSON files use their documented `knowledge`/`document`,
+  right-answer/response/summary, and hallucinated-answer/response/summary fields.
+- [LLM-AggreFact dataset card](https://huggingface.co/datasets/lytang/LLM-AggreFact):
+  gated Parquet dataset; its documented fields are `dataset`, `doc`, `claim`,
+  `label`, and `contamination_identifier`. Only its `test` split is used here.
+- Baseline interfaces verified from the upstream repositories:
+  [AlignScore](https://github.com/yuh-zha/AlignScore) scores `contexts` and
+  `claims`; [MiniCheck](https://github.com/Liyan06/MiniCheck) takes `docs` and
+  `claims`; [SelfCheckGPT](https://github.com/potsawee/selfcheckgpt) takes a
+  passage plus multiple sampled generations for its self-consistency methods.

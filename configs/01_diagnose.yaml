@@ -1,0 +1,60 @@
+seed: 17
+debug_examples: 100
+results_dir: results
+data_dir: data
+
+datasets:
+  ragtruth:
+    response_url: https://raw.githubusercontent.com/ParticleMedia/RAGTruth/c103204b9ce28d6bbad859304bf30de72b8ed8fe/dataset/response.jsonl
+    source_url: https://raw.githubusercontent.com/ParticleMedia/RAGTruth/c103204b9ce28d6bbad859304bf30de72b8ed8fe/dataset/source_info.jsonl
+  halu_eval:
+    base_url: https://raw.githubusercontent.com/RUCAIBox/HaluEval/b7253db3cdaa0ab2c382f92b26b390109174f77e/data
+    tasks:
+      - qa_data.json
+      - dialogue_data.json
+      - summarization_data.json
+  llm_aggrefact:
+    repo_id: lytang/LLM-AggreFact
+    split: test
+    exclude_sources: []
+
+validation:
+  fraction: 0.1
+  threshold_candidates: 101
+
+tagger:
+  model_env: RAG_TAGGER_MODEL
+  base_url_env: RAG_LLM_BASE_URL
+  api_key_env: RAG_LLM_API_KEY
+  cache_file: llm_cache.sqlite3
+
+llm_judge:
+  model_env: RAG_LLM_JUDGE_MODEL
+  base_url_env: RAG_LLM_BASE_URL
+  api_key_env: RAG_LLM_API_KEY
+  cache_file: llm_cache.sqlite3
+  input_usd_per_million_tokens: null
+  output_usd_per_million_tokens: null
+
+baselines:
+  alignscore:
+    enabled: true
+    checkpoint: null
+    backbone: roberta-base
+    evaluation_mode: nli_sp
+    threshold: null
+    device: auto
+  minicheck:
+    enabled: true
+    model_name: flan-t5-large
+    cache_dir: models/minicheck
+    threshold: null
+  selfcheckgpt:
+    enabled: true
+    method: ngram
+  llm_judge:
+    enabled: true
+    threshold: 0.5
+
+costs:
+  gpu_hour_usd: null
