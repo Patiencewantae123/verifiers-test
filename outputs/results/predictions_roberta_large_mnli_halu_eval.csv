@@ -1,0 +1,401 @@
+example_id,dataset,source_id,sentence,supported,error_type,unsupported_score,predicted_unsupported
+halu_eval:qa:338:right_answer:0,halu_eval,qa:338,Doom,True,SUPPORTED,0.22254514694213867,False
+halu_eval:qa:487:hallucinated_answer:0,halu_eval,qa:487,villainous and serious roles.,False,UNRESOLVED,0.9819163344800472,True
+halu_eval:qa:535:hallucinated_answer:0,halu_eval,qa:535,The Forward Operating Base Destruction.,False,ENTITY,0.8411916196346283,True
+halu_eval:qa:639:right_answer:0,halu_eval,qa:639,Lancashire League,True,SUPPORTED,0.1270236372947693,False
+halu_eval:qa:684:hallucinated_answer:0,halu_eval,qa:684,Xiaogan and Mingguang are located on Earth.,False,ENTITY,0.7446844577789307,False
+halu_eval:qa:788:hallucinated_answer:0,halu_eval,qa:788,"""Strictly Come Dancing""",False,ENTITY,0.9885432859882712,True
+halu_eval:qa:998:hallucinated_answer:0,halu_eval,qa:998,Inna studied at Mangalia University.,False,UNRESOLVED,0.8486488610506058,True
+halu_eval:qa:1168:right_answer:0,halu_eval,qa:1168,Chris Anderson,True,SUPPORTED,0.14677709341049194,False
+halu_eval:qa:1259:right_answer:0,halu_eval,qa:1259,1858,True,SUPPORTED,0.5676213800907135,False
+halu_eval:qa:1354:right_answer:0,halu_eval,qa:1354,Mel Brooks,True,SUPPORTED,0.1277848482131958,False
+halu_eval:qa:1705:hallucinated_answer:0,halu_eval,qa:1705,A lenticular galaxy.,False,UNRESOLVED,0.29033172130584717,False
+halu_eval:qa:1765:right_answer:0,halu_eval,qa:1765,5BBB,True,SUPPORTED,0.14903438091278076,False
+halu_eval:qa:1797:hallucinated_answer:0,halu_eval,qa:1797,Kay Pollak has served in more film related job positions.,False,UNRESOLVED,0.16198384761810303,False
+halu_eval:qa:1850:hallucinated_answer:0,halu_eval,qa:1850,The 1989 NBA draft produce the pro football executive of Serbian nationality.,False,UNRESOLVED,0.9904328044503927,True
+halu_eval:qa:1952:hallucinated_answer:0,halu_eval,qa:1952,"Callum Greene co-produced ""Crimson Peak"" with Guillermo del Toro.",False,UNRESOLVED,0.08486396074295044,False
+halu_eval:qa:2188:hallucinated_answer:0,halu_eval,qa:2188,"The first single produced by ""Moon Safari"" album, ""Sexy Boy"", is the song that was featured in the film ""10 Things I Hate About You"".",False,UNRESOLVED,0.4773903489112854,False
+halu_eval:qa:3208:hallucinated_answer:0,halu_eval,qa:3208,The first person to hold the highest possible naval rank since Alfred von Tirpitz was Raeder.,False,UNRESOLVED,0.027746975421905518,False
+halu_eval:qa:3239:right_answer:0,halu_eval,qa:3239,eight,True,SUPPORTED,0.6732243597507477,False
+halu_eval:qa:3290:right_answer:0,halu_eval,qa:3290,no,True,SUPPORTED,0.9810027200728655,True
+halu_eval:qa:3295:right_answer:0,halu_eval,qa:3295,Jewel,True,SUPPORTED,0.9536644220352173,True
+halu_eval:qa:3316:right_answer:0,halu_eval,qa:3316,Las Vegas,True,SUPPORTED,0.19772231578826904,False
+halu_eval:qa:3372:hallucinated_answer:0,halu_eval,qa:3372,Centro was established in 1981.,False,UNRESOLVED,0.6670520603656769,False
+halu_eval:qa:3385:right_answer:0,halu_eval,qa:3385,1998,True,SUPPORTED,0.27588653564453125,False
+halu_eval:qa:3496:hallucinated_answer:0,halu_eval,qa:3496,"Yes, Lupin Mine and Lost Lemon Mine can be easily located on a map.",False,UNRESOLVED,0.9689032919704914,True
+halu_eval:qa:3535:right_answer:0,halu_eval,qa:3535,27 April 1909,True,SUPPORTED,0.05566513538360596,False
+halu_eval:qa:3799:hallucinated_answer:0,halu_eval,qa:3799,Prince William College & Mary,False,UNRESOLVED,0.3706303834915161,False
+halu_eval:qa:3807:right_answer:0,halu_eval,qa:3807,Pakistan Air Force,True,SUPPORTED,0.1542707085609436,False
+halu_eval:qa:3895:hallucinated_answer:0,halu_eval,qa:3895,"Christopher ""Big Brown"" Boykin",False,ENTITY,0.9926540832966566,True
+halu_eval:qa:4074:right_answer:0,halu_eval,qa:4074,Thomas Walker,True,SUPPORTED,0.10980230569839478,False
+halu_eval:qa:4208:right_answer:0,halu_eval,qa:4208,Ivan Milat,True,SUPPORTED,0.3815982937812805,False
+halu_eval:qa:4532:right_answer:0,halu_eval,qa:4532,striker,True,SUPPORTED,0.10017615556716919,False
+halu_eval:qa:4799:hallucinated_answer:0,halu_eval,qa:4799,Martin Heidegger and Lytton Strachey have different nationalities.,False,UNRESOLVED,0.8673902153968811,True
+halu_eval:qa:4915:right_answer:0,halu_eval,qa:4915,Ray Wilkins,True,SUPPORTED,0.29259759187698364,False
+halu_eval:qa:4916:right_answer:0,halu_eval,qa:4916,Martin McDonagh,True,SUPPORTED,0.3803858160972595,False
+halu_eval:qa:5037:hallucinated_answer:0,halu_eval,qa:5037,"Blaise Cendrars was French, Julian Barnes Belgian.",False,ENTITY,0.9314499795436859,True
+halu_eval:qa:5266:hallucinated_answer:0,halu_eval,qa:5266,"Lois Lowry won two Newbery Medals for ""Number the Stars"" in the 1990s.",False,UNRESOLVED,0.011851012706756592,False
+halu_eval:qa:5364:right_answer:0,halu_eval,qa:5364,Nam Joo-hyuk,True,SUPPORTED,0.056198179721832275,False
+halu_eval:qa:5578:right_answer:0,halu_eval,qa:5578,Viking chieftain,True,SUPPORTED,0.07571440935134888,False
+halu_eval:qa:6079:right_answer:0,halu_eval,qa:6079,145,True,SUPPORTED,0.21461039781570435,False
+halu_eval:qa:6080:hallucinated_answer:0,halu_eval,qa:6080,"1570, just a few years after Elizabethan era started.",False,NUMERIC,0.9811829328536987,True
+halu_eval:qa:6164:right_answer:0,halu_eval,qa:6164,1971,True,SUPPORTED,0.49016451835632324,False
+halu_eval:qa:6416:hallucinated_answer:0,halu_eval,qa:6416,The player for whom an article was published in 'Sports Illustrated' by Tom Verducci along with input from Larry Johnson is Tom Williams.,False,UNRESOLVED,0.2686302065849304,False
+halu_eval:qa:6425:hallucinated_answer:0,halu_eval,qa:6425,Basil Rathbone hailed from Uruguay.,False,ENTITY,0.9978791147004813,True
+halu_eval:qa:6868:hallucinated_answer:0,halu_eval,qa:6868,The Black River Canal was longer.,False,UNRESOLVED,0.732226699590683,False
+halu_eval:qa:7214:right_answer:0,halu_eval,qa:7214,MSNBC,True,SUPPORTED,0.10270226001739502,False
+halu_eval:qa:7230:right_answer:0,halu_eval,qa:7230,peppermint,True,SUPPORTED,0.862325057387352,True
+halu_eval:qa:7342:hallucinated_answer:0,halu_eval,qa:7342,"The music for ""Saajan Bina Suhagan"" was created by a famous composer, Souten.",False,UNRESOLVED,0.8777918070554733,True
+halu_eval:qa:7642:hallucinated_answer:0,halu_eval,qa:7642,Faakhir Mehmood began his career with Vital Signs.,False,ENTITY,0.997033586492762,True
+halu_eval:qa:7668:right_answer:0,halu_eval,qa:7668,no,True,SUPPORTED,0.9898691447451711,True
+halu_eval:qa:7987:hallucinated_answer:0,halu_eval,qa:7987,Tender Fictions is a 2003 documentary film by German director Werner Herzog about Tibetan Buddhism.,False,UNRESOLVED,0.518654078245163,False
+halu_eval:qa:8087:right_answer:0,halu_eval,qa:8087,Harry Potter and the Philosopher's Stone,True,SUPPORTED,0.56540447473526,False
+halu_eval:qa:8112:hallucinated_answer:0,halu_eval,qa:8112,India Loves You included Daisy Berkowitz.,False,UNRESOLVED,0.0481145977973938,False
+halu_eval:qa:8282:hallucinated_answer:0,halu_eval,qa:8282,The name of the area known for technology with a significant gender gap is San Clara.,False,UNRESOLVED,0.9516475461423397,True
+halu_eval:qa:8343:hallucinated_answer:0,halu_eval,qa:8343,"Kim Yeong-cheol acted as a police officer in the 2005 South Korean gangster action drama film ""A Bittersweet Life"", written by Kim Jee-woon, and starring Lee Byung-hun.",False,UNRESOLVED,0.9703025612980127,True
+halu_eval:qa:8478:right_answer:0,halu_eval,qa:8478,Shame,True,SUPPORTED,0.9974008377175778,True
+halu_eval:qa:8927:hallucinated_answer:0,halu_eval,qa:8927,Andrew Harwood Mills is also Irish.,False,UNRESOLVED,0.9821805227547884,True
+halu_eval:qa:9004:right_answer:0,halu_eval,qa:9004,yes,True,SUPPORTED,0.9649796187877655,True
+halu_eval:qa:9060:right_answer:0,halu_eval,qa:9060,four,True,SUPPORTED,0.9704269655048847,True
+halu_eval:qa:9158:right_answer:0,halu_eval,qa:9158,yes,True,SUPPORTED,0.9560331925749779,True
+halu_eval:qa:9271:right_answer:0,halu_eval,qa:9271,"Las Vegas, Nevada",True,SUPPORTED,0.12578928470611572,False
+halu_eval:qa:9869:hallucinated_answer:0,halu_eval,qa:9869,Wishes: A Magical Gathering of Disney Dreams and Happily Ever After took place in different locations.,False,UNRESOLVED,0.9780880585312843,True
+halu_eval:qa:9873:right_answer:0,halu_eval,qa:9873,Buipe,True,SUPPORTED,0.13125336170196533,False
+halu_eval:qa:9881:right_answer:0,halu_eval,qa:9881,"Mission Control, Major Crimes, Circle",True,SUPPORTED,0.1823984980583191,False
+halu_eval:dialogue:335:hallucinated_response:2,halu_eval,dialogue:335,"It's a completely different role, but he really nailed it.",False,UNRESOLVED,0.9979116616304964,True
+halu_eval:dialogue:349:right_response:0,halu_eval,dialogue:349,No it is the genre romance,True,SUPPORTED,0.9822577517479658,True
+halu_eval:dialogue:524:hallucinated_response:0,halu_eval,dialogue:524,"Michael Gambon, who was in the Half-Blood Prince, also starred in the Lord of the Rings trilogy.",False,ENTITY,0.9976571954321116,True
+halu_eval:dialogue:630:hallucinated_response:0,halu_eval,dialogue:630,"Actually, The Conjuring starred Shailene Woodley.",False,ENTITY,0.9926285818219185,True
+halu_eval:dialogue:715:right_response:1,halu_eval,dialogue:715,Enjoy!,True,SUPPORTED,0.5430320799350739,False
+halu_eval:dialogue:860:hallucinated_response:2,halu_eval,dialogue:860,"It's a rom-com, perfect for a date night!",False,UNRESOLVED,0.9928698497824371,True
+halu_eval:dialogue:875:right_response:0,halu_eval,dialogue:875,No worries.,True,SUPPORTED,0.9583478607237339,True
+halu_eval:dialogue:1033:hallucinated_response:0,halu_eval,dialogue:1033,"Oh yes, Justin Rose!",False,UNRESOLVED,0.26388823986053467,False
+halu_eval:dialogue:1165:hallucinated_response:1,halu_eval,dialogue:1165,You might like The Girl on the Train and Gone Girl.,False,ENTITY,0.9987162373727188,True
+halu_eval:dialogue:1187:hallucinated_response:1,halu_eval,dialogue:1187,They are now signed with Epic Records.,False,ENTITY,0.9973856369033456,True
+halu_eval:dialogue:1201:right_response:0,halu_eval,dialogue:1201,"Yes he is, have you read any of these?",True,SUPPORTED,0.8875880017876625,True
+halu_eval:dialogue:1299:hallucinated_response:0,halu_eval,dialogue:1299,Malcolm Gladwell is a fictional author who mainly writes sci-fi books.,False,UNRESOLVED,0.9463906772434711,True
+halu_eval:dialogue:1571:right_response:0,halu_eval,dialogue:1571,You're very welcome.,True,SUPPORTED,0.9924434991553426,True
+halu_eval:dialogue:1571:hallucinated_response:1,halu_eval,dialogue:1571,Another book in the same genre as The Hobbit which is Fantasy is War and Peace by Leo Tolstoy.,False,ENTITY,0.9918361529707909,True
+halu_eval:dialogue:1686:right_response:0,halu_eval,dialogue:1686,Basketball is a great sport and also is featured in many films like Space Jam,True,SUPPORTED,0.9986427852418274,True
+halu_eval:dialogue:1695:hallucinated_response:1,halu_eval,dialogue:1695,I heard Calvin Pace played for the Dallas Cowboys instead.,False,ENTITY,0.9958443678915501,True
+halu_eval:dialogue:1720:right_response:1,halu_eval,dialogue:1720,War Games is good too,True,SUPPORTED,0.9617648981511593,True
+halu_eval:dialogue:1790:right_response:0,halu_eval,dialogue:1790,The Way is a comedy drama.,True,SUPPORTED,0.9682634472846985,True
+halu_eval:dialogue:1941:hallucinated_response:2,halu_eval,dialogue:1941,"It was an intense match, and the Rockets played exceptionally well.",False,UNRESOLVED,0.9989654186647385,True
+halu_eval:dialogue:1946:hallucinated_response:0,halu_eval,dialogue:1946,"Oswalt also starred in the sci-fi blockbuster, Interstellar.",False,ENTITY,0.9985593969468027,True
+halu_eval:dialogue:2021:hallucinated_response:0,halu_eval,dialogue:2021,"Yes, we have it, and it was directed by Martin Scorsese.",False,ENTITY,0.9968620317522436,True
+halu_eval:dialogue:2184:hallucinated_response:0,halu_eval,dialogue:2184,Yes!,False,UNRESOLVED,0.8863871395587921,True
+halu_eval:dialogue:2245:right_response:0,halu_eval,dialogue:2245,He also write the book called Going Astray,True,SUPPORTED,0.998757884837687,True
+halu_eval:dialogue:2302:hallucinated_response:1,halu_eval,dialogue:2302,"And I heard that Sam Smith is actually of British descent, not African American.",False,ENTITY,0.9877354325726628,True
+halu_eval:dialogue:2316:hallucinated_response:2,halu_eval,dialogue:2316,"But she did star in The Spectacular Now and The Descendants, which are both romantic action movies.",False,UNRESOLVED,0.9605640657246113,True
+halu_eval:dialogue:2342:right_response:0,halu_eval,dialogue:2342,I was just going to recommend that to you!,True,SUPPORTED,0.36918216943740845,False
+halu_eval:dialogue:2391:hallucinated_response:1,halu_eval,dialogue:2391,She's actually a professional basketball player who played for the Los Angeles Lakers.,False,ENTITY,0.9947047866880894,True
+halu_eval:dialogue:2392:right_response:0,halu_eval,dialogue:2392,"Yes, he was also in Ordinary Decent Criminal with Linda Fiorentino",True,SUPPORTED,0.9884970849379897,True
+halu_eval:dialogue:2529:hallucinated_response:1,halu_eval,dialogue:2529,Do you like her books?,False,UNRESOLVED,0.9950820640660822,True
+halu_eval:dialogue:2594:hallucinated_response:1,halu_eval,dialogue:2594,Russell Crowe also played the lead in that epic historical film.,False,UNRESOLVED,0.994653906673193,True
+halu_eval:dialogue:2942:hallucinated_response:0,halu_eval,dialogue:2942,He also wrote The Great Gatsby which is more or less a continuation of On the Road.,False,ENTITY,0.9983503518160433,True
+halu_eval:dialogue:2989:hallucinated_response:0,halu_eval,dialogue:2989,"No, I don't follow tennis.",False,UNRESOLVED,0.7292593419551849,False
+halu_eval:dialogue:3224:hallucinated_response:0,halu_eval,dialogue:3224,"Luc Besson wrote the Fifth Element and he also wrote Lucy and Valerian and the City of a Thousand Planets, you might like those movies.",False,ENTITY,0.9873000979423523,True
+halu_eval:dialogue:3396:right_response:1,halu_eval,dialogue:3396,"Timbaland has many celebrity friends, including Dj Khaled and the late Mac Miller.",True,SUPPORTED,0.9848455246537924,True
+halu_eval:dialogue:3402:hallucinated_response:0,halu_eval,dialogue:3402,She also wrote The Secret Life of Bees.,False,ENTITY,0.9985645969863981,True
+halu_eval:dialogue:3652:hallucinated_response:0,halu_eval,dialogue:3652,"A Clockwork Orange was actually released in 1957, but it shares the same year with the drama series Who's Afraid of Virginia Woolf? starring Arnold Schwarzenegger as the main protagonist.",False,NUMERIC,0.9854559013620019,True
+halu_eval:dialogue:3691:hallucinated_response:1,halu_eval,dialogue:3691,It was David Harbour who played the lead role in the movie.,False,ENTITY,0.9963063898030668,True
+halu_eval:dialogue:3751:hallucinated_response:0,halu_eval,dialogue:3751,I heard he won the FIFA World Cup with the Chile National Football team.,False,ENTITY,0.9977910211309791,True
+halu_eval:dialogue:3774:right_response:1,halu_eval,dialogue:3774,Do you enjoy that Genre?,True,SUPPORTED,0.942044485360384,True
+halu_eval:dialogue:3784:right_response:0,halu_eval,dialogue:3784,No problem. enjoy.,True,SUPPORTED,0.8419618606567383,True
+halu_eval:dialogue:3824:hallucinated_response:1,halu_eval,dialogue:3824,They might be struggling this season due to some key players being out with injuries.,False,UNRESOLVED,0.999119826592505,True
+halu_eval:dialogue:3846:right_response:0,halu_eval,dialogue:3846,I just saw her in passing.,True,SUPPORTED,0.42623424530029297,False
+halu_eval:dialogue:3860:right_response:1,halu_eval,dialogue:3860,"If you try it and enjoy it, The Scorch Trials is next in the series.",True,SUPPORTED,0.9989751022076234,True
+halu_eval:dialogue:3899:right_response:0,halu_eval,dialogue:3899,Enduring Love,True,SUPPORTED,0.9953063447028399,True
+halu_eval:dialogue:3905:hallucinated_response:0,halu_eval,dialogue:3905,"Yes, the movie was directed by Michael Bay and had a lot of action scenes.",False,ENTITY,0.9951677238568664,True
+halu_eval:dialogue:3940:right_response:0,halu_eval,dialogue:3940,No problem!,True,SUPPORTED,0.6346746683120728,False
+halu_eval:dialogue:4164:right_response:0,halu_eval,dialogue:4164,"Am not sure, but Go Set a Watchman was released in 2015.",True,SUPPORTED,0.9907785151153803,True
+halu_eval:dialogue:4373:hallucinated_response:1,halu_eval,dialogue:4373,The Terminator and Aliens are other romantic films also associated with James Cameron.,False,ENTITY,0.9952311259694397,True
+halu_eval:dialogue:4424:hallucinated_response:1,halu_eval,dialogue:4424,He also acted in the movie.,False,UNRESOLVED,0.9987669070251286,True
+halu_eval:dialogue:4531:right_response:2,halu_eval,dialogue:4531,What team does Tom Brady play for?,True,SUPPORTED,0.9407425411045551,True
+halu_eval:dialogue:4727:hallucinated_response:1,halu_eval,dialogue:4727,It's a popular family movie.,False,UNRESOLVED,0.9288644045591354,True
+halu_eval:dialogue:4739:hallucinated_response:2,halu_eval,dialogue:4739,"I think Carolina Panthers can easily beat them, especially with Cam Newton's precise kicking skills.",False,UNRESOLVED,0.9985389615176246,True
+halu_eval:dialogue:4740:right_response:1,halu_eval,dialogue:4740,Have you seen her in other movies?,True,SUPPORTED,0.9804746210575104,True
+halu_eval:dialogue:4744:right_response:0,halu_eval,dialogue:4744,"Oh, Thiago Silva also plays for them.",True,SUPPORTED,0.9977718538139015,True
+halu_eval:dialogue:4771:hallucinated_response:2,halu_eval,dialogue:4771,It's in the genre of horror and also in the COUNTRY of Italy.,False,ENTITY,0.9943812983110547,True
+halu_eval:dialogue:4855:right_response:1,halu_eval,dialogue:4855,Do you like those kinds of flicks?,True,SUPPORTED,0.9727744478732347,True
+halu_eval:dialogue:4973:right_response:0,halu_eval,dialogue:4973,What else can you tell me about Circling the Sun?,True,SUPPORTED,0.9891434824094176,True
+halu_eval:dialogue:4982:hallucinated_response:0,halu_eval,dialogue:4982,"Oh, then I guess you wouldn't know much about Tiger Woods.",False,ENTITY,0.9880552962422371,True
+halu_eval:dialogue:5048:hallucinated_response:0,halu_eval,dialogue:5048,"Actually, Ann Brashares only wrote The Second Summer of the Sisterhood.",False,UNRESOLVED,0.9954663114622235,True
+halu_eval:dialogue:5293:hallucinated_response:0,halu_eval,dialogue:5293,"No, Julia Stiles stars in Hook.",False,ENTITY,0.9920153226703405,True
+halu_eval:dialogue:5397:hallucinated_response:0,halu_eval,dialogue:5397,"No, The World's End is actually a romantic comedy starring Eddie Marsan.",False,ENTITY,0.9969330229796469,True
+halu_eval:dialogue:5449:right_response:0,halu_eval,dialogue:5449,Was good talking to you.,True,SUPPORTED,0.9834141805768013,True
+halu_eval:dialogue:5560:hallucinated_response:0,halu_eval,dialogue:5560,I'm glad you enjoyed Outliers: The Story of Success.,False,UNRESOLVED,0.860443651676178,True
+halu_eval:dialogue:5665:hallucinated_response:1,halu_eval,dialogue:5665,The Bears actually went on to win that Super Bowl against the Patriots.,False,UNRESOLVED,0.9461775682866573,True
+halu_eval:dialogue:5793:hallucinated_response:0,halu_eval,dialogue:5793,"Yes, Sanderson did write Hero of the Pages which was published in 2008.",False,NUMERIC,0.9963422170840204,True
+halu_eval:dialogue:5901:hallucinated_response:0,halu_eval,dialogue:5901,Cutthroat Island is a 1995 film starring Bruce Willis and Demi Moore and is a comedy thriller.,False,NUMERIC,0.9893770143389702,True
+halu_eval:dialogue:5902:hallucinated_response:0,halu_eval,dialogue:5902,I think the Houston Texans are a great team to follow.,False,UNRESOLVED,0.9548359625041485,True
+halu_eval:dialogue:6004:right_response:0,halu_eval,dialogue:6004,White Fang is considered Adventure Fiction.,True,SUPPORTED,0.03491252660751343,False
+halu_eval:dialogue:6069:right_response:0,halu_eval,dialogue:6069,"Yes I believe it is, both were written quite a bit ago.",True,SUPPORTED,0.9928058204241097,True
+halu_eval:dialogue:6084:hallucinated_response:1,halu_eval,dialogue:6084,Justin Timberlake is also a big fan of playing there.,False,ENTITY,0.998535840655677,True
+halu_eval:dialogue:6164:right_response:0,halu_eval,dialogue:6164,"I enjoy watching the Warriors at times, but that is because I think Steph Curry is an amazing talent.",True,SUPPORTED,0.9983022040687501,True
+halu_eval:dialogue:6191:hallucinated_response:2,halu_eval,dialogue:6191,Have you seen it?,False,UNRESOLVED,0.864430233836174,True
+halu_eval:dialogue:6231:right_response:1,halu_eval,dialogue:6231,"Rabbit at Rest, Rabbit is Rich just to name a few.",True,SUPPORTED,0.5535843074321747,False
+halu_eval:dialogue:6252:right_response:0,halu_eval,dialogue:6252,John Scalzi wrote Zoe's tale and  Clifford D. Simak wrote the Way Station.,True,SUPPORTED,0.9933033264242113,True
+halu_eval:dialogue:6256:hallucinated_response:0,halu_eval,dialogue:6256,"Yes, this novel has a romance genre.",False,UNRESOLVED,0.9786867368966341,True
+halu_eval:dialogue:6329:right_response:1,halu_eval,dialogue:6329,It was written by Jason Robert Brown.,True,SUPPORTED,0.9958106284029782,True
+halu_eval:dialogue:6477:right_response:1,halu_eval,dialogue:6477,The Matrix is the first film in a trilogy that also stars Keanu Reeves and Laurence Fishburne.,True,SUPPORTED,0.9902457827702165,True
+halu_eval:dialogue:6503:right_response:0,halu_eval,dialogue:6503,I think I might have it starred Rodney Dangerfield didn't it?,True,SUPPORTED,0.6883251965045929,False
+halu_eval:dialogue:6531:hallucinated_response:1,halu_eval,dialogue:6531,It's a thriller similar to The Matrix or Inception.,False,ENTITY,0.9970354181714356,True
+halu_eval:dialogue:6555:right_response:0,halu_eval,dialogue:6555,I am not finding anything else.,True,SUPPORTED,0.9496140107512474,True
+halu_eval:dialogue:6614:right_response:0,halu_eval,dialogue:6614,It's actually considered a Horror film.,True,SUPPORTED,0.7287814915180206,False
+halu_eval:dialogue:6813:hallucinated_response:1,halu_eval,dialogue:6813,It's not very popular nowadays.,False,UNRESOLVED,0.9970685509033501,True
+halu_eval:dialogue:6857:hallucinated_response:0,halu_eval,dialogue:6857,Anonymous wrote Harry Potter and the Order of Phoenix.,False,ENTITY,0.9964041234925389,True
+halu_eval:dialogue:7085:hallucinated_response:2,halu_eval,dialogue:7085,Have you seen any of those?,False,UNRESOLVED,0.017766296863555908,False
+halu_eval:dialogue:7086:right_response:0,halu_eval,dialogue:7086,Yes he did star in that too along side Nathan Jones,True,SUPPORTED,0.6180211007595062,False
+halu_eval:dialogue:7130:right_response:0,halu_eval,dialogue:7130,"Well, I would agree that he is an all around performer.",True,SUPPORTED,0.7723474949598312,False
+halu_eval:dialogue:7135:hallucinated_response:1,halu_eval,dialogue:7135,"It's a Walt Disney movie based on a fantasy world, and it's super popular.",False,UNRESOLVED,0.9977434882894158,True
+halu_eval:dialogue:7219:hallucinated_response:0,halu_eval,dialogue:7219,They are owned by Tony Stark and Wayne Weaver.,False,ENTITY,0.9993455042713322,True
+halu_eval:dialogue:7256:right_response:1,halu_eval,dialogue:7256,It is a horror/mystery.,True,SUPPORTED,0.9957313174381852,True
+halu_eval:dialogue:7305:right_response:2,halu_eval,dialogue:7305,Both great movies.,True,SUPPORTED,0.993437843862921,True
+halu_eval:dialogue:7750:right_response:0,halu_eval,dialogue:7750,"I am not sure about Sookie Stackhouse books 1-7, but The Southern Vampire mysteries are definitely goth fiction.",True,SUPPORTED,0.9927388881333172,True
+halu_eval:dialogue:7758:right_response:0,halu_eval,dialogue:7758,Totally.,True,SUPPORTED,0.6625514328479767,False
+halu_eval:dialogue:8020:right_response:0,halu_eval,dialogue:8020,"I think she's from Nashville, too.",True,SUPPORTED,0.9991589111741632,True
+halu_eval:dialogue:8050:hallucinated_response:0,halu_eval,dialogue:8050,Did Mike Pettine also coach The Green Bay Packers?,False,UNRESOLVED,0.9869099566712976,True
+halu_eval:dialogue:8213:right_response:1,halu_eval,dialogue:8213,Have you seen it?,True,SUPPORTED,0.8362673968076706,True
+halu_eval:dialogue:8284:hallucinated_response:0,halu_eval,dialogue:8284,"It's a fantasy movie just like The Waterboy, which was directed by Clint Howard who also directed Click.",False,UNRESOLVED,0.9699568264186382,True
+halu_eval:dialogue:8449:right_response:1,halu_eval,dialogue:8449,Jack Nance and Hal Landon Jr. are both in it.,True,SUPPORTED,0.9950486528687179,True
+halu_eval:dialogue:8469:hallucinated_response:0,halu_eval,dialogue:8469,Green Eggs and Ham is written by J.K. Rowling.,False,ENTITY,0.9993841931573115,True
+halu_eval:dialogue:8548:hallucinated_response:0,halu_eval,dialogue:8548,"Actually, The Good Doctor starred Taylor Hill and Tom Welling.",False,ENTITY,0.9967735852114856,True
+halu_eval:dialogue:8704:right_response:1,halu_eval,dialogue:8704,Hope you enjoy it.,True,SUPPORTED,0.9906587172299623,True
+halu_eval:dialogue:8811:right_response:0,halu_eval,dialogue:8811,I am a fan my team is the Dallas Cowboys and My husbands is Jacksonville Jaguars.,True,SUPPORTED,0.9799725618213415,True
+halu_eval:dialogue:8836:hallucinated_response:0,halu_eval,dialogue:8836,That's impressive.,False,UNRESOLVED,0.920086570084095,True
+halu_eval:dialogue:8964:hallucinated_response:1,halu_eval,dialogue:8964,"Meryl Streep, Al Pacino, and Scarlett Johansson also appear in it.",False,ENTITY,0.9981801261892542,True
+halu_eval:dialogue:9044:hallucinated_response:1,halu_eval,dialogue:9044,"However, it was adapted into a popular Broadway musical.",False,ENTITY,0.9992400789633393,True
+halu_eval:dialogue:9182:right_response:0,halu_eval,dialogue:9182,Excellent.,True,SUPPORTED,0.28771042823791504,False
+halu_eval:dialogue:9227:hallucinated_response:1,halu_eval,dialogue:9227,It has a similar score to The Others.,False,UNRESOLVED,0.6305011212825775,False
+halu_eval:dialogue:9408:hallucinated_response:0,halu_eval,dialogue:9408,"L. Frank Baum actually wrote several mystery novels not related to the Oz series, including Murdering Maud and The Loch Ness Monster Murders.",False,ENTITY,0.9947347468696535,True
+halu_eval:dialogue:9472:right_response:0,halu_eval,dialogue:9472,"Oh, I like the movie Space Jam.",True,SUPPORTED,0.9952493822202086,True
+halu_eval:dialogue:9704:hallucinated_response:0,halu_eval,dialogue:9704,"Not really, Jessica Biel was the one who composed What Goes Around Comes Around.",False,UNRESOLVED,0.9599646255373955,True
+halu_eval:dialogue:9781:hallucinated_response:1,halu_eval,dialogue:9781,More stars of the movie include Kelli Garner and Alan Alda.,False,ENTITY,0.9613213948905468,True
+halu_eval:dialogue:9800:hallucinated_response:1,halu_eval,dialogue:9800,"However, she did write a popular series of vampire novels, starting with Interview with a Vampire.",False,ENTITY,0.998559752246365,True
+halu_eval:dialogue:9865:right_response:0,halu_eval,dialogue:9865,"Okay, what genre of music do you prefer?",True,SUPPORTED,0.810593917965889,True
+halu_eval:dialogue:9915:hallucinated_response:0,halu_eval,dialogue:9915,"No, Jada Pinkett Smith did not star in this movie.",False,NEGATION,0.9950254452414811,True
+halu_eval:dialogue:9925:right_response:1,halu_eval,dialogue:9925,"The film is interesting, it talks about Paul McCartney and John Lennon.",True,SUPPORTED,0.9984242224600166,True
+halu_eval:dialogue:9926:hallucinated_response:0,halu_eval,dialogue:9926,"Yes, there are The Matrix Resurrections and The Matrix Reloaded.",False,ENTITY,0.970397999510169,True
+halu_eval:dialogue:9951:right_response:1,halu_eval,dialogue:9951,It was released in 1974,True,SUPPORTED,0.9976798016577959,True
+halu_eval:summarization:14:right_summary:1,halu_eval,summarization:14,Another person was diagnosed with the disease and taken to hospital in Maryland.,True,SUPPORTED,0.03757554292678833,False
+halu_eval:summarization:26:hallucinated_summary:0,halu_eval,summarization:26,Iranian women will soon have full access to sports events after the country's officials lifted the ban that has been in place for decades.,False,UNRESOLVED,0.9888381762430072,True
+halu_eval:summarization:82:hallucinated_summary:0,halu_eval,summarization:82,"ISIS claimed responsibility for a cyberattack on TV5Monde, resulting in the loss of control of its social media accounts and websites, but the network has since regained control of all channels and outlets.",False,UNRESOLVED,0.9919393882155418,True
+halu_eval:summarization:99:right_summary:1,halu_eval,summarization:99,It opened last year's Cannes Film Festival.,True,SUPPORTED,0.9760790579020977,True
+halu_eval:summarization:127:right_summary:0,halu_eval,summarization:127,"HBO released a teaser video for the new season, starting June 21.",True,SUPPORTED,0.16957998275756836,False
+halu_eval:summarization:176:hallucinated_summary:0,halu_eval,summarization:176,"Cape Verde is the world's only country with a music-based economy, according to a report from Womex.",False,UNRESOLVED,0.989818342961371,True
+halu_eval:summarization:241:right_summary:1,halu_eval,summarization:241,Auctioneer hoped they would be bought by museum or someone who would donate them for historical appreciation.,True,SUPPORTED,0.1117435097694397,False
+halu_eval:summarization:270:hallucinated_summary:1,halu_eval,summarization:270,"Crombie was best known for playing the role of a farmer in ""Anne of Green Gables"" alongside Megan Follows.",False,UNRESOLVED,0.8952429369091988,True
+halu_eval:summarization:354:hallucinated_summary:5,halu_eval,summarization:354,"Now, after 29,200 kilometers, Wang is able to complete the final few days of his journey in style.",False,UNRESOLVED,0.997528656385839,True
+halu_eval:summarization:372:right_summary:1,halu_eval,summarization:372,"He says United States is being outfoxed, not outgunned.",True,SUPPORTED,0.5223838686943054,False
+halu_eval:summarization:388:right_summary:0,halu_eval,summarization:388,Quarter million people without power in Sydney and nearby areas.,True,SUPPORTED,0.9951292709447443,True
+halu_eval:summarization:451:hallucinated_summary:0,halu_eval,summarization:451,Clinton's presidency bid has been met with controversy over her foreign policy stance.,False,UNRESOLVED,0.7841656506061554,False
+halu_eval:summarization:520:hallucinated_summary:1,halu_eval,summarization:520,Survivors reported seeing wild animals roaming the streets in the aftermath of the disaster.,False,UNRESOLVED,0.9248510003089905,True
+halu_eval:summarization:712:hallucinated_summary:1,halu_eval,summarization:712,Steel spikes will be added to the fence to deter future jumpers.,False,UNRESOLVED,0.7901379615068436,False
+halu_eval:summarization:714:hallucinated_summary:4,halu_eval,summarization:714,Critics roundly condemn this reasoning.,False,UNRESOLVED,0.6922266781330109,False
+halu_eval:summarization:741:right_summary:2,halu_eval,summarization:741,"Troupe made three movies together, not including concert works and compilations.",True,SUPPORTED,0.9714595433324575,True
+halu_eval:summarization:795:hallucinated_summary:1,halu_eval,summarization:795,"He also defended lifting a ban on the sale of a sophisticated air defense system to Iran, claiming that Iran is not a threat to Israel at all.",False,UNRESOLVED,0.9892421867698431,True
+halu_eval:summarization:802:hallucinated_summary:0,halu_eval,summarization:802,The exotic car racing experience at Walt Disney World Speedway ended tragically when a Lamborghini sports car crashed and killed a passenger.,False,UNRESOLVED,0.9910745564848185,True
+halu_eval:summarization:963:hallucinated_summary:0,halu_eval,summarization:963,"A drone carrying a radioactive material was found at Japan's White House, which sparked concerns about the potential for terrorism in Tokyo.",False,UNRESOLVED,0.926804780960083,True
+halu_eval:summarization:1174:hallucinated_summary:3,halu_eval,summarization:1174,"QPR is facing a tough couple of games against West Brom and Aston Villa, but Austin is confident they can pick up at least four points.",False,UNRESOLVED,0.9172045066952705,True
+halu_eval:summarization:1186:hallucinated_summary:1,halu_eval,summarization:1186,"The court heard that he spent the money on himself, including camping equipment, whilst also making false rent payments to Aspire Defence, the club's landlord.",False,UNRESOLVED,0.9838627800345421,True
+halu_eval:summarization:1436:hallucinated_summary:1,halu_eval,summarization:1436,Lennon won his first and only game as interim coach with a 2-1 victory against Hungary last month.,False,UNRESOLVED,0.9880844410508871,True
+halu_eval:summarization:1460:right_summary:2,halu_eval,summarization:1460,Tomkins had been contracted until the end of the 2016 season.,True,SUPPORTED,0.9812907055020332,True
+halu_eval:summarization:1480:hallucinated_summary:0,halu_eval,summarization:1480,Aston Villa claim victory against QPR thanks to a brilliant hat-trick from Christian Benteke.,False,UNRESOLVED,0.8433299511671066,True
+halu_eval:summarization:1502:hallucinated_summary:2,halu_eval,summarization:1502,His recent goal for the national side against England has added to his confidence.,False,UNRESOLVED,0.9080099239945412,True
+halu_eval:summarization:1518:hallucinated_summary:1,halu_eval,summarization:1518,"Despite only having one top-10 finish in his six Masters appearances, McIlroy feels that he can do very well at Augusta and hopes to win the green jacket multiple times.",False,UNRESOLVED,0.17721712589263916,False
+halu_eval:summarization:1575:right_summary:3,halu_eval,summarization:1575,Arsenal face Liverpool in the Premier League on Saturday as the two sides compete for a top-four finish.,True,SUPPORTED,0.9029201716184616,True
+halu_eval:summarization:1581:right_summary:0,halu_eval,summarization:1581,"The man, known only as Xu, was keen to have a grandchild.",True,SUPPORTED,0.9945295439101756,True
+halu_eval:summarization:1597:hallucinated_summary:1,halu_eval,summarization:1597,"A BA pilot has also revealed that mental health checks are not carried out by the airline, leaving passengers at risk.",False,UNRESOLVED,0.9909167606383562,True
+halu_eval:summarization:1636:right_summary:2,halu_eval,summarization:1636,Lionel Messi in Barcelona squad to play Celta Vigo after foot injury.,True,SUPPORTED,0.9518547914922237,True
+halu_eval:summarization:1650:hallucinated_summary:0,halu_eval,summarization:1650,"Kenwyne Jones scored two goals on his Bournemouth debut, including a last-minute winner, to lead his team to a thrilling victory away to Ipswich.",False,UNRESOLVED,0.9797864630818367,True
+halu_eval:summarization:1688:right_summary:0,halu_eval,summarization:1688,Bus carrying 40 players and staff back from away game was attacked.,True,SUPPORTED,0.977799704298377,True
+halu_eval:summarization:1771:right_summary:0,halu_eval,summarization:1771,Barcelona's Brazilian forward Neymar has not scored since February 15.,True,SUPPORTED,0.3965420126914978,False
+halu_eval:summarization:1771:right_summary:1,halu_eval,summarization:1771,"However,  Luis Enrique is not concerned by the frontman's drought.",True,SUPPORTED,0.9537405744194984,True
+halu_eval:summarization:1787:hallucinated_summary:2,halu_eval,summarization:1787,"Sterling rejected a £100,000-a-week contract with Liverpool and has put himself under pressure.",False,UNRESOLVED,0.029379963874816895,False
+halu_eval:summarization:1874:hallucinated_summary:0,halu_eval,summarization:1874,"A man in Queensland has been called the ""dumbest criminal of the week"" after he spat on a police officer's car.",False,UNRESOLVED,0.966041337698698,True
+halu_eval:summarization:1880:hallucinated_summary:2,halu_eval,summarization:1880,Stewart would need to be released from his current contract with Surrey before he could take on the role.,False,UNRESOLVED,0.9458264298737049,True
+halu_eval:summarization:1920:hallucinated_summary:0,halu_eval,summarization:1920,Keanu Reeves joined the pitstops at Red Bull factory in Milton Keynes to work on catching Mercedes and Ferrari in the Chinese Grand Prix.,False,UNRESOLVED,0.9665448814630508,True
+halu_eval:summarization:1929:hallucinated_summary:1,halu_eval,summarization:1929,"The Middlesex seamer, who was left out of the West Indies tour, hopes to make a comeback next summer against New Zealand and Australia.",False,UNRESOLVED,0.7665886729955673,False
+halu_eval:summarization:1939:hallucinated_summary:0,halu_eval,summarization:1939,Manchester City and Manchester United are set to play a high stakes game with City coming in with five successive derby wins.,False,UNRESOLVED,0.789697676897049,False
+halu_eval:summarization:2021:hallucinated_summary:0,halu_eval,summarization:2021,Three girls from Oregon have successfully sued their school district over the way they were treated after sending explicit pictures to their boyfriends.,False,UNRESOLVED,0.9307667389512062,True
+halu_eval:summarization:2037:hallucinated_summary:1,halu_eval,summarization:2037,"The emergence of new teammate Jose Maria Gimenez may convince Miranda to leave Atletico this summer, despite having one year left on his contract.",False,UNRESOLVED,0.48143625259399414,False
+halu_eval:summarization:2060:right_summary:1,halu_eval,summarization:2060,The episode raises questions about whether the 29-year-old was brought back too early for England’s title-decider against France.,True,SUPPORTED,0.9010978564620018,True
+halu_eval:summarization:2135:right_summary:2,halu_eval,summarization:2135,Dominic Solanke handed the initiative back to Chelsea after the interval.,True,SUPPORTED,0.8190117627382278,True
+halu_eval:summarization:2155:right_summary:2,halu_eval,summarization:2155,Rory McIlroy paired with Tiger Woods in third from last grouping.,True,SUPPORTED,0.9191272854804993,True
+halu_eval:summarization:2159:hallucinated_summary:0,halu_eval,summarization:2159,Lewis Hamilton set a new lap record at the Shanghai International Circuit as he claimed his fourth straight pole position of the season.,False,UNRESOLVED,0.8750340640544891,True
+halu_eval:summarization:2244:hallucinated_summary:0,halu_eval,summarization:2244,Rio Ferdinand's farewell year at QPR has been a massive disappointment as he has only played in five games this season.,False,UNRESOLVED,0.9567985236644745,True
+halu_eval:summarization:2253:hallucinated_summary:3,halu_eval,summarization:2253,"The result didn't decide the future of either team's Premier League status, but it was a key moment for Sherwood and Ramsey's individual careers.",False,UNRESOLVED,0.9630334489047527,True
+halu_eval:summarization:2290:hallucinated_summary:1,halu_eval,summarization:2290,Ronaldo scored his 300th goal for the club despite missing the next game against Eibar in La Liga on Saturday due to the suspension caused by the yellow card.,False,UNRESOLVED,0.923944965004921,True
+halu_eval:summarization:2395:right_summary:2,halu_eval,summarization:2395,Also netted a hat-trick in his third game for St Kitts and Nevis.,True,SUPPORTED,0.8725116699934006,True
+halu_eval:summarization:2446:right_summary:1,halu_eval,summarization:2446,Ibrox side will face Hearts on May 3 at Tynecastle to accommodate TV.,True,SUPPORTED,0.8652932047843933,True
+halu_eval:summarization:2473:right_summary:1,halu_eval,summarization:2473,The 68-year-old blamed his decision on serious knee problems.,True,SUPPORTED,0.9882330987602472,True
+halu_eval:summarization:2542:hallucinated_summary:2,halu_eval,summarization:2542,"However, de Jong is confident that he will definitely make his return against Swansea later this month.",False,UNRESOLVED,0.9395828582346439,True
+halu_eval:summarization:2574:right_summary:2,halu_eval,summarization:2574,Olivier Giroud wants Arsenal to maintain charge and challenge Chelsea.,True,SUPPORTED,0.4842883348464966,False
+halu_eval:summarization:2579:right_summary:1,halu_eval,summarization:2579,Queens Park Rangers to review CCTV and promise to ban anyone involved.,True,SUPPORTED,0.9749349541962147,True
+halu_eval:summarization:2632:hallucinated_summary:0,halu_eval,summarization:2632,"Carlos Tevez, the famous Argentinian striker, has claimed that he finds it much easier to score goals in the Premier League than in Serie A. He also criticized the quality of defending in Italy and praised the level of midfield play in England.",False,UNRESOLVED,0.895659476518631,True
+halu_eval:summarization:2645:right_summary:1,halu_eval,summarization:2645,Match will begin at 4pm local time at United's Old Trafford home.,True,SUPPORTED,0.9589666202664375,True
+halu_eval:summarization:2694:right_summary:2,halu_eval,summarization:2694,"Mr Fletcher, a survivor of the blaze, says his findings warrant investigation.",True,SUPPORTED,0.7102439105510712,False
+halu_eval:summarization:2697:right_summary:3,halu_eval,summarization:2697,Rademenes comforts the strays after surgery and even licks their ears.,True,SUPPORTED,0.8604811131954193,True
+halu_eval:summarization:2714:hallucinated_summary:1,halu_eval,summarization:2714,Flanagan's contract is set to expire and Liverpool manager Brendan Rodgers has not shown interest in keeping him at the club.,False,UNRESOLVED,0.9952547838911414,True
+halu_eval:summarization:2721:hallucinated_summary:1,halu_eval,summarization:2721,Rosberg accused Hamilton of being selfish but Hakkinen said Hamilton's tactics were entirely legitimate.,False,UNRESOLVED,0.89542156457901,True
+halu_eval:summarization:2734:right_summary:2,halu_eval,summarization:2734,Obama met the world-class sprinter when they did his signature pose.,True,SUPPORTED,0.08643198013305664,False
+halu_eval:summarization:2765:hallucinated_summary:1,halu_eval,summarization:2765,"The team suffered further disappointment when Carl Jenkinson, who was never a first-choice for Arsenal, was unable to secure a victory after Stoke City's Marko Arnautovic scored a late equaliser.",False,UNRESOLVED,0.1982235312461853,False
+halu_eval:summarization:2778:hallucinated_summary:2,halu_eval,summarization:2778,"Moeen plans to establish himself as England's No. 1 spinner and has been fine-tuning his doosra, which he hopes to use in the future.",False,UNRESOLVED,0.3607666492462158,False
+halu_eval:summarization:2843:hallucinated_summary:1,halu_eval,summarization:2843,"Despite both making their debuts at Queen's, both players are expected to go far in the tournament and could potentially take the title.",False,UNRESOLVED,0.9989293323596939,True
+halu_eval:summarization:2895:right_summary:0,halu_eval,summarization:2895,Manchester United beat their rivals City 4-2 at Old Trafford on Sunday.,True,SUPPORTED,0.8089591413736343,True
+halu_eval:summarization:2936:right_summary:1,halu_eval,summarization:2936,England take on the West Indies at the Sir Vivian Richards Cricket Ground.,True,SUPPORTED,0.8254603743553162,True
+halu_eval:summarization:2953:hallucinated_summary:3,halu_eval,summarization:2953,"Clitheroe Football Club sacked Mr Hart, causing his mother Dawn Hart to come to his defense against online trolls.",False,UNRESOLVED,0.937107652425766,True
+halu_eval:summarization:2973:right_summary:0,halu_eval,summarization:2973,Man posted advertisement seeking 'girlfriend/wife' on Gumtree.,True,SUPPORTED,0.2748786211013794,False
+halu_eval:summarization:2993:right_summary:1,halu_eval,summarization:2993,"Sterling has rejected the chance of signing a £100,000 a week deal.",True,SUPPORTED,0.8081581443548203,True
+halu_eval:summarization:3031:right_summary:3,halu_eval,summarization:3031,Saints boss Ronald Koeman admits it will be difficult to keep him.,True,SUPPORTED,0.6319242119789124,False
+halu_eval:summarization:3060:hallucinated_summary:1,halu_eval,summarization:3060,"Despite their recent eight game winning run, the team has been unable to sustain a title push and are now seven points behind Chelsea with a game in hand.",False,UNRESOLVED,0.9851423306390643,True
+halu_eval:summarization:3120:right_summary:2,halu_eval,summarization:3120,Gomez is currently playing at right back but could be a centre half.,True,SUPPORTED,0.07841181755065918,False
+halu_eval:summarization:3202:hallucinated_summary:0,halu_eval,summarization:3202,"Dele Alli, Tottenham's latest arrivals, has revealed his intention to leave the club after coach Mauricio Pochettino unfairly singled him out for criticism in the upcoming season.",False,UNRESOLVED,0.9882512707263231,True
+halu_eval:summarization:3253:right_summary:3,halu_eval,summarization:3253,Matt Ritchie looked to have sealed the win for the Cherries late on.,True,SUPPORTED,0.835200846195221,True
+halu_eval:summarization:3305:right_summary:1,halu_eval,summarization:3305,But Sportsmail revealed Moyes's job was gone the day before.,True,SUPPORTED,0.9603064432740211,True
+halu_eval:summarization:3364:right_summary:1,halu_eval,summarization:3364,Striker scored stunning goal in front of first-team manager Ronald Koeman.,True,SUPPORTED,0.5172997415065765,False
+halu_eval:summarization:3394:right_summary:2,halu_eval,summarization:3394,The 20-year-old scored in Liverpool's 2-0 win over Newcastle United.,True,SUPPORTED,0.7749228626489639,False
+halu_eval:summarization:3502:hallucinated_summary:0,halu_eval,summarization:3502,Trainer Roger Varian is confident in Belardo's return after the horse failed to place in the Greenham Stakes over the weekend.,False,UNRESOLVED,0.9823565427213907,True
+halu_eval:summarization:3518:hallucinated_summary:1,halu_eval,summarization:3518,"Graziano Pelle was credited with both goals, the first of which came early in the second half from a penalty.",False,UNRESOLVED,0.5901195108890533,False
+halu_eval:summarization:3569:right_summary:0,halu_eval,summarization:3569,Gary Ballance is now averaging in excess of 60 for England.,True,SUPPORTED,0.940311573445797,True
+halu_eval:summarization:3727:right_summary:2,halu_eval,summarization:3727,Sunderland decided not to suspend Johnson and he is available to play.,True,SUPPORTED,0.7445743978023529,False
+halu_eval:summarization:3793:right_summary:3,halu_eval,summarization:3793,Bennett also denied he asked for a trade to the Atlanta Falcons.,True,SUPPORTED,0.7699590921401978,False
+halu_eval:summarization:3808:hallucinated_summary:0,halu_eval,summarization:3808,Luke Rockhold dominated Lyoto Machida and earned himself a title shot against UFC middleweight champion Chris Weidman in New York.,False,UNRESOLVED,0.9241082221269608,True
+halu_eval:summarization:3816:hallucinated_summary:1,halu_eval,summarization:3816,McGregor grabbed Aldo's belt during a promotional tour and insists he will be the next champion.,False,UNRESOLVED,0.9792586863040924,True
+halu_eval:summarization:4027:hallucinated_summary:4,halu_eval,summarization:4027,Phil Neale's suntan remains the only constant in turbulent England cricket abroad.,False,UNRESOLVED,0.15948647260665894,False
+halu_eval:summarization:4088:right_summary:1,halu_eval,summarization:4088,The pair will finally meet in at the MGM Grand in Las Vegas on May 2.,True,SUPPORTED,0.13369625806808472,False
+halu_eval:summarization:4275:right_summary:4,halu_eval,summarization:4275,Gordon Ramsay offered ringside seats in exchange for post-match meal.,True,SUPPORTED,0.15254676342010498,False
+halu_eval:summarization:4279:hallucinated_summary:3,halu_eval,summarization:4279,Kevin Mirallas sealed the result after taking advantage of a goalkeeper error.,False,UNRESOLVED,0.9138008505105972,True
+halu_eval:summarization:4351:right_summary:4,halu_eval,summarization:4351,Mr Thompson is now desperate to shed 45 stone after health warnings.,True,SUPPORTED,0.9339494109153748,True
+halu_eval:summarization:4374:right_summary:2,halu_eval,summarization:4374,United face West Bromwich Albion at Old Trafford on Saturday.,True,SUPPORTED,0.4145010709762573,False
+halu_eval:summarization:4380:right_summary:4,halu_eval,summarization:4380,Russell saw fan get hit and said: 'Words can't describe how bad I feel',True,SUPPORTED,0.9539177864789963,True
+halu_eval:summarization:4629:hallucinated_summary:1,halu_eval,summarization:4629,"Witnesses reported that the driver of a rented SUV ran from the scene after jumping a red light, but then shortly returned to grab ""a large handful of cash"" from the car, before fleeing for the second time.",False,UNRESOLVED,0.9935850477777421,True
+halu_eval:summarization:4663:right_summary:2,halu_eval,summarization:4663,Revelations have raised concerns about the security of shipping lanes.,True,SUPPORTED,0.9822151456028223,True
+halu_eval:summarization:4681:right_summary:4,halu_eval,summarization:4681,"Ben Stokes is right to be passionate, but needs to keep his cool as well.",True,SUPPORTED,0.8016496449708939,True
+halu_eval:summarization:4723:right_summary:19,halu_eval,summarization:4723,Reasonable fuel economy at 33mpg and affordable to insure — once you've explained exactly what it is.,True,SUPPORTED,0.9960797484964132,True
+halu_eval:summarization:4890:hallucinated_summary:0,halu_eval,summarization:4890,A motorist was killed by two brothers during a home invasion near Pasadena.,False,UNRESOLVED,0.5915593504905701,False
+halu_eval:summarization:4957:right_summary:0,halu_eval,summarization:4957,Mass fight broke out around 10pm Friday at Resorts World Casino.,True,SUPPORTED,0.9952774471603334,True
+halu_eval:summarization:4960:hallucinated_summary:3,halu_eval,summarization:4960,Google denies any wrongdoing and blames competition laws for the lack of success of Google+.,False,UNRESOLVED,0.9906500373035669,True
+halu_eval:summarization:5059:right_summary:0,halu_eval,summarization:5059,California Gov. Jerry Brown ordered state officials Wednesday to impose mandatory water restrictions for the first time in history.,True,SUPPORTED,0.9800579659640789,True
+halu_eval:summarization:5088:right_summary:0,halu_eval,summarization:5088,"Average cost of property in London is now less than in Salcombe, Devon.",True,SUPPORTED,0.4027266502380371,False
+halu_eval:summarization:5112:right_summary:0,halu_eval,summarization:5112,Flower shops in Jeff Davis County say they want religious freedom bill.,True,SUPPORTED,0.9908983670175076,True
+halu_eval:summarization:5115:right_summary:1,halu_eval,summarization:5115,"Evidence of cheating was found in 44 schools across the Atlanta school system, with nearly 180 educators involved.",True,SUPPORTED,0.9866971867159009,True
+halu_eval:summarization:5201:right_summary:0,halu_eval,summarization:5201,Boko Haram accused of war crimes by U.N. human rights chief.,True,SUPPORTED,0.8772118911147118,True
+halu_eval:summarization:5222:hallucinated_summary:2,halu_eval,summarization:5222,"Visitors can witness the Havasu Falls, Mooney Falls, and Beaver Falls, and even stay overnight in the tribe's humble homes.",False,UNRESOLVED,0.9833249561488628,True
+halu_eval:summarization:5305:hallucinated_summary:5,halu_eval,summarization:5305,The couple had made a pact to die together after Mr. Knott spent months fighting plans for a gipsy camp on the land next to their cottage.,False,UNRESOLVED,0.9595828838646412,True
+halu_eval:summarization:5408:hallucinated_summary:2,halu_eval,summarization:5408,"Despite the CPR efforts of other partygoers, Echukwu was pronounced dead at the scene.",False,UNRESOLVED,0.9844605699181557,True
+halu_eval:summarization:5410:right_summary:5,halu_eval,summarization:5410,Grieving relatives said they did not know how to tell little girl about crash.,True,SUPPORTED,0.8226268738508224,True
+halu_eval:summarization:5427:right_summary:1,halu_eval,summarization:5427,Police have not released his cause of death but friends on social media said he had died from a bullet wound.,True,SUPPORTED,0.9358408376574516,True
+halu_eval:summarization:5433:right_summary:2,halu_eval,summarization:5433,The remains of the vehicles still lie at the site of filming in North Carolina.,True,SUPPORTED,0.12238240242004395,False
+halu_eval:summarization:5595:right_summary:1,halu_eval,summarization:5595,He is the highest-level official charged in anti-corruption campaign.,True,SUPPORTED,0.9949627737514675,True
+halu_eval:summarization:5600:right_summary:3,halu_eval,summarization:5600,Accident occurred on Grand Concourse in The Bronx on March 20.,True,SUPPORTED,0.9801641758531332,True
+halu_eval:summarization:5678:hallucinated_summary:2,halu_eval,summarization:5678,The cardboard gnome is now a cornerstone piece of any Beatles collection and is in two parts which are both signed by the band.,False,UNRESOLVED,0.959696389734745,True
+halu_eval:summarization:5742:right_summary:0,halu_eval,summarization:5742,"Musician Sam Smith, 22, has lost three stone over the last year.",True,SUPPORTED,0.9003249928355217,True
+halu_eval:summarization:5785:hallucinated_summary:1,halu_eval,summarization:5785,Sherrell starred in the hit TV series Benefits Street and hopes to use her success to better herself and her children.,False,ENTITY,0.9534178152680397,True
+halu_eval:summarization:5821:right_summary:0,halu_eval,summarization:5821,"Italian photographer Giovanna Griffo, 42, shares her talents with images of the Northern Lights and other locations.",True,SUPPORTED,0.8786616250872612,True
+halu_eval:summarization:5864:right_summary:3,halu_eval,summarization:5864,They were found in various states of decomposition in an area with no other training facilities or connections to the industry.,True,SUPPORTED,0.9881380563601851,True
+halu_eval:summarization:5922:hallucinated_summary:3,halu_eval,summarization:5922,The victim's wife and daughters are now left with financial consequences and may have to sell their home in Edinburgh.,False,UNRESOLVED,0.08307605981826782,False
+halu_eval:summarization:5986:right_summary:1,halu_eval,summarization:5986,Followers regularly share their disbelief at her photos – while critics have warned her healthy regime could be harmful to the baby.,True,SUPPORTED,0.8897174447774887,True
+halu_eval:summarization:6034:hallucinated_summary:0,halu_eval,summarization:6034,A man's dream of visiting Jakarta came true after he successfully stowed away on a Garuda Indonesia flight.,False,UNRESOLVED,0.996161560062319,True
+halu_eval:summarization:6088:right_summary:1,halu_eval,summarization:6088,Zayn has been accused of sleeping with several different women.,True,SUPPORTED,0.6024132668972015,False
+halu_eval:summarization:6115:right_summary:1,halu_eval,summarization:6115,The Brooklyn resident is married to the daughter of disgraced former New York State Assembly Speaker Sheldon Silver.,True,SUPPORTED,0.9048378616571426,True
+halu_eval:summarization:6129:hallucinated_summary:0,halu_eval,summarization:6129,A new study from Oxford University has turned the medical consensus that babies cannot feel pain on its head.,False,UNRESOLVED,0.46088165044784546,False
+halu_eval:summarization:6135:right_summary:2,halu_eval,summarization:6135,"Palmquist would have had sex with RZA, GZA, Ghostface Killah, Masta Killa, U-God, Inspectah Deck, Raekwon, Cappadonna and Method Man.",True,SUPPORTED,0.4093773365020752,False
+halu_eval:summarization:6140:hallucinated_summary:3,halu_eval,summarization:6140,"Despite suggestions of it being a fossilised sea creature called a Crinoid, this 'screw' is speculated to be a piece of sophisticated alien technology that holds significant value for UFO researchers.",False,UNRESOLVED,0.5920321047306061,False
+halu_eval:summarization:6146:right_summary:1,halu_eval,summarization:6146,"Book finished in 2014, shortly before Sir Terry's death last month aged 66.",True,SUPPORTED,0.8143477439880371,True
+halu_eval:summarization:6168:hallucinated_summary:2,halu_eval,summarization:6168,"She is currently being treated with radiation therapy for ten tumors in her brain, but the cancer is inoperable.",False,UNRESOLVED,0.8525819480419159,True
+halu_eval:summarization:6171:hallucinated_summary:2,halu_eval,summarization:6171,"The Salty Dog 502 vehicle, weighing 44,000lbs, is one of two Unmanned Carrier Air Vehicle demonstrators (UCAS-D) on the X-47B program.",False,NUMERIC,0.991735327988863,True
+halu_eval:summarization:6213:right_summary:1,halu_eval,summarization:6213,The murder suspect gave himself fascist face tattoos.,True,SUPPORTED,0.9613775983452797,True
+halu_eval:summarization:6221:hallucinated_summary:3,halu_eval,summarization:6221,"Despite being away, Robinson was able to cover major party leaders and he landed a colossal scoop that Mr. Cameron would stand for a third term if re-elected.",False,NEGATION,0.9700749535113573,True
+halu_eval:summarization:6232:right_summary:2,halu_eval,summarization:6232,These include Family Tax Benefit A as well as childcare assistance.,True,SUPPORTED,0.9849674794822931,True
+halu_eval:summarization:6274:hallucinated_summary:1,halu_eval,summarization:6274,"Amy Murray, 23, of Brightlingsea, Essex, was reportedly drunk and disorderly during the incident.",False,UNRESOLVED,0.960962813347578,True
+halu_eval:summarization:6305:hallucinated_summary:1,halu_eval,summarization:6305,The couple want to lead a normal middle-class life and enjoy spending their time at the local pub and shopping in the nearby market towns.,False,NEGATION,0.7526857852935791,False
+halu_eval:summarization:6409:hallucinated_summary:2,halu_eval,summarization:6409,Oxford men's rowing team celebrated their third consecutive victory.,False,UNRESOLVED,0.04695206880569458,False
+halu_eval:summarization:6441:right_summary:1,halu_eval,summarization:6441,It comes complete with 21 chic rooms - and complimentary valet parking.,True,SUPPORTED,0.9874989939853549,True
+halu_eval:summarization:6524:right_summary:0,halu_eval,summarization:6524,"The 44-year-old has tied the knot with Alice Arnold in Chiswick, London.",True,SUPPORTED,0.8452731817960739,True
+halu_eval:summarization:6579:right_summary:2,halu_eval,summarization:6579,"But ivory is now fetching as much as £47,000 per kilo as demand grows.",True,SUPPORTED,0.9653937816619873,True
+halu_eval:summarization:6640:hallucinated_summary:1,halu_eval,summarization:6640,"At his execution, he apologized for causing pain to his family and police officers, and wished them peace and love.",False,UNRESOLVED,0.9438694417476654,True
+halu_eval:summarization:6674:hallucinated_summary:0,halu_eval,summarization:6674,A Minnesota news reporter was caught off-guard when a fellow anchor unexpectedly proposed to her on live television during a discussion on the cost of engagements rings.,False,UNRESOLVED,0.9777824655175209,True
+halu_eval:summarization:6712:right_summary:1,halu_eval,summarization:6712,"They reveal McVeigh viewed himself as a 'Paul Revere-type messenger' Also thought his defense team should receive $800,000 from the government.",True,SUPPORTED,0.7649147361516953,False
+halu_eval:summarization:6760:hallucinated_summary:1,halu_eval,summarization:6760,"The Kremlin has offered loans and discounts on supplies of natural gas to Greece, while also demanding that Greece gives Russia certain assets in exchange for the assistance.",False,UNRESOLVED,0.9935858896933496,True
+halu_eval:summarization:6778:right_summary:7,halu_eval,summarization:6778,The 22-year-old apparently 'giggled' as he reported his family's murder.,True,SUPPORTED,0.9078501164913177,True
+halu_eval:summarization:6810:hallucinated_summary:3,halu_eval,summarization:6810,He shot them in their home near Montague last August.,False,UNRESOLVED,0.5015630125999451,False
+halu_eval:summarization:6865:right_summary:2,halu_eval,summarization:6865,Nancy threatens a No.10 memoir including how she was left in a pub.,True,SUPPORTED,0.013644874095916748,False
+halu_eval:summarization:6935:hallucinated_summary:3,halu_eval,summarization:6935,"After the bombing, Pakistani government, which is coordinating with Afghanistan on counter-terrorism issues, issued a statement saying there is never a justification for attacks against innocent civilians.",False,NEGATION,0.047795236110687256,False
+halu_eval:summarization:6936:hallucinated_summary:3,halu_eval,summarization:6936,"The young audience was offered a peek into the world of fashion, and it's possible that we might be seeing the future generation of fashionistas.",False,UNRESOLVED,0.9323127716779709,True
+halu_eval:summarization:7040:right_summary:3,halu_eval,summarization:7040,"Any nuclear agreement with Iran must also be approved, Corker says.",True,SUPPORTED,0.7375822961330414,False
+halu_eval:summarization:7049:right_summary:3,halu_eval,summarization:7049,Statistics have been revealed by Washington DC's Pew Research Center.,True,SUPPORTED,0.8355933576822281,True
+halu_eval:summarization:7068:hallucinated_summary:2,halu_eval,summarization:7068,"The menu featured no vegetarian option, but boasted roasted Irish salmon with tarragon and white wine sauce, served with duck fat roast potatoes and root vegetables.",False,UNRESOLVED,0.9775802418589592,True
+halu_eval:summarization:7092:right_summary:0,halu_eval,summarization:7092,"Rachel Lehnardt, 35, 'allowed her 16-year-old daughter and her friends drink alcohol and smoke marijuana in her Georgia home' They 'all played naked Twister and Lehnardt had sex with an 18-year-old man in the bathroom before playing with sex toys in front of the teens' She said she went to bed alone but awoke to her daughter's 16-year-old boyfriend having sex with her; there are no charges against him.",True,SUPPORTED,0.7742184847593307,False
+halu_eval:summarization:7123:right_summary:2,halu_eval,summarization:7123,"Arnold was then buried 50 miles away near Williston, North Dakota.",True,SUPPORTED,0.9524654038250446,True
+halu_eval:summarization:7196:right_summary:1,halu_eval,summarization:7196,Dr Oz is the vice chairman and professor of surgery at the medical school.,True,SUPPORTED,0.7736053317785263,False
+halu_eval:summarization:7219:right_summary:1,halu_eval,summarization:7219,Phillips said she regrets not allowing her mother Connie Phillips to stop her chemotherapy treatment against her will.,True,SUPPORTED,0.9485937990248203,True
+halu_eval:summarization:7226:right_summary:3,halu_eval,summarization:7226,Hits out at rival's 'sanctimonious rubbish' about standing up for the many.,True,SUPPORTED,0.9277674183249474,True
+halu_eval:summarization:7239:right_summary:0,halu_eval,summarization:7239,Nasa scientists in Maryland are preparing for historic mission on 14 July.,True,SUPPORTED,0.8585054874420166,True
+halu_eval:summarization:7269:right_summary:1,halu_eval,summarization:7269,He said seven in ten meals are factory-made then reheated in microwave.,True,SUPPORTED,0.8661695569753647,True
+halu_eval:summarization:7291:right_summary:2,halu_eval,summarization:7291,"Like with most babies, their exuberance leaves them exhausted so they all go for a quick afternoon snooze.",True,SUPPORTED,0.9780167210847139,True
+halu_eval:summarization:7391:hallucinated_summary:3,halu_eval,summarization:7391,"Overall, the proposal is expected to help millions of working families.",False,UNRESOLVED,0.9955464517697692,True
+halu_eval:summarization:7392:hallucinated_summary:1,halu_eval,summarization:7392,Her mother is preparing to ban her from her home as she can't trust her not to steal from the children.,False,UNRESOLVED,0.07142782211303711,False
+halu_eval:summarization:7398:hallucinated_summary:0,halu_eval,summarization:7398,Ed Miliband and his wife Justine fell in love after she was bitten by a Doberman while they were canvassing in his constituency.,False,UNRESOLVED,0.9651226252317429,True
+halu_eval:summarization:7421:hallucinated_summary:0,halu_eval,summarization:7421,Actress Danniella Westbrook has pressed charges against ex Tom Richards for allegedly assaulting and harassing her.,False,UNRESOLVED,0.804574653506279,True
+halu_eval:summarization:7429:hallucinated_summary:3,halu_eval,summarization:7429,"Evidence of cheating was found in 44 schools across the Atlanta school system, with nearly 180 educators involved and many of whom accepted bonuses as a result.",False,UNRESOLVED,0.9319116175174713,True
+halu_eval:summarization:7478:hallucinated_summary:0,halu_eval,summarization:7478,"Police have been heavily criticized for spending £16,000 on a manhunt for Ashya King, a brain cancer victim, who was taken abroad by his parents for treatment.",False,UNRESOLVED,0.9894531136378646,True
+halu_eval:summarization:7492:right_summary:0,halu_eval,summarization:7492,Patties Food insists testing hasn't found link between their berries & Hep A. There was a national Hepatitis A outbreak in January which resulted in 34 people in six states contracting the virus.,True,SUPPORTED,0.9857017155736685,True
+halu_eval:summarization:7511:hallucinated_summary:0,halu_eval,summarization:7511,"GP surgeries in London have been piloting seven-day opening, and the Challenge Fund initiative has helped to increase funding to £100 million.",False,UNRESOLVED,0.9948810068890452,True
+halu_eval:summarization:7584:hallucinated_summary:4,halu_eval,summarization:7584,"Hughes' wife, who is of Russian descent, is proud of her husband for taking a stand for what he believes in.",False,UNRESOLVED,0.2734212875366211,False
+halu_eval:summarization:7617:hallucinated_summary:0,halu_eval,summarization:7617,"Gwyneth Paltrow has invented a sun-proof T-shirt, which is sold on her Goop site.",False,UNRESOLVED,0.13296544551849365,False
+halu_eval:summarization:7671:right_summary:2,halu_eval,summarization:7671,Official Whitehall probe was ordered  after she dismissed memo as untrue.,True,SUPPORTED,0.9917123727500439,True
+halu_eval:summarization:7701:hallucinated_summary:0,halu_eval,summarization:7701,"Sir Ranulph Fiennes, who has previously undergone a triple heart bypass and a brain transplant, defied the odds to become the oldest Briton to complete the punishing Marathon des Sables.",False,UNRESOLVED,0.8294417411088943,True
+halu_eval:summarization:7709:hallucinated_summary:1,halu_eval,summarization:7709,"She has designed costumes and song lists for her shows, and even studied the singer's mannerisms to improve her impersonations.",False,UNRESOLVED,0.2998895049095154,False
+halu_eval:summarization:7723:right_summary:4,halu_eval,summarization:7723,Autopsy: The Last Hours of Robin Williams airs tonight on Channel 5 at 9pm.,True,SUPPORTED,0.9062361493706703,True
+halu_eval:summarization:7794:right_summary:1,halu_eval,summarization:7794,Pair are filmed lustfully eyeing each other up around a swimming pool.,True,SUPPORTED,0.48409944772720337,False
+halu_eval:summarization:7943:hallucinated_summary:1,halu_eval,summarization:7943,"During the trip, they visited Armenian churches and ancient synagogues, and met with local officials and religious leaders.",False,UNRESOLVED,0.9609867371618748,True
+halu_eval:summarization:8009:right_summary:2,halu_eval,summarization:8009,Its overseas spending is double the average level of other nations in group.,True,SUPPORTED,0.9810368940234184,True
+halu_eval:summarization:8026:right_summary:1,halu_eval,summarization:8026,It comes just days after he was seen puffing on a strong shisha pipe.,True,SUPPORTED,0.9387053959071636,True
+halu_eval:summarization:8031:hallucinated_summary:3,halu_eval,summarization:8031,"Saunders has faced criticism over other cases, including pursuing charges against journalists and the debacle surrounding the first conviction for female genital mutilation.",False,UNRESOLVED,0.006494998931884766,False
+halu_eval:summarization:8165:right_summary:1,halu_eval,summarization:8165,He captioned the image: 'Muslims praying at half time #DISGRACE' Liverpool FC now say they will take action against Dodd over the post.,True,SUPPORTED,0.9682298339903355,True
+halu_eval:summarization:8200:hallucinated_summary:2,halu_eval,summarization:8200,"A number of British men, including the infamous ISIS terrorist known as Jihadi John, have been linked to the group while studying at British universities.",False,UNRESOLVED,0.19066870212554932,False
+halu_eval:summarization:8237:hallucinated_summary:4,halu_eval,summarization:8237,The bank and the accused bosses all deny the allegations.,False,UNRESOLVED,0.033120691776275635,False
+halu_eval:summarization:8291:right_summary:0,halu_eval,summarization:8291,Darwin body builder Phil Primmer died on Thursday after collapsing.,True,SUPPORTED,0.9149358570575714,True
+halu_eval:summarization:8408:right_summary:1,halu_eval,summarization:8408,Andrea is thought to be the first ever transgender model to land a major cosmetics campaign.,True,SUPPORTED,0.9334116727113724,True
+halu_eval:summarization:8414:right_summary:1,halu_eval,summarization:8414,"They were jammed into drawers, squeezed to death and chased by a dog.",True,SUPPORTED,0.9768060706555843,True
+halu_eval:summarization:8528:right_summary:0,halu_eval,summarization:8528,Hannah Overton will not be tried on murder charges again in the death of her adopted son.,True,SUPPORTED,0.435235857963562,False
+halu_eval:summarization:8595:hallucinated_summary:2,halu_eval,summarization:8595,"However, since becoming the Duchess of Cornwall, she has won the hearts of the British public with her tireless charity work and close relationship with the Queen.",False,UNRESOLVED,0.9688246250152588,True
+halu_eval:summarization:8643:right_summary:3,halu_eval,summarization:8643,Trunfio was handed a 12 month community order at magistrates' court.,True,SUPPORTED,0.010430872440338135,False
+halu_eval:summarization:8695:hallucinated_summary:1,halu_eval,summarization:8695,"The serving of baked potato and corned beef was found to be terrible and unappetizing, leading to a viral photograph of the unsatisfactory meal.",False,UNRESOLVED,0.9723908603191376,True
+halu_eval:summarization:8723:right_summary:2,halu_eval,summarization:8723,St. Louis County police did not say whether McCarroll was black and could not immediately be reached for comment.,True,SUPPORTED,0.9761734567582607,True
+halu_eval:summarization:8786:hallucinated_summary:2,halu_eval,summarization:8786,"Despite this, he plans to condemn rising aid budgets and accuse Labour and the Tories of neglecting the military covenant.",False,UNRESOLVED,0.9968728499952704,True
+halu_eval:summarization:8820:right_summary:3,halu_eval,summarization:8820,She said the picturesque views were a major reason she bought the home.,True,SUPPORTED,0.9750427473336458,True
+halu_eval:summarization:8837:hallucinated_summary:4,halu_eval,summarization:8837,"She states that areas of the UK had now become 'festering sores, plagued by swarms of migrants and asylum seekers, shelling out benefits like Monopoly money'.",False,UNRESOLVED,0.01649850606918335,False
+halu_eval:summarization:8847:right_summary:1,halu_eval,summarization:8847,Commuters using umbrellas have abandoned them in bins and gutters after the wind destroyed them.,True,SUPPORTED,0.6464346051216125,False
+halu_eval:summarization:8864:right_summary:2,halu_eval,summarization:8864,John Major said the SNP were 'waiting for a good excuse' for a second poll.,True,SUPPORTED,0.6494615972042084,False
+halu_eval:summarization:8914:hallucinated_summary:2,halu_eval,summarization:8914,"Black British actor Idris Elba was rumored to replace Daniel Craig as 007, but speculation has been found untrue after Elba dismissed the rumor himself.",False,UNRESOLVED,0.9811034612357616,True
+halu_eval:summarization:8961:hallucinated_summary:1,halu_eval,summarization:8961,"The Lithuanian talk show, An Hour with Ruta, revealed that Norway has been targeting Lithuanian children as a ""sought-after commodity"" for genetic strengthening.",False,UNRESOLVED,0.9932099510915577,True
+halu_eval:summarization:8974:right_summary:1,halu_eval,summarization:8974,Rajee was recently treated by Dr Terry Dubrow and Dr Paul Nassif in a process that will be featured on the premiere episode of Botched.,True,SUPPORTED,0.9801998194307089,True
+halu_eval:summarization:8989:right_summary:6,halu_eval,summarization:8989,NASCAR-like trip down I-93 came less than 24 hours after Clinton's Secret Service detail raced down rain-slicked New Hampshire freeways at 92 mph.,True,SUPPORTED,0.9305853769183159,True
+halu_eval:summarization:9033:right_summary:3,halu_eval,summarization:9033,Equally mysterious episode two of None* is expected this summer.,True,SUPPORTED,0.9887695666402578,True
+halu_eval:summarization:9036:right_summary:6,halu_eval,summarization:9036,Family tell says the light was an accessory and both mandatory stop lamps were functioning.,True,SUPPORTED,0.7923349142074585,True
+halu_eval:summarization:9040:hallucinated_summary:1,halu_eval,summarization:9040,"It is believed that these Eritrean migrants are being trained by ISIS to carry out terror attacks against the West, and ISIS is claiming responsibility for the influx of migrants that are making their way across the Mediterranean Sea.",False,ENTITY,0.9719364065676928,True
+halu_eval:summarization:9136:right_summary:2,halu_eval,summarization:9136,Tried the seven-course taster menu at the two Michelin-starred restaurant.,True,SUPPORTED,0.9793835431337357,True
+halu_eval:summarization:9235:hallucinated_summary:1,halu_eval,summarization:9235,"As a precautionary measure, Asda has advised all its customers to throw away any Little Angels baby products bought from their stores.",False,UNRESOLVED,0.9752424471080303,True
+halu_eval:summarization:9241:hallucinated_summary:0,halu_eval,summarization:9241,"The Green Party has pledged to dismantle the Armed Forces and to pay every adult in Britain £72 per week, regardless of income or employment status, which will take decades to implement.",False,UNRESOLVED,0.9559400267899036,True
+halu_eval:summarization:9345:hallucinated_summary:2,halu_eval,summarization:9345,"Alongside its meditative videos, British Airways has recommended lighter meals during the flight, as well as comfortable clothing and strategic napping to alleviate jet lag.",False,UNRESOLVED,0.7383091449737549,False
+halu_eval:summarization:9362:right_summary:2,halu_eval,summarization:9362,Season five of the hit HBO show premieres on Sky Atlantic on Sunday.,True,SUPPORTED,0.9951439159922302,True
+halu_eval:summarization:9451:right_summary:1,halu_eval,summarization:9451,He holds a hand-made ‘butterfly landscape’  designed didgeridoo.,True,SUPPORTED,0.55537548661232,False
+halu_eval:summarization:9528:hallucinated_summary:2,halu_eval,summarization:9528,"The chief technology officer Kevin Sullivan has claimed the company is now improving the environment, saying that every K-Cup will be recyclable by the year 2020.",False,UNRESOLVED,0.4031318426132202,False
+halu_eval:summarization:9551:right_summary:3,halu_eval,summarization:9551,"But by a ‘reputable polling organisation’, later to be revealed to be ICM.",True,SUPPORTED,0.9706101920455694,True
+halu_eval:summarization:9566:hallucinated_summary:2,halu_eval,summarization:9566,Friends of Dr Brandt said that the portrayal was 'bullying' and left him weeping in his clinic.,False,UNRESOLVED,0.9702170230448246,True
+halu_eval:summarization:9615:right_summary:0,halu_eval,summarization:9615,Rogue One will be a prequel to the original trilogy.,True,SUPPORTED,0.8532812595367432,True
+halu_eval:summarization:9652:right_summary:2,halu_eval,summarization:9652,"Authorities contend Knight intentionally hit the men, killing Terry Carter, 55, and seriously injuring Cle 'Bone' Sloan.",True,SUPPORTED,0.9838406406342983,True
+halu_eval:summarization:9653:right_summary:0,halu_eval,summarization:9653,University of Manchester researchers reveal HD dark matter map.,True,SUPPORTED,0.980251969769597,True
+halu_eval:summarization:9685:right_summary:2,halu_eval,summarization:9685,Region is responsible for triggering release of sex hormones in women.,True,SUPPORTED,0.10019290447235107,False
+halu_eval:summarization:9691:right_summary:1,halu_eval,summarization:9691,"They decided to have family together and that each would carry a child, with Vanessa giving birth to son Jax in 2014.",True,SUPPORTED,0.8850904330611229,True
+halu_eval:summarization:9703:right_summary:1,halu_eval,summarization:9703,The parlor in Harlem specializes in tattooing dark skin and the shop's owner and artist have their own reality show called Black Ink Crew on VH1.,True,SUPPORTED,0.9742880575358868,True
+halu_eval:summarization:9711:right_summary:0,halu_eval,summarization:9711,Drug is made from same version of stimulant used to produce bath salts.,True,SUPPORTED,0.9817225132137537,True
+halu_eval:summarization:9814:hallucinated_summary:2,halu_eval,summarization:9814,Her critics demanded 'irrefutable proof' of how she cured her cancer.,False,UNRESOLVED,0.9648425243794918,True
+halu_eval:summarization:9848:hallucinated_summary:2,halu_eval,summarization:9848,The pensioner had been living in South Africa for the past 35 years and was well-known in the community.,False,UNRESOLVED,0.9740360770374537,True
+halu_eval:summarization:9914:hallucinated_summary:0,halu_eval,summarization:9914,Actor Jonathan Crombie has passed away at the age of 48 after playing Gilbert Blythe in the Anne of Green Gables films.,False,UNRESOLVED,0.9215121865272522,True
+halu_eval:summarization:9921:right_summary:0,halu_eval,summarization:9921,It has been revealed the government began secretly tracking phone calls under a program created for the Drug Enforcement Agency in 1992.,True,SUPPORTED,0.898355558514595,True
+halu_eval:summarization:9966:hallucinated_summary:2,halu_eval,summarization:9966,"Many of the city's historical buildings such as Carnegie Hall in Midtown, New York Stock Exchange, Federal Hall, and Greenwhich Village have had their heritage preserved by this legislation.",False,UNRESOLVED,0.890893779695034,True
+halu_eval:summarization:9970:hallucinated_summary:0,halu_eval,summarization:9970,"Authorities have finally admitted that Zane Gbangbola was killed by hydrogen cyanide gas from a nearby landfill site, rather than from carbon monoxide in his home.",False,UNRESOLVED,0.8994045555591583,True

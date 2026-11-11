@@ -24,7 +24,7 @@ later augmentation and training. No model results are committed or pre-filled.
   multi-passage rules, then an LLM for unresolved examples. Without tagger
   credentials, rule-unresolved cases are reported as `UNRESOLVED`, never folded
   into `OTHER`. The random audit CSV contains blank human-label and notes columns.
-- Compares 20 verifier models plus the configured API LLM judge, each with a
+- Compares 25 verifier models plus the configured API LLM judge, each with a
   threshold tuned on the RAGTruth validation partition (see *Verifiers* below).
   SelfCheckGPT is marked incompatible rather than misapplied because its
   official method requires sampled generations, not retrieved evidence passages.
@@ -42,7 +42,7 @@ py -m pip install -e ".[test]"
 
 No research packages are needed: every local verifier runs with plain
 `transformers` (see *Verifiers*). Weights download from the Hugging Face Hub on
-first use into the standard cache (about 37 GB for all CPU-runnable models).
+first use into the standard cache (about 42 GB for all CPU-runnable models).
 
 LLM-AggreFact requires accepting its access terms at
 <https://huggingface.co/datasets/lytang/LLM-AggreFact>. Its card permits
@@ -129,10 +129,15 @@ this project's splitter rather than NLTK.
 | BART-large MNLI | `facebook/bart-large-mnli` | 407M | zero-shot NLI |
 | RoBERTa-large ANLI | `ynie/roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli` | 355M | zero-shot NLI |
 | ALBERT-xlarge VitaminC | `tals/albert-xlarge-vitaminc-mnli` | 59M | fact verification (as in SummaC) |
+| CrossEncoder DeBERTa-v3-base | `cross-encoder/nli-deberta-v3-base` | 184M | zero-shot NLI |
+| DeBERTa-v3-large zeroshot v2 | `MoritzLaurer/deberta-v3-large-zeroshot-v2.0` | 435M | binary entailment |
+| ModernBERT-large zeroshot v2 | `MoritzLaurer/ModernBERT-large-zeroshot-v2.0` | 396M | binary entailment, long context |
+| BGE-M3 zeroshot v2 | `MoritzLaurer/bge-m3-zeroshot-v2.0` | 568M | binary entailment, long context |
 | AlignScore-base / -large | `yzha/AlignScore` | 125M / 355M | alignment scorer |
 | MiniCheck-RoBERTa / -DeBERTa / -Flan-T5 | `lytang/MiniCheck-*` | 355M / 435M / 783M | grounding classifier |
 | FactCG-DeBERTa | `yaxili96/FactCG-DeBERTa-v3-Large` | 435M | grounding classifier |
 | LettuceDetect v2 / -large † | `KRLabsOrg/lettucedect-*` | 308M / 396M | token-level detector |
+| Qwen2.5-0.5B judge | `Qwen/Qwen2.5-0.5B-Instruct` | 0.49B | prompted yes/no judge |
 | Qwen3-0.6B / -1.7B judge | `Qwen/Qwen3-0.6B`, `Qwen/Qwen3-1.7B` | 0.75B / 2.0B | prompted yes/no judge |
 | Granite Guardian 3.2 | `ibm-granite/granite-guardian-3.2-3b-a800m` | 3.3B | groundedness judge |
 | Bespoke-MiniCheck-7B | `bespokelabs/Bespoke-MiniCheck-7B` | 7.7B | grounding judge (GPU only) |

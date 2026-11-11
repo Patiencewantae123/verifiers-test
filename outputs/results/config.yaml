@@ -3,6 +3,7 @@ debug_examples: 100
 results_dir: results
 sample:
   max_sentences: null
+  per_class: 200
 data_dir: data
 datasets:
   ragtruth:
@@ -33,25 +34,121 @@ llm_judge:
   cache_file: llm_cache.sqlite3
   input_usd_per_million_tokens: null
   output_usd_per_million_tokens: null
-baselines:
-  alignscore:
+score_cache: results/score_cache.sqlite3
+verifiers:
+  hhem:
     enabled: true
-    checkpoint: null
-    backbone: roberta-base
-    evaluation_mode: nli_sp
-    threshold: null
-    device: auto
-  minicheck:
+    label: HHEM-2.1-Open
+    params_m: 110
+    kind: hhem
+    model: vectara/hallucination_evaluation_model
+    revision: de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8
+    foundation: google/flan-t5-base
+    foundation_revision: 7bcac572ce56db69c1ea7c8af255c5d7c9672fc2
+  deberta_long_nli:
     enabled: true
-    model_name: flan-t5-large
-    cache_dir: models/minicheck
-    threshold: null
-  selfcheckgpt:
+    label: DeBERTa-base long NLI
+    params_m: 184
+    kind: nli
+    model: tasksource/deberta-base-long-nli
+    revision: 04dcf11f844b07bc57015169fca2b7d6df8299d5
+    max_length: 1280
+    chunk_size: 1100
+  roberta_large_mnli:
     enabled: true
-    method: ngram
-  llm_judge:
+    label: RoBERTa-large MNLI
+    params_m: 356
+    kind: nli
+    model: FacebookAI/roberta-large-mnli
+    revision: 2a8f12d27941090092df78e4ba6f0928eb5eac98
+    max_length: 512
+    chunk_size: 400
+  minicheck_roberta:
     enabled: true
-    threshold: 0.5
+    label: MiniCheck-RoBERTa
+    params_m: 355
+    kind: minicheck_encoder
+    model: lytang/MiniCheck-RoBERTa-Large
+    revision: 74c8919647e61ed0f71bc177d94f10930f090068
+    max_length: 512
+    chunk_size: 400
+  lettucedetect_v2:
+    enabled: true
+    label: LettuceDetect v2
+    params_m: 308
+    kind: lettucedetect
+    model: KRLabsOrg/lettucedect-v2-mmbert-base
+    revision: e4b105921ef7e58340279ebd0b4d24af428ca197
+    max_length: 4096
+    note: Trained on RAGTruth data; its RAGTruth scores are not a fair comparison.
+  lettucedetect_large:
+    enabled: true
+    label: LettuceDetect-large
+    params_m: 396
+    kind: lettucedetect
+    model: KRLabsOrg/lettucedect-large-modernbert-en-v1
+    revision: 22296c700ef0ba4ab3e5c9afffa0185caaf61e52
+    max_length: 4096
+    note: Trained on the RAGTruth train split; its RAGTruth scores are not a fair
+      comparison.
+  deberta_large_nli:
+    enabled: true
+    label: DeBERTa-v3-large NLI
+    params_m: 435
+    kind: nli
+    model: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+    revision: b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7
+    max_length: 512
+    chunk_size: 400
+  minicheck_deberta:
+    enabled: true
+    label: MiniCheck-DeBERTa
+    params_m: 435
+    kind: minicheck_encoder
+    model: lytang/MiniCheck-DeBERTa-v3-Large
+    revision: 2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb
+    max_length: 2048
+    chunk_size: 400
+  factcg:
+    enabled: true
+    label: FactCG-DeBERTa
+    params_m: 435
+    kind: factcg
+    model: yaxili96/FactCG-DeBERTa-v3-Large
+    revision: 0430e3509dbd28d2dff7a117c0eae25359ff3e80
+    max_length: 2048
+    chunk_size: 550
+  alignscore_base:
+    enabled: true
+    label: AlignScore-base
+    params_m: 125
+    kind: alignscore
+    model: yzha/AlignScore
+    revision: 8509e78d25bb914939fc585c626500c9b2944249
+    checkpoint: AlignScore-base.ckpt
+    backbone: FacebookAI/roberta-base
+    backbone_revision: e2da8e2f811d1448a5b465c236feacd80ffbac7b
+    max_length: 512
+  minicheck_flan_t5:
+    enabled: true
+    label: MiniCheck-Flan-T5
+    params_m: 783
+    kind: minicheck_t5
+    model: lytang/MiniCheck-Flan-T5-Large
+    revision: 96eafd01cee2d16cf81aaa2fb226b14f422a37b3
+    max_length: 2048
+    chunk_size: 500
+  alignscore_large:
+    enabled: true
+    label: AlignScore-large
+    params_m: 355
+    kind: alignscore
+    model: yzha/AlignScore
+    revision: 8509e78d25bb914939fc585c626500c9b2944249
+    checkpoint: AlignScore-large.ckpt
+    backbone: FacebookAI/roberta-large
+    backbone_revision: 722cf37b1afa9454edce342e7895e588b6ff1d59
+    max_length: 512
 costs:
   gpu_hour_usd: null
 debug: false
