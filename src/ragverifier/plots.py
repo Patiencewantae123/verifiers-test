@@ -140,12 +140,19 @@ def _grouped_rows(
     ax.set_ylim(len(categories) - 0.5, -0.5)
 
 
-def _legend(fig: Any, axes: Any, names: list[str], counts: dict[str, int] | None = None) -> None:
+def _legend(
+    fig: Any,
+    axes: Any,
+    names: list[str],
+    counts: dict[str, int] | None = None,
+    labels: dict[str, str] | None = None,
+) -> None:
     from matplotlib.patches import Patch
 
+    labels = {**DATASET_LABELS, **(labels or {})}
     handles = [
         Patch(color=DATASET_COLORS.get(name, VALIDATION_COLOR),
-              label=DATASET_LABELS.get(name, name) + (f"  (n={counts[name]:,})" if counts else ""))
+              label=labels.get(name, name) + (f"  (n={counts[name]:,})" if counts else ""))
         for name in names
     ]
     fig.canvas.draw()
@@ -232,6 +239,112 @@ def _accuracy_chart(result: dict[str, Any], path: Path, plt: Any) -> None:
             "Unsupported-sentence detection · threshold tuned on RAGTruth validation", legend=True)
     fig.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
+
+
+def _nice_limit(largest: float) -> float:
+    """Axis end (percent) with room for the bar labels, rounded up to a multiple of 10."""
+    return min(100.0, max(10.0, 10 * -(-largest * 1.6 // 10)))
+
+
+def _percent_ticks(ax: Any, limit: float) -> None:
+    step = 25 if limit > 50 else 10 if limit > 20 else 5
+    ticks = [tick for tick in range(0, int(limit) + 1, step)]
+    ax.set_xticks(ticks, [f"{tick}%" for tick in ticks])
+
+
+def _share_rows(ax: Any, rows: list[tuple[str, str, int, int]], limit: float) -> None:
+    """rows: (label, dataset key for colour, sentences, unsupported)."""
+    for index, (_, key, sentences, unsupported) in enumerate(rows):
+        share = 100 * unsupported / sentences if sentences else 0.0
+        ax.barh(index, share, height=0.55, color=DATASET_COLORS.get(key, VALIDATION_COLOR),
+                edgecolor=SURFACE, linewidth=1.5)
+        _bar_label(ax, share, index, f"{share:.1f}%   {unsupported:,} of {sentences:,} sentences", limit)
+    ax.set_yticks(range(len(rows)), [label for label, *_ in rows])
+    ax.set_ylim(len(rows) - 0.4, -0.6)
+    ax.set_xlim(0, limit)
+    _percent_ticks(ax, limit)
+
+
+def _tasks_chart(summary: dict[str, Any], path: Path, plt: Any) -> None:
+    rows = [
+        (f"RAGTruth · {task}", "ragtruth_test", c["sentences"], c["unsupported"])
+        for task, c in summary["ragtruth"]["by_task"].items()
+    ] + [
+        (f"HaluEval · {task}", "halu_eval", c["sentences"], c["unsupported"])
+        for task, c in summary["halu_eval"]["by_task"].items()
+    ]
+    fig, ax = plt.subplots(figsize=(8, 0.45 * len(rows) + 1.8))
+    fig.subplots_adjust(left=0.24, right=0.97, top=0.74, bottom=0.14)
+    _share_rows(ax, rows, 100)
+    _legend(fig, [ax], ["ragtruth_test", "halu_eval"],
+            labels={"ragtruth_test": "RAGTruth (train + test)", "halu_eval": "HaluEval"})
+    _header(fig, [ax], "Unsupported sentences by task",
+            "RAGTruth labels come from annotated spans; HaluEval pairs a correct and a "
+            "hallucinated answer per item", legend=True)
+    fig.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.25)
+    plt.close(fig)
+
+
+def _models_chart(summary: dict[str, Any], path: Path, plt: Any) -> None:
+    by_model = summary["ragtruth"]["by_model"]
+    rows = sorted(
+        ((model, "ragtruth_test", c["sentences"], c["unsupported"]) for model, c in by_model.items()),
+        key=lambda row: row[3] / max(row[2], 1),
+        reverse=True,
+    )
+    limit = _nice_limit(max(row[3] / max(row[2], 1) for row in rows) * 100)
+    fig, ax = plt.subplots(figsize=(8, 0.45 * len(rows) + 1.6))
+    fig.subplots_adjust(left=0.24, right=0.97, top=0.76, bottom=0.14)
+    _share_rows(ax, rows, limit)
+    _header(fig, [ax], "RAGTruth: unsupported sentences by generator model",
+            "Share of each model's answer sentences overlapping an annotated hallucination "
+            "(train + test)")
+    fig.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.25)
+    plt.close(fig)
+
+
+def _span_types_chart(summary: dict[str, Any], path: Path, plt: Any) -> None:
+    spans = sorted(summary["ragtruth"]["span_types"].items(), key=lambda item: item[1], reverse=True)
+    total = sum(count for _, count in spans) or 1
+    largest = max(count for _, count in spans)
+    limit = largest * 1.45
+    fig, ax = plt.subplots(figsize=(8, 0.45 * len(spans) + 1.6))
+    fig.subplots_adjust(left=0.24, right=0.97, top=0.76, bottom=0.14)
+    for index, (_, count) in enumerate(spans):
+        ax.barh(index, count, height=0.55, color=DATASET_COLORS["ragtruth_test"],
+                edgecolor=SURFACE, linewidth=1.5)
+        _bar_label(ax, count, index, f"{count:,}   {count / total:.1%}", limit)
+    ax.set_yticks(range(len(spans)), [name for name, _ in spans])
+    ax.set_ylim(len(spans) - 0.4, -0.6)
+    ax.set_xlim(0, limit)
+    ax.xaxis.set_major_formatter(lambda value, _: f"{value:,.0f}")
+    ignored = summary["ragtruth"].get("implicit_true_spans", 0)
+    _header(fig, [ax], "RAGTruth: annotated hallucination spans by type",
+            f"Human span labels (train + test) · {ignored:,} spans marked implicit_true "
+            "are excluded, as in Stage 1")
+    fig.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.25)
+    plt.close(fig)
+
+
+def write_dataset_charts(summary: dict[str, Any], out_dir: Path) -> list[Path]:
+    """Dataset-overview charts from the summary built by scripts/00_describe_data.py."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    charts = [
+        ("chart_unsupported_by_task.png", _tasks_chart),
+        ("chart_ragtruth_by_model.png", _models_chart),
+        ("chart_ragtruth_span_types.png", _span_types_chart),
+    ]
+    written = []
+    with plt.rc_context(_style()):
+        for filename, draw in charts:
+            draw(summary, out_dir / filename, plt)
+            written.append(out_dir / filename)
+    return written
 
 
 def write_charts(result: dict[str, Any], run_dir: Path) -> list[Path]:

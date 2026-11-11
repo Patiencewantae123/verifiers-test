@@ -69,6 +69,17 @@ The tagger and judge use the configured provider and model names, and never
 substitute a model. Set API prices and local GPU-hour price in the YAML before
 reporting cost; missing prices are not treated as zero.
 
+## Dataset overview
+
+```powershell
+py scripts/00_describe_data.py
+```
+
+Downloads RAGTruth and HaluEval if needed, writes per-sentence CSVs (with task
+and generator model) to `data/processed/`, and writes `data_summary.md`,
+`data_summary.json` and three charts (unsupported share by task, RAGTruth by
+generator model, RAGTruth span types) to `results/data_overview/`.
+
 ## Stage 1 command
 
 ```powershell

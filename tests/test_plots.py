@@ -4,7 +4,7 @@ import pytest
 
 pytest.importorskip("matplotlib")
 
-from ragverifier.plots import write_charts  # noqa: E402
+from ragverifier.plots import write_charts, write_dataset_charts  # noqa: E402
 from ragverifier.schema import REPORT_TYPES  # noqa: E402
 
 
@@ -41,6 +41,24 @@ def _result(with_metrics: bool) -> dict:
 def test_charts_without_verifier_results(tmp_path: Path) -> None:
     written = write_charts(_result(with_metrics=False), tmp_path)
     assert [path.name for path in written] == ["chart_evaluation_sets.png", "chart_error_types.png"]
+    assert all(path.stat().st_size > 0 for path in written)
+
+
+def test_dataset_overview_charts(tmp_path: Path) -> None:
+    counts = {"sentences": 100, "unsupported": 10}
+    summary = {
+        "ragtruth": {
+            "by_task": {"Summary": counts, "QA": counts},
+            "by_model": {"model-a": counts, "model-b": {"sentences": 50, "unsupported": 1}},
+            "span_types": {"Evident Conflict": 30, "Subtle Conflict": 2},
+            "implicit_true_spans": 4,
+        },
+        "halu_eval": {"by_task": {"QA": {"sentences": 80, "unsupported": 40}}},
+    }
+    written = write_dataset_charts(summary, tmp_path / "overview")
+    assert [path.name for path in written] == [
+        "chart_unsupported_by_task.png", "chart_ragtruth_by_model.png", "chart_ragtruth_span_types.png",
+    ]
     assert all(path.stat().st_size > 0 for path in written)
 
 
