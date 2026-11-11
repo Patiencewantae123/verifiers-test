@@ -4,7 +4,7 @@ from typing import Any
 
 from sklearn.metrics import balanced_accuracy_score
 
-from .schema import ERROR_TYPES, Example
+from .schema import REPORT_TYPES, Example
 
 
 def choose_threshold(labels: Sequence[bool], scores: Sequence[float], candidates: int) -> float:
@@ -38,12 +38,14 @@ def compute_metrics(
         "threshold": threshold,
         "n_examples": len(examples),
         "error_type_recall": {},
+        "error_type_counts": {},
     }
-    for error_type in ERROR_TYPES:
+    for error_type in REPORT_TYPES:
         indices = [
             index for index, item in enumerate(examples)
             if not item.supported and item.error_type == error_type
         ]
+        metrics["error_type_counts"][error_type] = len(indices)
         metrics["error_type_recall"][error_type] = (
             sum(predicted[index] for index in indices) / len(indices) if indices else None
         )

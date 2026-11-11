@@ -1,6 +1,11 @@
 seed: 17
-debug_examples: 100
+debug_examples: 100  # applied only with --debug
 results_dir: results
+
+# Optional seeded random subsample of every evaluation set (validation and tests),
+# for CPU-only machines. null evaluates every sentence.
+sample:
+  max_sentences: null
 data_dir: data
 
 datasets:

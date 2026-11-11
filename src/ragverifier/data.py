@@ -28,13 +28,30 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def _passages(source_info: Any) -> str:
+    """Verifier context. QA keeps its question: a bare answer is uncheckable without it."""
     if isinstance(source_info, str):
         return source_info
     if isinstance(source_info, dict):
         for key in ("passages", "context", "document", "source"):
             if source_info.get(key):
-                return str(source_info[key])
+                body = str(source_info[key])
+                question = source_info.get("question")
+                return f"Question: {question}\n\n{body}" if question else body
     return json.dumps(source_info, ensure_ascii=False, sort_keys=True)
+
+
+def _halu_eval_context(row: dict[str, Any]) -> str:
+    """Knowledge/document, plus the question or dialogue history the answer responds to."""
+    parts = []
+    if row.get("question"):
+        parts.append(f"Question: {row['question']}")
+    if row.get("dialogue_history"):
+        parts.append(f"Dialogue history: {row['dialogue_history']}")
+    knowledge = str(row.get("knowledge", row.get("document", "")))
+    if not knowledge:
+        return ""
+    parts.append(knowledge)
+    return "\n\n".join(parts)
 
 
 def _ragtruth_examples(data_dir: Path, config: dict[str, Any]) -> list[Example]:
@@ -83,11 +100,10 @@ def _halu_eval_examples(data_dir: Path, config: dict[str, Any]) -> list[Example]
     output: list[Example] = []
     for filename in dataset_config["tasks"]:
         path = _download(f"{base_url}/{filename}", data_dir / "halu_eval" / filename)
-        with path.open(encoding="utf-8") as file:
-            rows = json.load(file)
+        rows = _read_jsonl(path)  # HaluEval files are JSON Lines despite the .json suffix
         for index, row in enumerate(rows):
             task = filename.removesuffix("_data.json")
-            context = str(row.get("knowledge", row.get("document", "")))
+            context = _halu_eval_context(row)
             if not context:
                 raise ValueError(f"HaluEval row missing context: {filename} row {index}")
             candidates = (
@@ -157,7 +173,22 @@ def _aggrefact_examples(config: dict[str, Any]) -> list[Example]:
     return output
 
 
-def load_all(config: dict[str, Any], data_dir: Path) -> dict[str, list[Example]]:
+def _limit(examples: list[Example], size: int | None, seed: int) -> list[Example]:
+    """Seeded random subsample that keeps the original order; None keeps everything."""
+    if not size or len(examples) <= size:
+        return examples
+    keep = set(random.Random(seed).sample(range(len(examples)), size))
+    return [item for index, item in enumerate(examples) if index in keep]
+
+
+def load_all(
+    config: dict[str, Any], data_dir: Path
+) -> tuple[dict[str, list[Example]], dict[str, str]]:
+    """Return evaluation sets and {dataset: reason} for sets that could not be loaded.
+
+    `debug_examples` applies only when `config["debug"]` is true. `sample.max_sentences`
+    (if set) draws a seeded random subsample of every evaluation set.
+    """
     ragtruth = _ragtruth_examples(data_dir, config)
     rng = random.Random(int(config["seed"]))
     validation_fraction = float(config["validation"]["fraction"])
@@ -175,16 +206,25 @@ def load_all(config: dict[str, Any], data_dir: Path) -> dict[str, list[Example]]
     ]
     test = [item for item in ragtruth if item.split == "test"]
 
-    debug_limit = config.get("debug_examples")
-    if debug_limit:
-        train = train[:debug_limit]
-        validation = validation[:debug_limit]
-        test = test[:debug_limit]
-
-    return {
+    sets: dict[str, list[Example]] = {
         "ragtruth_train": train,
         "ragtruth_validation": validation,
         "ragtruth_test": test,
-        "halu_eval": _halu_eval_examples(data_dir, config)[:debug_limit or None],
-        "llm_aggrefact": _aggrefact_examples(config)[:debug_limit or None],
+        "halu_eval": _halu_eval_examples(data_dir, config),
     }
+    unavailable: dict[str, str] = {}
+    try:
+        sets["llm_aggrefact"] = _aggrefact_examples(config)
+    except RuntimeError as error:
+        unavailable["llm_aggrefact"] = str(error)
+
+    seed = int(config["seed"])
+    sample_size = (config.get("sample") or {}).get("max_sentences")
+    debug_limit = config.get("debug_examples") if config.get("debug") else None
+    for name in list(sets):
+        if name == "ragtruth_train":
+            continue  # Stage 1 does not train; keep the full split for later stages.
+        sets[name] = _limit(sets[name], sample_size, seed)
+        if debug_limit:
+            sets[name] = sets[name][:debug_limit]
+    return sets, unavailable

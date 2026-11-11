@@ -1,7 +1,8 @@
 import csv
+import importlib.util
 import json
-import os
 import random
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -12,21 +13,42 @@ from .baselines import score_examples
 from .data import load_all
 from .llm import CachedChatClient
 from .metrics import choose_threshold, compute_metrics
-from .schema import Example
-from .taxonomy import rule_tag, tag_unsupported
+from .schema import REPORT_TYPES, Example
+from .taxonomy import tag_unsupported
+
+TEST_SETS = ("ragtruth_test", "halu_eval", "llm_aggrefact")
+# Python package each verifier imports; a missing package means it cannot run here.
+_VERIFIER_PACKAGES = {"alignscore": "alignscore", "minicheck": "minicheck"}
 
 
 def _write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def _tag_examples(examples: list[Example], llm: CachedChatClient) -> list[Example]:
+def _client(settings: dict[str, Any], run_dir: Path) -> CachedChatClient:
+    return CachedChatClient(
+        model_env=settings["model_env"],
+        base_url_env=settings["base_url_env"],
+        api_key_env=settings["api_key_env"],
+        cache_path=run_dir / settings["cache_file"],
+    )
+
+
+def _has_credentials(client: CachedChatClient) -> bool:
+    return bool(client.model and client.api_key)
+
+
+def _tag_examples(
+    examples: list[Example], llm: CachedChatClient | None
+) -> tuple[list[Example], Counter[str]]:
     tagged: list[Example] = []
+    sources: Counter[str] = Counter()
     for example in examples:
         if example.supported:
             tagged.append(example)
             continue
-        error_type, _ = tag_unsupported(example.sentence, example.context, llm)
+        error_type, source = tag_unsupported(example.sentence, example.context, llm)
+        sources[source] += 1
         tagged.append(
             Example(
                 example_id=example.example_id,
@@ -39,7 +61,7 @@ def _tag_examples(examples: list[Example], llm: CachedChatClient) -> list[Exampl
                 source_id=example.source_id,
             )
         )
-    return tagged
+    return tagged, sources
 
 
 def _save_predictions(path: Path, examples: list[Example], scores: list[float], threshold: float) -> None:
@@ -99,61 +121,88 @@ def _save_audit_sample(
             )
 
 
+def _not_runnable_reason(
+    name: str,
+    baseline_config: dict[str, Any],
+    judge: CachedChatClient,
+    judge_settings: dict[str, Any],
+) -> str | None:
+    if name == "llm_judge" and not _has_credentials(judge):
+        return (
+            f"Set {judge_settings['model_env']} and {judge_settings['api_key_env']} "
+            "to run the configured LLM judge."
+        )
+    package = _VERIFIER_PACKAGES.get(name)
+    if package and importlib.util.find_spec(package) is None:
+        return f"Python package `{package}` is not installed (see README setup)."
+    if name == "alignscore" and not baseline_config.get("checkpoint"):
+        return "Set baselines.alignscore.checkpoint to the official checkpoint file."
+    return None
+
+
 def run(config_path: Path, debug: bool) -> Path:
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
-    if debug:
-        config["debug_examples"] = 100
+    config["debug"] = debug
     seed = int(config["seed"])
     data_dir = Path(config["data_dir"])
     run_name = datetime.now(timezone.utc).strftime("01_diagnose_%Y%m%dT%H%M%SZ")
     run_dir = Path(config["results_dir"]) / run_name
     run_dir.mkdir(parents=True, exist_ok=False)
-    config_copy = dict(config)
-    config_copy["debug"] = debug
-    (run_dir / "config.yaml").write_text(
-        yaml.safe_dump(config_copy, sort_keys=False), encoding="utf-8"
-    )
+    (run_dir / "config.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
 
-    datasets = load_all(config, data_dir)
+    datasets, unavailable = load_all(config, data_dir)
     tagger_settings = config["tagger"]
-    tagger = CachedChatClient(
-        model_env=tagger_settings["model_env"],
-        base_url_env=tagger_settings["base_url_env"],
-        api_key_env=tagger_settings["api_key_env"],
-        cache_path=run_dir / tagger_settings["cache_file"],
-    )
+    tagger = _client(tagger_settings, run_dir)
     judge_settings = config["llm_judge"]
-    judge = CachedChatClient(
-        model_env=judge_settings["model_env"],
-        base_url_env=judge_settings["base_url_env"],
-        api_key_env=judge_settings["api_key_env"],
-        cache_path=run_dir / judge_settings["cache_file"],
-    )
-
-    datasets["ragtruth_test"] = _tag_examples(datasets["ragtruth_test"], tagger)
-    datasets["halu_eval"] = _tag_examples(datasets["halu_eval"], tagger)
-    datasets["llm_aggrefact"] = _tag_examples(datasets["llm_aggrefact"], tagger)
-    all_test = datasets["ragtruth_test"] + datasets["halu_eval"] + datasets["llm_aggrefact"]
-    _save_audit_sample(run_dir / "tagger_audit_200.csv", all_test, seed, 200)
+    judge = _client(judge_settings, run_dir)
 
     results: dict[str, Any] = {
+        "datasets": {},
+        "tagger": {},
+        "error_type_counts": {},
         "status": {},
         "metrics": {},
-        "tagger_rule_coverage": {},
     }
-    for dataset_name in ("ragtruth_test", "halu_eval", "llm_aggrefact"):
-        results["tagger_rule_coverage"][dataset_name] = {
-            "unresolved": sum(
-                1 for item in datasets[dataset_name]
-                if not item.supported and rule_tag(item.sentence, item.context) is None
-            ),
-            "unsupported": sum(not item.supported for item in datasets[dataset_name]),
-        }
+    if _has_credentials(tagger):
+        results["tagger"]["status"] = "rules + LLM"
+        tagger_llm: CachedChatClient | None = tagger
+    else:
+        results["tagger"]["status"] = "rules only"
+        results["tagger"]["reason"] = (
+            f"{tagger_settings['model_env']} / {tagger_settings['api_key_env']} not set; "
+            "rule-unresolved unsupported sentences are reported as UNRESOLVED."
+        )
+        tagger_llm = None
 
+    test_sets: dict[str, list[Example]] = {}
+    for name in TEST_SETS:
+        if name in unavailable:
+            results["datasets"][name] = {"status": "UNAVAILABLE", "reason": unavailable[name]}
+            continue
+        tagged, sources = _tag_examples(datasets[name], tagger_llm)
+        test_sets[name] = tagged
+        results["datasets"][name] = {
+            "status": "OK",
+            "sentences": len(tagged),
+            "unsupported": sum(not item.supported for item in tagged),
+        }
+        results["tagger"][name] = dict(sources)
+        results["error_type_counts"][name] = dict(
+            Counter(item.error_type for item in tagged if not item.supported)
+        )
     validation = datasets["ragtruth_validation"]
-    test_sets = {
-        key: datasets[key] for key in ("ragtruth_test", "halu_eval", "llm_aggrefact")
+    results["datasets"]["ragtruth_validation"] = {
+        "status": "OK",
+        "sentences": len(validation),
+        "unsupported": sum(not item.supported for item in validation),
     }
+    _save_audit_sample(
+        run_dir / "tagger_audit_200.csv",
+        [item for examples in test_sets.values() for item in examples],
+        seed,
+        200,
+    )
+
     for name, baseline_config in config["baselines"].items():
         if not baseline_config.get("enabled", False):
             results["status"][name] = {"status": "DISABLED"}
@@ -167,20 +216,9 @@ def run(config_path: Path, debug: bool) -> Path:
                 ),
             }
             continue
-        if name == "llm_judge" and (not judge.model or not judge.api_key):
-            results["status"][name] = {
-                "status": "FAILED",
-                "error": (
-                    f"Set {judge_settings['model_env']} and "
-                    f"{judge_settings['api_key_env']} to run the configured LLM judge."
-                ),
-            }
-            continue
-        if name == "alignscore" and not baseline_config.get("checkpoint"):
-            results["status"][name] = {
-                "status": "FAILED",
-                "error": "Set baselines.alignscore.checkpoint to the official checkpoint file.",
-            }
+        reason = _not_runnable_reason(name, baseline_config, judge, judge_settings)
+        if reason:
+            results["status"][name] = {"status": "NOT_RUN", "reason": reason}
             continue
         try:
             val_scores, _ = score_examples(name, validation, config, judge)
@@ -211,52 +249,76 @@ def run(config_path: Path, debug: bool) -> Path:
     results["llm_judge_usage"] = judge.usage
     _write_json(run_dir / "metrics.json", results)
     _write_summary_csv(run_dir / "metrics.csv", results)
-    (run_dir / "stage1_table.md").write_text(_table(results), encoding="utf-8")
-    print(_table(results))
+    report = _report(results)
+    (run_dir / "stage1_table.md").write_text(report, encoding="utf-8")
+    print(report)
     print(f"\nRun artifacts: {run_dir.resolve()}")
     return run_dir
 
 
 def _write_summary_csv(path: Path, result: dict[str, Any]) -> None:
-    fields = ["verifier", "dataset", "balanced_accuracy", *(
-        f"recall_{kind}" for kind in ("NUMERIC", "ENTITY", "NEGATION", "MULTI_PASSAGE", "OTHER")
-    ), "status", "error"]
+    fields = [
+        "verifier", "dataset", "balanced_accuracy",
+        *(f"recall_{kind}" for kind in REPORT_TYPES),
+        *(f"n_{kind}" for kind in REPORT_TYPES),
+        "threshold", "status", "error",
+    ]
     with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
         for verifier, status in result["status"].items():
             if verifier not in result["metrics"]:
-                writer.writerow({"verifier": verifier, "status": status["status"], "error": status.get("error", status.get("reason", ""))})
+                writer.writerow({
+                    "verifier": verifier,
+                    "status": status["status"],
+                    "error": status.get("error", status.get("reason", "")),
+                })
                 continue
             for dataset, metrics in result["metrics"][verifier].items():
                 row = {
                     "verifier": verifier,
                     "dataset": dataset,
                     "balanced_accuracy": metrics["balanced_accuracy"],
+                    "threshold": metrics["threshold"],
                     "status": status["status"],
                 }
-                for kind, recall in metrics["error_type_recall"].items():
-                    row[f"recall_{kind}"] = recall
+                for kind in REPORT_TYPES:
+                    row[f"recall_{kind}"] = metrics["error_type_recall"][kind]
+                    row[f"n_{kind}"] = metrics["error_type_counts"][kind]
                 writer.writerow(row)
 
 
-def _table(result: dict[str, Any]) -> str:
-    columns = ["Verifier", "Dataset", "NUMERIC", "ENTITY", "NEGATION", "MULTI_PASSAGE", "OTHER", "Balanced accuracy"]
-    lines = ["| " + " | ".join(columns) + " |", "| " + " | ".join("---" for _ in columns) + " |"]
+def _report(result: dict[str, Any]) -> str:
+    lines = ["## Evaluation sets", "", "| Dataset | Status | Sentences | Unsupported |", "| --- | --- | --- | --- |"]
+    for name, info in result["datasets"].items():
+        if info["status"] != "OK":
+            lines.append(f"| {name} | {info['status']}: {info['reason'].splitlines()[0]} | — | — |")
+            continue
+        share = info["unsupported"] / info["sentences"] if info["sentences"] else 0.0
+        lines.append(f"| {name} | OK | {info['sentences']} | {info['unsupported']} ({share:.1%}) |")
+
+    lines += ["", f"## Error types of unsupported sentences (tagger: {result['tagger']['status']})", ""]
+    lines += ["| Dataset | " + " | ".join(REPORT_TYPES) + " |", "| --- |" + " --- |" * len(REPORT_TYPES)]
+    for name, counts in result["error_type_counts"].items():
+        total = sum(counts.values()) or 1
+        cells = [f"{counts.get(kind, 0)} ({counts.get(kind, 0) / total:.1%})" for kind in REPORT_TYPES]
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+
+    lines += ["", "## Verifier recall by error type (n unsupported in parentheses)", ""]
+    columns = ["Verifier", "Dataset", *REPORT_TYPES, "Balanced accuracy"]
+    lines += ["| " + " | ".join(columns) + " |", "| " + " | ".join("---" for _ in columns) + " |"]
     for verifier, status in result["status"].items():
         if verifier not in result["metrics"]:
             reason = status.get("error", status.get("reason", ""))
-            lines.append(f"| {verifier} ({status['status']}: {reason}) | — | — | — | — | — | — | — |")
+            lines.append(f"| {verifier} | {status['status']}: {reason} |" + " — |" * (len(columns) - 2))
             continue
         for dataset, metrics in result["metrics"][verifier].items():
-            recalls = metrics["error_type_recall"]
+            recalls, counts = metrics["error_type_recall"], metrics["error_type_counts"]
             values = [
-                f"{recalls[kind]:.3f}" if recalls[kind] is not None else "N/A"
-                for kind in ("NUMERIC", "ENTITY", "NEGATION", "MULTI_PASSAGE", "OTHER")
+                f"{recalls[kind]:.3f} ({counts[kind]})" if recalls[kind] is not None else "N/A"
+                for kind in REPORT_TYPES
             ]
             lines.append(
-                "| " + " | ".join(
-                    [verifier, dataset, *values, f"{metrics['balanced_accuracy']:.3f}"]
-                ) + " |"
+                "| " + " | ".join([verifier, dataset, *values, f"{metrics['balanced_accuracy']:.3f}"]) + " |"
             )
-    return "\n".join(lines)
+    return "\n".join(lines) + "\n"

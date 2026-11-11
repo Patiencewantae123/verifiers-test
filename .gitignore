@@ -1,0 +1,9 @@
+# Downloaded datasets, model weights and run outputs
+data/
+models/
+results/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/

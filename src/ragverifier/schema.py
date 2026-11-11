@@ -2,7 +2,12 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 
+# Types an LLM tagger may assign.
 ERROR_TYPES = ("NUMERIC", "ENTITY", "NEGATION", "MULTI_PASSAGE", "OTHER")
+# Rule-unresolved unsupported sentences when no LLM tagger is configured.
+UNRESOLVED = "UNRESOLVED"
+# Columns reported in Stage 1 metrics and tables.
+REPORT_TYPES = (*ERROR_TYPES, UNRESOLVED)
 
 
 @dataclass(frozen=True)

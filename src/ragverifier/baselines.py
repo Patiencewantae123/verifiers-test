@@ -5,6 +5,10 @@ from .llm import CachedChatClient
 from .schema import Example
 
 
+# Loaded scorers, reused across validation and every test set within a run.
+_SCORERS: dict[str, Any] = {}
+
+
 def _device(value: str) -> str:
     if value != "auto":
         return value
@@ -30,13 +34,15 @@ def score_examples(
                 "AlignScore requires the checkpoint path published by its repository; "
                 "set baselines.alignscore.checkpoint in the experiment config."
             )
-        scorer = AlignScore(
-            model=model_config["backbone"],
-            batch_size=8,
-            device=_device(model_config["device"]),
-            ckpt_path=checkpoint,
-            evaluation_mode=model_config["evaluation_mode"],
-        )
+        if name not in _SCORERS:
+            _SCORERS[name] = AlignScore(
+                model=model_config["backbone"],
+                batch_size=8,
+                device=_device(model_config["device"]),
+                ckpt_path=checkpoint,
+                evaluation_mode=model_config["evaluation_mode"],
+            )
+        scorer = _SCORERS[name]
         support_scores = scorer.score(
             contexts=[item.context for item in examples],
             claims=[item.sentence for item in examples],
@@ -46,10 +52,12 @@ def score_examples(
         from minicheck.minicheck import MiniCheck
 
         model_config = config["baselines"][name]
-        scorer = MiniCheck(
-            model_name=model_config["model_name"],
-            cache_dir=model_config["cache_dir"],
-        )
+        if name not in _SCORERS:
+            _SCORERS[name] = MiniCheck(
+                model_name=model_config["model_name"],
+                cache_dir=model_config["cache_dir"],
+            )
+        scorer = _SCORERS[name]
         _, support_scores, _, _ = scorer.score(
             docs=[item.context for item in examples],
             claims=[item.sentence for item in examples],
