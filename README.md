@@ -24,10 +24,10 @@ later augmentation and training. No model results are committed or pre-filled.
   multi-passage rules, then an LLM for unresolved examples. Without tagger
   credentials, rule-unresolved cases are reported as `UNRESOLVED`, never folded
   into `OTHER`. The random audit CSV contains blank human-label and notes columns.
-- Evaluates MiniCheck, AlignScore, and the configured LLM judge with thresholds
-  tuned on the RAGTruth validation partition; SelfCheckGPT is marked
-  incompatible rather than misapplied because its official method requires
-  sampled generations, not retrieved evidence passages.
+- Compares 15 verifier models plus the configured API LLM judge, each with a
+  threshold tuned on the RAGTruth validation partition (see *Verifiers* below).
+  SelfCheckGPT is marked incompatible rather than misapplied because its
+  official method requires sampled generations, not retrieved evidence passages.
 - Writes the exact config, metrics, predictions, audit CSV, and a Markdown table
   to a timestamped `results/` run directory. LLM requests are cached in SQLite.
 
@@ -40,17 +40,9 @@ runtime first if needed, then install this project:
 py -m pip install -e ".[test]"
 ```
 
-Install the research baselines separately. AlignScore's upstream instructions
-are to install PyTorch first, then install its repository (`pip install .`);
-its official checkpoint path must be supplied in the YAML. MiniCheck's upstream
-install command is:
-
-```powershell
-py -m pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"
-```
-
-SelfCheckGPT's upstream install command is `pip install selfcheckgpt`; it is
-documented as incompatible for this particular evidence-grounding input.
+No research packages are needed: every local verifier runs with plain
+`transformers` (see *Verifiers*). Weights download from the Hugging Face Hub on
+first use into the standard cache (about 32 GB for all CPU-runnable models).
 
 LLM-AggreFact requires accepting its access terms at
 <https://huggingface.co/datasets/lytang/LLM-AggreFact>. Its card permits
@@ -99,15 +91,53 @@ verifier and evaluated test set. Charts are written alongside them:
 `chart_evaluation_sets.png` and `chart_error_types.png` always, plus
 `chart_verifier_recall.png` and `chart_balanced_accuracy.png` once at least one
 verifier runs. Redraw them for an existing run with
-`py scripts/plot_results.py [results/<run>]`. A verifier that cannot run here (package,
-checkpoint or API key missing) is listed as `NOT_RUN` with the reason, one that
+`py scripts/plot_results.py [results/<run>]`. A verifier that cannot run here (no
+GPU for a GPU-only model, or no API key) is listed as `NOT_RUN` with the reason, one that
 errors as `FAILED`, and an inaccessible dataset as `UNAVAILABLE`; there is no
 silent fallback. The table reports `N/A` when a specific error type has no tagged
 unsupported examples in that evaluation set.
 
-On a CPU-only machine, set `sample.max_sentences` in the YAML to evaluate a
-seeded random subsample of each evaluation set; the value is recorded in the
-run's `config.yaml`.
+On a CPU-only machine, evaluate a seeded subsample: `--per-class N` (or
+`sample.per_class` in the YAML) takes up to N supported and N unsupported
+sentences from every evaluation set. Balanced accuracy and per-type recall do not
+depend on the class ratio, so this keeps them unbiased while giving many more
+hallucinated examples per CPU hour; the full-set counts are still reported.
+`sample.max_sentences` draws a plain random subsample instead. `--only a,b` runs
+just the named verifiers. Local verifier scores are cached in
+`results/score_cache.sqlite3`, so an interrupted run resumes where it stopped and
+a later run over the same sample reuses earlier scores.
+
+```powershell
+py scripts/01_diagnose.py --per-class 200
+```
+
+## Verifiers
+
+Configured under `verifiers:` in `configs/01_diagnose.yaml`, each pinned to a Hub
+commit. `src/ragverifier/verifiers.py` reimplements each model's upstream
+inference (input format, context chunking, score aggregation) and names the
+source file it follows; the only deviation is that context sentences come from
+this project's splitter rather than NLTK.
+
+| Verifier | Hub model | Size | Kind |
+| --- | --- | --- | --- |
+| HHEM-2.1-Open | `vectara/hallucination_evaluation_model` | 110M | grounding classifier |
+| DeBERTa-base long NLI | `tasksource/deberta-base-long-nli` | 184M | zero-shot NLI |
+| RoBERTa-large MNLI | `FacebookAI/roberta-large-mnli` | 356M | zero-shot NLI |
+| DeBERTa-v3-large NLI | `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli` | 435M | zero-shot NLI |
+| AlignScore-base / -large | `yzha/AlignScore` | 125M / 355M | alignment scorer |
+| MiniCheck-RoBERTa / -DeBERTa / -Flan-T5 | `lytang/MiniCheck-*` | 355M / 435M / 783M | grounding classifier |
+| FactCG-DeBERTa | `yaxili96/FactCG-DeBERTa-v3-Large` | 435M | grounding classifier |
+| LettuceDetect v2 / -large † | `KRLabsOrg/lettucedect-*` | 308M / 396M | token-level detector |
+| Qwen3-1.7B judge | `Qwen/Qwen3-1.7B` | 2.0B | prompted yes/no judge |
+| Granite Guardian 3.2 | `ibm-granite/granite-guardian-3.2-3b-a800m` | 3.3B | groundedness judge |
+| Bespoke-MiniCheck-7B | `bespokelabs/Bespoke-MiniCheck-7B` | 7.7B | grounding judge (GPU only) |
+
+† Trained on RAGTruth data (the v1 model on its train split, which contains this
+project's validation partition), so their RAGTruth numbers are not a fair
+comparison; HaluEval is unseen for them. HHEM is rebuilt from its config and
+weights rather than loaded with `trust_remote_code`. Bespoke-MiniCheck-7B needs
+`trust_remote_code` and a CUDA GPU, and is reported as `NOT_RUN` on CPU.
 
 ## All outputs in one folder
 

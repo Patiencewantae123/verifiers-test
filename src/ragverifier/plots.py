@@ -29,6 +29,32 @@ DATASET_LABELS = {
 }
 DATASET_ORDER = ("ragtruth_test", "halu_eval", "llm_aggrefact", "ragtruth_validation")
 VERIFIER_LABELS = {"alignscore": "AlignScore", "minicheck": "MiniCheck", "llm_judge": "LLM judge"}
+# Reference sequential ramp (blue, steps 100-700): light = low recall, dark = high.
+SEQUENTIAL = (
+    "#cde2fb", "#b7d3f6", "#9ec5f4", "#86b6ef", "#6da7ec", "#5598e7", "#3987e5",
+    "#2a78d6", "#256abf", "#1c5cab", "#184f95", "#104281", "#0d366b",
+)
+EMPTY_CELL = "#f0efec"
+
+
+def _verifier_label(result: dict[str, Any], name: str) -> str:
+    info = result.get("verifiers", {}).get(name, {})
+    label = info.get("label", VERIFIER_LABELS.get(name, name))
+    return f"{label} \u2020" if info.get("note") else label
+
+
+def _verifier_order(result: dict[str, Any]) -> list[str]:
+    """Verifiers with metrics, best mean balanced accuracy first."""
+    def mean_accuracy(name: str) -> float:
+        values = [entry["balanced_accuracy"] for entry in result["metrics"][name].values()]
+        return sum(values) / len(values)
+
+    return sorted(result["metrics"], key=mean_accuracy, reverse=True)
+
+
+def _footnote(result: dict[str, Any], verifiers: list[str]) -> str:
+    return (" \u00b7 \u2020 trained on RAGTruth data"
+            if any(result.get("verifiers", {}).get(name, {}).get("note") for name in verifiers) else "")
 
 
 def _font_family() -> str:
@@ -102,11 +128,13 @@ def _sets_chart(result: dict[str, Any], path: Path, plt: Any) -> None:
             ax.text(0.8, row, "not loaded (gated dataset; see README)", va="center",
                     fontsize=8, color=INK_MUTED, style="italic")
             continue
-        share = 100 * info["unsupported"] / info["sentences"] if info["sentences"] else 0.0
+        total = info.get("full_sentences", info["sentences"])
+        unsupported = info.get("full_unsupported", info["unsupported"])
+        share = 100 * unsupported / total if total else 0.0
         color = DATASET_COLORS.get(name, VALIDATION_COLOR)
         ax.barh(row, share, height=0.5, color=color, edgecolor=SURFACE, linewidth=1.5)
-        _bar_label(ax, share, row,
-                   f"{share:.1f}%   {info['unsupported']:,} of {info['sentences']:,} sentences", 100)
+        sampled = f"   \u00b7 {info['sentences']:,} evaluated" if info["sentences"] != total else ""
+        _bar_label(ax, share, row, f"{share:.1f}%   {unsupported:,} of {total:,} sentences{sampled}", 100)
     ax.set_yticks(range(len(names)), [DATASET_LABELS.get(name, name) for name in names])
     ax.set_ylim(len(names) - 0.4, -0.6)
     ax.set_xlim(0, 100)
@@ -191,52 +219,77 @@ def _error_type_chart(result: dict[str, Any], path: Path, plt: Any) -> None:
 
 
 def _recall_chart(result: dict[str, Any], path: Path, plt: Any) -> None:
-    verifiers = list(result["metrics"])
+    """Heatmap per dataset: verifier rows x error-type columns, recall printed in each cell."""
+    from matplotlib.colors import LinearSegmentedColormap
+    from matplotlib.patches import Rectangle
+
+    verifiers = _verifier_order(result)
     names = [name for name in DATASET_ORDER if any(name in result["metrics"][v] for v in verifiers)]
+    counts = {  # identical for every verifier: they score the same examples
+        name: next(result["metrics"][v][name]["error_type_counts"] for v in verifiers
+                   if name in result["metrics"][v])
+        for name in names
+    }
+    kinds = [kind for kind in REPORT_TYPES if any(counts[name].get(kind) for name in names)]
+    ramp = LinearSegmentedColormap.from_list("recall", SEQUENTIAL)
     fig, axes = plt.subplots(
-        1, len(verifiers), figsize=(3.4 * len(verifiers) + 1.4, 0.32 * len(REPORT_TYPES) * len(names) + 2.2),
+        1, len(names), figsize=(0.95 * len(kinds) * len(names) + 2.6, 0.34 * len(verifiers) + 2.3),
         sharey=True, squeeze=False,
     )
     axes = list(axes[0])
-    fig.subplots_adjust(left=0.13, right=0.97, top=0.74, bottom=0.12, wspace=0.25)
-    for ax, verifier in zip(axes, verifiers, strict=True):
-        scores = result["metrics"][verifier]
-        series = [  # every panel keeps every dataset so bars line up; missing -> "n/a"
-            (name, [scores[name]["error_type_recall"][kind] if name in scores else None
-                    for kind in REPORT_TYPES])
-            for name in names
-        ]
-        _grouped_rows(ax, list(REPORT_TYPES), series, 1, "{:.2f}")
-        ax.set_xlim(0, 1.18)
-        ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", ".25", ".50", ".75", "1"])
-        ax.set_title(VERIFIER_LABELS.get(verifier, verifier), loc="left", fontsize=9.5,
-                     color=INK, fontweight="semibold", pad=6)
-    _legend(fig, axes, names)
+    fig.subplots_adjust(left=0.2, right=0.98, top=0.8, bottom=0.08, wspace=0.08)
+    for ax, name in zip(axes, names, strict=True):
+        ax.grid(False)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+        for row, verifier in enumerate(verifiers):
+            entry = result["metrics"][verifier].get(name)
+            for col, kind in enumerate(kinds):
+                value = entry["error_type_recall"][kind] if entry else None
+                fill = EMPTY_CELL if value is None else ramp(value)
+                ax.add_patch(Rectangle((col - 0.5, row - 0.5), 1, 1, facecolor=fill,
+                                       edgecolor=SURFACE, linewidth=2))
+                label = "n/a" if value is None else f"{value:.2f}"
+                ink = SURFACE if value is not None and value >= 0.55 else (
+                    INK_MUTED if value is None else INK)
+                ax.text(col, row, label, ha="center", va="center", fontsize=7.5, color=ink)
+        ax.set_xlim(-0.5, len(kinds) - 0.5)
+        ax.set_ylim(len(verifiers) - 0.5, -0.5)
+        ax.xaxis.tick_top()
+        ax.set_xticks(range(len(kinds)),
+                      [f"{kind.replace('_', ' ').title()}\nn={counts[name].get(kind, 0):,}" for kind in kinds],
+                      fontsize=7.5, color=INK_SECONDARY)
+        ax.set_title(DATASET_LABELS.get(name, name), loc="left", fontsize=9.5, color=INK,
+                     fontweight="semibold", pad=26)
+    axes[0].set_yticks(range(len(verifiers)), [_verifier_label(result, v) for v in verifiers])
     _header(fig, axes, "Verifier recall by error type",
-            "Share of each type's unsupported sentences the verifier flags · "
-            "threshold tuned on RAGTruth validation", legend=True)
+            "Share of each type's unsupported sentences flagged \u00b7 darker = higher \u00b7 "
+            "threshold tuned on RAGTruth validation" + _footnote(result, verifiers))
     fig.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
 
 
 def _accuracy_chart(result: dict[str, Any], path: Path, plt: Any) -> None:
-    verifiers = list(result["metrics"])
+    verifiers = _verifier_order(result)
     names = [name for name in DATASET_ORDER if any(name in result["metrics"][v] for v in verifiers)]
     series = [
         (name, [result["metrics"][v][name]["balanced_accuracy"] if name in result["metrics"][v] else None
                 for v in verifiers])
         for name in names
     ]
-    fig, ax = plt.subplots(figsize=(8, 0.42 * len(verifiers) * max(len(names), 1) + 2.0))
-    fig.subplots_adjust(left=0.18, right=0.97, top=0.74, bottom=0.14)
-    _grouped_rows(ax, [VERIFIER_LABELS.get(v, v) for v in verifiers], series, 1, "{:.3f}")
+    fig, ax = plt.subplots(figsize=(8, 0.26 * len(verifiers) * max(len(names), 1) + 2.0))
+    fig.subplots_adjust(left=0.24, right=0.97, top=0.86, bottom=0.06)
+    _grouped_rows(ax, [_verifier_label(result, v) for v in verifiers], series, 1, "{:.3f}")
     ax.axvline(0.5, color=BASELINE, linewidth=0.8, zorder=0.8)  # behind the bars
     ax.text(0.5, -0.5, " chance", fontsize=7.5, color=INK_MUTED, va="bottom", ha="left")
     ax.set_xlim(0, 1.1)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", ".25", ".50", ".75", "1"])
     _legend(fig, [ax], names)
+    sample = result.get("sample", "")
     _header(fig, [ax], "Balanced accuracy per verifier",
-            "Unsupported-sentence detection · threshold tuned on RAGTruth validation", legend=True)
+            "Unsupported-sentence detection, best mean first \u00b7 threshold tuned on RAGTruth validation"
+            + (f" \u00b7 {sample}" if sample and sample != "all sentences" else "")
+            + _footnote(result, verifiers), legend=True)
     fig.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
 

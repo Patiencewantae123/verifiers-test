@@ -2,10 +2,13 @@ seed: 17
 debug_examples: 100  # applied only with --debug
 results_dir: results
 
-# Optional seeded random subsample of every evaluation set (validation and tests),
-# for CPU-only machines. null evaluates every sentence.
+# Optional seeded subsamples of every evaluation set (validation and tests) for CPU-only
+# machines; null evaluates every sentence. per_class draws up to N supported and N
+# unsupported sentences. Balanced accuracy and per-type recall do not depend on the
+# class ratio, so this keeps them unbiased while giving far more hallucinated examples.
 sample:
   max_sentences: null
+  per_class: null
 data_dir: data
 
 datasets:
@@ -41,25 +44,165 @@ llm_judge:
   input_usd_per_million_tokens: null
   output_usd_per_million_tokens: null
 
-baselines:
-  alignscore:
+# Scores of local verifiers are cached here, so an interrupted run resumes where it stopped.
+score_cache: results/score_cache.sqlite3
+
+# Verifiers, run in this order. Local models are pinned to a Hugging Face commit and run
+# with plain transformers; src/ragverifier/verifiers.py names the upstream code each
+# adapter follows. params_m = parameters in millions (for reporting only).
+verifiers:
+  hhem:
     enabled: true
-    checkpoint: null
-    backbone: roberta-base
-    evaluation_mode: nli_sp
-    threshold: null
-    device: auto
-  minicheck:
+    label: HHEM-2.1-Open
+    params_m: 110
+    kind: hhem
+    model: vectara/hallucination_evaluation_model
+    revision: de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8
+    foundation: google/flan-t5-base
+    foundation_revision: 7bcac572ce56db69c1ea7c8af255c5d7c9672fc2
+  deberta_long_nli:
     enabled: true
-    model_name: flan-t5-large
-    cache_dir: models/minicheck
-    threshold: null
-  selfcheckgpt:
+    label: DeBERTa-base long NLI
+    params_m: 184
+    kind: nli
+    model: tasksource/deberta-base-long-nli
+    revision: 04dcf11f844b07bc57015169fca2b7d6df8299d5
+    max_length: 1280
+    chunk_size: 1100
+  roberta_large_mnli:
     enabled: true
-    method: ngram
+    label: RoBERTa-large MNLI
+    params_m: 356
+    kind: nli
+    model: FacebookAI/roberta-large-mnli
+    revision: 2a8f12d27941090092df78e4ba6f0928eb5eac98
+    max_length: 512
+    chunk_size: 400
+  deberta_large_nli:
+    enabled: true
+    label: DeBERTa-v3-large NLI
+    params_m: 435
+    kind: nli
+    model: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+    revision: b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7
+    max_length: 512
+    chunk_size: 400
+  alignscore_base:
+    enabled: true
+    label: AlignScore-base
+    params_m: 125
+    kind: alignscore
+    model: yzha/AlignScore
+    revision: 8509e78d25bb914939fc585c626500c9b2944249
+    checkpoint: AlignScore-base.ckpt
+    backbone: FacebookAI/roberta-base
+    backbone_revision: e2da8e2f811d1448a5b465c236feacd80ffbac7b
+    max_length: 512
+  alignscore_large:
+    enabled: true
+    label: AlignScore-large
+    params_m: 355
+    kind: alignscore
+    model: yzha/AlignScore
+    revision: 8509e78d25bb914939fc585c626500c9b2944249
+    checkpoint: AlignScore-large.ckpt
+    backbone: FacebookAI/roberta-large
+    backbone_revision: 722cf37b1afa9454edce342e7895e588b6ff1d59
+    max_length: 512
+  minicheck_roberta:
+    enabled: true
+    label: MiniCheck-RoBERTa
+    params_m: 355
+    kind: minicheck_encoder
+    model: lytang/MiniCheck-RoBERTa-Large
+    revision: 74c8919647e61ed0f71bc177d94f10930f090068
+    max_length: 512
+    chunk_size: 400
+  minicheck_deberta:
+    enabled: true
+    label: MiniCheck-DeBERTa
+    params_m: 435
+    kind: minicheck_encoder
+    model: lytang/MiniCheck-DeBERTa-v3-Large
+    revision: 2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb
+    max_length: 2048
+    chunk_size: 400
+  factcg:
+    enabled: true
+    label: FactCG-DeBERTa
+    params_m: 435
+    kind: factcg
+    model: yaxili96/FactCG-DeBERTa-v3-Large
+    revision: 0430e3509dbd28d2dff7a117c0eae25359ff3e80
+    max_length: 2048
+    chunk_size: 550
+  minicheck_flan_t5:
+    enabled: true
+    label: MiniCheck-Flan-T5
+    params_m: 783
+    kind: minicheck_t5
+    model: lytang/MiniCheck-Flan-T5-Large
+    revision: 96eafd01cee2d16cf81aaa2fb226b14f422a37b3
+    max_length: 2048
+    chunk_size: 500
+  lettucedetect_v2:
+    enabled: true
+    label: LettuceDetect v2
+    params_m: 308
+    kind: lettucedetect
+    model: KRLabsOrg/lettucedect-v2-mmbert-base
+    revision: e4b105921ef7e58340279ebd0b4d24af428ca197
+    max_length: 4096
+    note: Trained on RAGTruth data; its RAGTruth scores are not a fair comparison.
+  lettucedetect_large:
+    enabled: true
+    label: LettuceDetect-large
+    params_m: 396
+    kind: lettucedetect
+    model: KRLabsOrg/lettucedect-large-modernbert-en-v1
+    revision: 22296c700ef0ba4ab3e5c9afffa0185caaf61e52
+    max_length: 4096
+    note: Trained on the RAGTruth train split; its RAGTruth scores are not a fair comparison.
+  qwen3_judge:
+    enabled: true
+    label: Qwen3-1.7B judge
+    params_m: 2032
+    kind: causal_judge
+    style: yes_no
+    model: Qwen/Qwen3-1.7B
+    revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+    dtype: bfloat16
+  granite_guardian:
+    enabled: true
+    label: Granite Guardian 3.2
+    params_m: 3299
+    kind: causal_judge
+    style: granite_guardian
+    model: ibm-granite/granite-guardian-3.2-3b-a800m
+    revision: 3de033d89b499a18d9a573b5192bf3b967ef48c5
+    dtype: bfloat16
+  bespoke_minicheck_7b:
+    enabled: true
+    label: Bespoke-MiniCheck-7B
+    params_m: 7738
+    kind: causal_judge
+    style: yes_no
+    model: bespokelabs/Bespoke-MiniCheck-7B
+    revision: 1ed7786bcda3fa1dc35f7c4ed9e3f36b785d33b8
+    dtype: bfloat16
+    trust_remote_code: true  # InternLM2 architecture ships its own model code
+    requires_gpu: true
   llm_judge:
     enabled: true
-    threshold: 0.5
+    label: LLM judge (API)
+    kind: api_judge
+  selfcheckgpt:
+    enabled: true
+    label: SelfCheckGPT
+    kind: incompatible
+    reason: >-
+      Official SelfCheckGPT inputs are sampled generations, not the retrieved passages
+      available in this task.
 
 costs:
   gpu_hour_usd: null

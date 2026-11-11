@@ -14,17 +14,13 @@ dependencies = [
   "numpy>=1.26",
   "pandas>=2.1",
   "PyYAML>=6.0",
+  "safetensors>=0.4",
   "scikit-learn>=1.4",
   "torch>=2.2",
-  "transformers>=4.40",
+  "transformers>=4.48",  # ModernBERT (LettuceDetect) and T5ForTokenClassification (HHEM)
 ]
 
 [project.optional-dependencies]
-diagnose = [
-  "alignscore @ git+https://github.com/yuh-zha/AlignScore.git",
-  "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main",
-  "selfcheckgpt>=1.0.4",
-]
 test = ["pytest>=8.0"]
 
 [tool.setuptools.packages.find]

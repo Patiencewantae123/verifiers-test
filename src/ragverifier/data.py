@@ -181,13 +181,25 @@ def _limit(examples: list[Example], size: int | None, seed: int) -> list[Example
     return [item for index, item in enumerate(examples) if index in keep]
 
 
+def _balanced(examples: list[Example], per_class: int, seed: int) -> list[Example]:
+    """Seeded sample of up to `per_class` supported and `per_class` unsupported sentences, order kept."""
+    rng = random.Random(seed)
+    keep: set[int] = set()
+    for supported in (True, False):
+        indices = [index for index, item in enumerate(examples) if item.supported is supported]
+        keep.update(rng.sample(indices, min(per_class, len(indices))))
+    return [item for index, item in enumerate(examples) if index in keep]
+
+
 def load_all(
-    config: dict[str, Any], data_dir: Path
+    config: dict[str, Any], data_dir: Path, full_sizes: dict[str, dict[str, int]] | None = None
 ) -> tuple[dict[str, list[Example]], dict[str, str]]:
     """Return evaluation sets and {dataset: reason} for sets that could not be loaded.
 
-    `debug_examples` applies only when `config["debug"]` is true. `sample.max_sentences`
-    (if set) draws a seeded random subsample of every evaluation set.
+    `debug_examples` applies only when `config["debug"]` is true. `sample.per_class` (if
+    set) draws a seeded class-balanced subsample of every evaluation set, otherwise
+    `sample.max_sentences` (if set) a seeded random one. When `full_sizes` is given it
+    receives each set's sentence and unsupported counts before sampling.
     """
     ragtruth = _ragtruth_examples(data_dir, config)
     rng = random.Random(int(config["seed"]))
@@ -219,12 +231,21 @@ def load_all(
         unavailable["llm_aggrefact"] = str(error)
 
     seed = int(config["seed"])
-    sample_size = (config.get("sample") or {}).get("max_sentences")
+    sample = config.get("sample") or {}
+    sample_size, per_class = sample.get("max_sentences"), sample.get("per_class")
     debug_limit = config.get("debug_examples") if config.get("debug") else None
     for name in list(sets):
         if name == "ragtruth_train":
             continue  # Stage 1 does not train; keep the full split for later stages.
-        sets[name] = _limit(sets[name], sample_size, seed)
+        if full_sizes is not None:
+            full_sizes[name] = {
+                "sentences": len(sets[name]),
+                "unsupported": sum(not item.supported for item in sets[name]),
+            }
+        if per_class:
+            sets[name] = _balanced(sets[name], int(per_class), seed)
+        else:
+            sets[name] = _limit(sets[name], sample_size, seed)
         if debug_limit:
             sets[name] = sets[name][:debug_limit]
     return sets, unavailable

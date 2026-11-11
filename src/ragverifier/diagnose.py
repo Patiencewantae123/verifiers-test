@@ -1,5 +1,4 @@
 import csv
-import importlib.util
 import json
 import random
 from collections import Counter
@@ -16,10 +15,9 @@ from .metrics import choose_threshold, compute_metrics
 from .plots import write_charts
 from .schema import REPORT_TYPES, Example
 from .taxonomy import tag_unsupported
+from .verifiers import ScoreCache, release
 
 TEST_SETS = ("ragtruth_test", "halu_eval", "llm_aggrefact")
-# Python package each verifier imports; a missing package means it cannot run here.
-_VERIFIER_PACKAGES = {"alignscore": "alignscore", "minicheck": "minicheck"}
 
 
 def _write_json(path: Path, value: Any) -> None:
@@ -123,27 +121,45 @@ def _save_audit_sample(
 
 
 def _not_runnable_reason(
-    name: str,
-    baseline_config: dict[str, Any],
+    settings: dict[str, Any],
     judge: CachedChatClient,
     judge_settings: dict[str, Any],
 ) -> str | None:
-    if name == "llm_judge" and not _has_credentials(judge):
+    if settings["kind"] == "api_judge" and not _has_credentials(judge):
         return (
             f"Set {judge_settings['model_env']} and {judge_settings['api_key_env']} "
             "to run the configured LLM judge."
         )
-    package = _VERIFIER_PACKAGES.get(name)
-    if package and importlib.util.find_spec(package) is None:
-        return f"Python package `{package}` is not installed (see README setup)."
-    if name == "alignscore" and not baseline_config.get("checkpoint"):
-        return "Set baselines.alignscore.checkpoint to the official checkpoint file."
+    if settings.get("requires_gpu"):
+        import torch
+
+        if not torch.cuda.is_available():
+            size = f"{settings['params_m'] / 1000:.1f}B-parameter " if settings.get("params_m") else ""
+            return f"Needs a CUDA GPU; a {size}model is impractical on CPU."
     return None
 
 
-def run(config_path: Path, debug: bool) -> Path:
+def _verifier_info(settings: dict[str, Any]) -> dict[str, Any]:
+    fields = ("label", "kind", "model", "revision", "checkpoint", "params_m", "note")
+    return {field: settings[field] for field in fields if settings.get(field) is not None}
+
+
+def run(
+    config_path: Path,
+    debug: bool,
+    per_class: int | None = None,
+    only: list[str] | None = None,
+) -> Path:
+    """Run Stage 1. `per_class` overrides sample.per_class; `only` keeps just those verifiers."""
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     config["debug"] = debug
+    if per_class:
+        config.setdefault("sample", {})["per_class"] = per_class
+    if only:
+        unknown = sorted(set(only) - set(config["verifiers"]))
+        if unknown:
+            raise ValueError(f"Unknown verifiers: {', '.join(unknown)}")
+        config["verifiers"] = {name: config["verifiers"][name] for name in only}
     seed = int(config["seed"])
     data_dir = Path(config["data_dir"])
     run_name = datetime.now(timezone.utc).strftime("01_diagnose_%Y%m%dT%H%M%SZ")
@@ -151,14 +167,25 @@ def run(config_path: Path, debug: bool) -> Path:
     run_dir.mkdir(parents=True, exist_ok=False)
     (run_dir / "config.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
 
-    datasets, unavailable = load_all(config, data_dir)
+    full_sizes: dict[str, dict[str, int]] = {}
+    datasets, unavailable = load_all(config, data_dir, full_sizes)
+    sample = config.get("sample") or {}
+    if sample.get("per_class"):
+        sample_note = f"class-balanced, up to {sample['per_class']} per class"
+    elif sample.get("max_sentences"):
+        sample_note = f"random {sample['max_sentences']} sentences"
+    else:
+        sample_note = "all sentences"
+    score_cache = ScoreCache(Path(config.get("score_cache", "results/score_cache.sqlite3")))
     tagger_settings = config["tagger"]
     tagger = _client(tagger_settings, run_dir)
     judge_settings = config["llm_judge"]
     judge = _client(judge_settings, run_dir)
 
     results: dict[str, Any] = {
+        "sample": sample_note,
         "datasets": {},
+        "verifiers": {},
         "tagger": {},
         "error_type_counts": {},
         "status": {},
@@ -186,6 +213,8 @@ def run(config_path: Path, debug: bool) -> Path:
             "status": "OK",
             "sentences": len(tagged),
             "unsupported": sum(not item.supported for item in tagged),
+            "full_sentences": full_sizes[name]["sentences"],
+            "full_unsupported": full_sizes[name]["unsupported"],
         }
         results["tagger"][name] = dict(sources)
         results["error_type_counts"][name] = dict(
@@ -196,6 +225,8 @@ def run(config_path: Path, debug: bool) -> Path:
         "status": "OK",
         "sentences": len(validation),
         "unsupported": sum(not item.supported for item in validation),
+        "full_sentences": full_sizes["ragtruth_validation"]["sentences"],
+        "full_unsupported": full_sizes["ragtruth_validation"]["unsupported"],
     }
     _save_audit_sample(
         run_dir / "tagger_audit_200.csv",
@@ -204,25 +235,21 @@ def run(config_path: Path, debug: bool) -> Path:
         200,
     )
 
-    for name, baseline_config in config["baselines"].items():
-        if not baseline_config.get("enabled", False):
+    for name, settings in config["verifiers"].items():
+        results["verifiers"][name] = _verifier_info(settings)
+        if not settings.get("enabled", False):
             results["status"][name] = {"status": "DISABLED"}
             continue
-        if name == "selfcheckgpt":
-            results["status"][name] = {
-                "status": "INCOMPATIBLE",
-                "reason": (
-                    "Official SelfCheckGPT inputs are sampled generations, not the "
-                    "retrieved passages available in this task."
-                ),
-            }
+        if settings["kind"] == "incompatible":
+            results["status"][name] = {"status": "INCOMPATIBLE", "reason": settings.get("reason", "")}
             continue
-        reason = _not_runnable_reason(name, baseline_config, judge, judge_settings)
+        reason = _not_runnable_reason(settings, judge, judge_settings)
         if reason:
             results["status"][name] = {"status": "NOT_RUN", "reason": reason}
             continue
+        print(f"\n== {settings.get('label', name)} ==", flush=True)
         try:
-            val_scores, _ = score_examples(name, validation, config, judge)
+            val_scores, _ = score_examples(name, settings, validation, judge, score_cache, "validation")
             threshold = choose_threshold(
                 [not item.supported for item in validation],
                 val_scores,
@@ -230,7 +257,7 @@ def run(config_path: Path, debug: bool) -> Path:
             )
             dataset_metrics: dict[str, Any] = {}
             for dataset_name, examples in test_sets.items():
-                scores, timing = score_examples(name, examples, config, judge)
+                scores, timing = score_examples(name, settings, examples, judge, score_cache, dataset_name)
                 metrics = compute_metrics(examples, scores, threshold)
                 _save_predictions(
                     run_dir / f"predictions_{name}_{dataset_name}.csv",
@@ -239,6 +266,8 @@ def run(config_path: Path, debug: bool) -> Path:
                     threshold,
                 )
                 dataset_metrics[dataset_name] = {**metrics, **timing}
+                print(f"  [{name}] {dataset_name}: balanced accuracy "
+                      f"{metrics['balanced_accuracy']:.3f}", flush=True)
             results["metrics"][name] = dataset_metrics
             results["status"][name] = {"status": "OK"}
         except Exception as error:
@@ -246,6 +275,10 @@ def run(config_path: Path, debug: bool) -> Path:
                 "status": "FAILED",
                 "error": f"{type(error).__name__}: {error}",
             }
+            print(f"  [{name}] FAILED: {type(error).__name__}: {error}", flush=True)
+        finally:
+            release(name)
+        _write_json(run_dir / "metrics.json", results)  # partial results survive a crash
 
     results["llm_judge_usage"] = judge.usage
     _write_json(run_dir / "metrics.json", results)
@@ -261,28 +294,36 @@ def run(config_path: Path, debug: bool) -> Path:
 
 def _write_summary_csv(path: Path, result: dict[str, Any]) -> None:
     fields = [
-        "verifier", "dataset", "balanced_accuracy",
+        "verifier", "label", "model", "params_m", "dataset", "balanced_accuracy",
         *(f"recall_{kind}" for kind in REPORT_TYPES),
         *(f"n_{kind}" for kind in REPORT_TYPES),
-        "threshold", "status", "error",
+        "threshold", "sentences_per_second", "status", "error",
     ]
+    info = result.get("verifiers", {})
     with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
         for verifier, status in result["status"].items():
+            identity = {
+                "verifier": verifier,
+                "label": info.get(verifier, {}).get("label", verifier),
+                "model": info.get(verifier, {}).get("model", ""),
+                "params_m": info.get(verifier, {}).get("params_m", ""),
+            }
             if verifier not in result["metrics"]:
                 writer.writerow({
-                    "verifier": verifier,
+                    **identity,
                     "status": status["status"],
                     "error": status.get("error", status.get("reason", "")),
                 })
                 continue
             for dataset, metrics in result["metrics"][verifier].items():
                 row = {
-                    "verifier": verifier,
+                    **identity,
                     "dataset": dataset,
                     "balanced_accuracy": metrics["balanced_accuracy"],
                     "threshold": metrics["threshold"],
+                    "sentences_per_second": metrics.get("sentences_per_second"),
                     "status": status["status"],
                 }
                 for kind in REPORT_TYPES:
@@ -292,13 +333,20 @@ def _write_summary_csv(path: Path, result: dict[str, Any]) -> None:
 
 
 def _report(result: dict[str, Any]) -> str:
-    lines = ["## Evaluation sets", "", "| Dataset | Status | Sentences | Unsupported |", "| --- | --- | --- | --- |"]
+    lines = [
+        "## Evaluation sets", "",
+        f"Evaluated sample: {result.get('sample', 'all sentences')}.", "",
+        "| Dataset | Status | Sentences (full set) | Unsupported (full set) | Evaluated | Evaluated unsupported |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
     for name, info in result["datasets"].items():
         if info["status"] != "OK":
-            lines.append(f"| {name} | {info['status']}: {info['reason'].splitlines()[0]} | — | — |")
+            lines.append(f"| {name} | {info['status']}: {info['reason'].splitlines()[0]} | — | — | — | — |")
             continue
-        share = info["unsupported"] / info["sentences"] if info["sentences"] else 0.0
-        lines.append(f"| {name} | OK | {info['sentences']} | {info['unsupported']} ({share:.1%}) |")
+        full, full_bad = info.get("full_sentences", info["sentences"]), info.get("full_unsupported", info["unsupported"])
+        share = full_bad / full if full else 0.0
+        lines.append(f"| {name} | OK | {full:,} | {full_bad:,} ({share:.1%}) | "
+                     f"{info['sentences']:,} | {info['unsupported']:,} |")
 
     lines += ["", f"## Error types of unsupported sentences (tagger: {result['tagger']['status']})", ""]
     lines += ["| Dataset | " + " | ".join(REPORT_TYPES) + " |", "| --- |" + " --- |" * len(REPORT_TYPES)]
@@ -308,12 +356,16 @@ def _report(result: dict[str, Any]) -> str:
         lines.append(f"| {name} | " + " | ".join(cells) + " |")
 
     lines += ["", "## Verifier recall by error type (n unsupported in parentheses)", ""]
-    columns = ["Verifier", "Dataset", *REPORT_TYPES, "Balanced accuracy"]
+    columns = ["Verifier", "Params", "Dataset", *REPORT_TYPES, "Balanced accuracy", "Sentences/s"]
     lines += ["| " + " | ".join(columns) + " |", "| " + " | ".join("---" for _ in columns) + " |"]
+    info = result.get("verifiers", {})
     for verifier, status in result["status"].items():
+        label = info.get(verifier, {}).get("label", verifier)
+        params = info.get(verifier, {}).get("params_m")
+        size = (f"{params / 1000:.1f}B" if params >= 1000 else f"{params}M") if params else "—"
         if verifier not in result["metrics"]:
             reason = status.get("error", status.get("reason", ""))
-            lines.append(f"| {verifier} | {status['status']}: {reason} |" + " — |" * (len(columns) - 2))
+            lines.append(f"| {label} | {size} | {status['status']}: {reason} |" + " — |" * (len(columns) - 3))
             continue
         for dataset, metrics in result["metrics"][verifier].items():
             recalls, counts = metrics["error_type_recall"], metrics["error_type_counts"]
@@ -321,7 +373,12 @@ def _report(result: dict[str, Any]) -> str:
                 f"{recalls[kind]:.3f} ({counts[kind]})" if recalls[kind] is not None else "N/A"
                 for kind in REPORT_TYPES
             ]
-            lines.append(
-                "| " + " | ".join([verifier, dataset, *values, f"{metrics['balanced_accuracy']:.3f}"]) + " |"
-            )
+            speed = metrics.get("sentences_per_second")
+            lines.append("| " + " | ".join([
+                label, size, dataset, *values, f"{metrics['balanced_accuracy']:.3f}",
+                f"{speed:.1f}" if speed else "cached",
+            ]) + " |")
+    notes = [f"- {entry['label']}: {entry['note']}" for entry in info.values() if entry.get("note")]
+    if notes:
+        lines += ["", "Notes:", "", *notes]
     return "\n".join(lines) + "\n"
