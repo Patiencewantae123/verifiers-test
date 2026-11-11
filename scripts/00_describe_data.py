@@ -25,12 +25,19 @@ def _tally(examples: list[Example], key: Any) -> dict[str, dict[str, int]]:
     return counts
 
 
-def _write_sentences(path: Path, rows: list[dict[str, Any]]) -> None:
+def _write_sentences(path: Path, rows: list[dict[str, Any]]) -> list[Path]:
+    """Write the same rows as CSV and as a JSON array (one record per line)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    json_path = path.with_suffix(".json")
+    with json_path.open("w", encoding="utf-8") as file:
+        file.write("[\n")
+        file.write(",\n".join(json.dumps(row, ensure_ascii=False) for row in rows))
+        file.write("\n]\n")
+    return [path, json_path]
 
 
 def _summary_markdown(summary: dict[str, Any]) -> str:
@@ -99,13 +106,13 @@ def main() -> None:
     }
 
     processed = data_dir / "processed"
-    _write_sentences(processed / "ragtruth_sentences.csv", [
+    written = _write_sentences(processed / "ragtruth_sentences.csv", [
         {"example_id": e.example_id, "split": e.split, "task": task_of[e.source_id],
          "model": ragtruth_model(e), "source_id": e.source_id, "supported": e.supported,
          "sentence": e.sentence}
         for e in ragtruth
     ])
-    _write_sentences(processed / "halueval_sentences.csv", [
+    written += _write_sentences(processed / "halueval_sentences.csv", [
         {"example_id": e.example_id, "split": e.split, "task": halu_task(e),
          "source_id": e.source_id, "supported": e.supported, "sentence": e.sentence}
         for e in halu
@@ -116,8 +123,8 @@ def main() -> None:
     report = _summary_markdown(summary)
     (args.out / "data_summary.md").write_text(report, encoding="utf-8")
     print(report)
-    print(f"Sentences: {processed / 'ragtruth_sentences.csv'}  ({len(ragtruth):,} rows)")
-    print(f"Sentences: {processed / 'halueval_sentences.csv'}  ({len(halu):,} rows)")
+    for path in written:
+        print(f"Sentences: {path}")
     for chart in write_dataset_charts(summary, args.out):
         print(f"Chart: {chart}")
 

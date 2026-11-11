@@ -75,8 +75,8 @@ reporting cost; missing prices are not treated as zero.
 py scripts/00_describe_data.py
 ```
 
-Downloads RAGTruth and HaluEval if needed, writes per-sentence CSVs (with task
-and generator model) to `data/processed/`, and writes `data_summary.md`,
+Downloads RAGTruth and HaluEval if needed, writes per-sentence CSV and JSON files
+(with task and generator model) to `data/processed/`, and writes `data_summary.md`,
 `data_summary.json` and three charts (unsupported share by task, RAGTruth by
 generator model, RAGTruth span types) to `results/data_overview/`.
 
