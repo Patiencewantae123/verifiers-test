@@ -1,0 +1,69 @@
+{
+  "datasets": {
+    "ragtruth_test": {
+      "status": "OK",
+      "sentences": 18919,
+      "unsupported": 1454
+    },
+    "halu_eval": {
+      "status": "OK",
+      "sentences": 127426,
+      "unsupported": 63332
+    },
+    "llm_aggrefact": {
+      "status": "UNAVAILABLE",
+      "reason": "Could not load gated LLM-AggreFact. Confirm access at https://huggingface.co/datasets/lytang/LLM-AggreFact and authenticate with `hf auth login`; the dataset is licensed for evaluation only."
+    },
+    "ragtruth_validation": {
+      "status": "OK",
+      "sentences": 11655,
+      "unsupported": 1036
+    }
+  },
+  "tagger": {
+    "status": "rules only",
+    "reason": "RAG_TAGGER_MODEL / RAG_LLM_API_KEY not set; rule-unresolved unsupported sentences are reported as UNRESOLVED.",
+    "ragtruth_test": {
+      "none": 1185,
+      "rule": 269
+    },
+    "halu_eval": {
+      "none": 45951,
+      "rule": 17381
+    }
+  },
+  "error_type_counts": {
+    "ragtruth_test": {
+      "UNRESOLVED": 1185,
+      "NEGATION": 5,
+      "ENTITY": 101,
+      "NUMERIC": 163
+    },
+    "halu_eval": {
+      "UNRESOLVED": 45951,
+      "ENTITY": 12328,
+      "NUMERIC": 3239,
+      "NEGATION": 1814
+    }
+  },
+  "status": {
+    "alignscore": {
+      "status": "NOT_RUN",
+      "reason": "Python package `alignscore` is not installed (see README setup)."
+    },
+    "minicheck": {
+      "status": "NOT_RUN",
+      "reason": "Python package `minicheck` is not installed (see README setup)."
+    },
+    "selfcheckgpt": {
+      "status": "INCOMPATIBLE",
+      "reason": "Official SelfCheckGPT inputs are sampled generations, not the retrieved passages available in this task."
+    },
+    "llm_judge": {
+      "status": "NOT_RUN",
+      "reason": "Set RAG_LLM_JUDGE_MODEL and RAG_LLM_API_KEY to run the configured LLM judge."
+    }
+  },
+  "metrics": {},
+  "llm_judge_usage": []
+}

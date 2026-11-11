@@ -1,0 +1,81 @@
+{
+  "ragtruth": {
+    "sentences": 131170,
+    "unsupported": 12217,
+    "by_split": {
+      "train": {
+        "sentences": 112251,
+        "unsupported": 10763
+      },
+      "test": {
+        "sentences": 18919,
+        "unsupported": 1454
+      }
+    },
+    "by_task": {
+      "Summary": {
+        "sentences": 31881,
+        "unsupported": 1876
+      },
+      "Data2txt": {
+        "sentences": 57058,
+        "unsupported": 7141
+      },
+      "QA": {
+        "sentences": 42231,
+        "unsupported": 3200
+      }
+    },
+    "by_model": {
+      "gpt-4-0613": {
+        "sentences": 18372,
+        "unsupported": 405
+      },
+      "gpt-3.5-turbo-0613": {
+        "sentences": 24472,
+        "unsupported": 429
+      },
+      "mistral-7B-instruct": {
+        "sentences": 19660,
+        "unsupported": 3066
+      },
+      "llama-2-7b-chat": {
+        "sentences": 23101,
+        "unsupported": 3043
+      },
+      "llama-2-13b-chat": {
+        "sentences": 24434,
+        "unsupported": 3057
+      },
+      "llama-2-70b-chat": {
+        "sentences": 21131,
+        "unsupported": 2217
+      }
+    },
+    "span_types": {
+      "Evident Baseless Info": 6177,
+      "Evident Conflict": 5318,
+      "Subtle Baseless Info": 666,
+      "Subtle Conflict": 200
+    },
+    "implicit_true_spans": 1928
+  },
+  "halu_eval": {
+    "sentences": 127426,
+    "unsupported": 63332,
+    "by_task": {
+      "QA": {
+        "sentences": 20078,
+        "unsupported": 10069
+      },
+      "Dialogue": {
+        "sentences": 36050,
+        "unsupported": 19524
+      },
+      "Summarization": {
+        "sentences": 71298,
+        "unsupported": 33739
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+verifier,dataset,balanced_accuracy,recall_NUMERIC,recall_ENTITY,recall_NEGATION,recall_MULTI_PASSAGE,recall_OTHER,recall_UNRESOLVED,n_NUMERIC,n_ENTITY,n_NEGATION,n_MULTI_PASSAGE,n_OTHER,n_UNRESOLVED,threshold,status,error
+alignscore,,,,,,,,,,,,,,,,NOT_RUN,Python package `alignscore` is not installed (see README setup).
+minicheck,,,,,,,,,,,,,,,,NOT_RUN,Python package `minicheck` is not installed (see README setup).
+selfcheckgpt,,,,,,,,,,,,,,,,INCOMPATIBLE,"Official SelfCheckGPT inputs are sampled generations, not the retrieved passages available in this task."
+llm_judge,,,,,,,,,,,,,,,,NOT_RUN,Set RAG_LLM_JUDGE_MODEL and RAG_LLM_API_KEY to run the configured LLM judge.

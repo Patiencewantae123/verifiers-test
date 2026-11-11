@@ -109,6 +109,17 @@ On a CPU-only machine, set `sample.max_sentences` in the YAML to evaluate a
 seeded random subsample of each evaluation set; the value is recorded in the
 run's `config.yaml`.
 
+## All outputs in one folder
+
+```powershell
+py scripts/collect_outputs.py
+```
+
+Copies the dataset-overview and latest Stage 1 charts to `outputs/graphs/`, their
+JSON/CSV/Markdown results to `outputs/results/`, and the per-sentence data to
+`outputs/data/` (git-ignored because of its size), with an index in
+`outputs/README.md`.
+
 ## Unit tests
 
 ```powershell
