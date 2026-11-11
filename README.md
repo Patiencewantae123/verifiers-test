@@ -8,8 +8,10 @@ later augmentation and training. No model results are committed or pre-filled.
 
 - Downloads the official RAGTruth `response.jsonl` and `source_info.jsonl` files
   from a pinned repository revision and retains its `train`/`test` split.
-- Splits answer text into sentences and marks a sentence unsupported when one
-  overlaps a non-`implicit_true` annotated span.
+- Splits answer text into sentences (line breaks always split; abbreviations,
+  initials and list markers such as `2.` do not) and marks a sentence unsupported
+  when it overlaps a non-`implicit_true` annotated span. QA contexts keep their
+  question, since a bare answer cannot be checked without it.
 - Uses the RAGTruth training split only for threshold tuning. The validation
   partition is split by source ID and the official test split is never used for
   threshold selection.
@@ -18,9 +20,10 @@ later augmentation and training. No model results are committed or pre-filled.
   supported/unsupported instances; it is never used for training or tuning.
 - Loads the gated LLM-AggreFact **test** split only. Its evaluation-only terms
   prohibit using its data for training or fine-tuning.
-- Tags unsupported cases using numeric, entity, negation, and multi-passage
-  rules, then an LLM for unresolved examples. The random audit CSV contains
-  blank human-label and notes columns.
+- Tags unsupported cases using precision-oriented numeric, entity, negation, and
+  multi-passage rules, then an LLM for unresolved examples. Without tagger
+  credentials, rule-unresolved cases are reported as `UNRESOLVED`, never folded
+  into `OTHER`. The random audit CSV contains blank human-label and notes columns.
 - Evaluates MiniCheck, AlignScore, and the configured LLM judge with thresholds
   tuned on the RAGTruth validation partition; SelfCheckGPT is marked
   incompatible rather than misapplied because its official method requires
@@ -81,9 +84,19 @@ py scripts/01_diagnose.py
 
 Expected artifacts are `config.yaml`, `metrics.json`, `metrics.csv`,
 `stage1_table.md`, `tagger_audit_200.csv`, and one prediction CSV per successful
-verifier and evaluated test set. Any failed baseline is listed with its error;
-there is no silent fallback. The table reports `N/A` when a specific error type
-has no tagged unsupported examples in that evaluation set.
+verifier and evaluated test set. Charts are written alongside them:
+`chart_evaluation_sets.png` and `chart_error_types.png` always, plus
+`chart_verifier_recall.png` and `chart_balanced_accuracy.png` once at least one
+verifier runs. Redraw them for an existing run with
+`py scripts/plot_results.py [results/<run>]`. A verifier that cannot run here (package,
+checkpoint or API key missing) is listed as `NOT_RUN` with the reason, one that
+errors as `FAILED`, and an inaccessible dataset as `UNAVAILABLE`; there is no
+silent fallback. The table reports `N/A` when a specific error type has no tagged
+unsupported examples in that evaluation set.
+
+On a CPU-only machine, set `sample.max_sentences` in the YAML to evaluate a
+seeded random subsample of each evaluation set; the value is recorded in the
+run's `config.yaml`.
 
 ## Unit tests
 

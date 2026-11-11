@@ -94,9 +94,24 @@ def test_negation_rule_flags_polarity_cue() -> None:
     assert rule_tag("The study did not include children.", "The study included children.") == "NEGATION"
 
 
+def test_negation_rule_flags_negated_evidence() -> None:
+    context = "Police said there was no history of domestic violence between the couple."
+    assert rule_tag("The couple had a history of domestic violence.", context) == "NEGATION"
+
+
 def test_negation_rule_requires_aligned_evidence() -> None:
     context = "The study included children. Funding was not renewed."
     assert rule_tag("The study included adults and children.", context) is None
+    context = "The minister, who is not herself running for a seat, praised Labour MPs today."
+    assert rule_tag("The minister praised Labour MPs for progressive policies.", context) is None
+
+
+def test_entity_rule_matches_spelling_variants() -> None:
+    context = '{"attributes": {"BusinessParking": true, "WiFi": "free"}, "flight": "MH370"}'
+    assert rule_tag("The cafe has free Wi-Fi and Parking near MH370's gate.", context) is None
+    context = '{"city": "Goleta", "state": "CA", "hours": "17:0-21:0", "HasTV": true}'
+    assert rule_tag("It is in Goleta, California, with TVs, open until 9 PM.", context) is None
+    assert rule_tag("* Price range: Moderate", '{"PriceRange": 2}') is None
 
 
 def test_ambiguous_case_is_sent_to_llm() -> None:

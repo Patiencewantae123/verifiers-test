@@ -13,6 +13,7 @@ from .baselines import score_examples
 from .data import load_all
 from .llm import CachedChatClient
 from .metrics import choose_threshold, compute_metrics
+from .plots import write_charts
 from .schema import REPORT_TYPES, Example
 from .taxonomy import tag_unsupported
 
@@ -252,6 +253,8 @@ def run(config_path: Path, debug: bool) -> Path:
     report = _report(results)
     (run_dir / "stage1_table.md").write_text(report, encoding="utf-8")
     print(report)
+    for chart in write_charts(results, run_dir):
+        print(f"Chart: {chart}")
     print(f"\nRun artifacts: {run_dir.resolve()}")
     return run_dir
 

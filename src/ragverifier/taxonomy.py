@@ -8,6 +8,7 @@ from .schema import ERROR_TYPES, UNRESOLVED
 from .sentences import split_sentences_with_offsets
 
 _NUMBER = re.compile(r"(?<![\w.])(?:[$€£]\s*)?\d[\d,]*(?:\.\d+)?%?(?!\w)")
+_TIME = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\b\.?", re.IGNORECASE)
 _NUMBER_WORDS = {
     word: str(value)
     for value, word in enumerate(
@@ -27,24 +28,37 @@ _NEGATION = re.compile(
     r"shouldn't|without|fail(?:ed|s)?)\b",
     re.IGNORECASE,
 )
-_CAPITALIZED = re.compile(r"\b[A-Z][A-Za-z]+(?:[-'’][A-Za-z]+)*")
+_CAPITALIZED = re.compile(r"\b[A-Z][A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*")
 _WORD = re.compile(r"[a-z0-9]+")
+_CAMEL_CASE = re.compile(r"(?<=[a-z])(?=[A-Z])")
+_SCOPE_TOKENS = 4  # words after a negation cue treated as what it negates
 _TOKEN = re.compile(r"[a-z]{3,}")
 _PASSAGE = re.compile(r"(?im)(?:^|\n)\s*passage\s*\d+\s*:")
 _UNIT_SPLIT = re.compile(r"[;\n]|,\s*(?=\")")
 _LEADING_MARKER = re.compile(r"^\s*(?:\(?\d{1,3}[.)]|[-*•])\s+")
-_SENTENCE_OPENING = re.compile(r"^[\s\"'“‘(\[]*$")
+# Text before a token that puts it at the start of a sentence or of a "Label: Value".
+_SENTENCE_OPENING = re.compile(r"(?:^|:)[\s\"'“‘(\[*•-]*$")
+_US_STATES = dict(
+    pair.split(":") for pair in (
+        "alabama:al alaska:ak arizona:az arkansas:ar california:ca colorado:co "
+        "connecticut:ct delaware:de florida:fl georgia:ga hawaii:hi idaho:id illinois:il "
+        "indiana:in iowa:ia kansas:ks kentucky:ky louisiana:la maine:me maryland:md "
+        "massachusetts:ma michigan:mi minnesota:mn mississippi:ms missouri:mo montana:mt "
+        "nebraska:ne nevada:nv ohio:oh oklahoma:ok oregon:or pennsylvania:pa tennessee:tn "
+        "texas:tx utah:ut vermont:vt virginia:va washington:wa wisconsin:wi wyoming:wy"
+    ).split()
+)
 
 # Capitalised words that are function words or common sentence openers, not names.
 _COMMON_CAPITALIZED = frozenset("""
-a about according additionally after afterwards again all also although among an and
+a about according additionally after afterwards again all also although am amid among an and
 another any anyway are as at based because before being besides both but by can
 consequently could currently despite did do does during each either especially even
 eventually every finally first firstly following for from further furthermore
 generally given had has have he hence her here hers him his how however i if in
 including indeed initially instead it its just lastly later let like likely many may
-meanwhile moreover most mostly much my no nonetheless nor not notably now of often on
-once one only or other otherwise our overall per perhaps please previously rather
+meanwhile moreover most mostly much my no nonetheless nor not notably now of often ok on
+once one only or other otherwise our overall per perhaps please pm previously rather
 recently regarding second secondly she similarly since so some specifically still such
 summary that the their them then there therefore these they third this those though
 thus to today together too ultimately under unfortunately unlike until upon us
@@ -62,13 +76,21 @@ other over under nor none never neither cannot without fail failed fails
 """.split())
 
 
+def _to_24_hour(match: re.Match[str]) -> str:
+    hour = int(match.group(1)) % 12 + (12 if match.group(3).casefold() == "p" else 0)
+    return f"{hour}:{match.group(2) or '0'}"
+
+
 def _numbers(text: str, number_words: re.Pattern[str] = _NUMBER_WORD) -> set[str]:
-    """Normalised quantities: '1,000' -> '1000', '$5' -> '5', 'three' -> '3'."""
+    """Normalised quantities: '1,000' -> '1000', '$5' -> '5', 'three' -> '3', '9 PM' -> 21:0."""
+    text = _TIME.sub(_to_24_hour, text)
     text = number_words.sub(lambda match: _NUMBER_WORDS[match.group(0).casefold()], text)
-    return {
-        re.sub(r"[$€£,%\s]", "", match.group(0))
-        for match in _NUMBER.finditer(text)
-    }
+    numbers = set()
+    for match in _NUMBER.finditer(text):
+        value = re.sub(r"[$€£,%\s]", "", match.group(0))
+        whole, dot, fraction = value.partition(".")
+        numbers.add((whole.lstrip("0") or "0") + dot + fraction)  # "05" -> "5"
+    return numbers
 
 
 def _unseen_entities(sentence: str, context: str) -> set[str]:
@@ -79,7 +101,10 @@ def _unseen_entities(sentence: str, context: str) -> set[str]:
     A word is also seen when the context has a word with the same first five letters,
     so inflections and demonyms ("Indian" for "India") do not count as new names.
     """
-    context_words = set(_WORD.findall(context.casefold()))
+    # Split camelCase structured-data keys ("BusinessParking") into words.
+    context_words = set(_WORD.findall(_CAMEL_CASE.sub(" ", context).casefold()))
+    context_words |= set(_WORD.findall(context.casefold()))
+    context_words |= {state for state, code in _US_STATES.items() if code in context_words}
     context_stems = {word[:5] for word in context_words if len(word) >= 5}
     matches = list(_CAPITALIZED.finditer(sentence))
     unseen: set[str] = set()
@@ -87,13 +112,17 @@ def _unseen_entities(sentence: str, context: str) -> set[str]:
         token = match.group(0)
         if token.casefold() in _COMMON_CAPITALIZED:
             continue
-        if _SENTENCE_OPENING.match(sentence[:match.start()]):
+        if _SENTENCE_OPENING.search(sentence[:match.start()]):
             following = matches[index + 1] if index + 1 < len(matches) else None
             if following is None or sentence[match.end():following.start()].strip():
                 continue
         parts = [part for part in _WORD.findall(token.casefold()) if len(part) > 1]
+        if "".join(parts) in context_words:
+            continue  # "Wi-Fi" for "WiFi"
         if any(
-            part not in context_words and (len(part) < 5 or part[:5] not in context_stems)
+            part not in context_words
+            and part.removesuffix("s") not in context_words  # "TVs" for "TV"
+            and (len(part) < 5 or part[:5] not in context_stems)
             for part in parts
         ):
             unseen.add(token)
@@ -106,32 +135,50 @@ def _content_terms(text: str) -> frozenset[str]:
     )
 
 
+def _negated_terms(text: str) -> frozenset[str]:
+    """Content terms within a few words after each negation cue: what is negated."""
+    scoped: set[str] = set()
+    for match in _NEGATION.finditer(text):
+        following = text[match.end():].split()[:_SCOPE_TOKENS]
+        scoped |= _content_terms(" ".join(following))
+    return frozenset(scoped)
+
+
 @lru_cache(maxsize=8192)
-def _evidence_units(context: str) -> tuple[tuple[frozenset[str], bool], ...]:
-    """Context sentences (and structured-data fields) with their terms and polarity."""
+def _evidence_units(context: str) -> tuple[tuple[frozenset[str], frozenset[str] | None], ...]:
+    """Context sentences/fields: (terms, negated terms or None when the unit is affirmative)."""
     units = []
     for sentence, _, _ in split_sentences_with_offsets(context):
         for unit in _UNIT_SPLIT.split(sentence):
             terms = _content_terms(unit)
             if terms:
-                units.append((terms, bool(_NEGATION.search(unit))))
+                units.append((terms, _negated_terms(unit) if _NEGATION.search(unit) else None))
     return tuple(units)
 
 
 def _negation_conflict(sentence: str, context: str) -> bool:
-    """True when the closest evidence unit has the opposite polarity to the claim."""
+    """True when the closest evidence unit flips the claim's polarity on shared content.
+
+    The negated words must themselves be shared, so "X, who is not running, said Y"
+    does not conflict with a claim about Y.
+    """
     terms = _content_terms(sentence)
     if len(terms) < 3:
         return False
     best_terms: frozenset[str] = frozenset()
-    best_negated = False
+    best_negated: frozenset[str] | None = None
     for unit_terms, negated in _evidence_units(context):
         if len(terms & unit_terms) > len(terms & best_terms):
             best_terms, best_negated = unit_terms, negated
     shared = len(terms & best_terms)
     if shared < 2 or shared / len(terms) < 0.5:
         return False
-    return bool(_NEGATION.search(sentence)) != best_negated
+    claim_negated = bool(_NEGATION.search(sentence))
+    if claim_negated and best_negated is None:
+        return bool(_negated_terms(sentence) & best_terms)
+    if not claim_negated and best_negated is not None:
+        return bool(best_negated & terms)
+    return False
 
 
 def _has_multi_passage_evidence(sentence: str, context: str) -> bool:
@@ -150,8 +197,8 @@ def _has_multi_passage_evidence(sentence: str, context: str) -> bool:
     best = covered[0]
     pair = best | covered[1]
     return (
-        len(best) / len(terms) <= 0.5
-        and len(pair) / len(terms) >= 0.7
+        len(best) / len(terms) <= 0.6
+        and len(pair) / len(terms) >= 0.8
         and len(covered[1] - best) >= 2
     )
 
