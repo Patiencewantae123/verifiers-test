@@ -13,6 +13,8 @@ context is chunked, and how chunk scores are combined.
 - Prompted yes/no judges: the Bespoke-MiniCheck prompt from minicheck/utils.py
 - Off-the-shelf NLI models: entailment probability, maximised over context chunks
   (the usual zero-shot NLI recipe for long premises)
+- ALBERT-xlarge VitaminC: used as in SummaC (github.com/tingofurro/summac,
+  summac/model_summac.py): (premise, hypothesis) pairs, P(SUPPORTS)
 
 Deliberate deviation: context sentences come from this project's splitter instead of
 NLTK, which only moves chunk boundaries.
@@ -24,6 +26,7 @@ from __future__ import annotations
 import gc
 import hashlib
 import math
+import os
 import re
 import sqlite3
 import time
@@ -33,6 +36,10 @@ from typing import Any
 
 from .schema import Example
 from .sentences import split_sentences_with_offsets
+
+# For repos that only ship pytorch_model.bin, transformers otherwise starts a background
+# thread that fetches a bot-converted safetensors file from an unpinned PR revision.
+os.environ.setdefault("DISABLE_SAFETENSORS_CONVERSION", "1")
 
 LOCAL_KINDS = frozenset({
     "minicheck_encoder", "minicheck_t5", "factcg", "nli", "alignscore", "hhem",
@@ -212,6 +219,17 @@ def _tokenizer(model: str, revision: str | None) -> Any:
     return AutoTokenizer.from_pretrained(model, revision=revision, use_fast=True)
 
 
+def support_index(label2id: dict[str, int | str], label: str) -> int:
+    """Index of the 'evidence supports the claim' class, matched case-insensitively.
+
+    Some configs store the indices as strings (VitaminC: {"SUPPORTS": "0", ...}).
+    """
+    labels = {name.lower(): int(index) for name, index in label2id.items()}
+    if label.lower() not in labels:
+        raise RuntimeError(f"Model has no {label!r} label; its labels are {sorted(label2id)}")
+    return labels[label.lower()]
+
+
 class SequenceClassifierScorer(_Scorer):
     """MiniCheck-RoBERTa/DeBERTa, FactCG and off-the-shelf NLI cross-encoders."""
 
@@ -222,16 +240,25 @@ class SequenceClassifierScorer(_Scorer):
         self.kind = settings["kind"]
         self.max_length = int(settings["max_length"])
         self.chunk_size = int(settings["chunk_size"])
-        self.tokenizer = _tokenizer(settings["model"], settings.get("revision"))
+        if settings.get("tokenizer"):  # same vocabulary, prebuilt fast tokenizer from the base model
+            self.tokenizer = _tokenizer(settings["tokenizer"], settings.get("tokenizer_revision"))
+        else:
+            self.tokenizer = _tokenizer(settings["model"], settings.get("revision"))
         extra = {} if self.kind == "nli" else {"num_labels": 2}
         self.model = AutoModelForSequenceClassification.from_pretrained(
             settings["model"], revision=settings.get("revision"), **extra
         ).eval()
         if self.kind == "nli":
-            labels = {label.lower(): index for label, index in self.model.config.label2id.items()}
-            self.support_index = labels["entailment"]
+            self.support_index = support_index(self.model.config.label2id,
+                                               settings.get("support_label", "entailment"))
         else:
             self.support_index = 1
+        # Models with segment embeddings (ALBERT) need token_type_ids to tell premise from
+        # hypothesis, but some fast tokenizers omit them unless asked. RoBERTa (1 type) and
+        # DeBERTa-v3 (0 types) have none, so their inputs are unchanged.
+        self.pair_kwargs = (
+            {"return_token_type_ids": True} if getattr(self.model.config, "type_vocab_size", 0) > 1 else {}
+        )
 
     def _tokens(self, text: str) -> int:
         return len(self.tokenizer(text, add_special_tokens=False)["input_ids"])
@@ -253,7 +280,8 @@ class SequenceClassifierScorer(_Scorer):
                 for chunk in self.chunks(context)
             ]
         return [  # NLI premise/hypothesis pair
-            _keep(tokenizer(chunk, sentence, max_length=self.max_length, truncation="only_first"))
+            _keep(tokenizer(chunk, sentence, max_length=self.max_length, truncation="only_first",
+                            **self.pair_kwargs))
             for chunk in self.chunks(context)
         ]
 
@@ -496,7 +524,13 @@ class ScoreCache:
 def cache_identity(settings: dict[str, Any]) -> str:
     """Changing the model, revision or input settings invalidates cached scores."""
     fields = ("kind", "model", "revision", "checkpoint", "style", "max_length", "chunk_size", "dtype")
-    return "|".join(str(settings.get(field, "")) for field in fields)
+    # Optional fields are appended only when set, so other verifiers' identities (and cached
+    # scores) are unchanged.
+    optional = ("support_label", "tokenizer", "tokenizer_revision")
+    return "|".join([
+        *(str(settings.get(field, "")) for field in fields),
+        *(f"{field}={settings[field]}" for field in optional if settings.get(field)),
+    ])
 
 
 _LOADED: dict[str, _Scorer] = {}

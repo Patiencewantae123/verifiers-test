@@ -8,6 +8,7 @@ from ragverifier.verifiers import (
     cache_identity,
     lettuce_prompt,
     split_into_chunks,
+    support_index,
     word_count,
 )
 
@@ -83,3 +84,21 @@ def test_score_cache_round_trip(tmp_path: Path) -> None:
 
 def test_cache_key_depends_on_context_and_sentence() -> None:
     assert ScoreCache.item_key(_example(1, True, "a")) != ScoreCache.item_key(_example(1, True, "b"))
+
+
+def test_support_index_matches_label_case_insensitively() -> None:
+    assert support_index({"ENTAILMENT": 0, "NEUTRAL": 1, "CONTRADICTION": 2}, "entailment") == 0
+    assert support_index({"SUPPORTS": "0", "REFUTES": "1", "NOT ENOUGH INFO": "2"}, "SUPPORTS") == 0
+
+
+def test_support_index_rejects_a_missing_label() -> None:
+    import pytest
+
+    with pytest.raises(RuntimeError, match="SUPPORTS"):
+        support_index({"LABEL_0": 0, "LABEL_1": 1}, "SUPPORTS")
+
+
+def test_support_label_changes_identity_only_when_set() -> None:
+    base = {"kind": "nli", "model": "m", "revision": "r", "max_length": 512, "chunk_size": 400}
+    assert cache_identity(base) == "nli|m|r|||512|400|"  # unchanged for existing cached scores
+    assert cache_identity({**base, "support_label": "SUPPORTS"}) != cache_identity(base)

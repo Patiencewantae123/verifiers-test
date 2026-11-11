@@ -68,3 +68,19 @@ def test_charts_with_verifier_results(tmp_path: Path) -> None:
         "chart_evaluation_sets.png", "chart_error_types.png",
         "chart_verifier_recall.png", "chart_balanced_accuracy.png",
     }
+
+
+def test_charts_for_sampled_run_with_labels(tmp_path: Path) -> None:
+    """Sampled runs carry full-set counts, verifier labels and a † note for RAGTruth-trained models."""
+    result = _result(with_metrics=True)
+    result["sample"] = "class-balanced, up to 4 per class"
+    result["datasets"]["ragtruth_test"].update(full_sentences=1000, full_unsupported=80)
+    result["verifiers"] = {
+        "minicheck": {"label": "MiniCheck-RoBERTa"},
+        "llm_judge": {"label": "LLM judge", "note": "Trained on RAGTruth data."},
+    }
+    written = write_charts(result, tmp_path)
+    assert {path.name for path in written} == {
+        "chart_evaluation_sets.png", "chart_error_types.png",
+        "chart_verifier_recall.png", "chart_balanced_accuracy.png",
+    }
