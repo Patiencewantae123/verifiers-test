@@ -1,4 +1,4 @@
-# Small but Reliable: RAG sentence verifier
+#  RAG sentence verifier
 
 This repository implements **Stage 1 (diagnosis) only**. The requested workflow
 explicitly stops after Stage 1 and its error-type results are a go/no-go gate for
