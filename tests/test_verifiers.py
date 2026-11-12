@@ -102,3 +102,23 @@ def test_support_label_changes_identity_only_when_set() -> None:
     base = {"kind": "nli", "model": "m", "revision": "r", "max_length": 512, "chunk_size": 400}
     assert cache_identity(base) == "nli|m|r|||512|400|"  # unchanged for existing cached scores
     assert cache_identity({**base, "support_label": "SUPPORTS"}) != cache_identity(base)
+
+
+def test_metrics_include_threshold_free_auroc() -> None:
+    from ragverifier.metrics import compute_metrics
+
+    examples = [_example(1, True), _example(2, True), _example(3, False), _example(4, False)]
+    metrics = compute_metrics(examples, [0.1, 0.4, 0.35, 0.9], threshold=0.5)
+    assert metrics["auroc"] == 0.75  # 3 of 4 (unsupported, supported) pairs ranked correctly
+    assert metrics["balanced_accuracy"] == 0.75
+    assert compute_metrics([_example(1, True)], [0.2], threshold=0.5)["auroc"] is None
+
+
+def test_score_cache_keeps_the_larger_speed_measurement(tmp_path: Path) -> None:
+    cache = ScoreCache(tmp_path / "scores.sqlite3")
+    assert cache.get_speed("v", "halu_eval") is None
+    cache.put_speed("v", "halu_eval", 1.5, 400)
+    cache.put_speed("v", "halu_eval", 9.0, 3)  # short resume: ignored
+    assert cache.get_speed("v", "halu_eval") == (1.5, 400)
+    cache.put_speed("v", "halu_eval", 1.2, 400)
+    assert cache.get_speed("v", "halu_eval") == (1.2, 400)

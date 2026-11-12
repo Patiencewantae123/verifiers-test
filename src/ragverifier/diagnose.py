@@ -267,7 +267,7 @@ def run(
                 )
                 dataset_metrics[dataset_name] = {**metrics, **timing}
                 print(f"  [{name}] {dataset_name}: balanced accuracy "
-                      f"{metrics['balanced_accuracy']:.3f}", flush=True)
+                      f"{metrics['balanced_accuracy']:.3f}, AUROC {_fmt(metrics.get('auroc'))}", flush=True)
             results["metrics"][name] = dataset_metrics
             results["status"][name] = {"status": "OK"}
         except Exception as error:
@@ -292,9 +292,13 @@ def run(
     return run_dir
 
 
+def _fmt(value: float | None) -> str:
+    return "N/A" if value is None else f"{value:.3f}"
+
+
 def _write_summary_csv(path: Path, result: dict[str, Any]) -> None:
     fields = [
-        "verifier", "label", "model", "params_m", "dataset", "balanced_accuracy",
+        "verifier", "label", "model", "params_m", "dataset", "balanced_accuracy", "auroc",
         *(f"recall_{kind}" for kind in REPORT_TYPES),
         *(f"n_{kind}" for kind in REPORT_TYPES),
         "threshold", "sentences_per_second", "status", "error",
@@ -322,6 +326,7 @@ def _write_summary_csv(path: Path, result: dict[str, Any]) -> None:
                     **identity,
                     "dataset": dataset,
                     "balanced_accuracy": metrics["balanced_accuracy"],
+                    "auroc": metrics.get("auroc"),
                     "threshold": metrics["threshold"],
                     "sentences_per_second": metrics.get("sentences_per_second"),
                     "status": status["status"],
@@ -356,7 +361,7 @@ def _report(result: dict[str, Any]) -> str:
         lines.append(f"| {name} | " + " | ".join(cells) + " |")
 
     lines += ["", "## Verifier recall by error type (n unsupported in parentheses)", ""]
-    columns = ["Verifier", "Params", "Dataset", *REPORT_TYPES, "Balanced accuracy", "Sentences/s"]
+    columns = ["Verifier", "Params", "Dataset", *REPORT_TYPES, "Balanced accuracy", "AUROC", "Sentences/s"]
     lines += ["| " + " | ".join(columns) + " |", "| " + " | ".join("---" for _ in columns) + " |"]
     info = result.get("verifiers", {})
     for verifier, status in result["status"].items():
@@ -376,7 +381,7 @@ def _report(result: dict[str, Any]) -> str:
             speed = metrics.get("sentences_per_second")
             lines.append("| " + " | ".join([
                 label, size, dataset, *values, f"{metrics['balanced_accuracy']:.3f}",
-                f"{speed:.1f}" if speed else "cached",
+                _fmt(metrics.get("auroc")), f"{speed:.1f}" if speed else "cached",
             ]) + " |")
     notes = [f"- {entry['label']}: {entry['note']}" for entry in info.values() if entry.get("note")]
     if notes:

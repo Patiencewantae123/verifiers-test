@@ -95,7 +95,10 @@ verifier runs. Redraw them for an existing run with
 GPU for a GPU-only model, or no API key) is listed as `NOT_RUN` with the reason, one that
 errors as `FAILED`, and an inaccessible dataset as `UNAVAILABLE`; there is no
 silent fallback. The table reports `N/A` when a specific error type has no tagged
-unsupported examples in that evaluation set.
+unsupported examples in that evaluation set. Next to balanced accuracy at the tuned
+threshold it reports threshold-free AUROC, which separates a verifier that cannot rank
+unsupported sentences above supported ones from one whose RAGTruth-tuned threshold
+does not transfer to another dataset.
 
 On a CPU-only machine, evaluate a seeded subsample: `--per-class N` (or
 `sample.per_class` in the YAML) takes up to N supported and N unsupported
@@ -105,7 +108,8 @@ hallucinated examples per CPU hour; the full-set counts are still reported.
 `sample.max_sentences` draws a plain random subsample instead. `--only a,b` runs
 just the named verifiers. Local verifier scores are cached in
 `results/score_cache.sqlite3`, so an interrupted run resumes where it stopped and
-a later run over the same sample reuses earlier scores.
+a later run over the same sample reuses earlier scores (and the speed measured when
+they were computed, reported as sentences per second).
 
 ```powershell
 py scripts/01_diagnose.py --per-class 200

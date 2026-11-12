@@ -1,6 +1,6 @@
 # Stage 1 outputs
 
-Collected 2026-11-11 12:44 UTC by `scripts/collect_outputs.py` from `results/data_overview`, `results/01_diagnose_20261111T082430Z`, `data/processed`.
+Collected 2026-11-11 19:35 UTC by `scripts/collect_outputs.py` from `results/data_overview`, `results/01_diagnose_20261111T170328Z`, `data/processed`.
 Re-run that script after a new Stage 1 run to refresh this folder.
 
 ## graphs/
@@ -8,44 +8,68 @@ Re-run that script after a new Stage 1 run to refresh this folder.
 - `chart_ragtruth_by_model.png` (78 KB), from `results/data_overview`
 - `chart_ragtruth_span_types.png` (57 KB), from `results/data_overview`
 - `chart_unsupported_by_task.png` (83 KB), from `results/data_overview`
-- `chart_balanced_accuracy.png` (130 KB), from `results/01_diagnose_20261111T082430Z`
-- `chart_error_types.png` (74 KB), from `results/01_diagnose_20261111T082430Z`
-- `chart_evaluation_sets.png` (63 KB), from `results/01_diagnose_20261111T082430Z`
-- `chart_verifier_recall.png` (196 KB), from `results/01_diagnose_20261111T082430Z`
+- `chart_balanced_accuracy.png` (235 KB), from `results/01_diagnose_20261111T170328Z`
+- `chart_error_types.png` (74 KB), from `results/01_diagnose_20261111T170328Z`
+- `chart_evaluation_sets.png` (63 KB), from `results/01_diagnose_20261111T170328Z`
+- `chart_verifier_recall.png` (358 KB), from `results/01_diagnose_20261111T170328Z`
 
 ## results/
 
 - `data_summary.json` (2 KB), from `results/data_overview`
 - `data_summary.md` (1 KB), from `results/data_overview`
-- `config.yaml` (5 KB), from `results/01_diagnose_20261111T082430Z`
-- `metrics.csv` (5 KB), from `results/01_diagnose_20261111T082430Z`
-- `metrics.json` (23 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_alignscore_base_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_alignscore_base_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_alignscore_large_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_alignscore_large_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_deberta_large_nli_halu_eval.csv` (74 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_deberta_large_nli_ragtruth_test.csv` (70 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_deberta_long_nli_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_deberta_long_nli_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_factcg_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_factcg_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_hhem_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_hhem_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_lettucedetect_large_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_lettucedetect_large_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_lettucedetect_v2_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_lettucedetect_v2_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_minicheck_deberta_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_minicheck_deberta_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_minicheck_flan_t5_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_minicheck_flan_t5_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_minicheck_roberta_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_minicheck_roberta_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_roberta_large_mnli_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T082430Z`
-- `predictions_roberta_large_mnli_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T082430Z`
-- `stage1_table.md` (4 KB), from `results/01_diagnose_20261111T082430Z`
-- `tagger_audit_200.csv` (498 KB), from `results/01_diagnose_20261111T082430Z`
+- `config.yaml` (8 KB), from `results/01_diagnose_20261111T170328Z`
+- `metrics.csv` (11 KB), from `results/01_diagnose_20261111T170328Z`
+- `metrics.json` (46 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_albert_vitaminc_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_albert_vitaminc_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_alignscore_base_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_alignscore_base_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_alignscore_large_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_alignscore_large_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_bart_large_mnli_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_bart_large_mnli_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_bge_m3_zeroshot_halu_eval.csv` (74 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_bge_m3_zeroshot_ragtruth_test.csv` (70 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_crossencoder_deberta_base_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_crossencoder_deberta_base_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_deberta_base_nli_halu_eval.csv` (74 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_deberta_base_nli_ragtruth_test.csv` (70 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_deberta_large_nli_halu_eval.csv` (74 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_deberta_large_nli_ragtruth_test.csv` (70 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_deberta_large_zeroshot_halu_eval.csv` (74 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_deberta_large_zeroshot_ragtruth_test.csv` (70 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_deberta_long_nli_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_deberta_long_nli_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_factcg_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_factcg_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_granite_guardian_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_granite_guardian_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_hhem_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_hhem_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_lettucedetect_large_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_lettucedetect_large_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_lettucedetect_v2_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_lettucedetect_v2_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_minicheck_deberta_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_minicheck_deberta_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_minicheck_flan_t5_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_minicheck_flan_t5_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_minicheck_roberta_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_minicheck_roberta_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_modernbert_large_zeroshot_halu_eval.csv` (73 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_modernbert_large_zeroshot_ragtruth_test.csv` (69 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_qwen25_judge_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_qwen25_judge_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_qwen3_judge_halu_eval.csv` (73 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_qwen3_judge_ragtruth_test.csv` (69 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_qwen3_small_judge_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_qwen3_small_judge_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_roberta_large_anli_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_roberta_large_anli_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_roberta_large_mnli_halu_eval.csv` (76 KB), from `results/01_diagnose_20261111T170328Z`
+- `predictions_roberta_large_mnli_ragtruth_test.csv` (72 KB), from `results/01_diagnose_20261111T170328Z`
+- `stage1_table.md` (8 KB), from `results/01_diagnose_20261111T170328Z`
+- `tagger_audit_200.csv` (498 KB), from `results/01_diagnose_20261111T170328Z`
 
 ## data/
 

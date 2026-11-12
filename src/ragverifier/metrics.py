@@ -2,7 +2,7 @@ import math
 from collections.abc import Sequence
 from typing import Any
 
-from sklearn.metrics import balanced_accuracy_score
+from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 
 from .schema import REPORT_TYPES, Example
 
@@ -35,6 +35,8 @@ def compute_metrics(
     predicted = [score >= threshold for score in scores]
     metrics: dict[str, Any] = {
         "balanced_accuracy": float(balanced_accuracy_score(gold, predicted)),
+        # Threshold-free: separates "cannot rank" from "threshold did not transfer".
+        "auroc": float(roc_auc_score(gold, scores)) if len(set(gold)) == 2 else None,
         "threshold": threshold,
         "n_examples": len(examples),
         "error_type_recall": {},

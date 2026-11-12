@@ -63,34 +63,6 @@ verifiers:
     revision: 2a8f12d27941090092df78e4ba6f0928eb5eac98
     max_length: 512
     chunk_size: 400
-  minicheck_roberta:
-    enabled: true
-    label: MiniCheck-RoBERTa
-    params_m: 355
-    kind: minicheck_encoder
-    model: lytang/MiniCheck-RoBERTa-Large
-    revision: 74c8919647e61ed0f71bc177d94f10930f090068
-    max_length: 512
-    chunk_size: 400
-  lettucedetect_v2:
-    enabled: true
-    label: LettuceDetect v2
-    params_m: 308
-    kind: lettucedetect
-    model: KRLabsOrg/lettucedect-v2-mmbert-base
-    revision: e4b105921ef7e58340279ebd0b4d24af428ca197
-    max_length: 4096
-    note: Trained on RAGTruth data; its RAGTruth scores are not a fair comparison.
-  lettucedetect_large:
-    enabled: true
-    label: LettuceDetect-large
-    params_m: 396
-    kind: lettucedetect
-    model: KRLabsOrg/lettucedect-large-modernbert-en-v1
-    revision: 22296c700ef0ba4ab3e5c9afffa0185caaf61e52
-    max_length: 4096
-    note: Trained on the RAGTruth train split; its RAGTruth scores are not a fair
-      comparison.
   deberta_large_nli:
     enabled: true
     label: DeBERTa-v3-large NLI
@@ -98,6 +70,112 @@ verifiers:
     kind: nli
     model: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
     revision: b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7
+    max_length: 512
+    chunk_size: 400
+  deberta_base_nli:
+    enabled: true
+    label: DeBERTa-v3-base NLI
+    params_m: 184
+    kind: nli
+    model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+    revision: 6f5cf0a2b59cabb106aca4c287eed12e357e90eb
+    max_length: 512
+    chunk_size: 400
+  bart_large_mnli:
+    enabled: true
+    label: BART-large MNLI
+    params_m: 407
+    kind: nli
+    model: facebook/bart-large-mnli
+    revision: d7645e127eaf1aefc7862fd59a17a5aa8558b8ce
+    max_length: 1024
+    chunk_size: 900
+  roberta_large_anli:
+    enabled: true
+    label: RoBERTa-large ANLI
+    params_m: 355
+    kind: nli
+    model: ynie/roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli
+    revision: 5b605abab9b75bc87ab66cfc049ef58d9d64b8ed
+    max_length: 512
+    chunk_size: 400
+  albert_vitaminc:
+    enabled: true
+    label: ALBERT-xlarge VitaminC
+    params_m: 59
+    kind: nli
+    model: tals/albert-xlarge-vitaminc-mnli
+    revision: 3082ba54344bd9ddada2be1c5e9b4131721d2a5d
+    support_label: SUPPORTS
+    tokenizer: albert/albert-xlarge-v2
+    tokenizer_revision: 4fd2c2aa9aeb305f87704a7e595be7bfffa3db88
+    max_length: 512
+    chunk_size: 400
+  crossencoder_deberta_base:
+    enabled: true
+    label: CrossEncoder DeBERTa-v3-base
+    params_m: 184
+    kind: nli
+    model: cross-encoder/nli-deberta-v3-base
+    revision: 6c749ce3425cd33b46d187e45b92bbf96ee12ec7
+    max_length: 512
+    chunk_size: 400
+  deberta_large_zeroshot:
+    enabled: true
+    label: DeBERTa-v3-large zeroshot v2
+    params_m: 435
+    kind: nli
+    model: MoritzLaurer/deberta-v3-large-zeroshot-v2.0
+    revision: cf44676c28ba7312e5c5f8f8d2c22b3e0c9cdae2
+    max_length: 512
+    chunk_size: 400
+  modernbert_large_zeroshot:
+    enabled: true
+    label: ModernBERT-large zeroshot v2
+    params_m: 396
+    kind: nli
+    model: MoritzLaurer/ModernBERT-large-zeroshot-v2.0
+    revision: a51e07b524299e309dd2b88d48b0cfa2bd9ec598
+    max_length: 2048
+    chunk_size: 1800
+  bge_m3_zeroshot:
+    enabled: true
+    label: BGE-M3 zeroshot v2
+    params_m: 568
+    kind: nli
+    model: MoritzLaurer/bge-m3-zeroshot-v2.0
+    revision: 9abf1c8aaeb82a2447809c20753ed0b106b76652
+    max_length: 2048
+    chunk_size: 1800
+  alignscore_base:
+    enabled: true
+    label: AlignScore-base
+    params_m: 125
+    kind: alignscore
+    model: yzha/AlignScore
+    revision: 8509e78d25bb914939fc585c626500c9b2944249
+    checkpoint: AlignScore-base.ckpt
+    backbone: FacebookAI/roberta-base
+    backbone_revision: e2da8e2f811d1448a5b465c236feacd80ffbac7b
+    max_length: 512
+  alignscore_large:
+    enabled: true
+    label: AlignScore-large
+    params_m: 355
+    kind: alignscore
+    model: yzha/AlignScore
+    revision: 8509e78d25bb914939fc585c626500c9b2944249
+    checkpoint: AlignScore-large.ckpt
+    backbone: FacebookAI/roberta-large
+    backbone_revision: 722cf37b1afa9454edce342e7895e588b6ff1d59
+    max_length: 512
+  minicheck_roberta:
+    enabled: true
+    label: MiniCheck-RoBERTa
+    params_m: 355
+    kind: minicheck_encoder
+    model: lytang/MiniCheck-RoBERTa-Large
+    revision: 74c8919647e61ed0f71bc177d94f10930f090068
     max_length: 512
     chunk_size: 400
   minicheck_deberta:
@@ -118,17 +196,6 @@ verifiers:
     revision: 0430e3509dbd28d2dff7a117c0eae25359ff3e80
     max_length: 2048
     chunk_size: 550
-  alignscore_base:
-    enabled: true
-    label: AlignScore-base
-    params_m: 125
-    kind: alignscore
-    model: yzha/AlignScore
-    revision: 8509e78d25bb914939fc585c626500c9b2944249
-    checkpoint: AlignScore-base.ckpt
-    backbone: FacebookAI/roberta-base
-    backbone_revision: e2da8e2f811d1448a5b465c236feacd80ffbac7b
-    max_length: 512
   minicheck_flan_t5:
     enabled: true
     label: MiniCheck-Flan-T5
@@ -138,17 +205,82 @@ verifiers:
     revision: 96eafd01cee2d16cf81aaa2fb226b14f422a37b3
     max_length: 2048
     chunk_size: 500
-  alignscore_large:
+  lettucedetect_v2:
     enabled: true
-    label: AlignScore-large
-    params_m: 355
-    kind: alignscore
-    model: yzha/AlignScore
-    revision: 8509e78d25bb914939fc585c626500c9b2944249
-    checkpoint: AlignScore-large.ckpt
-    backbone: FacebookAI/roberta-large
-    backbone_revision: 722cf37b1afa9454edce342e7895e588b6ff1d59
-    max_length: 512
+    label: LettuceDetect v2
+    params_m: 308
+    kind: lettucedetect
+    model: KRLabsOrg/lettucedect-v2-mmbert-base
+    revision: e4b105921ef7e58340279ebd0b4d24af428ca197
+    max_length: 4096
+    note: Trained on RAGTruth data; its RAGTruth scores are not a fair comparison.
+  lettucedetect_large:
+    enabled: true
+    label: LettuceDetect-large
+    params_m: 396
+    kind: lettucedetect
+    model: KRLabsOrg/lettucedect-large-modernbert-en-v1
+    revision: 22296c700ef0ba4ab3e5c9afffa0185caaf61e52
+    max_length: 4096
+    note: Trained on the RAGTruth train split; its RAGTruth scores are not a fair
+      comparison.
+  qwen25_judge:
+    enabled: true
+    label: Qwen2.5-0.5B judge
+    params_m: 494
+    kind: causal_judge
+    style: yes_no
+    model: Qwen/Qwen2.5-0.5B-Instruct
+    revision: 7ae557604adf67be50417f59c2c2f167def9a775
+    dtype: float32
+  qwen3_small_judge:
+    enabled: true
+    label: Qwen3-0.6B judge
+    params_m: 752
+    kind: causal_judge
+    style: yes_no
+    model: Qwen/Qwen3-0.6B
+    revision: c1899de289a04d12100db370d81485cdf75e47ca
+    dtype: float32
+  qwen3_judge:
+    enabled: true
+    label: Qwen3-1.7B judge
+    params_m: 2032
+    kind: causal_judge
+    style: yes_no
+    model: Qwen/Qwen3-1.7B
+    revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+    dtype: bfloat16
+  granite_guardian:
+    enabled: true
+    label: Granite Guardian 3.2
+    params_m: 3299
+    kind: causal_judge
+    style: granite_guardian
+    model: ibm-granite/granite-guardian-3.2-3b-a800m
+    revision: 3de033d89b499a18d9a573b5192bf3b967ef48c5
+    dtype: bfloat16
+  bespoke_minicheck_7b:
+    enabled: true
+    label: Bespoke-MiniCheck-7B
+    params_m: 7738
+    kind: causal_judge
+    style: yes_no
+    model: bespokelabs/Bespoke-MiniCheck-7B
+    revision: 1ed7786bcda3fa1dc35f7c4ed9e3f36b785d33b8
+    dtype: bfloat16
+    trust_remote_code: true
+    requires_gpu: true
+  llm_judge:
+    enabled: true
+    label: LLM judge (API)
+    kind: api_judge
+  selfcheckgpt:
+    enabled: true
+    label: SelfCheckGPT
+    kind: incompatible
+    reason: Official SelfCheckGPT inputs are sampled generations, not the retrieved
+      passages available in this task.
 costs:
   gpu_hour_usd: null
 debug: false

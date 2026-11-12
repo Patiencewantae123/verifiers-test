@@ -496,6 +496,11 @@ class ScoreCache:
             "CREATE TABLE IF NOT EXISTS scores (verifier TEXT, item TEXT, score REAL, "
             "PRIMARY KEY (verifier, item))"
         )
+        # Measured speed per verifier and evaluation set, so fully cached reruns still report it.
+        self._db.execute(
+            "CREATE TABLE IF NOT EXISTS speeds (verifier TEXT, label TEXT, sentences_per_second REAL, "
+            "sentences INTEGER, PRIMARY KEY (verifier, label))"
+        )
 
     @staticmethod
     def item_key(example: Example) -> str:
@@ -519,6 +524,21 @@ class ScoreCache:
             [(verifier, key, value) for key, value in scores.items()],
         )
         self._db.commit()
+
+    def get_speed(self, verifier: str, label: str) -> tuple[float, int] | None:
+        row = self._db.execute(
+            "SELECT sentences_per_second, sentences FROM speeds WHERE verifier = ? AND label = ?",
+            (verifier, label),
+        ).fetchone()
+        return (float(row[0]), int(row[1])) if row else None
+
+    def put_speed(self, verifier: str, label: str, sentences_per_second: float, sentences: int) -> None:
+        """Keep the measurement taken over the most sentences (a short resume is noisier)."""
+        stored = self.get_speed(verifier, label)
+        if stored is None or sentences >= stored[1]:
+            self._db.execute("INSERT OR REPLACE INTO speeds VALUES (?, ?, ?, ?)",
+                             (verifier, label, sentences_per_second, sentences))
+            self._db.commit()
 
 
 def cache_identity(settings: dict[str, Any]) -> str:
@@ -574,8 +594,11 @@ def score_local(
         cache.put(identity, fresh)
         cached.update(fresh)
     elapsed = time.perf_counter() - started
+    if todo and elapsed:
+        cache.put_speed(identity, label, len(todo) / elapsed, len(todo))
+    speed = cache.get_speed(identity, label)
     return [cached[key] for key in keys], {
         "computed_sentences": len(todo),
         "elapsed_seconds": elapsed,
-        "sentences_per_second": len(todo) / elapsed if todo and elapsed else None,
+        "sentences_per_second": speed[0] if speed else None,
     }
