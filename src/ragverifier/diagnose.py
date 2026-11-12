@@ -24,12 +24,15 @@ def _write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def _client(settings: dict[str, Any], run_dir: Path) -> CachedChatClient:
+def _client(settings: dict[str, Any], results_dir: Path) -> CachedChatClient:
+    """The response cache lives in the results directory, shared by all runs, so an
+    interrupted run (or a later one over the same sample) reuses earlier answers."""
     return CachedChatClient(
         model_env=settings["model_env"],
         base_url_env=settings["base_url_env"],
         api_key_env=settings["api_key_env"],
-        cache_path=run_dir / settings["cache_file"],
+        cache_path=results_dir / settings["cache_file"],
+        timeout_seconds=float(settings.get("timeout_seconds", 120)),
     )
 
 
@@ -178,9 +181,9 @@ def run(
         sample_note = "all sentences"
     score_cache = ScoreCache(Path(config.get("score_cache", "results/score_cache.sqlite3")))
     tagger_settings = config["tagger"]
-    tagger = _client(tagger_settings, run_dir)
+    tagger = _client(tagger_settings, Path(config["results_dir"]))
     judge_settings = config["llm_judge"]
-    judge = _client(judge_settings, run_dir)
+    judge = _client(judge_settings, Path(config["results_dir"]))
 
     results: dict[str, Any] = {
         "sample": sample_note,
@@ -236,6 +239,9 @@ def run(
     )
 
     for name, settings in config["verifiers"].items():
+        if settings["kind"] == "api_judge" and judge.model:  # report the configured model
+            settings = {**settings, "model": judge.model,
+                        "label": f"{settings.get('label', 'LLM judge')} ({judge.model})"}
         results["verifiers"][name] = _verifier_info(settings)
         if not settings.get("enabled", False):
             results["status"][name] = {"status": "DISABLED"}

@@ -236,11 +236,20 @@ def tag_unsupported(
         "Classify the primary reason this sentence is unsupported by the supplied "
         "passages. Return JSON with an `error_type` field only. Permitted values: "
         + ", ".join(ERROR_TYPES)
-        + ". Choose OTHER if no specific type applies; choose MULTI_PASSAGE only "
-        "when the claim combines evidence from multiple passages.",
+        + ". NUMERIC: a number, quantity, date, time, percentage or amount is wrong "
+        "or absent from the passages. ENTITY: a named person, organization, place, "
+        "product or title is wrong or absent from the passages. NEGATION: the "
+        "sentence reverses what the passages state (affirms what they deny or "
+        "denies what they affirm). MULTI_PASSAGE: the sentence wrongly combines "
+        "facts from different passages, none of which supports it alone; choose it "
+        "only when the claim combines evidence from multiple passages. OTHER: any "
+        "other reason, such as an added detail, a wrong relation or attribute, or "
+        "speculation. Choose OTHER if no specific type applies.",
         json.dumps({"sentence": sentence, "passages": context}, ensure_ascii=False),
     )
     error_type = answer.get("error_type")
+    if isinstance(error_type, str):  # tolerate "numeric" or " ENTITY"
+        error_type = error_type.strip().upper()
     if error_type not in ERROR_TYPES:
         raise RuntimeError(f"LLM tagger returned invalid error type: {error_type!r}")
     return error_type, "llm"

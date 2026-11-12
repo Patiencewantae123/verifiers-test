@@ -29,7 +29,7 @@ later augmentation and training. No model results are committed or pre-filled.
   SelfCheckGPT is marked incompatible rather than misapplied because its
   official method requires sampled generations, not retrieved evidence passages.
 - Writes the exact config, metrics, predictions, audit CSV, and a Markdown table
-  to a timestamped `results/` run directory. LLM requests are cached in SQLite.
+  to a timestamped `results/` run directory. LLM responses are cached in SQLite.
 
 ## Setup
 
@@ -57,8 +57,25 @@ $env:RAG_LLM_BASE_URL = "https://api.openai.com/v1"
 $env:RAG_LLM_API_KEY = "your-key"
 ```
 
+To run both locally without an API key, point them at an [Ollama](https://ollama.com)
+server. Ollama's default context window for `llama3.1:8b` is the model's full 131k
+tokens, which needs a 16 GB KV cache on CPU, so first create a variant with an 8k
+window (the longest sampled prompt is about 3k tokens):
+
+```powershell
+"FROM llama3.1:8b`nPARAMETER num_ctx 8192" | Out-File -Encoding ascii Modelfile
+ollama create llama3.1:8b-ctx8k -f Modelfile
+$env:RAG_LLM_BASE_URL = "http://localhost:11434/v1"
+$env:RAG_LLM_API_KEY = "ollama"  # any non-empty value; Ollama ignores it
+$env:RAG_TAGGER_MODEL = "llama3.1:8b-ctx8k"
+$env:RAG_LLM_JUDGE_MODEL = "llama3.1:8b-ctx8k"
+```
+
+On a CPU, an 8B model takes about 15–20 s per new prompt. Responses are cached in
+`results/llm_cache.sqlite3`, shared by all runs, so an interrupted run resumes.
+
 The tagger and judge use the configured provider and model names, and never
-substitute a model. Set API prices and local GPU-hour price in the YAML before
+substitute a model; the judge's model name is shown in the results. Set API prices and local GPU-hour price in the YAML before
 reporting cost; missing prices are not treated as zero.
 
 ## Dataset overview

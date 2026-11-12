@@ -16,10 +16,12 @@ class CachedChatClient:
         base_url_env: str,
         api_key_env: str,
         cache_path: Path,
+        timeout_seconds: float = 120,
     ) -> None:
         self.model = os.getenv(model_env)
         self.api_key = os.getenv(api_key_env)
         self.base_url = os.getenv(base_url_env, "https://api.openai.com/v1").rstrip("/")
+        self.timeout_seconds = timeout_seconds
         self.cache_path = cache_path
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         with sqlite3.connect(self.cache_path) as connection:
@@ -68,7 +70,7 @@ class CachedChatClient:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(http_request, timeout=120) as response:
+            with urllib.request.urlopen(http_request, timeout=self.timeout_seconds) as response:
                 body = json.loads(response.read().decode("utf-8"))
         except (urllib.error.URLError, TimeoutError) as error:
             raise RuntimeError(f"LLM API request failed: {error}") from error

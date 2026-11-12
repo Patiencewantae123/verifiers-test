@@ -30,17 +30,22 @@ validation:
   fraction: 0.1
   threshold_candidates: 101
 
+# LLM tagger and judge: any OpenAI-compatible /chat/completions endpoint, including a
+# local Ollama server (RAG_LLM_BASE_URL=http://localhost:11434/v1). Responses are cached
+# in <results_dir>/<cache_file>, shared by all runs, so interrupted runs resume.
 tagger:
   model_env: RAG_TAGGER_MODEL
   base_url_env: RAG_LLM_BASE_URL
   api_key_env: RAG_LLM_API_KEY
   cache_file: llm_cache.sqlite3
+  timeout_seconds: 600  # a local CPU model can take minutes on the longest passages
 
 llm_judge:
   model_env: RAG_LLM_JUDGE_MODEL
   base_url_env: RAG_LLM_BASE_URL
   api_key_env: RAG_LLM_API_KEY
   cache_file: llm_cache.sqlite3
+  timeout_seconds: 600
   input_usd_per_million_tokens: null
   output_usd_per_million_tokens: null
 
@@ -289,7 +294,7 @@ verifiers:
     requires_gpu: true
   llm_judge:
     enabled: true
-    label: LLM judge (API)
+    label: LLM judge  # the configured model name is appended in the results
     kind: api_judge
   selfcheckgpt:
     enabled: true
