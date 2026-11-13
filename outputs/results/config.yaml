@@ -27,11 +27,13 @@ tagger:
   base_url_env: RAG_LLM_BASE_URL
   api_key_env: RAG_LLM_API_KEY
   cache_file: llm_cache.sqlite3
+  timeout_seconds: 600
 llm_judge:
   model_env: RAG_LLM_JUDGE_MODEL
   base_url_env: RAG_LLM_BASE_URL
   api_key_env: RAG_LLM_API_KEY
   cache_file: llm_cache.sqlite3
+  timeout_seconds: 600
   input_usd_per_million_tokens: null
   output_usd_per_million_tokens: null
 score_cache: results/score_cache.sqlite3
@@ -273,7 +275,7 @@ verifiers:
     requires_gpu: true
   llm_judge:
     enabled: true
-    label: LLM judge (API)
+    label: LLM judge
     kind: api_judge
   selfcheckgpt:
     enabled: true
