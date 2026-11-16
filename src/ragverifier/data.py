@@ -136,6 +136,64 @@ def _halu_eval_examples(data_dir: Path, config: dict[str, Any]) -> list[Example]
     return output
 
 
+def _faithbench_examples(data_dir: Path, config: dict[str, Any]) -> list[Example]:
+    """FaithBench (Vectara): human span annotations of LLM news summaries, CC BY-NC-SA 4.0.
+
+    Several annotators mark spans as Unwanted (Intrinsic/Extrinsic), Questionable or
+    Benign; an unannotated summary was judged consistent. Following FaithBench's "worst"
+    aggregation, a sentence is unsupported if any annotator marked an Unwanted span in it
+    and supported if nobody marked anything in it. Sentences marked only Questionable or
+    Benign are ambiguous and excluded.
+    """
+    dataset_config = config["datasets"]["faithbench"]
+    output: list[Example] = []
+    for batch in dataset_config["batches"]:
+        path = _download(f"{dataset_config['base_url']}/batch_{batch}.json",
+                         data_dir / "faithbench" / f"batch_{batch}.json")
+        for sample in json.loads(path.read_text(encoding="utf-8"))["samples"]:
+            spans = [(int(a["summary_start"]), int(a["summary_end"]), set(a["label"]))
+                     for a in sample["annotations"]]
+            for index, (sentence, start, end) in enumerate(split_sentences_with_offsets(sample["summary"])):
+                overlapping = [found for s, e, found in spans if start < e and end > s]
+                if any(label.startswith("Unwanted") for found in overlapping for label in found):
+                    supported = False
+                elif overlapping:
+                    continue  # marked only Questionable/Benign (or unlabelled): ambiguous
+                else:
+                    supported = True
+                output.append(Example(
+                    example_id=f"faithbench:{batch}:{sample['sample_id']}:{index}",
+                    dataset="faithbench",
+                    split="test",
+                    context=str(sample["source"]),
+                    sentence=sentence,
+                    supported=supported,
+                    error_type="SUPPORTED" if supported else "OTHER",
+                    source_id=f"{batch}:{sample['sample_id']}",
+                ))
+    return output
+
+
+def output_id(example: Example) -> str:
+    """The generated output a sentence belongs to: its example ID without the sentence index."""
+    return example.example_id.rsplit(":", 1)[0]
+
+
+def single_sentence_outputs(examples: list[Example]) -> list[Example]:
+    """Sentences from items whose outputs (correct and hallucinated) are one sentence each.
+
+    HaluEval labels outputs, so every sentence of a hallucinated output is marked
+    unsupported, including faithful ones. For one-sentence outputs that label is exact.
+    Keeping only items where *every* output is one sentence gives both classes the same
+    questions and evidence, so task mix and context cannot differ between them.
+    """
+    sizes: dict[str, int] = {}
+    for item in examples:
+        sizes[output_id(item)] = sizes.get(output_id(item), 0) + 1
+    multi = {item.source_id for item in examples if sizes[output_id(item)] > 1}
+    return [item for item in examples if item.source_id not in multi]
+
+
 def _aggrefact_examples(config: dict[str, Any]) -> list[Example]:
     dataset_config = config["datasets"]["llm_aggrefact"]
     try:
@@ -173,6 +231,16 @@ def _aggrefact_examples(config: dict[str, Any]) -> list[Example]:
     return output
 
 
+def per_class_for(setting: Any, name: str) -> int | None:
+    """Per-class sample size for one set. `setting` is a number for every set, or a
+    mapping {set name: number, "default": number}; "all" or null means no sampling."""
+    if isinstance(setting, dict):
+        setting = setting.get(name, setting.get("default"))
+    if setting in (None, "all", 0):
+        return None
+    return int(setting)
+
+
 def _limit(examples: list[Example], size: int | None, seed: int) -> list[Example]:
     """Seeded random subsample that keeps the original order; None keeps everything."""
     if not size or len(examples) <= size:
@@ -181,13 +249,29 @@ def _limit(examples: list[Example], size: int | None, seed: int) -> list[Example
     return [item for index, item in enumerate(examples) if index in keep]
 
 
+BASE_PER_CLASS = 200  # size of the original screening draw; larger samples extend it
+
+
 def _balanced(examples: list[Example], per_class: int, seed: int) -> list[Example]:
-    """Seeded sample of up to `per_class` supported and `per_class` unsupported sentences, order kept."""
+    """Seeded sample of up to `per_class` supported and `per_class` unsupported sentences, order kept.
+
+    Samples are nested: up to BASE_PER_CLASS this is the original draw, and a larger sample
+    adds sentences from one fixed shuffle of the rest, so a 400 sample contains the 200
+    sample and a 1,500 sample contains the 400 one (cached scores are reused).
+    """
     rng = random.Random(seed)
     keep: set[int] = set()
     for supported in (True, False):
         indices = [index for index, item in enumerate(examples) if item.supported is supported]
-        keep.update(rng.sample(indices, min(per_class, len(indices))))
+        if per_class <= BASE_PER_CLASS:
+            keep.update(rng.sample(indices, min(per_class, len(indices))))
+            continue
+        base = rng.sample(indices, min(BASE_PER_CLASS, len(indices)))  # same draw as a 200 sample
+        chosen = set(base)
+        rest = [index for index in indices if index not in chosen]
+        random.Random(f"{seed}:{supported}:extend").shuffle(rest)
+        keep.update(base)
+        keep.update(rest[:per_class - len(base)])
     return [item for index, item in enumerate(examples) if index in keep]
 
 
@@ -218,12 +302,17 @@ def load_all(
     ]
     test = [item for item in ragtruth if item.split == "test"]
 
+    halu_eval = _halu_eval_examples(data_dir, config)
     sets: dict[str, list[Example]] = {
         "ragtruth_train": train,
         "ragtruth_validation": validation,
         "ragtruth_test": test,
-        "halu_eval": _halu_eval_examples(data_dir, config),
+        "halu_eval": halu_eval,
+        # Label-exact subset: only outputs that are a single sentence (both classes).
+        "halu_eval_single": single_sentence_outputs(halu_eval),
     }
+    if "faithbench" in config["datasets"]:
+        sets["faithbench"] = _faithbench_examples(data_dir, config)
     unavailable: dict[str, str] = {}
     try:
         sets["llm_aggrefact"] = _aggrefact_examples(config)
@@ -232,7 +321,7 @@ def load_all(
 
     seed = int(config["seed"])
     sample = config.get("sample") or {}
-    sample_size, per_class = sample.get("max_sentences"), sample.get("per_class")
+    sample_size = sample.get("max_sentences")
     debug_limit = config.get("debug_examples") if config.get("debug") else None
     for name in list(sets):
         if name == "ragtruth_train":
@@ -242,8 +331,9 @@ def load_all(
                 "sentences": len(sets[name]),
                 "unsupported": sum(not item.supported for item in sets[name]),
             }
+        per_class = per_class_for(sample.get("per_class"), name)
         if per_class:
-            sets[name] = _balanced(sets[name], int(per_class), seed)
+            sets[name] = _balanced(sets[name], per_class, seed)
         else:
             sets[name] = _limit(sets[name], sample_size, seed)
         if debug_limit:

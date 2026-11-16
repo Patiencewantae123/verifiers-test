@@ -18,13 +18,23 @@ later augmentation and training. No model results are committed or pre-filled.
 - Loads HaluEval from its official GitHub data files as an unseen test set.
   Correct and hallucinated answers/summaries are converted to sentence-level
   supported/unsupported instances; it is never used for training or tuning.
+  HaluEval labels whole outputs, so every sentence of a hallucinated multi-sentence
+  output counts as unsupported even when it is faithful. A second set,
+  `halu_eval_single`, keeps only items whose correct and hallucinated outputs are
+  each one sentence: there the sentence label is exact, and both classes share the
+  same questions and evidence.
+- Loads FaithBench (Vectara; CC BY-NC-SA 4.0, pinned commit) as a second human-labelled
+  domain: LLM news summaries whose hallucinated spans were marked by several annotators.
+  A sentence is unsupported if any annotator marked an Unwanted (intrinsic or extrinsic)
+  span in it, supported if nobody marked anything, and excluded if it was marked only
+  Questionable or Benign.
 - Loads the gated LLM-AggreFact **test** split only. Its evaluation-only terms
   prohibit using its data for training or fine-tuning.
 - Tags unsupported cases using precision-oriented numeric, entity, negation, and
   multi-passage rules, then an LLM for unresolved examples. Without tagger
   credentials, rule-unresolved cases are reported as `UNRESOLVED`, never folded
   into `OTHER`. The random audit CSV contains blank human-label and notes columns.
-- Compares 25 verifier models plus the configured API LLM judge, each with a
+- Compares 26 verifier models plus the configured API LLM judge, each with a
   threshold tuned on the RAGTruth validation partition (see *Verifiers* below).
   SelfCheckGPT is marked incompatible rather than misapplied because its
   official method requires sampled generations, not retrieved evidence passages.
@@ -162,12 +172,126 @@ this project's splitter rather than NLTK.
 | Qwen3-0.6B / -1.7B judge | `Qwen/Qwen3-0.6B`, `Qwen/Qwen3-1.7B` | 0.75B / 2.0B | prompted yes/no judge |
 | Granite Guardian 3.2 | `ibm-granite/granite-guardian-3.2-3b-a800m` | 3.3B | groundedness judge |
 | Bespoke-MiniCheck-7B | `bespokelabs/Bespoke-MiniCheck-7B` | 7.7B | grounding judge (GPU only) |
+| Bespoke-MiniCheck-7B Q4 | Ollama `bespoke-minicheck` (Q4_K_M) | 7.7B | grounding judge, 4-bit, CPU |
 
 † Trained on RAGTruth data (the v1 model on its train split, which contains this
 project's validation partition), so their RAGTruth numbers are not a fair
 comparison; HaluEval is unseen for them. HHEM is rebuilt from its config and
 weights rather than loaded with `trust_remote_code`. Bespoke-MiniCheck-7B needs
 `trust_remote_code` and a CUDA GPU, and is reported as `NOT_RUN` on CPU.
+
+The Q4 build runs on CPU through a local Ollama server, scored like the reference
+MiniCheck code (P(Yes) / (P(Yes) + P(No)) from the first token's log-probabilities). It
+is a 4-bit quantization, not the bf16 reference weights. Ollama defaults to the model's
+32k-token window, which does not fit in 15 GB of RAM, so create an 8k variant first:
+
+```powershell
+ollama pull bespoke-minicheck
+"FROM bespoke-minicheck`nPARAMETER num_ctx 8192" | Out-File -Encoding ascii Modelfile
+ollama create bespoke-minicheck:ctx8k -f Modelfile
+```
+
+## Full test sets on a GPU
+
+Local verifiers run on CUDA automatically when it is available (`RAG_DEVICE=cpu` or
+`cuda:1` overrides). Without `--per-class`, a run scores every sentence: RAGTruth test
+18,919, HaluEval 127,426 and RAGTruth validation 11,655. Scores land in the same cache,
+so a GPU run can be split with `--only` and resumed. Bespoke-MiniCheck-7B (bf16) needs
+about 16 GB of GPU memory for its weights alone.
+
+```powershell
+py scripts/01_diagnose.py --only factcg,minicheck_deberta,deberta_long_nli,bespoke_minicheck_7b
+```
+
+## Robustness checks
+
+```powershell
+py scripts/02_robustness.py [results/<run>] [--audit filled_audit.csv]
+```
+
+Recomputes from a run's prediction files, without rescoring, and writes
+`robustness.md`, `robustness.json`, `chart_ba_intervals.png` and
+`chart_ragtruth_label_types.png`:
+
+- class-stratified bootstrap 95% intervals for balanced accuracy and AUROC, and
+  paired bootstrap tests of which verifiers are tied with the best one (and with the
+  best one not trained on RAGTruth);
+- recall by RAGTruth's own human span labels (evident/subtle conflict/baseless info),
+  task and generator, independent of the error-type tagger;
+- a lexical-novelty baseline and recall of rule-typed vs rule-unresolved sentences at
+  matched novelty (are typed errors easy only because their words are absent from the
+  evidence?);
+- recall and false-positive rate for sentences that open with a pronoun;
+- HaluEval recall by output type (one-sentence vs multi-sentence);
+- model size: Spearman correlation with a bootstrap interval over models, and paired
+  comparisons within model families;
+- agreement and Cohen's kappa with the human tagger audit, once its
+  `human_error_type` column is filled in.
+
+## Interface: view results and correct labels
+
+```powershell
+py -m streamlit run app.py
+```
+
+Opens in the browser (http://localhost:8501) with three views:
+
+- **Results**: pick a run; evaluation sets, every verifier's AUROC and balanced accuracy
+  with 95% intervals and significance (computed on request if the run has no
+  `robustness.json` yet), skipped verifiers and all charts.
+- **Sentences**: browse one verifier's predictions on one set, filtered to missed
+  hallucinations, false alarms or correct calls; click a row to see the evidence and the
+  whole answer with the sentence marked.
+- **Correct labels**: a blind human audit. The tagger's label is hidden and items come in
+  an order fixed per annotator. For each sentence: is it really unsupported (measures label
+  noise), its main error type, and whether it needs the answer's earlier sentences.
+  Answers save to `audit/annotations/<name>.csv` after every item.
+
+The audit sample is fixed and stratified: `py scripts/04_audit_sample.py` wrote
+`audit/sample_200.csv`, 50 unsupported sentences each from RAGTruth test, HaluEval
+one-sentence outputs, HaluEval multi-sentence outputs and FaithBench, drawn from the
+confirmatory evaluation sets. `scripts/02_robustness.py` and `scripts/03_paper.py` read
+every file in `audit/annotations/`: label noise per group with Wilson intervals, the
+automatic tags' agreement with the human types (Cohen's kappa), rule precision, and
+inter-annotator kappa once a second person has labelled the sample.
+
+## Journal results: screening + confirmatory runs
+
+On CPU, every verifier is screened on 400 + 400 sentences per set, and a pre-specified
+subset is then evaluated on larger samples (every unsupported RAGTruth test sentence, 1,000 +
+1,000 label-exact HaluEval sentences, every unsupported FaithBench sentence):
+
+```powershell
+py scripts/01_diagnose.py --per-class 400
+py scripts/01_diagnose.py --per-class "default=400,ragtruth_validation=500,ragtruth_test=1500,halu_eval_single=1000,faithbench=700" --only factcg,minicheck_deberta,minicheck_flan_t5,deberta_long_nli,deberta_large_zeroshot,modernbert_large_zeroshot,hhem,alignscore_large,lettucedetect_large,bespoke_minicheck_q4
+py scripts/03_paper.py --screening results/<screening run> --confirm results/<confirmatory run>
+```
+
+Samples are nested: a larger sample contains every smaller one with the same seed, so the
+confirmatory run reuses the screening scores. `03_paper.py` writes to `paper/`, laid out like the manuscript:
+
+| File | Replaces or adds |
+| --- | --- |
+| `tables/table1_evaluation_sets.tex` | Table 1, with the exact-label HaluEval (and FaithBench) rows |
+| `tables/table2_verifiers.tex` | Table 2 |
+| `tables/table3_detection.tex` | Table 3: BA and AUROC on every set, AUROC drop, speed; bold = best fair, underlined = tied with it |
+| `tables/table4_recall_by_error_type.tex` | Table 4 |
+| `tables/table5_confirmatory.tex` | New: confirmatory run with 95% intervals |
+| `figures/figure4_auroc.pdf` | Figure 4 as AUROC with 95% intervals (`figure4b_balanced_accuracy.pdf` for BA) |
+| `figures/figure5_error_types.pdf` | Figure 5 |
+| `figures/figure6_halueval_label_noise.pdf` | New: HaluEval AUROC with output-level vs exact labels |
+| `figures/figure7_confirmatory_auroc.pdf` | New: confirmatory run |
+| `tables/table6_ensembles.tex`, `figures/figure8_ensembles.pdf` | New: ensembles of verifiers fitted on RAGTruth validation only (`src/ragverifier/ensemble.py`), with paired gains over the single verifier chosen on validation |
+| `tables/table7_improvement.tex` | New: headline numbers of manuscript v1 next to the revised best verifier and ensemble |
+| `tableA*`, `figureA*` | Appendix: RAGTruth's own labels, matched-novelty control, model size |
+| `section_numbers.json` | Every number Sections 5.1-5.4 and 6.2 quote |
+
+Figures are drawn at printed size (7 in wide, 7.5-8 pt text) as PDF with embedded fonts
+and 300-dpi PNG. Tables are LaTeX (booktabs) and CSV. AUROC is the primary measure
+because it needs no threshold; comparisons with the best verifier use a paired bootstrap
+with Holm correction. `paper/claims_check.md` lists each claim of manuscript v1 with its
+current number and whether it holds. `py scripts/05_dashboard_data.py` writes the data
+files of the results dashboard (`outputs/dashboard/`).
 
 ## All outputs in one folder
 

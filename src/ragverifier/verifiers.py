@@ -139,6 +139,13 @@ def lettuce_prompt(context: str) -> str:
 Encoding = dict[str, list[int]]
 
 
+def device() -> str:
+    """`RAG_DEVICE` if set (e.g. "cpu", "cuda:1"), otherwise CUDA when available."""
+    import torch
+
+    return os.environ.get("RAG_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
+
+
 def _pad(batch: Sequence[Encoding], pad_id: int) -> dict[str, Any]:
     import torch
 
@@ -147,7 +154,7 @@ def _pad(batch: Sequence[Encoding], pad_id: int) -> dict[str, Any]:
         key: torch.tensor([
             item[key] + [pad_id if key == "input_ids" else 0] * (width - len(item[key]))
             for item in batch
-        ])
+        ], device=device())
         for key in batch[0]
     }
 
@@ -173,6 +180,14 @@ class _Scorer:
 
     def split(self, context: str) -> list[str]:
         return [context]
+
+    def modules(self) -> list[Any]:
+        """The torch modules to place on the scoring device."""
+        return [self.model]
+
+    def place(self) -> None:
+        for module in self.modules():
+            module.to(device())
 
     def encode(self, context: str, sentence: str) -> list[Encoding]:
         raise NotImplementedError
@@ -319,7 +334,7 @@ class MiniCheckT5Scorer(_Scorer):
         import torch
 
         inputs = _pad(batch, self.tokenizer.pad_token_id)
-        decoder_input_ids = torch.zeros((len(batch), 1), dtype=torch.long)
+        decoder_input_ids = torch.zeros((len(batch), 1), dtype=torch.long, device=device())
         logits = self.model(**inputs, decoder_input_ids=decoder_input_ids).logits[:, 0, :]
         return logits[:, [3, 209]].softmax(dim=-1)[:, 1].tolist()
 
@@ -348,6 +363,9 @@ class AlignScoreScorer(_Scorer):
             raise RuntimeError(f"AlignScore checkpoint is missing backbone weights: {missing[:5]}")
         self.head.load_state_dict({"weight": state["tri_layer.weight"], "bias": state["tri_layer.bias"]})
         del state
+
+    def modules(self) -> list[Any]:
+        return [self.base, self.head]
 
     def split(self, context: str) -> list[str]:
         return alignscore_chunks(context)
@@ -559,6 +577,10 @@ _LOADED: dict[str, _Scorer] = {}
 def release(name: str) -> None:
     if _LOADED.pop(name, None) is not None:
         gc.collect()
+        import torch
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
 
 def score_local(
@@ -576,8 +598,9 @@ def score_local(
     started = time.perf_counter()
     if todo:
         if name not in _LOADED:
-            print(f"  [{name}] loading {settings['model']}", flush=True)
+            print(f"  [{name}] loading {settings['model']} on {device()}", flush=True)
             _LOADED[name] = _FACTORIES[settings["kind"]](settings)
+            _LOADED[name].place()
         scorer = _LOADED[name]
         last = [time.perf_counter()]
 

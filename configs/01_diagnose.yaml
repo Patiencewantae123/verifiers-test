@@ -6,6 +6,7 @@ results_dir: results
 # machines; null evaluates every sentence. per_class draws up to N supported and N
 # unsupported sentences. Balanced accuracy and per-type recall do not depend on the
 # class ratio, so this keeps them unbiased while giving far more hallucinated examples.
+# per_class may also map set names to sizes: {default: 200, ragtruth_test: 1500, faithbench: all}.
 sample:
   max_sentences: null
   per_class: null
@@ -21,6 +22,11 @@ datasets:
       - qa_data.json
       - dialogue_data.json
       - summarization_data.json
+  faithbench:
+    # Human span annotations of LLM news summaries (Vectara FaithBench, CC BY-NC-SA 4.0:
+    # non-commercial research use with attribution), pinned to a commit.
+    base_url: https://raw.githubusercontent.com/vectara/FaithBench/cf89797d82812c23b5d5e5c121f1d9b8983bbbce/data_for_release
+    batches: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16]  # there is no batch 13
   llm_aggrefact:
     repo_id: lytang/LLM-AggreFact
     split: test
@@ -233,6 +239,7 @@ verifiers:
     params_m: 308
     kind: lettucedetect
     model: KRLabsOrg/lettucedect-v2-mmbert-base
+    trained_on_ragtruth: true
     revision: e4b105921ef7e58340279ebd0b4d24af428ca197
     max_length: 4096
     note: Trained on RAGTruth data; its RAGTruth scores are not a fair comparison.
@@ -242,6 +249,7 @@ verifiers:
     params_m: 396
     kind: lettucedetect
     model: KRLabsOrg/lettucedect-large-modernbert-en-v1
+    trained_on_ragtruth: true
     revision: 22296c700ef0ba4ab3e5c9afffa0185caaf61e52
     max_length: 4096
     note: Trained on the RAGTruth train split; its RAGTruth scores are not a fair comparison.
@@ -292,6 +300,16 @@ verifiers:
     dtype: bfloat16
     trust_remote_code: true  # InternLM2 architecture ships its own model code
     requires_gpu: true
+  bespoke_minicheck_q4:
+    enabled: true
+    label: Bespoke-MiniCheck-7B Q4 (Ollama)
+    params_m: 7738
+    kind: ollama_minicheck
+    # `ollama pull bespoke-minicheck`, then an 8k-context variant of it (see README).
+    model: bespoke-minicheck:ctx8k
+    revision: sha256-78b0a71988a541f68f360986abbc7e8213e734b85f3553225993e0391a56dbef  # GGUF weights blob
+    base_url: http://localhost:11434/v1
+    note: 4-bit (Q4_K_M) build of Bespoke-MiniCheck-7B run with Ollama on CPU, not the bf16 reference weights.
   llm_judge:
     enabled: true
     label: LLM judge  # the configured model name is appended in the results

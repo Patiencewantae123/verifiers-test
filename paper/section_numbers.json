@@ -1,0 +1,1130 @@
+{
+  "screening": {
+    "fair_verifiers": 24,
+    "sample": {
+      "ragtruth_test": [
+        200,
+        200
+      ],
+      "halu_eval": [
+        200,
+        200
+      ],
+      "halu_eval_single": [
+        200,
+        200
+      ]
+    },
+    "5.1_in_domain": {
+      "best_ba": {
+        "verifier": "Bespoke-MiniCheck-7B (4-bit)",
+        "value": 0.8074999999999999,
+        "ci": [
+          0.77,
+          0.845
+        ],
+        "tied": [
+          "Bespoke-MiniCheck-7B (4-bit)",
+          "DeBERTa-v3-large NLI",
+          "DeBERTa-v3-large zeroshot v2",
+          "FactCG-DeBERTa",
+          "MiniCheck-DeBERTa",
+          "MiniCheck-Flan-T5",
+          "MiniCheck-RoBERTa"
+        ]
+      },
+      "best_auroc": {
+        "verifier": "Bespoke-MiniCheck-7B (4-bit)",
+        "value": 0.902425,
+        "ci": [
+          0.8726225,
+          0.9304549999999999
+        ],
+        "tied": [
+          "Bespoke-MiniCheck-7B (4-bit)",
+          "FactCG-DeBERTa"
+        ]
+      },
+      "trained_on_ragtruth_ba": {
+        "LettuceDetect-large†": 0.8775,
+        "LettuceDetect v2†": 0.8524999999999999
+      },
+      "lowest_auroc": [
+        [
+          0.53395,
+          "CrossEncoder DeBERTa-v3-base"
+        ],
+        [
+          0.577675,
+          "Qwen2.5-0.5B judge"
+        ]
+      ]
+    },
+    "5.2_transfer": {
+      "halu_eval": {
+        "mean_ba": [
+          0.6992708333333333,
+          0.6027083333333333,
+          -0.0965625
+        ],
+        "mean_auroc": [
+          0.7609479166666667,
+          0.6379947916666667,
+          -0.122953125
+        ],
+        "spearman_ba_vs_ragtruth": [
+          0.6066536346934011,
+          0.0016726700755809946
+        ],
+        "verifiers_with_lower_ba": [
+          24,
+          24
+        ],
+        "best_ba": {
+          "verifier": "ModernBERT-large zeroshot v2",
+          "value": 0.6575,
+          "ci": [
+            0.61,
+            0.7025
+          ],
+          "tied": [
+            "AlignScore-base",
+            "AlignScore-large",
+            "BGE-M3 zeroshot v2",
+            "Bespoke-MiniCheck-7B (4-bit)",
+            "DeBERTa-base long NLI",
+            "DeBERTa-v3-base NLI",
+            "DeBERTa-v3-large NLI",
+            "DeBERTa-v3-large zeroshot v2",
+            "FactCG-DeBERTa",
+            "Granite Guardian 3.2",
+            "HHEM-2.1-Open",
+            "LLM judge (Llama-3.1-8B, local)",
+            "MiniCheck-DeBERTa",
+            "MiniCheck-Flan-T5",
+            "MiniCheck-RoBERTa",
+            "ModernBERT-large zeroshot v2",
+            "Qwen3-1.7B judge",
+            "RoBERTa-large ANLI"
+          ]
+        },
+        "best_auroc": {
+          "verifier": "DeBERTa-base long NLI",
+          "value": 0.7095,
+          "ci": [
+            0.654788125,
+            0.75642875
+          ],
+          "tied": [
+            "AlignScore-base",
+            "AlignScore-large",
+            "Bespoke-MiniCheck-7B (4-bit)",
+            "DeBERTa-base long NLI",
+            "DeBERTa-v3-large NLI",
+            "DeBERTa-v3-large zeroshot v2",
+            "FactCG-DeBERTa",
+            "LLM judge (Llama-3.1-8B, local)",
+            "MiniCheck-RoBERTa",
+            "ModernBERT-large zeroshot v2"
+          ]
+        },
+        "top3_auroc": [
+          [
+            "DeBERTa-base long NLI",
+            0.7095,
+            0.10309999999999997
+          ],
+          [
+            "DeBERTa-v3-large zeroshot v2",
+            0.7061,
+            0.10243750000000007
+          ],
+          [
+            "ModernBERT-large zeroshot v2",
+            0.69205,
+            0.09477499999999994
+          ]
+        ],
+        "auroc_drop": {
+          "LettuceDetect-large†": 0.30280000000000007,
+          "LettuceDetect v2†": 0.29184999999999994,
+          "Bespoke-MiniCheck-7B (4-bit)": 0.24385,
+          "FactCG-DeBERTa": 0.208225,
+          "MiniCheck-Flan-T5": 0.20802500000000002,
+          "MiniCheck-DeBERTa": 0.20882500000000004,
+          "MiniCheck-RoBERTa": 0.17222499999999996,
+          "DeBERTa-v3-large NLI": 0.1448750000000001,
+          "DeBERTa-base long NLI": 0.10309999999999997,
+          "DeBERTa-v3-large zeroshot v2": 0.10243750000000007,
+          "HHEM-2.1-Open": 0.17247499999999993,
+          "ALBERT-xlarge VitaminC": 0.1855,
+          "ModernBERT-large zeroshot v2": 0.09477499999999994,
+          "BGE-M3 zeroshot v2": 0.12333749999999999,
+          "Granite Guardian 3.2": 0.15232499999999993,
+          "AlignScore-large": 0.09915000000000007,
+          "Qwen3-0.6B judge": 0.19194999999999995,
+          "AlignScore-base": 0.07592500000000002,
+          "Qwen3-1.7B judge": 0.1180500000000001,
+          "DeBERTa-v3-base NLI": 0.09086250000000007,
+          "RoBERTa-large ANLI": 0.09887499999999994,
+          "BART-large MNLI": 0.08624999999999994,
+          "LLM judge (Llama-3.1-8B, local)": 0.006137500000000018,
+          "RoBERTa-large MNLI": 0.010025000000000062,
+          "Qwen2.5-0.5B judge": 0.07757500000000006,
+          "CrossEncoder DeBERTa-v3-base": -0.02389999999999992
+        }
+      },
+      "halu_eval_single": {
+        "mean_ba": [
+          0.6992708333333333,
+          0.7066666666666667,
+          0.007395833333333379
+        ],
+        "mean_auroc": [
+          0.7609479166666667,
+          0.7533307291666667,
+          -0.007617187500000067
+        ],
+        "spearman_ba_vs_ragtruth": [
+          0.38443140721789704,
+          0.06362571122863726
+        ],
+        "verifiers_with_lower_ba": [
+          10,
+          24
+        ],
+        "best_ba": {
+          "verifier": "FactCG-DeBERTa",
+          "value": 0.7925,
+          "ci": [
+            0.7550000000000001,
+            0.83
+          ],
+          "tied": [
+            "AlignScore-base",
+            "BGE-M3 zeroshot v2",
+            "Bespoke-MiniCheck-7B (4-bit)",
+            "DeBERTa-base long NLI",
+            "DeBERTa-v3-large NLI",
+            "DeBERTa-v3-large zeroshot v2",
+            "FactCG-DeBERTa",
+            "LLM judge (Llama-3.1-8B, local)",
+            "ModernBERT-large zeroshot v2",
+            "RoBERTa-large ANLI",
+            "RoBERTa-large MNLI"
+          ]
+        },
+        "best_auroc": {
+          "verifier": "DeBERTa-base long NLI",
+          "value": 0.854875,
+          "ci": [
+            0.81542125,
+            0.8903768750000001
+          ],
+          "tied": [
+            "DeBERTa-base long NLI",
+            "FactCG-DeBERTa",
+            "Granite Guardian 3.2"
+          ]
+        },
+        "top3_auroc": [
+          [
+            "DeBERTa-base long NLI",
+            0.854875,
+            -0.04227500000000006
+          ],
+          [
+            "FactCG-DeBERTa",
+            0.835575,
+            0.05157500000000004
+          ],
+          [
+            "Granite Guardian 3.2",
+            0.8209375,
+            -0.045825000000000005
+          ]
+        ],
+        "auroc_drop": {
+          "LettuceDetect-large†": 0.198075,
+          "LettuceDetect v2†": 0.08834999999999993,
+          "Bespoke-MiniCheck-7B (4-bit)": 0.111375,
+          "FactCG-DeBERTa": 0.05157500000000004,
+          "MiniCheck-Flan-T5": 0.09777499999999995,
+          "MiniCheck-DeBERTa": 0.12360000000000004,
+          "MiniCheck-RoBERTa": 0.08127499999999999,
+          "DeBERTa-v3-large NLI": 0.012500000000000067,
+          "DeBERTa-base long NLI": -0.04227500000000006,
+          "DeBERTa-v3-large zeroshot v2": 0.029662500000000036,
+          "HHEM-2.1-Open": 0.08579999999999999,
+          "ALBERT-xlarge VitaminC": 0.027549999999999963,
+          "ModernBERT-large zeroshot v2": -0.003049999999999997,
+          "BGE-M3 zeroshot v2": 0.005912499999999987,
+          "Granite Guardian 3.2": -0.045825000000000005,
+          "AlignScore-large": -0.026924999999999977,
+          "Qwen3-0.6B judge": 0.004024999999999945,
+          "AlignScore-base": -0.04317499999999996,
+          "Qwen3-1.7B judge": -0.015287499999999898,
+          "DeBERTa-v3-base NLI": -0.029462499999999947,
+          "RoBERTa-large ANLI": -0.04697499999999999,
+          "BART-large MNLI": -0.012475000000000014,
+          "LLM judge (Llama-3.1-8B, local)": -0.10578750000000003,
+          "RoBERTa-large MNLI": -0.11347499999999999,
+          "Qwen2.5-0.5B judge": 0.05337500000000006,
+          "CrossEncoder DeBERTa-v3-base": -0.016899999999999915
+        }
+      }
+    },
+    "5.3_size": {
+      "ragtruth_test": {
+        "spearman_size_ba": [
+          0.19209911798012533,
+          0.3685104786748294,
+          24
+        ],
+        "spearman_size_auroc": [
+          0.11523441165726742,
+          0.5918300123209325
+        ],
+        "largest_rank_ba": {
+          "LLM judge (Llama-3.1-8B, local)": [
+            17,
+            24,
+            "8.0B"
+          ],
+          "Bespoke-MiniCheck-7B (4-bit)": [
+            1,
+            24,
+            "7.7B"
+          ],
+          "Granite Guardian 3.2": [
+            16,
+            24,
+            "3.3B"
+          ]
+        }
+      },
+      "halu_eval": {
+        "spearman_size_ba": [
+          0.18463695504175803,
+          0.38774921942725926,
+          24
+        ],
+        "spearman_size_auroc": [
+          0.05718071184508346,
+          0.7907091653666832
+        ],
+        "largest_rank_ba": {
+          "LLM judge (Llama-3.1-8B, local)": [
+            3,
+            24,
+            "8.0B"
+          ],
+          "Bespoke-MiniCheck-7B (4-bit)": [
+            7,
+            24,
+            "7.7B"
+          ],
+          "Granite Guardian 3.2": [
+            15,
+            24,
+            "3.3B"
+          ]
+        }
+      },
+      "halu_eval_single": {
+        "spearman_size_ba": [
+          0.09166373654555364,
+          0.6701186767491364,
+          24
+        ],
+        "spearman_size_auroc": [
+          0.1379320988018807,
+          0.520394582590399
+        ],
+        "largest_rank_ba": {
+          "LLM judge (Llama-3.1-8B, local)": [
+            4,
+            24,
+            "8.0B"
+          ],
+          "Bespoke-MiniCheck-7B (4-bit)": [
+            7,
+            24,
+            "7.7B"
+          ],
+          "Granite Guardian 3.2": [
+            16,
+            24,
+            "3.3B"
+          ]
+        }
+      }
+    },
+    "5.4_error_types": {
+      "ragtruth_test": {
+        "NUMERIC": {
+          "n": 22,
+          "share": 0.11,
+          "median_recall": 0.9090909090909091,
+          "mean_recall": 0.8636363636363636
+        },
+        "ENTITY": {
+          "n": 15,
+          "share": 0.075,
+          "median_recall": 0.8666666666666667,
+          "mean_recall": 0.8305555555555556
+        },
+        "NEGATION": {
+          "n": 1,
+          "share": 0.005
+        },
+        "MULTI_PASSAGE": {
+          "n": 0,
+          "share": 0.0
+        },
+        "UNRESOLVED": {
+          "n": 162,
+          "share": 0.81,
+          "median_recall": 0.7191358024691358,
+          "mean_recall": 0.6980452674897121
+        },
+        "typed_mean_recall": 0.8530701754385964,
+        "verifiers_entity_recall_ge_0.8": 17,
+        "verifiers_unresolved_recall_gt_0.7": [
+          "ALBERT-xlarge VitaminC",
+          "AlignScore-large",
+          "BGE-M3 zeroshot v2",
+          "Bespoke-MiniCheck-7B (4-bit)",
+          "CrossEncoder DeBERTa-v3-base",
+          "DeBERTa-base long NLI",
+          "DeBERTa-v3-large zeroshot v2",
+          "FactCG-DeBERTa",
+          "MiniCheck-DeBERTa",
+          "MiniCheck-Flan-T5",
+          "MiniCheck-RoBERTa",
+          "ModernBERT-large zeroshot v2",
+          "Qwen2.5-0.5B judge",
+          "RoBERTa-large ANLI"
+        ]
+      },
+      "halu_eval": {
+        "NUMERIC": {
+          "n": 5,
+          "share": 0.025,
+          "median_recall": 0.8,
+          "mean_recall": 0.8250000000000001
+        },
+        "ENTITY": {
+          "n": 42,
+          "share": 0.21,
+          "median_recall": 0.9404761904761905,
+          "mean_recall": 0.9375
+        },
+        "NEGATION": {
+          "n": 4,
+          "share": 0.02
+        },
+        "MULTI_PASSAGE": {
+          "n": 0,
+          "share": 0.0
+        },
+        "UNRESOLVED": {
+          "n": 149,
+          "share": 0.745,
+          "median_recall": 0.5570469798657718,
+          "mean_recall": 0.5355145413870246
+        },
+        "typed_mean_recall": 0.9027777777777778,
+        "verifiers_entity_recall_ge_0.8": 24,
+        "verifiers_unresolved_recall_gt_0.7": [
+          "CrossEncoder DeBERTa-v3-base",
+          "Qwen2.5-0.5B judge",
+          "RoBERTa-large MNLI"
+        ]
+      },
+      "halu_eval_single": {
+        "NUMERIC": {
+          "n": 21,
+          "share": 0.105,
+          "median_recall": 1.0,
+          "mean_recall": 0.9583333333333334
+        },
+        "ENTITY": {
+          "n": 61,
+          "share": 0.305,
+          "median_recall": 0.9508196721311475,
+          "mean_recall": 0.9398907103825137
+        },
+        "NEGATION": {
+          "n": 10,
+          "share": 0.05
+        },
+        "MULTI_PASSAGE": {
+          "n": 0,
+          "share": 0.0
+        },
+        "UNRESOLVED": {
+          "n": 108,
+          "share": 0.54,
+          "median_recall": 0.6296296296296297,
+          "mean_recall": 0.6114969135802469
+        },
+        "typed_mean_recall": 0.938858695652174,
+        "verifiers_entity_recall_ge_0.8": 24,
+        "verifiers_unresolved_recall_gt_0.7": [
+          "ALBERT-xlarge VitaminC",
+          "FactCG-DeBERTa"
+        ]
+      }
+    },
+    "6.2_uncertainty": {
+      "ragtruth_test": {
+        "median_ci_half_width_auroc": 0.044728828125000036,
+        "median_ci_half_width_ba": 0.04187500000000002,
+        "tied_with_best_fair_auroc": 2
+      },
+      "halu_eval": {
+        "median_ci_half_width_auroc": 0.05362273437499998,
+        "median_ci_half_width_ba": 0.04625000000000004,
+        "tied_with_best_fair_auroc": 10
+      },
+      "halu_eval_single": {
+        "median_ci_half_width_auroc": 0.047917187500000014,
+        "median_ci_half_width_ba": 0.04189062499999996,
+        "tied_with_best_fair_auroc": 3
+      }
+    }
+  },
+  "confirmatory": null,
+  "key_numbers": {
+    "main_run": "results\\01_diagnose_20261113T014418Z",
+    "screening_run": "results\\01_diagnose_20261113T014418Z",
+    "sets": {
+      "ragtruth_test": {
+        "unsupported": 200,
+        "supported": 200,
+        "best_auroc": "lettucedetect_large",
+        "best_auroc_fair": "bespoke_minicheck_q4",
+        "best_fair_auroc": 0.902425,
+        "best_fair_auroc_ci": [
+          0.8726225,
+          0.9304549999999999
+        ],
+        "tied_with_best_fair": [
+          "bespoke_minicheck_q4",
+          "factcg"
+        ],
+        "median_auroc": 0.7819625,
+        "median_ci_half_width": 0.044728828125000036,
+        "lexical_auroc": 0.7104
+      },
+      "halu_eval_single": {
+        "unsupported": 200,
+        "supported": 200,
+        "best_auroc": "deberta_long_nli",
+        "best_auroc_fair": "deberta_long_nli",
+        "best_fair_auroc": 0.854875,
+        "best_fair_auroc_ci": [
+          0.81542125,
+          0.8903768750000001
+        ],
+        "tied_with_best_fair": [
+          "deberta_long_nli",
+          "factcg",
+          "granite_guardian"
+        ],
+        "median_auroc": 0.7655624999999999,
+        "median_ci_half_width": 0.047917187500000014,
+        "lexical_auroc": 0.7266875
+      }
+    },
+    "halu_eval_label_noise": {
+      "median_auroc_change": 0.1197125,
+      "verifiers_improved": 25,
+      "verifiers": 26,
+      "recall_by_output": {
+        "dialogue one-sentence outputs": 1.0,
+        "dialogue multi-sentence outputs": 0.9150943396226415,
+        "qa one-sentence outputs": 0.7586206896551724,
+        "qa multi-sentence outputs": 0.0,
+        "summarization multi-sentence outputs": 0.41904761904761906
+      }
+    },
+    "typed_vs_unresolved": {
+      "ragtruth_test": {
+        "typed": 0.881578947368421,
+        "typed_n": 38,
+        "unresolved": 0.7222222222222222,
+        "unresolved_n": 162,
+        "lexical_typed": 0.7631578947368421,
+        "lexical_unresolved": 0.7283950617283951
+      },
+      "halu_eval": {
+        "typed": 0.9019607843137255,
+        "typed_n": 51,
+        "unresolved": 0.5536912751677852,
+        "unresolved_n": 149,
+        "lexical_typed": 0.7450980392156863,
+        "lexical_unresolved": 0.2214765100671141
+      },
+      "halu_eval_single": {
+        "typed": 0.9565217391304348,
+        "typed_n": 92,
+        "unresolved": 0.6296296296296297,
+        "unresolved_n": 108,
+        "lexical_typed": 0.358695652173913,
+        "lexical_unresolved": 0.1574074074074074
+      }
+    },
+    "size": {
+      "spearman": {
+        "halu_eval": {
+          "all:auroc": {
+            "group": "all",
+            "metric": "auroc",
+            "models": 25,
+            "rho": 0.011966882245440685,
+            "p": 0.9547260647746432,
+            "rho_ci": [
+              -0.3720561727055063,
+              0.42709249640833163
+            ]
+          },
+          "all:balanced_accuracy": {
+            "group": "all",
+            "metric": "balanced_accuracy",
+            "models": 25,
+            "rho": 0.11851073707581584,
+            "p": 0.5726100695915454,
+            "rho_ci": [
+              -0.24811535746490984,
+              0.460130866308825
+            ]
+          },
+          "encoders:auroc": {
+            "group": "encoders",
+            "metric": "auroc",
+            "models": 20,
+            "rho": 0.3210988057121534,
+            "p": 0.16745887589090844,
+            "rho_ci": [
+              -0.12475249627359415,
+              0.6752780115910311
+            ]
+          },
+          "encoders:balanced_accuracy": {
+            "group": "encoders",
+            "metric": "balanced_accuracy",
+            "models": 20,
+            "rho": 0.295350316574858,
+            "p": 0.20614705598593377,
+            "rho_ci": [
+              -0.1555435410445674,
+              0.6027087225906156
+            ]
+          }
+        },
+        "halu_eval_single": {
+          "all:auroc": {
+            "group": "all",
+            "metric": "auroc",
+            "models": 25,
+            "rho": 0.06871306579640137,
+            "p": 0.7441504327746209,
+            "rho_ci": [
+              -0.3285394551153329,
+              0.43509940835919736
+            ]
+          },
+          "all:balanced_accuracy": {
+            "group": "all",
+            "metric": "balanced_accuracy",
+            "models": 25,
+            "rho": -0.005212386682115337,
+            "p": 0.9802721298256735,
+            "rho_ci": [
+              -0.41208019377483435,
+              0.3810391747675626
+            ]
+          },
+          "encoders:auroc": {
+            "group": "encoders",
+            "metric": "auroc",
+            "models": 20,
+            "rho": 0.08709047796438121,
+            "p": 0.7150390421082183,
+            "rho_ci": [
+              -0.3735290444467608,
+              0.4677383767915888
+            ]
+          },
+          "encoders:balanced_accuracy": {
+            "group": "encoders",
+            "metric": "balanced_accuracy",
+            "models": 20,
+            "rho": 0.22083846651850447,
+            "p": 0.3494528353899505,
+            "rho_ci": [
+              -0.25576253884177935,
+              0.6147493442700566
+            ]
+          }
+        },
+        "ragtruth_test": {
+          "all:auroc": {
+            "group": "all",
+            "metric": "auroc",
+            "models": 25,
+            "rho": 0.14205847310716688,
+            "p": 0.4981673550242238,
+            "rho_ci": [
+              -0.24958357467778258,
+              0.5009799794730841
+            ]
+          },
+          "all:balanced_accuracy": {
+            "group": "all",
+            "metric": "balanced_accuracy",
+            "models": 25,
+            "rho": 0.17567673632314654,
+            "p": 0.4009223683701539,
+            "rho_ci": [
+              -0.2148620465744064,
+              0.5101247843830118
+            ]
+          },
+          "encoders:auroc": {
+            "group": "encoders",
+            "metric": "auroc",
+            "models": 20,
+            "rho": 0.32639996524042003,
+            "p": 0.1601604067673805,
+            "rho_ci": [
+              -0.07426550526437607,
+              0.65019976168923
+            ]
+          },
+          "encoders:balanced_accuracy": {
+            "group": "encoders",
+            "metric": "balanced_accuracy",
+            "models": 20,
+            "rho": 0.42879784579579255,
+            "p": 0.05923085392163963,
+            "rho_ci": [
+              0.05645346468227805,
+              0.689954621822624
+            ]
+          }
+        }
+      },
+      "families": {
+        "halu_eval": [
+          {
+            "smaller": "alignscore_base",
+            "larger": "alignscore_large",
+            "note": "same training data; RoBERTa-base vs -large",
+            "auroc": {
+              "difference": -0.002574999999999994,
+              "difference_ci": [
+                -0.033754999999999945,
+                0.026106874999999974
+              ],
+              "p": 0.8545727136431784
+            },
+            "balanced_accuracy": {
+              "difference": -0.01749999999999985,
+              "difference_ci": [
+                -0.057499999999999996,
+                0.02499999999999991
+              ],
+              "p": 0.3988005997001499
+            }
+          },
+          {
+            "smaller": "qwen3_small_judge",
+            "larger": "qwen3_judge",
+            "note": "same prompt; Qwen3 0.6B vs 1.7B",
+            "auroc": {
+              "difference": 0.04523749999999993,
+              "difference_ci": [
+                0.007070937499999944,
+                0.08320031250000005
+              ],
+              "p": 0.021989005497251374
+            },
+            "balanced_accuracy": {
+              "difference": 0.08250000000000013,
+              "difference_ci": [
+                0.03500000000000003,
+                0.12750000000000006
+              ],
+              "p": 0.0009995002498750624
+            }
+          },
+          {
+            "smaller": "deberta_base_nli",
+            "larger": "deberta_large_nli",
+            "note": "DeBERTa-v3 base vs large; large adds Ling/WANLI data",
+            "auroc": {
+              "difference": 0.028725,
+              "difference_ci": [
+                -0.009300312499999977,
+                0.06491624999999991
+              ],
+              "p": 0.127936031984008
+            },
+            "balanced_accuracy": {
+              "difference": 0.022500000000000075,
+              "difference_ci": [
+                -0.020000000000000018,
+                0.0674999999999999
+              ],
+              "p": 0.30884557721139433
+            }
+          },
+          {
+            "smaller": "minicheck_roberta",
+            "larger": "minicheck_deberta",
+            "note": "same MiniCheck data; RoBERTa-large vs DeBERTa-v3-large",
+            "auroc": {
+              "difference": -0.018575000000000008,
+              "difference_ci": [
+                -0.050850624999999955,
+                0.01382812499999996
+              ],
+              "p": 0.24887556221889057
+            },
+            "balanced_accuracy": {
+              "difference": -0.012500000000000067,
+              "difference_ci": [
+                -0.04999999999999993,
+                0.024999999999999915
+              ],
+              "p": 0.5337331334332833
+            }
+          },
+          {
+            "smaller": "minicheck_deberta",
+            "larger": "minicheck_flan_t5",
+            "note": "same MiniCheck data; DeBERTa-v3-large vs Flan-T5-large",
+            "auroc": {
+              "difference": 0.00407499999999994,
+              "difference_ci": [
+                -0.02817624999999995,
+                0.036026875000000076
+              ],
+              "p": 0.8085957021489255
+            },
+            "balanced_accuracy": {
+              "difference": 0.02749999999999997,
+              "difference_ci": [
+                -0.01000000000000012,
+                0.06500000000000006
+              ],
+              "p": 0.17491254372813594
+            }
+          },
+          {
+            "smaller": "minicheck_flan_t5",
+            "larger": "bespoke_minicheck_q4",
+            "note": "MiniCheck recipe; Flan-T5 0.8B vs Bespoke 7B (4-bit)",
+            "auroc": {
+              "difference": 0.011500000000000066,
+              "difference_ci": [
+                -0.020350625000000087,
+                0.04485062499999994
+              ],
+              "p": 0.5237381309345327
+            },
+            "balanced_accuracy": {
+              "difference": 0.0025000000000000577,
+              "difference_ci": [
+                -0.03499999999999992,
+                0.039999999999999925
+              ],
+              "p": 0.9175412293853074
+            }
+          }
+        ],
+        "halu_eval_single": [
+          {
+            "smaller": "alignscore_base",
+            "larger": "alignscore_large",
+            "note": "same training data; RoBERTa-base vs -large",
+            "auroc": {
+              "difference": 0.0044000000000000705,
+              "difference_ci": [
+                -0.021924999999999976,
+                0.03227937499999992
+              ],
+              "p": 0.7646176911544228
+            },
+            "balanced_accuracy": {
+              "difference": -0.04999999999999993,
+              "difference_ci": [
+                -0.08250000000000002,
+                -0.01749999999999996
+              ],
+              "p": 0.0069965017491254375
+            }
+          },
+          {
+            "smaller": "qwen3_small_judge",
+            "larger": "qwen3_judge",
+            "note": "same prompt; Qwen3 0.6B vs 1.7B",
+            "auroc": {
+              "difference": -0.00935000000000008,
+              "difference_ci": [
+                -0.0481678125,
+                0.030710000000000005
+              ],
+              "p": 0.624687656171914
+            },
+            "balanced_accuracy": {
+              "difference": 0.0024999999999999467,
+              "difference_ci": [
+                -0.04499999999999993,
+                0.04749999999999999
+              ],
+              "p": 0.9645177411294353
+            }
+          },
+          {
+            "smaller": "deberta_base_nli",
+            "larger": "deberta_large_nli",
+            "note": "DeBERTa-v3 base vs large; large adds Ling/WANLI data",
+            "auroc": {
+              "difference": 0.040775000000000006,
+              "difference_ci": [
+                0.01342406250000002,
+                0.06925187500000002
+              ],
+              "p": 0.00399800099950025
+            },
+            "balanced_accuracy": {
+              "difference": 0.042500000000000204,
+              "difference_ci": [
+                0.009937499999999905,
+                0.0774999999999999
+              ],
+              "p": 0.014992503748125937
+            }
+          },
+          {
+            "smaller": "minicheck_roberta",
+            "larger": "minicheck_deberta",
+            "note": "same MiniCheck data; RoBERTa-large vs DeBERTa-v3-large",
+            "auroc": {
+              "difference": -0.02429999999999999,
+              "difference_ci": [
+                -0.05904499999999999,
+                0.009099999999999997
+              ],
+              "p": 0.17091454272863568
+            },
+            "balanced_accuracy": {
+              "difference": -0.014999999999999902,
+              "difference_ci": [
+                -0.05750000000000011,
+                0.02750000000000008
+              ],
+              "p": 0.543728135932034
+            }
+          },
+          {
+            "smaller": "minicheck_deberta",
+            "larger": "minicheck_flan_t5",
+            "note": "same MiniCheck data; DeBERTa-v3-large vs Flan-T5-large",
+            "auroc": {
+              "difference": 0.029100000000000015,
+              "difference_ci": [
+                -0.0047281250000000856,
+                0.0623024999999999
+              ],
+              "p": 0.09295352323838081
+            },
+            "balanced_accuracy": {
+              "difference": 0.022499999999999964,
+              "difference_ci": [
+                -0.015000000000000124,
+                0.0625
+              ],
+              "p": 0.2688655672163918
+            }
+          },
+          {
+            "smaller": "minicheck_flan_t5",
+            "larger": "bespoke_minicheck_q4",
+            "note": "MiniCheck recipe; Flan-T5 0.8B vs Bespoke 7B (4-bit)",
+            "auroc": {
+              "difference": 0.033725000000000005,
+              "difference_ci": [
+                0.002368750000000014,
+                0.06692687499999989
+              ],
+              "p": 0.04097951024487756
+            },
+            "balanced_accuracy": {
+              "difference": 0.03249999999999997,
+              "difference_ci": [
+                -0.0024999999999999467,
+                0.06750000000000012
+              ],
+              "p": 0.07296351824087956
+            }
+          }
+        ],
+        "ragtruth_test": [
+          {
+            "smaller": "alignscore_base",
+            "larger": "alignscore_large",
+            "note": "same training data; RoBERTa-base vs -large",
+            "auroc": {
+              "difference": 0.020650000000000057,
+              "difference_ci": [
+                -0.017277499999999932,
+                0.05942749999999994
+              ],
+              "p": 0.2988505747126437
+            },
+            "balanced_accuracy": {
+              "difference": 0.04499999999999982,
+              "difference_ci": [
+                0.002499999999999944,
+                0.08999999999999997
+              ],
+              "p": 0.044977511244377814
+            }
+          },
+          {
+            "smaller": "qwen3_small_judge",
+            "larger": "qwen3_judge",
+            "note": "same prompt; Qwen3 0.6B vs 1.7B",
+            "auroc": {
+              "difference": -0.028662499999999924,
+              "difference_ci": [
+                -0.07718531249999999,
+                0.01762874999999998
+              ],
+              "p": 0.20589705147426288
+            },
+            "balanced_accuracy": {
+              "difference": -0.04249999999999998,
+              "difference_ci": [
+                -0.09000000000000008,
+                0.0025000000000000577
+              ],
+              "p": 0.07396301849075462
+            }
+          },
+          {
+            "smaller": "deberta_base_nli",
+            "larger": "deberta_large_nli",
+            "note": "DeBERTa-v3 base vs large; large adds Ling/WANLI data",
+            "auroc": {
+              "difference": 0.08273750000000002,
+              "difference_ci": [
+                0.0425846875,
+                0.12349281250000005
+              ],
+              "p": 0.0009995002498750624
+            },
+            "balanced_accuracy": {
+              "difference": 0.050000000000000044,
+              "difference_ci": [
+                0.0050000000000001155,
+                0.09499999999999986
+              ],
+              "p": 0.029985007496251874
+            }
+          },
+          {
+            "smaller": "minicheck_roberta",
+            "larger": "minicheck_deberta",
+            "note": "same MiniCheck data; RoBERTa-large vs DeBERTa-v3-large",
+            "auroc": {
+              "difference": 0.01802500000000007,
+              "difference_ci": [
+                -0.01464125,
+                0.052175624999999885
+              ],
+              "p": 0.29985007496251875
+            },
+            "balanced_accuracy": {
+              "difference": 0.022499999999999853,
+              "difference_ci": [
+                -0.02000000000000013,
+                0.06500000000000006
+              ],
+              "p": 0.3008495752123938
+            }
+          },
+          {
+            "smaller": "minicheck_deberta",
+            "larger": "minicheck_flan_t5",
+            "note": "same MiniCheck data; DeBERTa-v3-large vs Flan-T5-large",
+            "auroc": {
+              "difference": 0.003274999999999917,
+              "difference_ci": [
+                -0.03302812499999997,
+                0.039501249999999974
+              ],
+              "p": 0.881559220389805
+            },
+            "balanced_accuracy": {
+              "difference": -0.03500000000000003,
+              "difference_ci": [
+                -0.07499999999999996,
+                0.007500000000000062
+              ],
+              "p": 0.11094452773613193
+            }
+          },
+          {
+            "smaller": "minicheck_flan_t5",
+            "larger": "bespoke_minicheck_q4",
+            "note": "MiniCheck recipe; Flan-T5 0.8B vs Bespoke 7B (4-bit)",
+            "auroc": {
+              "difference": 0.04732500000000006,
+              "difference_ci": [
+                0.016144999999999996,
+                0.07957624999999995
+              ],
+              "p": 0.0029985007496251873
+            },
+            "balanced_accuracy": {
+              "difference": 0.05499999999999994,
+              "difference_ci": [
+                0.012500000000000067,
+                0.09750000000000014
+              ],
+              "p": 0.012993503248375811
+            }
+          }
+        ]
+      }
+    },
+    "audit": {
+      "status": "filled",
+      "path": "audit\\annotations\\pat.csv",
+      "labelled": 1,
+      "total": 200,
+      "groups": {
+        "FaithBench": {
+          "labelled": 1,
+          "verdicts": {
+            "unsure": 1
+          },
+          "actually_supported": null,
+          "actually_supported_ci": [
+            null,
+            null
+          ],
+          "needs_context": 0.0,
+          "types": {}
+        }
+      },
+      "human_types": {}
+    }
+  }
+}

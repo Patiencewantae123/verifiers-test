@@ -122,3 +122,88 @@ def test_score_cache_keeps_the_larger_speed_measurement(tmp_path: Path) -> None:
     assert cache.get_speed("v", "halu_eval") == (1.5, 400)
     cache.put_speed("v", "halu_eval", 1.2, 400)
     assert cache.get_speed("v", "halu_eval") == (1.2, 400)
+
+
+def test_single_sentence_set_keeps_items_whose_outputs_are_all_one_sentence() -> None:
+    from ragverifier.data import single_sentence_outputs
+
+    def item(row: str, field: str, index: int, supported: bool) -> Example:
+        return Example(f"halu_eval:qa:{row}:{field}:{index}", "halu_eval", "test", "ctx",
+                       f"s{row}{field}{index}", supported, "", f"qa:{row}")
+
+    examples = [item("1", "right_answer", 0, True), item("1", "hallucinated_answer", 0, False),
+                item("2", "right_answer", 0, True), item("2", "hallucinated_answer", 0, False),
+                item("2", "hallucinated_answer", 1, False)]  # row 2 has a two-sentence output
+    kept = single_sentence_outputs(examples)
+    assert [example.source_id for example in kept] == ["qa:1", "qa:1"]
+    assert sorted(example.supported for example in kept) == [False, True]
+
+
+def test_device_override_and_placement(monkeypatch) -> None:
+    import torch
+
+    from ragverifier.verifiers import _pad, _Scorer, device
+
+    monkeypatch.setenv("RAG_DEVICE", "cpu")
+    assert device() == "cpu"
+    batch = _pad([{"input_ids": [5, 6, 7], "attention_mask": [1, 1, 1]}, {"input_ids": [5], "attention_mask": [1]}], 0)
+    assert batch["input_ids"].tolist() == [[5, 6, 7], [5, 0, 0]]
+    assert batch["attention_mask"].device.type == "cpu"
+
+    class Dummy(_Scorer):
+        def __init__(self) -> None:
+            super().__init__()
+            self.model = torch.nn.Linear(2, 2)
+
+    scorer = Dummy()
+    scorer.place()
+    assert next(scorer.model.parameters()).device.type == "cpu"
+
+
+def test_faithbench_sentence_labels_follow_worst_aggregation(tmp_path: Path) -> None:
+    import json
+
+    from ragverifier.data import _faithbench_examples
+
+    summary = "Alice won the race. She trained for years. It rained all day."
+    sample = {"sample_id": 7, "source": "Alice won the race after years of training.", "summary": summary,
+              "metadata": {"summarizer": "m"},
+              "annotations": [
+                  {"label": ["Unwanted", "Unwanted.Extrinsic"], "summary_start": 43, "summary_end": 61},
+                  {"label": ["Benign"], "summary_start": 20, "summary_end": 41},
+              ]}
+    (tmp_path / "faithbench").mkdir()
+    (tmp_path / "faithbench" / "batch_1.json").write_text(json.dumps({"samples": [sample]}), encoding="utf-8")
+    config = {"datasets": {"faithbench": {"base_url": "unused", "batches": [1]}}}
+    examples = _faithbench_examples(tmp_path, config)
+    # sentence 0 unannotated -> supported; 1 Benign only -> excluded; 2 Unwanted -> unsupported
+    assert [(e.example_id, e.supported) for e in examples] == [
+        ("faithbench:1:7:0", True), ("faithbench:1:7:2", False)]
+
+
+def test_per_class_sizes_per_set() -> None:
+    from ragverifier.data import per_class_for
+
+    assert per_class_for(200, "faithbench") == 200
+    sizes = {"default": 200, "ragtruth_test": 1500, "faithbench": "all"}
+    assert per_class_for(sizes, "ragtruth_test") == 1500
+    assert per_class_for(sizes, "halu_eval") == 200
+    assert per_class_for(sizes, "faithbench") is None
+    assert per_class_for(None, "halu_eval") is None
+
+
+def test_larger_balanced_samples_contain_smaller_ones() -> None:
+    examples = [_example(index, supported=index % 3 != 0) for index in range(3000)]  # 1,000 unsupported
+    ids = {n: {item.example_id for item in _balanced(examples, n, seed=17)} for n in (200, 400, 900)}
+    assert ids[200] < ids[400] < ids[900]
+    assert len(ids[400]) == 800 and len(ids[900]) == 1800
+    assert sum(not item.supported for item in _balanced(examples, 1500, seed=17)) == 1000  # all of a small class
+
+
+def test_ragtruth_training_is_an_explicit_flag_not_any_note() -> None:
+    from ragverifier.schema import display_label, trained_on_ragtruth
+
+    assert trained_on_ragtruth({"trained_on_ragtruth": True})
+    assert trained_on_ragtruth({"note": "Trained on the RAGTruth train split."})  # runs before the flag
+    assert not trained_on_ragtruth({"note": "4-bit (Q4_K_M) build run with Ollama."})
+    assert display_label({"label": "LLM judge (llama3.1:8b-ctx8k)"}, "x") == "LLM judge (Llama-3.1-8B, local)"

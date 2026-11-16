@@ -1,0 +1,16 @@
+Set,Lexical novelty,Rule-typed n,Rule-typed median recall,Unresolved n,Unresolved median recall
+RAGTruth test,all,38,0.88,162,0.72
+RAGTruth test,0 (every word in evidence),0,,3,0.33
+RAGTruth test,0-25%,4,1.00,11,0.36
+RAGTruth test,25-50%,10,0.90,43,0.71
+RAGTruth test,over 50%,24,0.92,105,0.77
+HaluEval (output-level labels),all,51,0.90,149,0.55
+HaluEval (output-level labels),0 (every word in evidence),0,,26,0.46
+HaluEval (output-level labels),0-25%,11,0.64,56,0.43
+HaluEval (output-level labels),25-50%,12,1.00,46,0.59
+HaluEval (output-level labels),over 50%,28,1.00,21,0.81
+HaluEval one-sentence outputs,all,92,0.96,108,0.63
+HaluEval one-sentence outputs,0 (every word in evidence),15,0.93,38,0.45
+HaluEval one-sentence outputs,0-25%,26,0.96,30,0.83
+HaluEval one-sentence outputs,25-50%,19,0.95,29,0.59
+HaluEval one-sentence outputs,over 50%,32,1.00,11,0.95

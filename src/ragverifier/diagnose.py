@@ -17,7 +17,7 @@ from .schema import REPORT_TYPES, Example
 from .taxonomy import tag_unsupported
 from .verifiers import ScoreCache, release
 
-TEST_SETS = ("ragtruth_test", "halu_eval", "llm_aggrefact")
+TEST_SETS = ("ragtruth_test", "halu_eval", "halu_eval_single", "faithbench", "llm_aggrefact")
 
 
 def _write_json(path: Path, value: Any) -> None:
@@ -143,14 +143,14 @@ def _not_runnable_reason(
 
 
 def _verifier_info(settings: dict[str, Any]) -> dict[str, Any]:
-    fields = ("label", "kind", "model", "revision", "checkpoint", "params_m", "note")
+    fields = ("label", "kind", "model", "revision", "checkpoint", "params_m", "note", "trained_on_ragtruth")
     return {field: settings[field] for field in fields if settings.get(field) is not None}
 
 
 def run(
     config_path: Path,
     debug: bool,
-    per_class: int | None = None,
+    per_class: int | dict[str, Any] | None = None,
     only: list[str] | None = None,
 ) -> Path:
     """Run Stage 1. `per_class` overrides sample.per_class; `only` keeps just those verifiers."""
@@ -173,7 +173,9 @@ def run(
     full_sizes: dict[str, dict[str, int]] = {}
     datasets, unavailable = load_all(config, data_dir, full_sizes)
     sample = config.get("sample") or {}
-    if sample.get("per_class"):
+    if isinstance(sample.get("per_class"), dict):
+        sample_note = "class-balanced, per-set sizes in the table"
+    elif sample.get("per_class"):
         sample_note = f"class-balanced, up to {sample['per_class']} per class"
     elif sample.get("max_sentences"):
         sample_note = f"random {sample['max_sentences']} sentences"

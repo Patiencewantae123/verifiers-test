@@ -18,6 +18,10 @@ def score_examples(
     kind = settings["kind"]
     if kind in LOCAL_KINDS:
         return score_local(name, settings, examples, cache, label)
+    if kind == "ollama_minicheck":
+        from .ollama_verifier import score_ollama_minicheck
+
+        return score_ollama_minicheck(name, settings, examples, cache, label)
     if kind == "incompatible":
         raise RuntimeError(settings.get("reason", f"{name} is not applicable to this task."))
     if kind != "api_judge":

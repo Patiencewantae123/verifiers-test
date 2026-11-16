@@ -6,7 +6,7 @@ same numbers are in stage1_table.md, so no reading depends on colour alone.
 from pathlib import Path
 from typing import Any
 
-from .schema import REPORT_TYPES
+from .schema import REPORT_TYPES, display_label, trained_on_ragtruth
 
 SURFACE = "#fcfcfb"
 INK = "#0b0b0b"
@@ -14,20 +14,26 @@ INK_SECONDARY = "#52514e"
 INK_MUTED = "#898781"
 GRID = "#e1e0d9"
 BASELINE = "#c3c2b7"
-# Reference categorical slots 1-3 (validated all-pairs for colour-vision deficiency).
+# Reference categorical slots 1, 2, 3, 5 and 7, validated for colour-vision deficiency on the
+# pairs that sit next to each other in DATASET_ORDER (every chart labels sets in text too).
 DATASET_COLORS = {
     "ragtruth_test": "#2a78d6",
     "halu_eval": "#eb6834",
-    "llm_aggrefact": "#1baf7a",
+    "halu_eval_single": "#1baf7a",
+    "faithbench": "#e87ba4",
+    "llm_aggrefact": "#6250d6",
 }
 VALIDATION_COLOR = INK_MUTED  # the tuning split is context, not an evaluation set
 DATASET_LABELS = {
     "ragtruth_test": "RAGTruth test",
     "halu_eval": "HaluEval",
+    "halu_eval_single": "HaluEval one-sentence outputs",
+    "faithbench": "FaithBench",
     "llm_aggrefact": "LLM-AggreFact",
     "ragtruth_validation": "RAGTruth validation",
 }
-DATASET_ORDER = ("ragtruth_test", "halu_eval", "llm_aggrefact", "ragtruth_validation")
+DATASET_ORDER = ("ragtruth_test", "halu_eval", "halu_eval_single", "faithbench", "llm_aggrefact",
+                 "ragtruth_validation")
 VERIFIER_LABELS = {"alignscore": "AlignScore", "minicheck": "MiniCheck", "llm_judge": "LLM judge"}
 # Reference sequential ramp (blue, steps 100-700): light = low recall, dark = high.
 SEQUENTIAL = (
@@ -39,8 +45,8 @@ EMPTY_CELL = "#f0efec"
 
 def _verifier_label(result: dict[str, Any], name: str) -> str:
     info = result.get("verifiers", {}).get(name, {})
-    label = info.get("label", VERIFIER_LABELS.get(name, name))
-    return f"{label} \u2020" if info.get("note") else label
+    label = display_label(info, VERIFIER_LABELS.get(name, name)) if info else VERIFIER_LABELS.get(name, name)
+    return f"{label} \u2020" if trained_on_ragtruth(info) else label
 
 
 def _verifier_order(result: dict[str, Any]) -> list[str]:
@@ -54,7 +60,7 @@ def _verifier_order(result: dict[str, Any]) -> list[str]:
 
 def _footnote(result: dict[str, Any], verifiers: list[str]) -> str:
     return (" \u00b7 \u2020 trained on RAGTruth data"
-            if any(result.get("verifiers", {}).get(name, {}).get("note") for name in verifiers) else "")
+            if any(trained_on_ragtruth(result.get("verifiers", {}).get(name, {})) for name in verifiers) else "")
 
 
 def _font_family() -> str:

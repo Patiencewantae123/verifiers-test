@@ -1,0 +1,28 @@
+Verifier,RAGTruth test NUM (n=22),RAGTruth test ENT (n=15),RAGTruth test UNRES (n=162),HaluEval (output labels) NUM (n=5),HaluEval (output labels) ENT (n=42),HaluEval (output labels) UNRES (n=149),HaluEval (exact labels) NUM (n=21),HaluEval (exact labels) ENT (n=61),HaluEval (exact labels) UNRES (n=108)
+LettuceDetect-large†,1.00,1.00,0.83,1.00,0.98,0.39,1.00,0.98,0.69
+LettuceDetect v2†,1.00,0.80,0.80,0.80,0.98,0.35,1.00,0.97,0.70
+Bespoke-MiniCheck-7B (4-bit),0.82,0.73,0.72,0.80,0.95,0.45,1.00,0.93,0.55
+MiniCheck-DeBERTa,0.95,1.00,0.86,0.80,0.95,0.56,1.00,0.97,0.68
+FactCG-DeBERTa,1.00,1.00,0.91,0.80,0.98,0.65,1.00,1.00,0.83
+MiniCheck-RoBERTa,0.95,1.00,0.74,0.80,0.95,0.56,1.00,0.95,0.69
+MiniCheck-Flan-T5,1.00,0.87,0.86,0.80,0.93,0.51,0.95,0.95,0.59
+DeBERTa-v3-large NLI,0.77,0.80,0.69,0.80,0.93,0.45,1.00,0.97,0.59
+DeBERTa-v3-large zeroshot v2,0.68,0.73,0.72,0.60,0.93,0.58,0.95,0.92,0.69
+DeBERTa-base long NLI,1.00,0.93,0.87,0.80,0.90,0.55,0.95,0.95,0.63
+BGE-M3 zeroshot v2,0.86,0.87,0.73,0.80,0.90,0.44,0.95,0.98,0.50
+ModernBERT-large zeroshot v2,0.95,0.73,0.72,1.00,0.95,0.64,1.00,0.98,0.69
+HHEM-2.1-Open,1.00,0.87,0.64,0.80,0.93,0.36,1.00,0.90,0.50
+ALBERT-xlarge VitaminC,1.00,1.00,0.86,0.80,1.00,0.61,1.00,0.98,0.80
+Qwen3-0.6B judge,0.91,0.80,0.65,0.80,0.95,0.47,1.00,0.97,0.61
+AlignScore-large,1.00,1.00,0.75,1.00,0.95,0.63,1.00,0.97,0.68
+DeBERTa-v3-base NLI,0.77,0.80,0.62,0.80,0.90,0.46,1.00,0.95,0.59
+Granite Guardian 3.2,0.59,0.47,0.53,0.60,0.83,0.20,0.71,0.82,0.39
+"LLM judge (Llama-3.1-8B, local)",0.55,0.60,0.43,0.80,0.90,0.56,0.95,0.90,0.63
+Qwen3-1.7B judge,0.50,0.53,0.35,0.60,0.88,0.24,0.62,0.80,0.32
+AlignScore-base,0.91,1.00,0.59,0.80,0.93,0.59,1.00,0.97,0.65
+BART-large MNLI,0.95,0.67,0.58,1.00,0.98,0.47,1.00,0.95,0.67
+RoBERTa-large ANLI,1.00,0.87,0.71,0.80,0.93,0.57,1.00,0.90,0.58
+RoBERTa-large MNLI,0.77,0.87,0.70,1.00,0.98,0.70,1.00,0.92,0.50
+Qwen2.5-0.5B judge,0.86,0.80,0.75,1.00,1.00,0.79,0.90,0.97,0.69
+CrossEncoder DeBERTa-v3-base,0.91,1.00,0.78,1.00,0.95,0.81,1.00,0.95,0.63
+Lexical novelty baseline,0.77,0.80,0.73,0.80,0.81,0.22,0.24,0.46,0.16

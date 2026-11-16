@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Combining verifiers. Every ensemble and threshold is fitted on RAGTruth validation only. Gain: paired-bootstrap mean AUROC difference against the single verifier with the best validation AUROC (Bespoke-MiniCheck-7B (4-bit)); bold: its 95\% interval excludes zero. Top-3: Bespoke-MiniCheck-7B (4-bit), FactCG-DeBERTa, MiniCheck-DeBERTa. One per family: DeBERTa-base long NLI, DeBERTa-v3-large zeroshot v2, ALBERT-xlarge VitaminC, FactCG-DeBERTa, Bespoke-MiniCheck-7B (4-bit). The oracle row picks the best verifier with the test labels and cannot be chosen in practice.}
+\label{tab:ensembles}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{RAGTruth test} & \multicolumn{3}{c}{HaluEval (output labels)} & \multicolumn{3}{c}{HaluEval (exact labels)} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
+Method & AUROC & Gain & BA & AUROC & Gain & BA & AUROC & Gain & BA \\
+\midrule
+Best single verifier (chosen on validation) & 0.902 & — & 0.807 & 0.659 & — & 0.635 & 0.791 & — & 0.760 \\
+Top-3 average & 0.913 & +0.011 & 0.843 & 0.674 & +0.015 & 0.625 & 0.810 & +0.019 & 0.760 \\
+Stacked (logistic regression) & 0.914 & +0.012 & 0.850 & \textbf{0.687} & +0.028 & 0.652 & 0.806 & +0.015 & 0.780 \\
+One per model family & 0.891 & $-$0.011 & 0.812 & \textbf{0.687} & +0.029 & 0.630 & \textbf{0.826} & +0.035 & 0.790 \\
+\midrule
+Best single verifier on the test set (oracle) & 0.902 &  &  & 0.710 &  &  & 0.855 &  &  \\
+\bottomrule
+\end{tabular}
+\end{table*}

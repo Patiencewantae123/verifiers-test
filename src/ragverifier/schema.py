@@ -23,3 +23,22 @@ class Example:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def trained_on_ragtruth(info: dict[str, Any]) -> bool:
+    """Verifiers whose training data includes RAGTruth, so their RAGTruth scores are not a fair
+    comparison. Runs from before the explicit flag only have a note that names RAGTruth."""
+    if "trained_on_ragtruth" in info:
+        return bool(info["trained_on_ragtruth"])
+    return "RAGTruth" in str(info.get("note") or "")
+
+
+# Readable names for models whose label carries a local server tag.
+_DISPLAY = (("(llama3.1:8b-ctx8k)", "(Llama-3.1-8B, local)"), (" Q4 (Ollama)", " (4-bit)"))
+
+
+def display_label(info: dict[str, Any], name: str) -> str:
+    label = str(info.get("label", name))
+    for raw, nice in _DISPLAY:
+        label = label.replace(raw, nice)
+    return label

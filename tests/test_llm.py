@@ -39,3 +39,16 @@ def test_llm_cache_is_shared_in_results_dir_with_configured_timeout(tmp_path: Pa
     client = _client(settings, tmp_path)
     assert client.cache_path == tmp_path / "llm_cache.sqlite3"
     assert client.timeout_seconds == 600
+
+
+def test_bespoke_support_normalises_yes_over_yes_and_no() -> None:
+    import math
+
+    from ragverifier.ollama_verifier import support_from_top_logprobs
+
+    top = [{"token": "Yes", "logprob": math.log(0.6)}, {"token": "No", "logprob": math.log(0.2)},
+           {"token": "The", "logprob": math.log(0.1)}]
+    assert abs(support_from_top_logprobs(top) - 0.75) < 1e-9
+    assert support_from_top_logprobs([{"token": "No", "logprob": -0.01}]) == 0.0
+    with pytest.raises(RuntimeError):
+        support_from_top_logprobs([{"token": "The", "logprob": -0.1}])
