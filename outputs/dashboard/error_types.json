@@ -2,27 +2,35 @@
  "rows": [
   {
    "set": "RAGTruth test",
-   "typed_recall": 0.8531,
-   "unresolved_recall": 0.698,
-   "typed_n": 38,
-   "unresolved_n": 162,
-   "unresolved_share": 0.81
+   "typed_recall": 0.837,
+   "unresolved_recall": 0.6971,
+   "typed_n": 80,
+   "unresolved_n": 320,
+   "unresolved_share": 0.8
   },
   {
    "set": "HaluEval, output-level labels",
-   "typed_recall": 0.9028,
-   "unresolved_recall": 0.5355,
-   "typed_n": 51,
-   "unresolved_n": 149,
-   "unresolved_share": 0.745
+   "typed_recall": 0.9269,
+   "unresolved_recall": 0.548,
+   "typed_n": 90,
+   "unresolved_n": 310,
+   "unresolved_share": 0.775
   },
   {
    "set": "HaluEval, exact labels",
-   "typed_recall": 0.9389,
-   "unresolved_recall": 0.6115,
-   "typed_n": 92,
-   "unresolved_n": 108,
-   "unresolved_share": 0.54
+   "typed_recall": 0.9367,
+   "unresolved_recall": 0.5991,
+   "typed_n": 202,
+   "unresolved_n": 198,
+   "unresolved_share": 0.495
+  },
+  {
+   "set": "FaithBench",
+   "typed_recall": 0.4084,
+   "unresolved_recall": 0.2437,
+   "typed_n": 81,
+   "unresolved_n": 319,
+   "unresolved_share": 0.7975
   }
  ],
  "meta": [
@@ -34,7 +42,7 @@
   },
   {
    "label": "Input",
-   "value": "results/01_diagnose_20261113T014418Z (prediction files), via ragverifier.robustness.analyse"
+   "value": "results/01_diagnose_20261116T034445Z (prediction files), via ragverifier.robustness.analyse"
   }
  ]
 }

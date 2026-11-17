@@ -1,17 +1,25 @@
 Set,Comparison,Models / pair,AUROC: rho or difference,95% CI,p
-RAGTruth test,"Spearman, all",25,0.14,"[-0.25, 0.50]",0.50
-RAGTruth test,"Spearman, encoders",20,0.33,"[-0.07, 0.65]",0.16
-RAGTruth test,AlignScore-large - AlignScore-base,same training data; RoBERTa-base vs -large,+0.021,"[-0.02, 0.06]",0.299
-RAGTruth test,Qwen3-1.7B judge - Qwen3-0.6B judge,same prompt; Qwen3 0.6B vs 1.7B,-0.029,"[-0.08, 0.02]",0.206
-RAGTruth test,DeBERTa-v3-large NLI - DeBERTa-v3-base NLI,DeBERTa-v3 base vs large; large adds Ling/WANLI data,+0.083,"[0.04, 0.12]",0.001
-RAGTruth test,MiniCheck-DeBERTa - MiniCheck-RoBERTa,same MiniCheck data; RoBERTa-large vs DeBERTa-v3-large,+0.018,"[-0.01, 0.05]",0.300
-RAGTruth test,MiniCheck-Flan-T5 - MiniCheck-DeBERTa,same MiniCheck data; DeBERTa-v3-large vs Flan-T5-large,+0.003,"[-0.03, 0.04]",0.882
-RAGTruth test,Bespoke-MiniCheck-7B (4-bit) - MiniCheck-Flan-T5,MiniCheck recipe; Flan-T5 0.8B vs Bespoke 7B (4-bit),+0.047,"[0.02, 0.08]",0.003
-HaluEval one-sentence outputs,"Spearman, all",25,0.07,"[-0.33, 0.44]",0.74
-HaluEval one-sentence outputs,"Spearman, encoders",20,0.09,"[-0.37, 0.47]",0.72
-HaluEval one-sentence outputs,AlignScore-large - AlignScore-base,same training data; RoBERTa-base vs -large,+0.004,"[-0.02, 0.03]",0.765
-HaluEval one-sentence outputs,Qwen3-1.7B judge - Qwen3-0.6B judge,same prompt; Qwen3 0.6B vs 1.7B,-0.009,"[-0.05, 0.03]",0.625
-HaluEval one-sentence outputs,DeBERTa-v3-large NLI - DeBERTa-v3-base NLI,DeBERTa-v3 base vs large; large adds Ling/WANLI data,+0.041,"[0.01, 0.07]",0.004
-HaluEval one-sentence outputs,MiniCheck-DeBERTa - MiniCheck-RoBERTa,same MiniCheck data; RoBERTa-large vs DeBERTa-v3-large,-0.024,"[-0.06, 0.01]",0.171
-HaluEval one-sentence outputs,MiniCheck-Flan-T5 - MiniCheck-DeBERTa,same MiniCheck data; DeBERTa-v3-large vs Flan-T5-large,+0.029,"[-0.00, 0.06]",0.093
-HaluEval one-sentence outputs,Bespoke-MiniCheck-7B (4-bit) - MiniCheck-Flan-T5,MiniCheck recipe; Flan-T5 0.8B vs Bespoke 7B (4-bit),+0.034,"[0.00, 0.07]",0.041
+RAGTruth test,"Spearman, all",25,0.09,"[-0.30, 0.47]",0.66
+RAGTruth test,"Spearman, encoders",20,0.25,"[-0.17, 0.59]",0.28
+RAGTruth test,AlignScore-large - AlignScore-base,same training data; RoBERTa-base vs -large,+0.011,"[-0.02, 0.04]",0.445
+RAGTruth test,Qwen3-1.7B judge - Qwen3-0.6B judge,same prompt; Qwen3 0.6B vs 1.7B,-0.043,"[-0.08, -0.01]",0.012
+RAGTruth test,DeBERTa-v3-large NLI - DeBERTa-v3-base NLI,DeBERTa-v3 base vs large; large adds Ling/WANLI data,+0.076,"[0.05, 0.10]",0.001
+RAGTruth test,MiniCheck-DeBERTa - MiniCheck-RoBERTa,same MiniCheck data; RoBERTa-large vs DeBERTa-v3-large,+0.023,"[-0.00, 0.05]",0.064
+RAGTruth test,MiniCheck-Flan-T5 - MiniCheck-DeBERTa,same MiniCheck data; DeBERTa-v3-large vs Flan-T5-large,+0.007,"[-0.02, 0.03]",0.570
+RAGTruth test,Bespoke-MiniCheck-7B (4-bit) - MiniCheck-Flan-T5,MiniCheck recipe; Flan-T5 0.8B vs Bespoke 7B (4-bit),+0.042,"[0.02, 0.06]",0.001
+HaluEval one-sentence outputs,"Spearman, all",25,0.15,"[-0.24, 0.50]",0.46
+HaluEval one-sentence outputs,"Spearman, encoders",20,0.21,"[-0.26, 0.55]",0.38
+HaluEval one-sentence outputs,AlignScore-large - AlignScore-base,same training data; RoBERTa-base vs -large,+0.021,"[0.00, 0.04]",0.033
+HaluEval one-sentence outputs,Qwen3-1.7B judge - Qwen3-0.6B judge,same prompt; Qwen3 0.6B vs 1.7B,-0.006,"[-0.03, 0.02]",0.674
+HaluEval one-sentence outputs,DeBERTa-v3-large NLI - DeBERTa-v3-base NLI,DeBERTa-v3 base vs large; large adds Ling/WANLI data,+0.058,"[0.04, 0.08]",0.001
+HaluEval one-sentence outputs,MiniCheck-DeBERTa - MiniCheck-RoBERTa,same MiniCheck data; RoBERTa-large vs DeBERTa-v3-large,-0.037,"[-0.06, -0.01]",0.004
+HaluEval one-sentence outputs,MiniCheck-Flan-T5 - MiniCheck-DeBERTa,same MiniCheck data; DeBERTa-v3-large vs Flan-T5-large,+0.037,"[0.01, 0.06]",0.002
+HaluEval one-sentence outputs,Bespoke-MiniCheck-7B (4-bit) - MiniCheck-Flan-T5,MiniCheck recipe; Flan-T5 0.8B vs Bespoke 7B (4-bit),+0.031,"[0.01, 0.05]",0.011
+FaithBench,"Spearman, all",25,-0.03,"[-0.41, 0.33]",0.89
+FaithBench,"Spearman, encoders",20,0.19,"[-0.24, 0.53]",0.43
+FaithBench,AlignScore-large - AlignScore-base,same training data; RoBERTa-base vs -large,-0.018,"[-0.05, 0.02]",0.304
+FaithBench,Qwen3-1.7B judge - Qwen3-0.6B judge,same prompt; Qwen3 0.6B vs 1.7B,-0.032,"[-0.07, 0.00]",0.067
+FaithBench,DeBERTa-v3-large NLI - DeBERTa-v3-base NLI,DeBERTa-v3 base vs large; large adds Ling/WANLI data,+0.041,"[0.00, 0.08]",0.032
+FaithBench,MiniCheck-DeBERTa - MiniCheck-RoBERTa,same MiniCheck data; RoBERTa-large vs DeBERTa-v3-large,-0.048,"[-0.08, -0.01]",0.008
+FaithBench,MiniCheck-Flan-T5 - MiniCheck-DeBERTa,same MiniCheck data; DeBERTa-v3-large vs Flan-T5-large,-0.016,"[-0.05, 0.02]",0.431
+FaithBench,Bespoke-MiniCheck-7B (4-bit) - MiniCheck-Flan-T5,MiniCheck recipe; Flan-T5 0.8B vs Bespoke 7B (4-bit),+0.060,"[0.03, 0.10]",0.001

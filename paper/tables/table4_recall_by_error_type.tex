@@ -1,43 +1,43 @@
 \begin{table*}[t]
 \centering
 \small
-\caption{Recall by rule-assigned error type at the tuned threshold (number of unsupported sentences of that type in parentheses). NEGATION (1, 4, 10 sentences) is omitted because its counts are too small to interpret. $^\dagger$ Trained on RAGTruth.}
+\caption{Recall by rule-assigned error type at the tuned threshold (number of unsupported sentences of that type in parentheses). NEGATION (2, 7, 17, 4 sentences) is omitted because its counts are too small to interpret. $^\dagger$ Trained on RAGTruth.}
 \label{tab:types}
-\begin{tabular}{lrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrrrrr}
 \toprule
- & \multicolumn{3}{c}{RAGTruth test} & \multicolumn{3}{c}{HaluEval (output labels)} & \multicolumn{3}{c}{HaluEval (exact labels)} \\
-\cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
-Verifier & NUM (22) & ENT (15) & UNRES (162) & NUM (5) & ENT (42) & UNRES (149) & NUM (21) & ENT (61) & UNRES (108) \\
+ & \multicolumn{3}{c}{RAGTruth test} & \multicolumn{3}{c}{HaluEval (output labels)} & \multicolumn{3}{c}{HaluEval (exact labels)} & \multicolumn{3}{c}{FaithBench} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11} \cmidrule(lr){12-14}
+Verifier & NUM (51) & ENT (27) & UNRES (320) & NUM (10) & ENT (73) & UNRES (310) & NUM (47) & ENT (138) & UNRES (198) & NUM (42) & ENT (35) & UNRES (319) \\
 \midrule
-LettuceDetect-large$^\dagger$ & 1.00 & 1.00 & 0.83 & 1.00 & 0.98 & 0.39 & 1.00 & 0.98 & 0.69 \\
-LettuceDetect v2$^\dagger$ & 1.00 & 0.80 & 0.80 & 0.80 & 0.98 & 0.35 & 1.00 & 0.97 & 0.70 \\
+LettuceDetect-large$^\dagger$ & 0.98 & 0.96 & 0.78 & 0.90 & 0.95 & 0.36 & 1.00 & 0.99 & 0.58 & 0.76 & 0.66 & 0.18 \\
+LettuceDetect v2$^\dagger$ & 1.00 & 0.89 & 0.80 & 0.90 & 0.95 & 0.43 & 1.00 & 0.98 & 0.66 & 0.88 & 0.66 & 0.29 \\
 \midrule
-Bespoke-MiniCheck-7B (4-bit) & 0.82 & 0.73 & 0.72 & 0.80 & 0.95 & 0.45 & 1.00 & 0.93 & 0.55 \\
-MiniCheck-DeBERTa & 0.95 & 1.00 & 0.86 & 0.80 & 0.95 & 0.56 & 1.00 & 0.97 & 0.68 \\
-FactCG-DeBERTa & 1.00 & 1.00 & 0.91 & 0.80 & 0.98 & 0.65 & 1.00 & 1.00 & 0.83 \\
-MiniCheck-RoBERTa & 0.95 & 1.00 & 0.74 & 0.80 & 0.95 & 0.56 & 1.00 & 0.95 & 0.69 \\
-MiniCheck-Flan-T5 & 1.00 & 0.87 & 0.86 & 0.80 & 0.93 & 0.51 & 0.95 & 0.95 & 0.59 \\
-DeBERTa-v3-large NLI & 0.77 & 0.80 & 0.69 & 0.80 & 0.93 & 0.45 & 1.00 & 0.97 & 0.59 \\
-DeBERTa-v3-large zeroshot v2 & 0.68 & 0.73 & 0.72 & 0.60 & 0.93 & 0.58 & 0.95 & 0.92 & 0.69 \\
-DeBERTa-base long NLI & 1.00 & 0.93 & 0.87 & 0.80 & 0.90 & 0.55 & 0.95 & 0.95 & 0.63 \\
-BGE-M3 zeroshot v2 & 0.86 & 0.87 & 0.73 & 0.80 & 0.90 & 0.44 & 0.95 & 0.98 & 0.50 \\
-ModernBERT-large zeroshot v2 & 0.95 & 0.73 & 0.72 & 1.00 & 0.95 & 0.64 & 1.00 & 0.98 & 0.69 \\
-HHEM-2.1-Open & 1.00 & 0.87 & 0.64 & 0.80 & 0.93 & 0.36 & 1.00 & 0.90 & 0.50 \\
-ALBERT-xlarge VitaminC & 1.00 & 1.00 & 0.86 & 0.80 & 1.00 & 0.61 & 1.00 & 0.98 & 0.80 \\
-Qwen3-0.6B judge & 0.91 & 0.80 & 0.65 & 0.80 & 0.95 & 0.47 & 1.00 & 0.97 & 0.61 \\
-AlignScore-large & 1.00 & 1.00 & 0.75 & 1.00 & 0.95 & 0.63 & 1.00 & 0.97 & 0.68 \\
-DeBERTa-v3-base NLI & 0.77 & 0.80 & 0.62 & 0.80 & 0.90 & 0.46 & 1.00 & 0.95 & 0.59 \\
-Granite Guardian 3.2 & 0.59 & 0.47 & 0.53 & 0.60 & 0.83 & 0.20 & 0.71 & 0.82 & 0.39 \\
-LLM judge (Llama-3.1-8B, local) & 0.55 & 0.60 & 0.43 & 0.80 & 0.90 & 0.56 & 0.95 & 0.90 & 0.63 \\
-Qwen3-1.7B judge & 0.50 & 0.53 & 0.35 & 0.60 & 0.88 & 0.24 & 0.62 & 0.80 & 0.32 \\
-AlignScore-base & 0.91 & 1.00 & 0.59 & 0.80 & 0.93 & 0.59 & 1.00 & 0.97 & 0.65 \\
-BART-large MNLI & 0.95 & 0.67 & 0.58 & 1.00 & 0.98 & 0.47 & 1.00 & 0.95 & 0.67 \\
-RoBERTa-large ANLI & 1.00 & 0.87 & 0.71 & 0.80 & 0.93 & 0.57 & 1.00 & 0.90 & 0.58 \\
-RoBERTa-large MNLI & 0.77 & 0.87 & 0.70 & 1.00 & 0.98 & 0.70 & 1.00 & 0.92 & 0.50 \\
-Qwen2.5-0.5B judge & 0.86 & 0.80 & 0.75 & 1.00 & 1.00 & 0.79 & 0.90 & 0.97 & 0.69 \\
-CrossEncoder DeBERTa-v3-base & 0.91 & 1.00 & 0.78 & 1.00 & 0.95 & 0.81 & 1.00 & 0.95 & 0.63 \\
+Bespoke-MiniCheck-7B (4-bit) & 0.78 & 0.81 & 0.73 & 0.80 & 0.96 & 0.45 & 0.98 & 0.92 & 0.56 & 0.43 & 0.26 & 0.15 \\
+FactCG-DeBERTa & 1.00 & 0.96 & 0.87 & 0.80 & 0.97 & 0.64 & 1.00 & 1.00 & 0.80 & 0.62 & 0.69 & 0.34 \\
+MiniCheck-Flan-T5 & 0.96 & 0.89 & 0.80 & 0.80 & 0.93 & 0.42 & 0.91 & 0.95 & 0.53 & 0.38 & 0.46 & 0.18 \\
+MiniCheck-DeBERTa & 0.96 & 0.96 & 0.80 & 0.90 & 0.96 & 0.54 & 0.98 & 0.96 & 0.63 & 0.83 & 0.51 & 0.30 \\
+MiniCheck-RoBERTa & 0.94 & 0.96 & 0.72 & 0.90 & 0.97 & 0.57 & 1.00 & 0.95 & 0.66 & 0.71 & 0.43 & 0.25 \\
+DeBERTa-base long NLI & 0.90 & 0.85 & 0.79 & 0.70 & 0.90 & 0.46 & 0.89 & 0.88 & 0.57 & 0.48 & 0.34 & 0.23 \\
+DeBERTa-v3-large zeroshot v2 & 0.75 & 0.74 & 0.71 & 0.80 & 0.96 & 0.58 & 0.98 & 0.92 & 0.68 & 0.33 & 0.26 & 0.21 \\
+HHEM-2.1-Open & 0.96 & 0.89 & 0.68 & 0.90 & 0.96 & 0.38 & 1.00 & 0.93 & 0.46 & 0.64 & 0.46 & 0.20 \\
+DeBERTa-v3-large NLI & 0.82 & 0.81 & 0.68 & 0.80 & 0.96 & 0.49 & 0.98 & 0.96 & 0.61 & 0.31 & 0.14 & 0.16 \\
+ModernBERT-large zeroshot v2 & 0.92 & 0.85 & 0.72 & 1.00 & 0.97 & 0.64 & 0.98 & 0.96 & 0.67 & 0.43 & 0.40 & 0.21 \\
+Granite Guardian 3.2 & 0.75 & 0.59 & 0.65 & 0.80 & 0.92 & 0.33 & 0.87 & 0.88 & 0.56 & 0.05 & 0.03 & 0.03 \\
+ALBERT-xlarge VitaminC & 0.96 & 0.89 & 0.79 & 0.90 & 0.99 & 0.54 & 1.00 & 0.97 & 0.66 & 0.60 & 0.46 & 0.27 \\
+BGE-M3 zeroshot v2 & 0.76 & 0.85 & 0.68 & 0.90 & 0.93 & 0.44 & 0.94 & 0.95 & 0.51 & 0.33 & 0.46 & 0.17 \\
+AlignScore-large & 0.90 & 0.85 & 0.61 & 0.80 & 0.97 & 0.57 & 1.00 & 0.96 & 0.62 & 0.26 & 0.31 & 0.17 \\
+Qwen3-0.6B judge & 0.92 & 0.89 & 0.74 & 0.80 & 0.97 & 0.56 & 0.98 & 0.97 & 0.63 & 0.64 & 0.43 & 0.27 \\
+AlignScore-base & 0.96 & 0.96 & 0.66 & 0.90 & 0.97 & 0.61 & 1.00 & 0.95 & 0.61 & 0.45 & 0.37 & 0.25 \\
+DeBERTa-v3-base NLI & 0.86 & 0.85 & 0.69 & 0.80 & 0.96 & 0.55 & 0.98 & 0.94 & 0.64 & 0.40 & 0.37 & 0.21 \\
+RoBERTa-large ANLI & 0.90 & 0.89 & 0.70 & 0.80 & 0.95 & 0.61 & 0.98 & 0.91 & 0.56 & 0.14 & 0.06 & 0.17 \\
+BART-large MNLI & 0.84 & 0.67 & 0.60 & 0.90 & 0.97 & 0.50 & 0.96 & 0.96 & 0.65 & 0.26 & 0.17 & 0.16 \\
+LLM judge (Llama-3.1-8B, local) & 0.41 & 0.59 & 0.38 & 0.90 & 0.92 & 0.54 & 0.96 & 0.91 & 0.65 & 0.21 & 0.20 & 0.23 \\
+Qwen3-1.7B judge & 0.45 & 0.48 & 0.33 & 0.70 & 0.88 & 0.27 & 0.77 & 0.80 & 0.30 & 0.10 & 0.17 & 0.06 \\
+RoBERTa-large MNLI & 0.76 & 0.89 & 0.71 & 1.00 & 0.97 & 0.74 & 0.98 & 0.91 & 0.49 & 0.40 & 0.26 & 0.39 \\
+Qwen2.5-0.5B judge & 0.94 & 0.93 & 0.87 & 1.00 & 0.99 & 0.87 & 0.98 & 1.00 & 0.76 & 0.93 & 0.97 & 0.85 \\
+CrossEncoder DeBERTa-v3-base & 0.90 & 1.00 & 0.81 & 0.90 & 0.96 & 0.85 & 1.00 & 0.96 & 0.59 & 0.62 & 0.49 & 0.40 \\
 \midrule
-Lexical novelty baseline & 0.77 & 0.80 & 0.73 & 0.80 & 0.81 & 0.22 & 0.24 & 0.46 & 0.16 \\
+Lexical novelty baseline & 0.71 & 0.74 & 0.72 & 0.60 & 0.77 & 0.22 & 0.19 & 0.52 & 0.13 & 0.45 & 0.31 & 0.24 \\
 \bottomrule
 \end{tabular}
 \end{table*}

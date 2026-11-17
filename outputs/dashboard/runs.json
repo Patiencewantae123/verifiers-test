@@ -12,17 +12,17 @@
    "key": "screening400",
    "run": "Screening, all verifiers",
    "sample": "400 + 400 per set",
-   "status": "Running",
-   "verifiers_done": 0,
-   "folder": "01_diagnose_20261113T055449Z"
+   "status": "Complete",
+   "verifiers_done": 26,
+   "folder": "01_diagnose_20261116T034445Z"
   },
   {
    "key": "confirmatory",
    "run": "Confirmatory, 10 verifiers",
    "sample": "up to 1,454 + 1,500 per set",
-   "status": "Queued",
-   "verifiers_done": 0,
-   "folder": ""
+   "status": "Complete",
+   "verifiers_done": 10,
+   "folder": "01_diagnose_20261116T094503Z"
   }
  ],
  "meta": [
@@ -34,7 +34,7 @@
   },
   {
    "label": "Input",
-   "value": "results/01_diagnose_20261113T014418Z (prediction files), via ragverifier.robustness.analyse"
+   "value": "results/01_diagnose_20261116T034445Z (prediction files), via ragverifier.robustness.analyse"
   }
  ]
 }

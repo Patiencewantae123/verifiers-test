@@ -1,5 +1,6 @@
-Set,Role,Tasks,Sentences,Unsupported,Evaluated sample
-RAGTruth validation,threshold tuning,"QA, data-to-text, summary","11,655","1,036 (8.9%)",200 + 200
-RAGTruth test,in-domain test,"QA, data-to-text, summary","18,919","1,454 (7.7%)",200 + 200
-HaluEval,"unseen domain, output-level labels","QA, dialogue, summarisation","127,426","63,332 (49.7%)",200 + 200
-HaluEval one-sentence outputs,"unseen domain, exact sentence labels","QA, dialogue (one-sentence outputs)","26,098","13,049 (50.0%)",200 + 200
+Set,Role,Tasks,Sentences,Unsupported,Evaluated sample,Confirmatory sample
+RAGTruth validation,threshold tuning,"QA, data-to-text, summary","11,655","1,036 (8.9%)",400 + 400,500 + 500
+RAGTruth test,in-domain test,"QA, data-to-text, summary","18,919","1,454 (7.7%)",400 + 400,"1,454 + 1,500"
+HaluEval,"unseen domain, output-level labels","QA, dialogue, summarisation","127,426","63,332 (49.7%)",400 + 400,400 + 400
+HaluEval one-sentence outputs,"unseen domain, exact sentence labels","QA, dialogue (one-sentence outputs)","26,098","13,049 (50.0%)",400 + 400,"1,000 + 1,000"
+FaithBench,second human-labelled domain,"news summaries, 10 LLMs","3,057",664 (21.7%),400 + 400,664 + 700

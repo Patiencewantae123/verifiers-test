@@ -28,6 +28,31 @@ from .robustness import (
 
 MAIN_SETS = ("ragtruth_test", "halu_eval_single", "faithbench", "llm_aggrefact")
 FORMATS = ("pdf", "png")
+# Word copies for the manuscript's A4 page (1.25 cm margins, two 8.5 cm columns): a figure is inserted
+# at full text width, or at one column if it was drawn narrow. Word sizes a PNG from its DPI field.
+WORD_WIDTH_CM = {"full": 18.0, "column": 8.5}
+
+
+def word_copies(figures: Path, surface: str) -> list[Path]:
+    """PNG copies in figures/word: white background, no alpha channel, and a DPI that makes Word
+    insert each figure at its printed width (never enlarged, so the text keeps its 7-8 pt)."""
+    from PIL import Image
+
+    out = figures / "word"
+    out.mkdir(exist_ok=True)
+    background = tuple(int(surface.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    paths = []
+    for png in sorted(figures.glob("*.png")):
+        with Image.open(png) as image:
+            natural = image.width / float(image.info.get("dpi", (300, 300))[0])  # inches as drawn
+            pixels = np.array(image.convert("RGB"))
+        pixels[(pixels == background).all(axis=-1)] = 255  # the off-white chart surface -> page white
+        target = WORD_WIDTH_CM["column" if natural <= 4.5 else "full"] / 2.54
+        dpi = pixels.shape[1] / min(natural, target)
+        path = out / png.name
+        Image.fromarray(pixels).save(path, dpi=(dpi, dpi), optimize=True)
+        paths.append(path)
+    return paths
 DATASET_INFO = {
     "ragtruth_test": ("RAGTruth test", "RAG QA, summaries, data-to-text; 6 LLMs",
                       "human spans", "MIT"),
@@ -369,6 +394,7 @@ def build(screening: Path, confirm: Path | None, out: Path, draws: int = 2000) -
     paths.append(out / "ensembles.json")
     with plt.rc_context(style):
         paths += save_figure(layout.figure8_ensembles(ensembles, plt, plots), figures / "figure8_ensembles", FORMATS, plt)
+    paths += word_copies(figures, plots.SURFACE)
     paths += layout.table6_ensembles(tables, ensembles)
     paths += layout.table7_improvement(tables, layout.section_numbers(screen, screen_result), ensembles)
     paths += layout.table1(tables, screen_result, confirm_result)

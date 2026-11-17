@@ -685,8 +685,8 @@ def interval_figure(analysis: dict[str, Any], result: dict[str, Any], metric: st
         ax.set_xticks(ticks, [f"{x:.1f}".lstrip("0") if x < 1 else "1" for x in ticks])
         ax.set_ylim(len(verifiers) - 0.5, -0.5)
         ax.set_title((titles or {}).get(dataset) or NAMES.get(dataset, dataset).replace(" (output-level labels)", ""),
-                     loc="left",
-                     fontsize=9, color=plots.INK, fontweight="semibold")
+                     loc="left",  # print panels (titles given) are narrow: 8 pt keeps long titles apart
+                     fontsize=8 if titles else 9, color=plots.INK, fontweight="semibold")
     axes[0].set_yticks(range(len(verifiers)), _labels_for(result, verifiers, plots))
     handles = [Line2D([], [], marker="o", linestyle="", markersize=5, markerfacecolor=plots.INK_SECONDARY,
                       markeredgecolor=plots.INK_SECONDARY, label="Not significantly below the best fair verifier"),

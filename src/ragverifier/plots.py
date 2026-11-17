@@ -11,7 +11,7 @@ from .schema import REPORT_TYPES, display_label, trained_on_ragtruth
 SURFACE = "#fcfcfb"
 INK = "#0b0b0b"
 INK_SECONDARY = "#52514e"
-INK_MUTED = "#898781"
+INK_MUTED = "#6b6964"  # axis numbers stay readable when printed small
 GRID = "#e1e0d9"
 BASELINE = "#c3c2b7"
 # Reference categorical slots 1, 2, 3, 5 and 7, validated for colour-vision deficiency on the

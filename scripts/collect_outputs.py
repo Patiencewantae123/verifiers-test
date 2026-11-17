@@ -12,9 +12,11 @@ def main() -> None:
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--data", type=Path, default=Path("data/processed"))
     parser.add_argument("--out", type=Path, default=Path("outputs"))
+    parser.add_argument("--paper", type=Path, default=Path("paper"), help="Output of scripts/03_paper.py.")
     args = parser.parse_args()
 
-    runs = sorted(args.results.glob("01_diagnose_*"))
+    # Newest finished run (a running one has no stage1_table.md yet).
+    runs = [run for run in sorted(args.results.glob("01_diagnose_*")) if (run / "stage1_table.md").exists()]
     sources = [args.results / "data_overview", *runs[-1:]]
     groups: dict[str, list[Path]] = {"graphs": [], "results": [], "data": []}
     for folder in sources:
@@ -23,6 +25,13 @@ def main() -> None:
                 groups["graphs"].append(path)
             elif path.suffix in RESULT_SUFFIXES:
                 groups["results"].append(path)
+    # The paper's figures, as the white-background copies sized for the Word manuscript.
+    paper_figures = args.paper / "figures" / "word"
+    if paper_figures.exists():
+        sources.append(paper_figures)
+        groups["graphs"] += sorted(paper_figures.glob("*.png"))
+    if (args.paper / "claims_check.md").exists():
+        groups["results"].append(args.paper / "claims_check.md")
     groups["data"] = sorted(args.data.glob("*_sentences.*"))
 
     lines = [

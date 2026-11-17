@@ -203,6 +203,39 @@ about 16 GB of GPU memory for its weights alone.
 py scripts/01_diagnose.py --only factcg,minicheck_deberta,deberta_long_nli,bespoke_minicheck_7b
 ```
 
+### Hugging Face GPU jobs
+
+`scripts/06_hf_gpu.py` runs the scoring on Hugging Face Jobs (billed per minute; needs
+`hf auth login` with a write token on an account that can run Jobs). Code and data go to a
+private bucket `<you>/rag-stage1-gpu`; each job installs the package versions of the local
+runs (`scripts/hf_job/requirements-gpu.txt`), scores with `scripts/hf_job/run_gpu.sh`, and
+copies its score cache to the bucket every 15 minutes.
+
+```powershell
+py scripts/06_hf_gpu.py stage
+py scripts/06_hf_gpu.py launch pilot        # Bespoke-7B bf16 on the 400 + 400 samples, speed probe
+py scripts/06_hf_gpu.py launch full-judges  # and full-confirm, full-rest (can run in parallel)
+hf jobs list --label project=rag-stage1
+py scripts/06_hf_gpu.py merge full-judges   # job scores -> results/score_cache.sqlite3
+```
+
+The full jobs cover every local verifier on the complete RAGTruth validation and test sets,
+label-exact HaluEval and FaithBench, and 2,000 per class of output-level HaluEval and
+LLM-AggreFact. Merging keeps an existing CPU score where both exist, and stores GPU speeds
+in a separate `speeds_gpu` table, so the CPU sentences-per-second column is unchanged.
+Then build the run locally from the cache; `RAG_CACHE_ONLY=1` makes a missing score fail
+that verifier instead of being computed on the CPU:
+
+```powershell
+$env:RAG_CACHE_ONLY = "1"
+py scripts/01_diagnose.py --per-class "default=all,halu_eval=2000,llm_aggrefact=2000" --only <verifiers>
+```
+
+Bespoke-MiniCheck-7B's model code (InternLM2, 2024) predates transformers 5: its config
+check rejects the extra `rope_scaling` fields transformers 5 adds (skipped; the checked
+values are unchanged), and its forward pass has no `logits_to_keep`, so it returns all
+positions' logits, of which only the last is used.
+
 ## Robustness checks
 
 ```powershell

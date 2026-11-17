@@ -1,0 +1,19 @@
+# Packages for the Hugging Face GPU job, pinned to the versions of the local CPU runs so GPU
+# and CPU scores come from the same code. torch's Linux wheel on PyPI includes CUDA.
+torch==2.15.0
+transformers==5.21.0
+tokenizers==0.23.3
+safetensors==0.8.0
+accelerate==1.15.0
+huggingface_hub==2.3.0
+datasets==5.2.0
+numpy==2.5.1
+pandas==3.0.3
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.0
+PyYAML==6.0.3
+sentencepiece==0.2.3
+protobuf==7.35.1
+# Only Bespoke-MiniCheck-7B's own model code (InternLM2) imports einops; not used locally.
+einops>=0.8

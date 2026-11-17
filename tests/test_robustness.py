@@ -76,3 +76,20 @@ def test_ensembles_are_fitted_on_validation_and_combine_complementary_verifiers(
     single = roc_auc_score(y_test, fitted["methods"]["best_single"]("ragtruth_test"))
     combined = roc_auc_score(y_test, fitted["methods"]["stacked"]("ragtruth_test"))
     assert combined > single  # two independent noisy views beat one
+
+
+def test_ensemble_gains_are_holm_corrected_over_every_comparison() -> None:
+    from ragverifier.paper_layout import ensemble_gains
+
+    def method(difference: float, p: float) -> dict:
+        return {"auroc_gain_vs_best_single": {"difference": difference, "ci": [difference - 0.01, difference + 0.01], "p": p}}
+
+    ensembles = {"sets": {
+        "a": {"methods": {"best_single": {}, "stacked": method(0.03, 0.001), "top3": method(0.02, 0.03)}},
+        "b": {"methods": {"best_single": {}, "stacked": method(-0.03, 0.001), "top3": method(0.01, 0.04)}},
+    }}
+    gains = ensemble_gains(ensembles)
+    assert set(gains) == {("a", "stacked"), ("a", "top3"), ("b", "stacked"), ("b", "top3")}
+    assert gains[("a", "stacked")]["significant"]  # 4 x 0.001 < 0.05
+    assert not gains[("a", "top3")]["significant"]  # raw p 0.03, but Holm: 2 x 0.03 = 0.06
+    assert not gains[("b", "stacked")]["significant"]  # significant, but a loss

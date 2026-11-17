@@ -363,8 +363,21 @@ METHOD_NAMES = {"best_single": "Best single verifier (chosen on validation)", "t
                 "stacked": "Stacked (logistic regression)", "family": "One per model family"}
 
 
+def ensemble_gains(ensembles: dict[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:
+    """Each ensemble's AUROC gain over the validation-chosen verifier, Holm-corrected over every
+    (set, method) comparison, as the paper's other tests are; `significant` = a corrected gain."""
+    from .robustness import holm
+
+    raw = {(d, m): v["auroc_gain_vs_best_single"] for d, block in ensembles["sets"].items()
+           for m, v in block["methods"].items() if v.get("auroc_gain_vs_best_single")}
+    adjusted = holm({key: gain["p"] for key, gain in raw.items()})
+    return {key: {**gain, "p_holm": adjusted[key], "significant": gain["difference"] > 0 and adjusted[key] < 0.05}
+            for key, gain in raw.items()}
+
+
 def table6_ensembles(out: Path, ensembles: dict[str, Any]) -> list[Path]:
     sets = [d for d in TEST_SETS if d in ensembles["sets"]]
+    gains = ensemble_gains(ensembles)
     header = ["Method"] + [f"{SHORT[d]} {m}" for d in sets for m in ("AUROC", "AUROC 95% CI", "AUROC gain", "BA")]
     rows, tex = [], []
     for method in ("best_single", "top3", "stacked", "family"):
@@ -373,8 +386,8 @@ def table6_ensembles(out: Path, ensembles: dict[str, Any]) -> list[Path]:
             v = ensembles["sets"][d]["methods"][method]
             gain = v.get("auroc_gain_vs_best_single")
             gain_text = "" if gain is None else f"{gain['difference']:+.3f}"
-            significant = gain is not None and gain["ci"][0] > 0
-            cells += [f"{v['auroc']:.3f}", f"[{v['auroc_ci'][0]:.2f}, {v['auroc_ci'][1]:.2f}]", gain_text,
+            significant = gain is not None and gains[(d, method)]["significant"]
+            cells +=[f"{v['auroc']:.3f}", f"[{v['auroc_ci'][0]:.2f}, {v['auroc_ci'][1]:.2f}]", gain_text,
                       f"{v['balanced_accuracy']:.3f}"]
             auc = f"{v['auroc']:.3f}"
             tex_cells += [rf"\textbf{{{auc}}}" if significant else auc,
@@ -393,7 +406,8 @@ def table6_ensembles(out: Path, ensembles: dict[str, Any]) -> list[Path]:
     tex_header = ["Method"] + ["AUROC", "Gain", "BA"] * len(sets)
     caption = ("Combining verifiers. Every ensemble and threshold is fitted on RAGTruth validation only. Gain: "
                "paired-bootstrap mean AUROC difference against the single verifier with the best validation AUROC "
-               f"({_tex(ensembles['best_single'])}); bold: its 95\\% interval excludes zero. Top-3: "
+               f"({_tex(ensembles['best_single'])}); bold: a gain significant after Holm correction over all "
+               f"{len(gains)} comparisons. Top-3: "
                f"{_tex(', '.join(ensembles['top3']))}. One per family: {_tex(', '.join(ensembles['family']))}. "
                "The oracle row picks the best verifier with the test labels and cannot be chosen in practice.")
     return _write(out / "table6_ensembles", header, rows, tex_header, tex, caption, "tab:ensembles",
@@ -424,8 +438,11 @@ def table7_improvement(out: Path, numbers: dict[str, Any], ensembles: dict[str, 
         ]
     header = ["Measure", "Manuscript v1", "Revised: best single verifier", "Revised: ensemble"]
     tex = [[_tex(c).replace("-0.", "$-$0.") for c in r] for r in rows]
+    sizes = {tuple(n) for n in numbers["sample"].values()}  # (unsupported, supported) per set
+    revised = (f"{next(iter(sizes))[0]:,} + {next(iter(sizes))[1]:,} per set" if len(sizes) == 1
+               else "samples as in Table 1")
     return _write(out / "table7_improvement", header, rows, header, tex,
-                  "Headline results of manuscript v1 and of the revised evaluation (same 200 + 200 samples). "
+                  f"Headline results of manuscript v1 (200 + 200 per set) and of the revised evaluation ({revised}). "
                   "Ensembles are fitted on RAGTruth validation only.", "tab:improvement",
                   "lp{0.2\\textwidth}p{0.3\\textwidth}p{0.24\\textwidth}", wide=True)
 
@@ -436,15 +453,15 @@ def figure8_ensembles(ensembles: dict[str, Any], plt: Any, plots: Any) -> Any:
     methods = ["best_single", "top3", "stacked", "family"]
     fig, axes = plt.subplots(1, len(sets), sharey=True, squeeze=False, figsize=(7.0, 1.9))
     axes = list(axes[0])
+    gains = ensemble_gains(ensembles)
     for ax, d in zip(axes, sets, strict=True):
         color = plots.DATASET_COLORS.get(d, plots.INK_MUTED)
         block = ensembles["sets"][d]
         for y, m in enumerate(methods):
             v = block["methods"][m]
             ax.plot(v["auroc_ci"], [y, y], color=color, linewidth=1.8, solid_capstyle="round")
-            gain = v.get("auroc_gain_vs_best_single")
-            baseline = gain is None
-            filled = baseline or gain["ci"][0] > 0
+            baseline = (d, m) not in gains
+            filled = baseline or gains[(d, m)]["significant"]
             ax.plot(v["auroc"], y, "s" if baseline else "o", markersize=5, markeredgewidth=1.4, markeredgecolor=color,
                     markerfacecolor=color if filled else plots.SURFACE)
             ax.text(v["auroc_ci"][1] + 0.006, y, f"{v['auroc']:.3f}", va="center", fontsize=6.5,
@@ -463,7 +480,7 @@ def figure8_ensembles(ensembles: dict[str, Any], plt: Any, plots: Any) -> Any:
 
     ink = plots.INK_SECONDARY
     handles = [Line2D([], [], marker="s", linestyle="", markersize=5, color=ink, label="Baseline"),
-               Line2D([], [], marker="o", linestyle="", markersize=5, color=ink, label="Significantly above the baseline"),
+               Line2D([], [], marker="o", linestyle="", markersize=5, color=ink, label="Significantly above the baseline (Holm)"),
                Line2D([], [], marker="o", linestyle="", markersize=5, markerfacecolor=plots.SURFACE,
                       markeredgecolor=ink, markeredgewidth=1.4, label="Not significantly different")]
     fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncols=3, fontsize=7, frameon=False,

@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import gc
 import hashlib
+import inspect
 import math
 import os
 import re
@@ -146,6 +147,12 @@ def device() -> str:
     return os.environ.get("RAG_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
 
 
+def cache_only() -> bool:
+    """`RAG_CACHE_ONLY=1`: build a run from cached scores (e.g. merged from GPU jobs); a
+    missing score fails that verifier instead of being computed."""
+    return os.environ.get("RAG_CACHE_ONLY", "") not in ("", "0")
+
+
 def _pad(batch: Sequence[Encoding], pad_id: int) -> dict[str, Any]:
     import torch
 
@@ -226,6 +233,25 @@ class _Scorer:
                 done += len(batch)
                 progress(done, len(flat))
         return [1.0 - max(values) for values in support]
+
+
+def _remote_config(model: str, revision: str | None) -> Any:
+    """Config of a `trust_remote_code` model, loaded with the model's own config class.
+
+    InternLM2's 2024 config code (Bespoke-MiniCheck-7B) rejects the `rope_type` and
+    `rope_theta` fields that transformers 5 adds to `rope_scaling`; the `type` and `factor`
+    it checks are unchanged, so only that check is skipped.
+    """
+    from transformers import AutoConfig, PretrainedConfig
+    from transformers.dynamic_module_utils import get_class_from_dynamic_module
+
+    config_dict, _ = PretrainedConfig.get_config_dict(model, revision=revision)
+    reference = (config_dict.get("auto_map") or {}).get("AutoConfig")
+    if reference:
+        config_class = get_class_from_dynamic_module(reference, model, revision=revision)
+        if hasattr(config_class, "_rope_scaling_validation"):
+            config_class._rope_scaling_validation = lambda self: None
+    return AutoConfig.from_pretrained(model, revision=revision, trust_remote_code=True)
 
 
 def _tokenizer(model: str, revision: str | None) -> Any:
@@ -454,11 +480,17 @@ class CausalJudgeScorer(_Scorer):
 
         self.style = settings["style"]
         self.tokenizer = _tokenizer(settings["model"], settings.get("revision"))
+        remote = bool(settings.get("trust_remote_code", False))
+        extra = {"config": _remote_config(settings["model"], settings.get("revision"))} if remote else {}
         self.model = AutoModelForCausalLM.from_pretrained(
             settings["model"], revision=settings.get("revision"),
             dtype=getattr(torch, settings.get("dtype", "float32")),
-            trust_remote_code=bool(settings.get("trust_remote_code", False)),
+            trust_remote_code=remote, **extra,
         ).eval()
+        # Older remote model code (InternLM2) has no `logits_to_keep`; it then returns every
+        # position's logits, of which only the last is used, and skips building a KV cache.
+        self._call = ({"logits_to_keep": 1} if "logits_to_keep" in inspect.signature(self.model.forward).parameters
+                      else {"use_cache": False})
         ids = {word: self.tokenizer.encode(word, add_special_tokens=False) for word in ("Yes", "No")}
         if any(len(tokens) != 1 for tokens in ids.values()):
             raise RuntimeError(f"'Yes'/'No' are not single tokens for {settings['model']}: {ids}")
@@ -483,7 +515,7 @@ class CausalJudgeScorer(_Scorer):
 
     def forward(self, batch: Sequence[Encoding]) -> list[float]:
         inputs = _pad(batch, self.tokenizer.pad_token_id or 0)
-        logits = self.model(**inputs, logits_to_keep=1).logits[:, -1, :]
+        logits = self.model(**inputs, **self._call).logits[:, -1, :]
         pair = logits[:, [self.yes, self.no]].float().softmax(dim=-1)
         # Granite Guardian answers "is there a risk?"; the yes/no judge answers "is it consistent?".
         support = pair[:, 1] if self.style == "granite_guardian" else pair[:, 0]
@@ -596,6 +628,9 @@ def score_local(
     cached = cache.get(identity, keys)
     todo = {key: example for key, example in zip(keys, examples, strict=True) if key not in cached}
     started = time.perf_counter()
+    if todo and cache_only():
+        raise RuntimeError(f"{len(todo):,} of {len(keys):,} {label} scores are not in the cache "
+                           "(RAG_CACHE_ONLY is set, so nothing is computed here)")
     if todo:
         if name not in _LOADED:
             print(f"  [{name}] loading {settings['model']} on {device()}", flush=True)

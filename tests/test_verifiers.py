@@ -207,3 +207,19 @@ def test_ragtruth_training_is_an_explicit_flag_not_any_note() -> None:
     assert trained_on_ragtruth({"note": "Trained on the RAGTruth train split."})  # runs before the flag
     assert not trained_on_ragtruth({"note": "4-bit (Q4_K_M) build run with Ollama."})
     assert display_label({"label": "LLM judge (llama3.1:8b-ctx8k)"}, "x") == "LLM judge (Llama-3.1-8B, local)"
+
+
+def test_cache_only_runs_use_cached_scores_and_refuse_to_compute(tmp_path: Path, monkeypatch) -> None:
+    import pytest
+
+    from ragverifier.verifiers import score_local
+
+    settings = {"kind": "nli", "model": "never/loaded", "revision": "r"}
+    cache = ScoreCache(tmp_path / "scores.sqlite3")
+    first, second = _example(1, True), _example(2, False)
+    cache.put(cache_identity(settings), {ScoreCache.item_key(first): 0.25})
+    monkeypatch.setenv("RAG_CACHE_ONLY", "1")
+    scores, timing = score_local("x", settings, [first], cache, "test")
+    assert scores == [0.25] and timing["computed_sentences"] == 0
+    with pytest.raises(RuntimeError, match="1 of 2 test scores are not in the cache"):
+        score_local("x", settings, [first, second], cache, "test")

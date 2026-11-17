@@ -15,7 +15,7 @@ from .metrics import choose_threshold, compute_metrics
 from .plots import write_charts
 from .schema import REPORT_TYPES, Example
 from .taxonomy import tag_unsupported
-from .verifiers import ScoreCache, release
+from .verifiers import ScoreCache, cache_only, release
 
 TEST_SETS = ("ragtruth_test", "halu_eval", "halu_eval_single", "faithbench", "llm_aggrefact")
 
@@ -133,7 +133,7 @@ def _not_runnable_reason(
             f"Set {judge_settings['model_env']} and {judge_settings['api_key_env']} "
             "to run the configured LLM judge."
         )
-    if settings.get("requires_gpu"):
+    if settings.get("requires_gpu") and not cache_only():  # cached GPU scores need no GPU
         import torch
 
         if not torch.cuda.is_available():
