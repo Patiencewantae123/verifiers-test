@@ -276,27 +276,65 @@ def _recall_chart(result: dict[str, Any], path: Path, plt: Any) -> None:
 
 
 def _accuracy_chart(result: dict[str, Any], path: Path, plt: Any) -> None:
+    """Grouped bars: one group per verifier (best mean first), one bar per evaluation set.
+
+    The chart is tall (verifiers x sets bars), so the text is sized for reading the image at
+    screen width: darker and larger labels, thicker bars, a faint band behind each verifier's
+    group, and the scale repeated at the top."""
+    from matplotlib.patches import Patch
+
     verifiers = _verifier_order(result)
     names = [name for name in DATASET_ORDER if any(name in result["metrics"][v] for v in verifiers)]
-    series = [
-        (name, [result["metrics"][v][name]["balanced_accuracy"] if name in result["metrics"][v] else None
-                for v in verifiers])
-        for name in names
-    ]
-    fig, ax = plt.subplots(figsize=(8, 0.26 * len(verifiers) * max(len(names), 1) + 2.0))
-    fig.subplots_adjust(left=0.24, right=0.97, top=0.86, bottom=0.06)
-    _grouped_rows(ax, [_verifier_label(result, v) for v in verifiers], series, 1, "{:.3f}")
-    ax.axvline(0.5, color=BASELINE, linewidth=0.8, zorder=0.8)  # behind the bars
-    ax.text(0.5, -0.5, " chance", fontsize=7.5, color=INK_MUTED, va="bottom", ha="left")
-    ax.set_xlim(0, 1.1)
-    ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", ".25", ".50", ".75", "1"])
-    _legend(fig, [ax], names)
+    fig, ax = plt.subplots(figsize=(9, 0.23 * len(verifiers) * max(len(names), 1) + 2.4))
+    fig.subplots_adjust(left=0.3, right=0.97, top=0.93, bottom=0.04)
+    height = 0.84 / max(len(names), 1)
+    for row in range(len(verifiers)):
+        if row % 2 == 0:
+            ax.axhspan(row - 0.5, row + 0.5, color=EMPTY_CELL, zorder=0, linewidth=0)
+    for index, name in enumerate(names):
+        offset = -0.42 + height * (index + 0.5)
+        for row, verifier in enumerate(verifiers):
+            value = result["metrics"][verifier].get(name, {}).get("balanced_accuracy")
+            y = row + offset
+            if value is None:
+                ax.text(0.01, y, "n/a", va="center", fontsize=9.5, color=INK_MUTED)
+                continue
+            ax.barh(y, value, height=height, color=DATASET_COLORS.get(name, VALIDATION_COLOR),
+                    edgecolor=SURFACE, linewidth=1.0, zorder=2)
+            band = EMPTY_CELL if row % 2 == 0 else SURFACE  # label patch hides the chance line
+            ax.text(value + 0.01, y, f"{value:.3f}", va="center", ha="left", fontsize=10.5, color=INK,
+                    zorder=3, bbox={"facecolor": band, "edgecolor": "none", "pad": 0.6})
+    ax.set_yticks(range(len(verifiers)), [_verifier_label(result, v) for v in verifiers], fontsize=12.5,
+                  color=INK)
+    ax.set_ylim(len(verifiers) - 0.5, -0.5)
+    ax.axvline(0.5, color=INK_MUTED, linewidth=1.0, linestyle=(0, (3, 2)), zorder=2.5)
+    ax.set_xlim(0, 1.08)
+    ticks = [0, 0.25, 0.5, 0.75, 1]
+    ax.set_xticks(ticks, ["0", "0.25", "0.50 chance", "0.75", "1"], fontsize=10.5)
+    ax.tick_params(axis="x", top=True, labeltop=True, colors=INK_SECONDARY)
+    ax.grid(True, axis="x", zorder=1)
+    handles = [Patch(color=DATASET_COLORS.get(name, VALIDATION_COLOR), label=DATASET_LABELS.get(name, name))
+               for name in names]
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    top = ax.get_tightbbox(renderer).transformed(fig.transFigure.inverted()).y1
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.02, top + 0.002), ncols=2,
+               fontsize=11.5, handlelength=1.2, handleheight=1.2, borderaxespad=0, columnspacing=2.0,
+               labelcolor=INK)
     sample = result.get("sample", "")
-    _header(fig, [ax], "Balanced accuracy per verifier",
-            "Unsupported-sentence detection, best mean first \u00b7 threshold tuned on RAGTruth validation"
-            + (f" \u00b7 {sample}" if sample and sample != "all sentences" else "")
-            + _footnote(result, verifiers), legend=True)
-    fig.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.25)
+    fig.canvas.draw()
+    legend_top = fig.legends[0].get_window_extent(renderer).transformed(fig.transFigure.inverted()).y1
+    from matplotlib.transforms import offset_copy
+
+    for text, offset, style in (
+        ("Unsupported-sentence detection, best mean first · threshold tuned on RAGTruth validation"
+         + (f" · {sample}" if sample and sample != "all sentences" else "") + _footnote(result, verifiers),
+         8, {"fontsize": 11, "color": INK_SECONDARY}),
+        ("Balanced accuracy per verifier", 26, {"fontsize": 16, "color": INK, "fontweight": "semibold"}),
+    ):
+        fig.text(0.02, legend_top, text, va="bottom",
+                 transform=offset_copy(fig.transFigure, fig=fig, y=offset, units="points"), **style)
+    fig.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.3)
     plt.close(fig)
 
 

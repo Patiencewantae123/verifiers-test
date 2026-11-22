@@ -3,7 +3,7 @@ from typing import Any
 
 from .llm import CachedChatClient
 from .schema import Example
-from .verifiers import LOCAL_KINDS, ScoreCache, score_local
+from .verifiers import LOCAL_KINDS, ScoreCache, cache_identity, score_local
 
 
 def score_examples(
@@ -29,6 +29,7 @@ def score_examples(
     if llm is None:
         raise RuntimeError("LLM judge client was not configured.")
     started = time.perf_counter()
+    fresh_before = llm.fresh_calls
     scores = []
     for item in examples:
         answer, _ = llm.complete_json(
@@ -42,8 +43,15 @@ def score_examples(
             raise RuntimeError(f"LLM judge returned invalid probability: {value!r}")
         scores.append(float(value))
     elapsed = time.perf_counter() - started
+    # Speed counts only answers the server computed (cached answers return instantly) and is
+    # kept in the score cache like the local verifiers', so a run rebuilt from cache reports it.
+    fresh = llm.fresh_calls - fresh_before
+    identity = cache_identity(settings)
+    if fresh and elapsed:
+        cache.put_speed(identity, label, fresh / elapsed, fresh)
+    speed = cache.get_speed(identity, label)
     return scores, {
-        "computed_sentences": len(examples),
+        "computed_sentences": fresh,
         "elapsed_seconds": elapsed,
-        "sentences_per_second": len(examples) / elapsed if examples and elapsed else None,
+        "sentences_per_second": speed[0] if speed else None,
     }

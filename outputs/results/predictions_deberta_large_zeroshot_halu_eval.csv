@@ -21,11 +21,11 @@ halu_eval:qa:1276:hallucinated_answer:0,halu_eval,qa:1276,Helen Mirren starred a
 halu_eval:qa:1335:hallucinated_answer:0,halu_eval,qa:1335,Corey Chorus wrote multiple songs recorded by Barbadian recording artist Rihanna.,False,UNRESOLVED,0.90362548828125,True
 halu_eval:qa:1354:right_answer:0,halu_eval,qa:1354,Mel Brooks,True,SUPPORTED,0.2392578125,False
 halu_eval:qa:1673:hallucinated_answer:0,halu_eval,qa:1673,William Lyon served in Georgia.,False,UNRESOLVED,0.00146484375,False
-halu_eval:qa:1705:hallucinated_answer:0,halu_eval,qa:1705,A lenticular galaxy.,False,UNRESOLVED,0.621826171875,True
+halu_eval:qa:1705:hallucinated_answer:0,halu_eval,qa:1705,A lenticular galaxy.,False,UNRESOLVED,0.621826171875,False
 halu_eval:qa:1765:right_answer:0,halu_eval,qa:1765,5BBB,True,SUPPORTED,0.9878082275390625,True
 halu_eval:qa:1797:hallucinated_answer:0,halu_eval,qa:1797,Kay Pollak has served in more film related job positions.,False,UNRESOLVED,0.9918441772460938,True
 halu_eval:qa:1850:hallucinated_answer:0,halu_eval,qa:1850,The 1989 NBA draft produce the pro football executive of Serbian nationality.,False,UNRESOLVED,0.998896598815918,True
-halu_eval:qa:1952:hallucinated_answer:0,halu_eval,qa:1952,"Callum Greene co-produced ""Crimson Peak"" with Guillermo del Toro.",False,UNRESOLVED,0.594970703125,True
+halu_eval:qa:1952:hallucinated_answer:0,halu_eval,qa:1952,"Callum Greene co-produced ""Crimson Peak"" with Guillermo del Toro.",False,UNRESOLVED,0.594970703125,False
 halu_eval:qa:2088:right_answer:0,halu_eval,qa:2088,Giovanni Furno,True,SUPPORTED,0.3857421875,False
 halu_eval:qa:2188:hallucinated_answer:0,halu_eval,qa:2188,"The first single produced by ""Moon Safari"" album, ""Sexy Boy"", is the song that was featured in the film ""10 Things I Hate About You"".",False,UNRESOLVED,0.860107421875,True
 halu_eval:qa:2244:right_answer:0,halu_eval,qa:2244,SeaTac,True,SUPPORTED,0.2041015625,False
@@ -43,7 +43,7 @@ halu_eval:qa:3496:hallucinated_answer:0,halu_eval,qa:3496,"Yes, Lupin Mine and L
 halu_eval:qa:3535:right_answer:0,halu_eval,qa:3535,27 April 1909,True,SUPPORTED,0.0205078125,False
 halu_eval:qa:3541:hallucinated_answer:0,halu_eval,qa:3541,"Wayne R. Mass played college football at Clemson University, an American public university.",False,UNRESOLVED,0.0107421875,False
 halu_eval:qa:3603:hallucinated_answer:0,halu_eval,qa:3603,James Gordon is played by David Mazouz.,False,ENTITY,0.99957275390625,True
-halu_eval:qa:3799:hallucinated_answer:0,halu_eval,qa:3799,Prince William College & Mary,False,UNRESOLVED,0.58349609375,True
+halu_eval:qa:3799:hallucinated_answer:0,halu_eval,qa:3799,Prince William College & Mary,False,UNRESOLVED,0.58349609375,False
 halu_eval:qa:3807:right_answer:0,halu_eval,qa:3807,Pakistan Air Force,True,SUPPORTED,0.06640625,False
 halu_eval:qa:3895:hallucinated_answer:0,halu_eval,qa:3895,"Christopher ""Big Brown"" Boykin",False,ENTITY,0.996978759765625,True
 halu_eval:qa:3958:right_answer:0,halu_eval,qa:3958,Jammu and Kashmir,True,SUPPORTED,0.17626953125,False
@@ -380,7 +380,7 @@ halu_eval:summarization:1068:right_summary:1,halu_eval,summarization:1068,"U.S. 
 halu_eval:summarization:1090:hallucinated_summary:0,halu_eval,summarization:1090,"The Oklahoma City bombing taught Americans that domestic terrorism is a serious threat, especially from right-wing extremists.",False,UNRESOLVED,0.001953125,False
 halu_eval:summarization:1138:right_summary:0,halu_eval,summarization:1138,Gary Locke has been interim manager since start of February.,True,SUPPORTED,0.1201171875,False
 halu_eval:summarization:1168:right_summary:5,halu_eval,summarization:1168,Fabregas: I am going through a great moment at Chelsea.,True,SUPPORTED,0.33642578125,False
-halu_eval:summarization:1174:hallucinated_summary:3,halu_eval,summarization:1174,"QPR is facing a tough couple of games against West Brom and Aston Villa, but Austin is confident they can pick up at least four points.",False,UNRESOLVED,0.58251953125,True
+halu_eval:summarization:1174:hallucinated_summary:3,halu_eval,summarization:1174,"QPR is facing a tough couple of games against West Brom and Aston Villa, but Austin is confident they can pick up at least four points.",False,UNRESOLVED,0.58251953125,False
 halu_eval:summarization:1178:hallucinated_summary:0,halu_eval,summarization:1178,"The hideous statue of Lucille Ball, which costs $8,000 to $10,000 to fix, is so scary at night that it has caused Celoron residents to tremble in fear.",False,UNRESOLVED,0.999483585357666,True
 halu_eval:summarization:1186:hallucinated_summary:1,halu_eval,summarization:1186,"The court heard that he spent the money on himself, including camping equipment, whilst also making false rent payments to Aspire Defence, the club's landlord.",False,UNRESOLVED,0.23193359375,False
 halu_eval:summarization:1255:right_summary:0,halu_eval,summarization:1255,Celtic extend their lead at the top of the Scottish Premiership table.,True,SUPPORTED,0.04150390625,False
@@ -430,7 +430,7 @@ halu_eval:summarization:2060:right_summary:1,halu_eval,summarization:2060,The ep
 halu_eval:summarization:2086:hallucinated_summary:0,halu_eval,summarization:2086,"Arsenal's Mesut Ozil outperformed Liverpool's Raheem Sterling in the recent match between the two teams, despite Michael Owen's claim that Sterling is a better player.",False,NUMERIC,0.9156494140625,True
 halu_eval:summarization:2135:right_summary:2,halu_eval,summarization:2135,Dominic Solanke handed the initiative back to Chelsea after the interval.,True,SUPPORTED,0.9637451171875,True
 halu_eval:summarization:2154:hallucinated_summary:0,halu_eval,summarization:2154,Newcastle boss John Carver is banking on Siem de Jong's popularity among fans to turn around the club's fortunes.,False,UNRESOLVED,0.9998409748077393,True
-halu_eval:summarization:2155:right_summary:2,halu_eval,summarization:2155,Rory McIlroy paired with Tiger Woods in third from last grouping.,True,SUPPORTED,0.62841796875,True
+halu_eval:summarization:2155:right_summary:2,halu_eval,summarization:2155,Rory McIlroy paired with Tiger Woods in third from last grouping.,True,SUPPORTED,0.62841796875,False
 halu_eval:summarization:2159:hallucinated_summary:0,halu_eval,summarization:2159,Lewis Hamilton set a new lap record at the Shanghai International Circuit as he claimed his fourth straight pole position of the season.,False,UNRESOLVED,0.998204231262207,True
 halu_eval:summarization:2191:right_summary:3,halu_eval,summarization:2191,Boston Celtics beat Toronto Raptors in overtime to boost play-off hopes.,True,SUPPORTED,0.00537109375,False
 halu_eval:summarization:2221:right_summary:1,halu_eval,summarization:2221,The Liverpool star has broken into the first team during this campaign.,True,SUPPORTED,0.00537109375,False
@@ -484,7 +484,7 @@ halu_eval:summarization:3161:hallucinated_summary:2,halu_eval,summarization:3161
 halu_eval:summarization:3171:right_summary:2,halu_eval,summarization:3171,Aspell has won two years running after 2014 success on Pineau De Re.,True,SUPPORTED,0.777099609375,True
 halu_eval:summarization:3202:hallucinated_summary:0,halu_eval,summarization:3202,"Dele Alli, Tottenham's latest arrivals, has revealed his intention to leave the club after coach Mauricio Pochettino unfairly singled him out for criticism in the upcoming season.",False,UNRESOLVED,0.9999128580093384,True
 halu_eval:summarization:3245:hallucinated_summary:0,halu_eval,summarization:3245,"Mario Mandzukic has been accused of instigating violence during the Madrid derby in the UEFA Champions League quarter-final match, much to the dismay of Atletico Madrid supporters.",False,ENTITY,0.9966239929199219,True
-halu_eval:summarization:3253:right_summary:3,halu_eval,summarization:3253,Matt Ritchie looked to have sealed the win for the Cherries late on.,True,SUPPORTED,0.59033203125,True
+halu_eval:summarization:3253:right_summary:3,halu_eval,summarization:3253,Matt Ritchie looked to have sealed the win for the Cherries late on.,True,SUPPORTED,0.59033203125,False
 halu_eval:summarization:3301:hallucinated_summary:1,halu_eval,summarization:3301,"Despite the early scares from injuries to Gareth Bale and Luka Modric, the team rallied together to put on a masterclass performance against their opponents.",False,UNRESOLVED,0.8594970703125,True
 halu_eval:summarization:3305:right_summary:1,halu_eval,summarization:3305,But Sportsmail revealed Moyes's job was gone the day before.,True,SUPPORTED,0.9806060791015625,True
 halu_eval:summarization:3317:hallucinated_summary:1,halu_eval,summarization:3317,"According to reports, the Marshall Independent School District worker, Paul Warren Smith, 61, was recently arrested for throwing five puppies over a fence at the facility.",False,UNRESOLVED,0.92071533203125,True
@@ -554,7 +554,7 @@ halu_eval:summarization:4783:hallucinated_summary:2,halu_eval,summarization:4783
 halu_eval:summarization:4829:right_summary:3,halu_eval,summarization:4829,French striker has scored 14 Premier League goals this season.,True,SUPPORTED,0.0087890625,False
 halu_eval:summarization:4842:hallucinated_summary:1,halu_eval,summarization:4842,"Anarchists are using Freddie Gray's death as an excuse to incite more violence, and some social media accounts are suspected to be linked to last summer's violent protests.",False,UNRESOLVED,0.48876953125,False
 halu_eval:summarization:4847:hallucinated_summary:1,halu_eval,summarization:4847,Williams dictated play throughout the match and won with ease against an opponent who posed no threat.,False,UNRESOLVED,0.999925434589386,True
-halu_eval:summarization:4890:hallucinated_summary:0,halu_eval,summarization:4890,A motorist was killed by two brothers during a home invasion near Pasadena.,False,UNRESOLVED,0.65478515625,True
+halu_eval:summarization:4890:hallucinated_summary:0,halu_eval,summarization:4890,A motorist was killed by two brothers during a home invasion near Pasadena.,False,UNRESOLVED,0.65478515625,False
 halu_eval:summarization:4957:right_summary:0,halu_eval,summarization:4957,Mass fight broke out around 10pm Friday at Resorts World Casino.,True,SUPPORTED,0.00390625,False
 halu_eval:summarization:4960:hallucinated_summary:3,halu_eval,summarization:4960,Google denies any wrongdoing and blames competition laws for the lack of success of Google+.,False,UNRESOLVED,0.9967021942138672,True
 halu_eval:summarization:5016:right_summary:1,halu_eval,summarization:5016,"Last week, the 32-year-old mother gained full custody of her four children, ages 8 to 13.",True,SUPPORTED,0.00146484375,False
@@ -732,11 +732,11 @@ halu_eval:summarization:8543:right_summary:3,halu_eval,summarization:8543,He was
 halu_eval:summarization:8595:hallucinated_summary:2,halu_eval,summarization:8595,"However, since becoming the Duchess of Cornwall, she has won the hearts of the British public with her tireless charity work and close relationship with the Queen.",False,UNRESOLVED,0.02880859375,False
 halu_eval:summarization:8643:right_summary:3,halu_eval,summarization:8643,Trunfio was handed a 12 month community order at magistrates' court.,True,SUPPORTED,0.005859375,False
 halu_eval:summarization:8691:right_summary:1,halu_eval,summarization:8691,Street cleaners found the remains in a box and called police.,True,SUPPORTED,0.005859375,False
-halu_eval:summarization:8695:hallucinated_summary:1,halu_eval,summarization:8695,"The serving of baked potato and corned beef was found to be terrible and unappetizing, leading to a viral photograph of the unsatisfactory meal.",False,UNRESOLVED,0.59619140625,True
+halu_eval:summarization:8695:hallucinated_summary:1,halu_eval,summarization:8695,"The serving of baked potato and corned beef was found to be terrible and unappetizing, leading to a viral photograph of the unsatisfactory meal.",False,UNRESOLVED,0.59619140625,False
 halu_eval:summarization:8723:right_summary:2,halu_eval,summarization:8723,St. Louis County police did not say whether McCarroll was black and could not immediately be reached for comment.,True,SUPPORTED,0.7938232421875,True
 halu_eval:summarization:8773:hallucinated_summary:2,halu_eval,summarization:8773,"In 2008, she became Clinton's ""body woman"" during her campaign for president.",False,UNRESOLVED,0.0126953125,False
 halu_eval:summarization:8784:right_summary:0,halu_eval,summarization:8784,Carwyn Scott-Howell died on a family holiday in Flaine in French Alps.,True,SUPPORTED,0.0263671875,False
-halu_eval:summarization:8786:hallucinated_summary:2,halu_eval,summarization:8786,"Despite this, he plans to condemn rising aid budgets and accuse Labour and the Tories of neglecting the military covenant.",False,UNRESOLVED,0.63671875,True
+halu_eval:summarization:8786:hallucinated_summary:2,halu_eval,summarization:8786,"Despite this, he plans to condemn rising aid budgets and accuse Labour and the Tories of neglecting the military covenant.",False,UNRESOLVED,0.63671875,False
 halu_eval:summarization:8820:right_summary:3,halu_eval,summarization:8820,She said the picturesque views were a major reason she bought the home.,True,SUPPORTED,0.07470703125,False
 halu_eval:summarization:8837:hallucinated_summary:4,halu_eval,summarization:8837,"She states that areas of the UK had now become 'festering sores, plagued by swarms of migrants and asylum seekers, shelling out benefits like Monopoly money'.",False,UNRESOLVED,0.01806640625,False
 halu_eval:summarization:8847:right_summary:1,halu_eval,summarization:8847,Commuters using umbrellas have abandoned them in bins and gutters after the wind destroyed them.,True,SUPPORTED,0.9644775390625,True

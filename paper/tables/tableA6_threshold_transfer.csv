@@ -1,0 +1,5 @@
+Set,Fair verifiers,Median AUROC,"Median BA, RAGTruth threshold","Median BA, in-set threshold",Median gain,Gain IQR,Verifiers gaining > 0.02,Largest gain
+RAGTruth test,25,0.780,0.716,0.717,+0.000,"[-0.004, +0.009]",3 of 25,FactCG-DeBERTa (+0.028)
+HaluEval (output-level labels),25,0.662,0.624,0.622,-0.007,"[-0.010, +0.002]",3 of 25,Qwen2.5-0.5B judge (+0.035)
+HaluEval one-sentence outputs,25,0.766,0.746,0.754,+0.003,"[-0.003, +0.020]",7 of 25,BART-large MNLI (+0.144)
+FaithBench,25,0.588,0.550,0.564,+0.008,"[-0.001, +0.019]",6 of 25,Qwen2.5-0.5B judge (+0.041)

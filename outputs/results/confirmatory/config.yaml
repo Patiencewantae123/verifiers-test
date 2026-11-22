@@ -1,0 +1,161 @@
+seed: 17
+debug_examples: 100
+results_dir: results
+sample:
+  max_sentences: null
+  per_class:
+    default: 400
+    ragtruth_validation: 500
+    ragtruth_test: 1500
+    halu_eval_single: 1000
+    faithbench: 700
+data_dir: data
+datasets:
+  ragtruth:
+    response_url: https://raw.githubusercontent.com/ParticleMedia/RAGTruth/c103204b9ce28d6bbad859304bf30de72b8ed8fe/dataset/response.jsonl
+    source_url: https://raw.githubusercontent.com/ParticleMedia/RAGTruth/c103204b9ce28d6bbad859304bf30de72b8ed8fe/dataset/source_info.jsonl
+  halu_eval:
+    base_url: https://raw.githubusercontent.com/RUCAIBox/HaluEval/b7253db3cdaa0ab2c382f92b26b390109174f77e/data
+    tasks:
+    - qa_data.json
+    - dialogue_data.json
+    - summarization_data.json
+  faithbench:
+    base_url: https://raw.githubusercontent.com/vectara/FaithBench/cf89797d82812c23b5d5e5c121f1d9b8983bbbce/data_for_release
+    batches:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 14
+    - 15
+    - 16
+  llm_aggrefact:
+    repo_id: lytang/LLM-AggreFact
+    split: test
+    exclude_sources: []
+validation:
+  fraction: 0.1
+  threshold_candidates: 101
+tagger:
+  model_env: RAG_TAGGER_MODEL
+  base_url_env: RAG_LLM_BASE_URL
+  api_key_env: RAG_LLM_API_KEY
+  cache_file: llm_cache.sqlite3
+  timeout_seconds: 600
+llm_judge:
+  model_env: RAG_LLM_JUDGE_MODEL
+  base_url_env: RAG_LLM_BASE_URL
+  api_key_env: RAG_LLM_API_KEY
+  cache_file: llm_cache.sqlite3
+  timeout_seconds: 600
+  input_usd_per_million_tokens: null
+  output_usd_per_million_tokens: null
+score_cache: results/score_cache.sqlite3
+verifiers:
+  factcg:
+    enabled: true
+    label: FactCG-DeBERTa
+    params_m: 435
+    kind: factcg
+    model: yaxili96/FactCG-DeBERTa-v3-Large
+    revision: 0430e3509dbd28d2dff7a117c0eae25359ff3e80
+    max_length: 2048
+    chunk_size: 550
+  minicheck_deberta:
+    enabled: true
+    label: MiniCheck-DeBERTa
+    params_m: 435
+    kind: minicheck_encoder
+    model: lytang/MiniCheck-DeBERTa-v3-Large
+    revision: 2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb
+    max_length: 2048
+    chunk_size: 400
+  minicheck_flan_t5:
+    enabled: true
+    label: MiniCheck-Flan-T5
+    params_m: 783
+    kind: minicheck_t5
+    model: lytang/MiniCheck-Flan-T5-Large
+    revision: 96eafd01cee2d16cf81aaa2fb226b14f422a37b3
+    max_length: 2048
+    chunk_size: 500
+  deberta_long_nli:
+    enabled: true
+    label: DeBERTa-base long NLI
+    params_m: 184
+    kind: nli
+    model: tasksource/deberta-base-long-nli
+    revision: 04dcf11f844b07bc57015169fca2b7d6df8299d5
+    max_length: 1280
+    chunk_size: 1100
+  deberta_large_zeroshot:
+    enabled: true
+    label: DeBERTa-v3-large zeroshot v2
+    params_m: 435
+    kind: nli
+    model: MoritzLaurer/deberta-v3-large-zeroshot-v2.0
+    revision: cf44676c28ba7312e5c5f8f8d2c22b3e0c9cdae2
+    max_length: 512
+    chunk_size: 400
+  modernbert_large_zeroshot:
+    enabled: true
+    label: ModernBERT-large zeroshot v2
+    params_m: 396
+    kind: nli
+    model: MoritzLaurer/ModernBERT-large-zeroshot-v2.0
+    revision: a51e07b524299e309dd2b88d48b0cfa2bd9ec598
+    max_length: 2048
+    chunk_size: 1800
+  hhem:
+    enabled: true
+    label: HHEM-2.1-Open
+    params_m: 110
+    kind: hhem
+    model: vectara/hallucination_evaluation_model
+    revision: de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8
+    foundation: google/flan-t5-base
+    foundation_revision: 7bcac572ce56db69c1ea7c8af255c5d7c9672fc2
+  alignscore_large:
+    enabled: true
+    label: AlignScore-large
+    params_m: 355
+    kind: alignscore
+    model: yzha/AlignScore
+    revision: 8509e78d25bb914939fc585c626500c9b2944249
+    checkpoint: AlignScore-large.ckpt
+    backbone: FacebookAI/roberta-large
+    backbone_revision: 722cf37b1afa9454edce342e7895e588b6ff1d59
+    max_length: 512
+  lettucedetect_large:
+    enabled: true
+    label: LettuceDetect-large
+    params_m: 396
+    kind: lettucedetect
+    model: KRLabsOrg/lettucedect-large-modernbert-en-v1
+    trained_on_ragtruth: true
+    revision: 22296c700ef0ba4ab3e5c9afffa0185caaf61e52
+    max_length: 4096
+    note: Trained on the RAGTruth train split; its RAGTruth scores are not a fair
+      comparison.
+  bespoke_minicheck_q4:
+    enabled: true
+    label: Bespoke-MiniCheck-7B Q4 (Ollama)
+    params_m: 7738
+    kind: ollama_minicheck
+    model: bespoke-minicheck:ctx8k
+    revision: sha256-78b0a71988a541f68f360986abbc7e8213e734b85f3553225993e0391a56dbef
+    base_url: http://localhost:11434/v1
+    note: 4-bit (Q4_K_M) build of Bespoke-MiniCheck-7B run with Ollama on CPU, not
+      the bf16 reference weights.
+costs:
+  gpu_hour_usd: null
+debug: false

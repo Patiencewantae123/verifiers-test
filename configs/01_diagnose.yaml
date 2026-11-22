@@ -314,6 +314,25 @@ verifiers:
     enabled: true
     label: LLM judge  # the configured model name is appended in the results
     kind: api_judge
+  llm_judge_logprob:
+    # The same local Llama model as `llm_judge`, but scored like Bespoke-MiniCheck: the
+    # MiniCheck prompt, one generated token, unsupported = 1 - P(Yes)/(P(Yes)+P(No)). Asking the
+    # model to type a probability gave 4-8 distinct values per set, so its AUROC was mostly ties;
+    # token probabilities give a continuous score. Added after the screening run (post hoc).
+    # Without the one-word line, ~2.5% of RAGTruth sentences (meta lines such as "Here is a
+    # summary in 89 words:") made Llama start with "I"/"Since" instead of Yes/No.
+    enabled: true
+    label: LLM judge, P(Yes) (Llama-3.1-8B, 4-bit)
+    params_m: 8030
+    kind: ollama_minicheck
+    model: llama3.1:8b-ctx8k
+    revision: sha256-667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29  # GGUF weights blob
+    base_url: http://localhost:11434/v1
+    prompt_suffix: "\n\nAnswer with one word: Yes or No."
+    top_logprobs: 20
+    note: >-
+      Llama-3.1-8B-Instruct (Q4_K_M) with the MiniCheck prompt plus a one-word-answer line; not
+      fine-tuned for fact-checking.
   selfcheckgpt:
     enabled: true
     label: SelfCheckGPT

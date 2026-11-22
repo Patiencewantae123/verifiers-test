@@ -16,6 +16,7 @@ from .schema import display_label, trained_on_ragtruth
 from .robustness import (
     DATASETS,
     FAMILIES,
+    JUDGE_PAIRS,
     LEXICAL,
     LEXICAL_LABEL,
     NAMES,
@@ -95,13 +96,15 @@ def _order(analysis: dict[str, Any], sets: list[str]) -> list[str]:
 
 
 def _write_table(stem: Path, header: list[str], rows: list[list[str]], tex_rows: list[list[str]],
-                 caption: str, label: str, align: str, tex_header: list[str] | None = None) -> list[Path]:
+                 caption: str, label: str, align: str, tex_header: list[str] | None = None,
+                 tex_group_header: str | None = None) -> list[Path]:
     with stem.with_suffix(".csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(header)
         writer.writerows(rows)
     lines = [r"\begin{table}[t]", r"\centering", r"\small", rf"\caption{{{caption}}}", rf"\label{{{label}}}",
              rf"\begin{{tabular}}{{{align}}}", r"\toprule",
+             *([tex_group_header] if tex_group_header else []),
              " & ".join(_tex(h) for h in (tex_header or header)) + r" \\",
              r"\midrule"]
     lines += [" & ".join(cells) + r" \\" for cells in tex_rows]
@@ -220,6 +223,121 @@ def size_table(out: Path, analysis: dict[str, Any], result: dict[str, Any]) -> l
                         "Model size and AUROC: rank correlation across verifiers (bootstrap over verifiers) "
                         "and paired within-family differences (bootstrap over sentences).", "tab:size",
                         "lllrrr")
+
+
+def judge_table(out: Path, analysis: dict[str, Any], result: dict[str, Any]) -> list[Path]:
+    """Judge design pairs (JUDGE_PAIRS): how scoring and fine-tuning change AUROC and BA."""
+    header = ["Set", "Comparison", "What differs", "Distinct scores", "AUROC difference", "95% CI",
+              "p (Holm)", "BA difference", "BA 95% CI"]
+    rows = []
+    order = {(first, second): i for i, (first, second, _) in enumerate(JUDGE_PAIRS)}
+    pairs = sorted(analysis.get("judge_pairs", []),  # by comparison, then sets in the paper's order
+                   key=lambda p: (order[(p["first"], p["second"])], DATASETS.index(p["set"])))
+    for pair in pairs:
+        auc, ba = pair["auroc"], pair["balanced_accuracy"]
+        distinct = pair["distinct_scores"]
+        rows.append([NAMES[pair["set"]], f"{_label(result, pair['second'])} - {_label(result, pair['first'])}",
+                     pair["note"], f"{distinct[pair['first']]} -> {distinct[pair['second']]}",
+                     f"{auc['difference']:+.3f}", f"[{auc['difference_ci'][0]:.3f}, {auc['difference_ci'][1]:.3f}]",
+                     "<0.01" if auc["p_holm"] < 0.01 else f"{auc['p_holm']:.2f}", f"{ba['difference']:+.3f}",
+                     f"[{ba['difference_ci'][0]:.3f}, {ba['difference_ci'][1]:.3f}]"])
+    if not rows:
+        return []
+    tex_rows = [[_tex(c).replace("->", r"$\to$") for c in r] for r in rows]
+    return _write_table(out / "tableA4_judge_protocol", header, rows, tex_rows,
+                        "LLM judge design: paired differences (second minus first verifier) on the same sentences. "
+                        "Distinct scores: number of different score values each judge gave on the set. "
+                        "Intervals: paired bootstrap over sentences; AUROC p-values Holm-corrected over all rows.",
+                        "tab:judge_protocol", "lllrrrrrr")
+
+
+def prevalence_table(out: Path, analysis: dict[str, Any], result: dict[str, Any],
+                     stem: str = "tableA5_natural_prevalence", note: str = "") -> list[Path]:
+    """AUPRC, precision and recall at each set's natural unsupported rate (deployment.natural_prevalence)."""
+    block = analysis.get("deployment", {}).get("prevalence", {})
+    sets = [d for d in DATASETS if d in block]
+    if not sets:
+        return []
+    first = block[sets[0]]["verifiers"]
+    names = sorted(first, key=lambda n: -first[n]["auprc"])
+    header = ["Verifier"]
+    for d in sets:
+        header += [f"{NAMES[d]} AUPRC", f"{NAMES[d]} AUPRC 95% CI", f"{NAMES[d]} precision", f"{NAMES[d]} recall"]
+    rows = [["No skill (AUPRC = unsupported rate)"]
+            + [cell for d in sets for cell in (f"{block[d]['prevalence']:.3f}", "", "", "")]]
+    for name in names:
+        row = [_label(result, name)]
+        for d in sets:
+            r = block[d]["verifiers"].get(name)
+            row += ([f"{r['auprc']:.3f}", f"[{r['auprc_ci'][0]:.3f}, {r['auprc_ci'][1]:.3f}]",
+                     f"{r['precision']:.2f}", f"{r['recall']:.2f}"] if r else ["—"] * 4)
+        rows.append(row)
+    group = (" & " + " & ".join(
+        rf"\multicolumn{{4}}{{c}}{{{_tex(NAMES[d])} ({100 * block[d]['prevalence']:.1f}\% unsupported)}}"
+        for d in sets) + r" \\ " + " ".join(rf"\cmidrule(lr){{{2 + 4 * i}-{5 + 4 * i}}}" for i in range(len(sets))))
+    return _write_table(out / stem, header, rows, [[_tex(c) for c in r] for r in rows],
+                        note + "Detection at each set's natural rate of unsupported sentences. The evaluation samples are "
+                        "class-balanced; supported sentences are reweighted so that the sample has the full set's "
+                        "rate (each class is a uniform random draw). AUPRC is threshold-free; precision and recall "
+                        "use the threshold tuned on RAGTruth validation. Intervals: stratified bootstrap over "
+                        r"sentences. HaluEval is about 50\% unsupported by construction and is omitted. "
+                        r"$^\dagger$ trained on RAGTruth.",
+                        "tab:" + stem.split("_", 1)[1], "l" + "rrrr" * len(sets),
+                        tex_header=["Verifier"] + ["AUPRC", "95% CI", "Precision", "Recall"] * len(sets),
+                        tex_group_header=group)
+
+
+def _fair(names: Any, result: dict[str, Any]) -> list[str]:
+    return [n for n in names if n != LEXICAL and not trained_on_ragtruth(result.get("verifiers", {}).get(n, {}))]
+
+
+def threshold_table(out: Path, analysis: dict[str, Any], result: dict[str, Any]) -> list[Path]:
+    """Balanced accuracy with the RAGTruth-validation threshold vs a threshold tuned in the set itself."""
+    block = analysis.get("deployment", {}).get("threshold_transfer", {})
+    header = ["Set", "Fair verifiers", "Median AUROC", "Median BA, RAGTruth threshold",
+              "Median BA, in-set threshold", "Median gain", "Gain IQR", "Verifiers gaining > 0.02", "Largest gain"]
+    rows = []
+    for d in [d for d in DATASETS if d in block]:
+        fair = _fair(block[d], result)
+        gains = np.array([block[d][n]["loss"] for n in fair])
+        largest = max(fair, key=lambda n: block[d][n]["loss"])
+        q1, q3 = np.percentile(gains, [25, 75])
+        rows.append([NAMES[d], str(len(fair)),
+                     f"{np.median([analysis['intervals'][d]['rows'][n]['auroc'] for n in fair]):.3f}",
+                     f"{np.median([block[d][n]['transferred'] for n in fair]):.3f}",
+                     f"{np.median([block[d][n]['in_set'] for n in fair]):.3f}", f"{np.median(gains):+.3f}",
+                     f"[{q1:+.3f}, {q3:+.3f}]", f"{int((gains > 0.02).sum())} of {len(fair)}",
+                     f"{_label(result, largest)} ({block[d][largest]['loss']:+.3f})"])
+    if not rows:
+        return []
+    return _write_table(out / "tableA6_threshold_transfer", header, rows, [[_tex(c) for c in r] for r in rows],
+                        "Does the decision threshold transfer? Balanced accuracy (BA) with the threshold tuned on "
+                        "RAGTruth validation, against a threshold tuned inside each set by stratified two-fold "
+                        "cross-fitting (25 random splits; a threshold is never scored on the sentences it was tuned "
+                        "on). Gain: in-set minus RAGTruth threshold. Medians over verifiers not trained on RAGTruth.",
+                        "tab:threshold_transfer", "lrrrrrrrl")
+
+
+def rank_table(out: Path, analysis: dict[str, Any], result: dict[str, Any]) -> list[Path]:
+    """Does the RAGTruth leaderboard predict the leaderboard on other sets? (deployment.rank_transfer)"""
+    block = analysis.get("deployment", {}).get("rank_transfer", {})
+    header = ["Set", "Fair verifiers", "Kendall tau with RAGTruth", "95% CI", "Noise ceiling",
+              "RAGTruth's best: rank here", "Best here: rank on RAGTruth", "Top-5 shared"]
+    rows = []
+    for d in [d for d in DATASETS if d in block]:
+        r = block[d]
+        rows.append([NAMES[d], str(r["verifiers"]), f"{r['tau']:.2f}", f"[{r['tau_ci'][0]:.2f}, {r['tau_ci'][1]:.2f}]",
+                     f"{r['noise_ceiling']:.2f}", f"{_label(result, r['source_best'])}: {r['source_best_rank_on_target']}",
+                     f"{_label(result, r['target_best'])}: {r['target_best_rank_on_source']}",
+                     f"{r['top5_overlap']} of {r['top']}"])
+    if not rows:
+        return []
+    return _write_table(out / "tableA7_rank_transfer", header, rows, [[_tex(c) for c in r] for r in rows],
+                        r"Leaderboard transfer: Kendall's $\tau$ between the AUROCs of the verifiers not trained on "
+                        r"RAGTruth, on RAGTruth test and on each other set, with a bias-corrected bootstrap interval "
+                        r"over sentences. Noise ceiling: median $\tau$ between two bootstrap replicates of the same "
+                        r"set, the agreement expected if only sampling differed.",
+                        "tab:rank_transfer", "lrrrrllr")
 
 
 # ---------------------------------------------------------------- figures
@@ -341,6 +459,9 @@ def key_numbers(screen: dict[str, Any], confirm: dict[str, Any] | None) -> dict[
             "lexical_unresolved": main["groups"][d]["rule_unresolved"]["per_verifier"][LEXICAL]["value"]}
         for d in _sets(main, DATASETS)}
     out["size"] = screen["size"]
+    out["judge_pairs"] = screen.get("judge_pairs", [])
+    out["deployment"] = {"screening": screen.get("deployment"),
+                         "confirmatory": confirm.get("deployment") if confirm else None}
     out["audit"] = main["audit"]
     return out
 
@@ -410,6 +531,20 @@ def build(screening: Path, confirm: Path | None, out: Path, draws: int = 2000) -
     paths += native_table(tables, main, main_result)
     paths += circularity_table(tables, main)
     paths += size_table(tables, screen, screen_result)
+    paths += judge_table(tables, screen, screen_result)
+    # AUPRC at a low natural rate hinges on the few highest-scoring supported sentences, which a small
+    # sample often misses (it reads high for the best verifiers); quote the larger confirmatory sample.
+    if confirmed:
+        paths += prevalence_table(tables, confirmed, confirm_result, note="Confirmatory run. ")
+        paths += prevalence_table(
+            tables, screen, screen_result, stem="tableA5b_natural_prevalence_screening",
+            note=r"Screening run (400 + 400 sentences per set), every verifier. At RAGTruth's 7.7\% rate "
+                 r"AUPRC from this smaller sample reads higher than Table A5 for the best verifiers; use it to "
+                 r"compare verifiers, and Table A5 for values. ")
+    else:
+        paths += prevalence_table(tables, screen, screen_result)
+    paths += threshold_table(tables, screen, screen_result)
+    paths += rank_table(tables, screen, screen_result)
     for name in ("tab4_native_types", "tab5_typed_vs_unresolved", "tab6_size"):  # appendix names
         for suffix in (".csv", ".tex"):
             source = tables / f"{name}{suffix}"

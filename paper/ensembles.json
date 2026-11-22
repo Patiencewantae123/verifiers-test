@@ -1,6 +1,6 @@
 {
-  "run": "results\\01_diagnose_20261116T034445Z",
-  "verifiers": 23,
+  "run": "results\\01_diagnose_20261117T160128Z",
+  "verifiers": 24,
   "top3": [
     "Bespoke-MiniCheck-7B (4-bit)",
     "FactCG-DeBERTa",
@@ -29,6 +29,7 @@
     "FactCG-DeBERTa": 0.8565,
     "Granite Guardian 3.2": 0.6875,
     "HHEM-2.1-Open": 0.799,
+    "LLM judge, P(Yes) (Llama-3.1-8B, 4-bit)": 0.7704,
     "MiniCheck-DeBERTa": 0.8385,
     "MiniCheck-Flan-T5": 0.8267,
     "MiniCheck-RoBERTa": 0.823,
@@ -40,29 +41,30 @@
     "RoBERTa-large MNLI": 0.605
   },
   "stacked_weights": {
-    "ALBERT-xlarge VitaminC": -0.018,
-    "AlignScore-base": -0.0124,
-    "AlignScore-large": -0.0284,
-    "BART-large MNLI": -0.0742,
-    "Bespoke-MiniCheck-7B (4-bit)": 0.3053,
-    "BGE-M3 zeroshot v2": -0.0676,
-    "CrossEncoder DeBERTa-v3-base": -0.0221,
-    "DeBERTa-v3-base NLI": -0.0306,
-    "DeBERTa-v3-large NLI": -0.0021,
-    "DeBERTa-v3-large zeroshot v2": 0.0937,
-    "DeBERTa-base long NLI": 0.0246,
-    "FactCG-DeBERTa": 0.1886,
-    "Granite Guardian 3.2": -0.0856,
-    "HHEM-2.1-Open": 0.2069,
-    "MiniCheck-DeBERTa": 0.1243,
-    "MiniCheck-Flan-T5": 0.0549,
-    "MiniCheck-RoBERTa": 0.0987,
-    "ModernBERT-large zeroshot v2": 0.0763,
-    "Qwen2.5-0.5B judge": -0.0076,
-    "Qwen3-1.7B judge": -0.0115,
-    "Qwen3-0.6B judge": 0.0327,
-    "RoBERTa-large ANLI": -0.0057,
-    "RoBERTa-large MNLI": -0.0023
+    "ALBERT-xlarge VitaminC": -0.0213,
+    "AlignScore-base": -0.01,
+    "AlignScore-large": -0.0359,
+    "BART-large MNLI": -0.0704,
+    "Bespoke-MiniCheck-7B (4-bit)": 0.2756,
+    "BGE-M3 zeroshot v2": -0.0639,
+    "CrossEncoder DeBERTa-v3-base": -0.0162,
+    "DeBERTa-v3-base NLI": -0.0305,
+    "DeBERTa-v3-large NLI": -0.0031,
+    "DeBERTa-v3-large zeroshot v2": 0.0888,
+    "DeBERTa-base long NLI": 0.0077,
+    "FactCG-DeBERTa": 0.179,
+    "Granite Guardian 3.2": -0.1001,
+    "HHEM-2.1-Open": 0.2203,
+    "LLM judge, P(Yes) (Llama-3.1-8B, 4-bit)": 0.0754,
+    "MiniCheck-DeBERTa": 0.1204,
+    "MiniCheck-Flan-T5": 0.0575,
+    "MiniCheck-RoBERTa": 0.0996,
+    "ModernBERT-large zeroshot v2": 0.07,
+    "Qwen2.5-0.5B judge": -0.0359,
+    "Qwen3-1.7B judge": -0.0179,
+    "Qwen3-0.6B judge": 0.0197,
+    "RoBERTa-large ANLI": -0.0013,
+    "RoBERTa-large MNLI": 0.0002
   },
   "sets": {
     "ragtruth_test": {
@@ -106,39 +108,39 @@
           }
         },
         "stacked": {
-          "auroc": 0.911425,
+          "auroc": 0.9133125,
           "auroc_ci": [
-            0.8899307812499999,
-            0.93175140625
+            0.8925125,
+            0.93304390625
           ],
-          "balanced_accuracy": 0.83125,
+          "balanced_accuracy": 0.8412499999999999,
           "balanced_accuracy_ci": [
-            0.805,
-            0.8574999999999999
+            0.8162187499999999,
+            0.86625
           ],
           "auroc_gain_vs_best_single": {
-            "difference": 0.014732687499999998,
+            "difference": 0.0166574375,
             "ci": [
-              0.0014621875000000312,
-              0.028526249999999906
+              0.0032992187499999714,
+              0.03007515624999996
             ],
-            "p": 0.03498250874562719
+            "p": 0.012993503248375811
           },
           "auroc_gain_vs_oracle_single": {
-            "difference": 0.014732687499999998,
+            "difference": 0.0166574375,
             "ci": [
-              0.0014621875000000312,
-              0.028526249999999906
+              0.0032992187499999714,
+              0.03007515624999996
             ],
-            "p": 0.03498250874562719
+            "p": 0.012993503248375811
           },
           "ba_gain_vs_best_single": {
-            "difference": 0.014973750000000004,
+            "difference": 0.024918750000000003,
             "ci": [
-              -0.008750000000000036,
-              0.03874999999999995
+              0.0012499999999999734,
+              0.04753124999999992
             ],
-            "p": 0.2288855572213893
+            "p": 0.04097951024487756
           }
         },
         "family": {
@@ -236,39 +238,39 @@
           }
         },
         "stacked": {
-          "auroc": 0.69765625,
+          "auroc": 0.7045875,
           "auroc_ci": [
-            0.66145,
-            0.7338621875
+            0.66849328125,
+            0.74047046875
           ],
-          "balanced_accuracy": 0.6549999999999999,
+          "balanced_accuracy": 0.6575000000000001,
           "balanced_accuracy_ci": [
-            0.62125,
-            0.68875
+            0.62375,
+            0.69125
           ],
           "auroc_gain_vs_best_single": {
-            "difference": 0.03433748749999999,
+            "difference": 0.041253409375,
             "ci": [
-              0.018365156249999938,
-              0.050375468749999944
+              0.026136249999999927,
+              0.056726093749999915
             ],
             "p": 0.0009995002498750624
           },
           "auroc_gain_vs_oracle_single": {
-            "difference": -0.0232880515625,
+            "difference": -0.016372129687499997,
             "ci": [
-              -0.0445845312499999,
-              0.00024835937499997375
+              -0.03647265624999993,
+              0.006145234374999995
             ],
-            "p": 0.053973013493253376
+            "p": 0.14592703648175911
           },
           "ba_gain_vs_best_single": {
-            "difference": 0.016213750000000002,
+            "difference": 0.018901875,
             "ci": [
-              -0.003750000000000031,
-              0.03749999999999987
+              -1.1102230246251565e-16,
+              0.039999999999999925
             ],
-            "p": 0.127936031984008
+            "p": 0.063968015992004
           }
         },
         "family": {
@@ -366,39 +368,39 @@
           }
         },
         "stacked": {
-          "auroc": 0.81868125,
+          "auroc": 0.828,
           "auroc_ci": [
-            0.78810328125,
-            0.846929375
+            0.797729375,
+            0.8554815625
           ],
-          "balanced_accuracy": 0.7887500000000001,
+          "balanced_accuracy": 0.79125,
           "balanced_accuracy_ci": [
-            0.7612187499999999,
-            0.8137812499999999
+            0.7625000000000001,
+            0.8174999999999999
           ],
           "auroc_gain_vs_best_single": {
-            "difference": 0.025155546875,
+            "difference": 0.034446421875,
             "ci": [
-              0.00916499999999995,
-              0.04154437499999999
-            ],
-            "p": 0.00399800099950025
-          },
-          "auroc_gain_vs_oracle_single": {
-            "difference": -0.03572879062499999,
-            "ci": [
-              -0.05580718749999995,
-              -0.016620937500000023
+              0.018749374999999936,
+              0.050182187499999954
             ],
             "p": 0.0009995002498750624
           },
-          "ba_gain_vs_best_single": {
-            "difference": 0.021216875000000003,
+          "auroc_gain_vs_oracle_single": {
+            "difference": -0.026437915625000002,
             "ci": [
-              0.0025000000000000577,
-              0.03875000000000017
+              -0.04634390624999991,
+              -0.007790781249999953
             ],
-            "p": 0.030984507746126936
+            "p": 0.010994502748625687
+          },
+          "ba_gain_vs_best_single": {
+            "difference": 0.023715000000000003,
+            "ci": [
+              0.006249999999999978,
+              0.04125000000000001
+            ],
+            "p": 0.01199400299850075
           }
         },
         "family": {
@@ -496,39 +498,39 @@
           }
         },
         "stacked": {
-          "auroc": 0.695696875,
+          "auroc": 0.702109375,
           "auroc_ci": [
-            0.6587375,
-            0.7314040625
+            0.66610421875,
+            0.73714328125
           ],
-          "balanced_accuracy": 0.60875,
+          "balanced_accuracy": 0.6025,
           "balanced_accuracy_ci": [
-            0.58375,
-            0.6337499999999999
+            0.57875,
+            0.6275
           ],
           "auroc_gain_vs_best_single": {
-            "difference": 0.038346971875,
+            "difference": 0.044756421875,
             "ci": [
-              0.010625937499999983,
-              0.06507156249999997
+              0.017589374999999966,
+              0.07110156249999994
             ],
-            "p": 0.0079960019990005
+            "p": 0.0009995002498750624
           },
           "auroc_gain_vs_oracle_single": {
-            "difference": 0.02486898125,
+            "difference": 0.03127843125,
             "ci": [
-              -0.0037942187500000528,
-              0.05298078124999982
+              0.001865078124999975,
+              0.06013812499999989
             ],
-            "p": 0.08495752123938032
+            "p": 0.03798100949525238
           },
           "ba_gain_vs_best_single": {
-            "difference": 0.03360250000000001,
+            "difference": 0.027312500000000003,
             "ci": [
-              0.012500000000000063,
-              0.053750000000000075
+              0.006249999999999978,
+              0.0475000000000001
             ],
-            "p": 0.00399800099950025
+            "p": 0.009995002498750625
           }
         },
         "family": {

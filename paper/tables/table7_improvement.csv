@@ -1,5 +1,5 @@
 Measure,Manuscript v1,Revised: best single verifier,Revised: ensemble
-"Best AUROC, RAGTruth test",0.887,0.897 (Bespoke-MiniCheck-7B (4-bit)),0.911 (stacked)
-"Best balanced accuracy, RAGTruth test",0.787,0.816 (Bespoke-MiniCheck-7B (4-bit)),0.831 (stacked)
+"Best AUROC, RAGTruth test",0.887,0.897 (Bespoke-MiniCheck-7B (4-bit)),0.913 (stacked)
+"Best balanced accuracy, RAGTruth test",0.787,0.816 (Bespoke-MiniCheck-7B (4-bit)),0.841 (stacked)
 "Best AUROC, HaluEval",0.710 (output-level labels),"0.854 (DeBERTa-base long NLI, exact labels)","0.831 (one per family, exact labels)"
-"Mean AUROC change, RAGTruth to HaluEval",-0.123,-0.007 (exact labels),
+"Mean AUROC change, RAGTruth to HaluEval",-0.123,-0.006 (exact labels),

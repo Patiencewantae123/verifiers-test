@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Screening run (400 + 400 sentences per set), every verifier. At RAGTruth's 7.7\% rate AUPRC from this smaller sample reads higher than Table A5 for the best verifiers; use it to compare verifiers, and Table A5 for values. Detection at each set's natural rate of unsupported sentences. The evaluation samples are class-balanced; supported sentences are reweighted so that the sample has the full set's rate (each class is a uniform random draw). AUPRC is threshold-free; precision and recall use the threshold tuned on RAGTruth validation. Intervals: stratified bootstrap over sentences. HaluEval is about 50\% unsupported by construction and is omitted. $^\dagger$ trained on RAGTruth.}
+\label{tab:natural_prevalence_screening}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{RAGTruth test (7.7\% unsupported)} & \multicolumn{4}{c}{FaithBench (21.7\% unsupported)} \\ \cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Verifier & AUPRC & 95\% CI & Precision & Recall & AUPRC & 95\% CI & Precision & Recall \\
+\midrule
+No skill (AUPRC = unsupported rate) & 0.077 &  &  &  & 0.217 &  &  &  \\
+LettuceDetect-large $^\dagger$ & 0.777 & [0.726, 0.827] & 0.48 & 0.82 & 0.392 & [0.344, 0.456] & 0.48 & 0.28 \\
+LettuceDetect v2 $^\dagger$ & 0.675 & [0.608, 0.746] & 0.35 & 0.83 & 0.432 & [0.379, 0.503] & 0.46 & 0.39 \\
+Bespoke-MiniCheck-7B (4-bit) & 0.659 & [0.604, 0.723] & 0.36 & 0.74 & 0.399 & [0.351, 0.456] & 0.57 & 0.19 \\
+MiniCheck-Flan-T5 & 0.479 & [0.405, 0.570] & 0.20 & 0.83 & 0.289 & [0.257, 0.342] & 0.38 & 0.22 \\
+FactCG-DeBERTa & 0.448 & [0.369, 0.574] & 0.18 & 0.89 & 0.384 & [0.336, 0.452] & 0.43 & 0.40 \\
+LLM judge, P(Yes) (Llama-3.1-8B, 4-bit) & 0.375 & [0.313, 0.459] & 0.20 & 0.77 & 0.389 & [0.338, 0.456] & 0.39 & 0.38 \\
+Qwen3-1.7B judge & 0.350 & [0.299, 0.411] & 0.33 & 0.36 & 0.279 & [0.249, 0.321] & 0.55 & 0.08 \\
+HHEM-2.1-Open & 0.346 & [0.287, 0.438] & 0.19 & 0.73 & 0.359 & [0.313, 0.421] & 0.43 & 0.27 \\
+MiniCheck-DeBERTa & 0.343 & [0.285, 0.421] & 0.20 & 0.83 & 0.328 & [0.287, 0.385] & 0.32 & 0.38 \\
+MiniCheck-RoBERTa & 0.338 & [0.272, 0.448] & 0.21 & 0.76 & 0.363 & [0.320, 0.418] & 0.42 & 0.32 \\
+DeBERTa-v3-large NLI & 0.314 & [0.257, 0.397] & 0.20 & 0.71 & 0.296 & [0.260, 0.344] & 0.33 & 0.18 \\
+Granite Guardian 3.2 & 0.286 & [0.227, 0.393] & 0.20 & 0.66 & 0.246 & [0.219, 0.286] & 0.34 & 0.04 \\
+DeBERTa-v3-large zeroshot v2 & 0.267 & [0.215, 0.366] & 0.20 & 0.72 & 0.331 & [0.291, 0.381] & 0.33 & 0.23 \\
+DeBERTa-base long NLI & 0.256 & [0.209, 0.342] & 0.18 & 0.81 & 0.274 & [0.246, 0.317] & 0.33 & 0.27 \\
+ALBERT-xlarge VitaminC & 0.245 & [0.200, 0.333] & 0.15 & 0.82 & 0.260 & [0.234, 0.302] & 0.28 & 0.32 \\
+ModernBERT-large zeroshot v2 & 0.228 & [0.188, 0.298] & 0.17 & 0.75 & 0.338 & [0.299, 0.387] & 0.31 & 0.26 \\
+Qwen3-0.6B judge & 0.212 & [0.175, 0.280] & 0.14 & 0.77 & 0.333 & [0.289, 0.386] & 0.30 & 0.33 \\
+AlignScore-large & 0.195 & [0.163, 0.243] & 0.17 & 0.66 & 0.326 & [0.285, 0.375] & 0.38 & 0.20 \\
+AlignScore-base & 0.185 & [0.156, 0.243] & 0.15 & 0.72 & 0.310 & [0.275, 0.358] & 0.29 & 0.28 \\
+BGE-M3 zeroshot v2 & 0.175 & [0.149, 0.221] & 0.17 & 0.70 & 0.385 & [0.341, 0.438] & 0.42 & 0.21 \\
+RoBERTa-large ANLI & 0.171 & [0.143, 0.230] & 0.13 & 0.74 & 0.270 & [0.239, 0.311] & 0.32 & 0.16 \\
+DeBERTa-v3-base NLI & 0.169 & [0.141, 0.221] & 0.14 & 0.72 & 0.259 & [0.229, 0.297] & 0.25 & 0.25 \\
+BART-large MNLI & 0.168 & [0.141, 0.235] & 0.15 & 0.64 & 0.252 & [0.225, 0.288] & 0.22 & 0.17 \\
+LLM judge (Llama-3.1-8B, local) & 0.164 & [0.132, 0.216] & 0.26 & 0.40 & 0.253 & [0.234, 0.282] & 0.43 & 0.23 \\
+Lexical novelty baseline & 0.128 & [0.112, 0.151] & 0.14 & 0.72 & 0.255 & [0.234, 0.284] & 0.28 & 0.27 \\
+RoBERTa-large MNLI & 0.119 & [0.102, 0.153] & 0.10 & 0.73 & 0.234 & [0.209, 0.272] & 0.21 & 0.38 \\
+Qwen2.5-0.5B judge & 0.100 & [0.088, 0.137] & 0.09 & 0.88 & 0.234 & [0.207, 0.271] & 0.20 & 0.87 \\
+CrossEncoder DeBERTa-v3-base & 0.090 & [0.079, 0.108] & 0.08 & 0.83 & 0.242 & [0.216, 0.279] & 0.23 & 0.43 \\
+\bottomrule
+\end{tabular}
+\end{table}

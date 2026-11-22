@@ -1,0 +1,1221 @@
+{
+  "sample": "class-balanced, per-set sizes in the table",
+  "datasets": {
+    "ragtruth_test": {
+      "status": "OK",
+      "sentences": 2954,
+      "unsupported": 1454,
+      "full_sentences": 18919,
+      "full_unsupported": 1454
+    },
+    "halu_eval": {
+      "status": "OK",
+      "sentences": 800,
+      "unsupported": 400,
+      "full_sentences": 127426,
+      "full_unsupported": 63332
+    },
+    "halu_eval_single": {
+      "status": "OK",
+      "sentences": 2000,
+      "unsupported": 1000,
+      "full_sentences": 26098,
+      "full_unsupported": 13049
+    },
+    "faithbench": {
+      "status": "OK",
+      "sentences": 1364,
+      "unsupported": 664,
+      "full_sentences": 3057,
+      "full_unsupported": 664
+    },
+    "llm_aggrefact": {
+      "status": "UNAVAILABLE",
+      "reason": "Could not load gated LLM-AggreFact. Confirm access at https://huggingface.co/datasets/lytang/LLM-AggreFact and authenticate with `hf auth login`; the dataset is licensed for evaluation only."
+    },
+    "ragtruth_validation": {
+      "status": "OK",
+      "sentences": 1000,
+      "unsupported": 500,
+      "full_sentences": 11655,
+      "full_unsupported": 1036
+    }
+  },
+  "verifiers": {
+    "factcg": {
+      "label": "FactCG-DeBERTa",
+      "kind": "factcg",
+      "model": "yaxili96/FactCG-DeBERTa-v3-Large",
+      "revision": "0430e3509dbd28d2dff7a117c0eae25359ff3e80",
+      "params_m": 435
+    },
+    "minicheck_deberta": {
+      "label": "MiniCheck-DeBERTa",
+      "kind": "minicheck_encoder",
+      "model": "lytang/MiniCheck-DeBERTa-v3-Large",
+      "revision": "2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb",
+      "params_m": 435
+    },
+    "minicheck_flan_t5": {
+      "label": "MiniCheck-Flan-T5",
+      "kind": "minicheck_t5",
+      "model": "lytang/MiniCheck-Flan-T5-Large",
+      "revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+      "params_m": 783
+    },
+    "deberta_long_nli": {
+      "label": "DeBERTa-base long NLI",
+      "kind": "nli",
+      "model": "tasksource/deberta-base-long-nli",
+      "revision": "04dcf11f844b07bc57015169fca2b7d6df8299d5",
+      "params_m": 184
+    },
+    "deberta_large_zeroshot": {
+      "label": "DeBERTa-v3-large zeroshot v2",
+      "kind": "nli",
+      "model": "MoritzLaurer/deberta-v3-large-zeroshot-v2.0",
+      "revision": "cf44676c28ba7312e5c5f8f8d2c22b3e0c9cdae2",
+      "params_m": 435
+    },
+    "modernbert_large_zeroshot": {
+      "label": "ModernBERT-large zeroshot v2",
+      "kind": "nli",
+      "model": "MoritzLaurer/ModernBERT-large-zeroshot-v2.0",
+      "revision": "a51e07b524299e309dd2b88d48b0cfa2bd9ec598",
+      "params_m": 396
+    },
+    "hhem": {
+      "label": "HHEM-2.1-Open",
+      "kind": "hhem",
+      "model": "vectara/hallucination_evaluation_model",
+      "revision": "de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8",
+      "params_m": 110
+    },
+    "alignscore_large": {
+      "label": "AlignScore-large",
+      "kind": "alignscore",
+      "model": "yzha/AlignScore",
+      "revision": "8509e78d25bb914939fc585c626500c9b2944249",
+      "checkpoint": "AlignScore-large.ckpt",
+      "params_m": 355
+    },
+    "lettucedetect_large": {
+      "label": "LettuceDetect-large",
+      "kind": "lettucedetect",
+      "model": "KRLabsOrg/lettucedect-large-modernbert-en-v1",
+      "revision": "22296c700ef0ba4ab3e5c9afffa0185caaf61e52",
+      "params_m": 396,
+      "note": "Trained on the RAGTruth train split; its RAGTruth scores are not a fair comparison.",
+      "trained_on_ragtruth": true
+    },
+    "bespoke_minicheck_q4": {
+      "label": "Bespoke-MiniCheck-7B Q4 (Ollama)",
+      "kind": "ollama_minicheck",
+      "model": "bespoke-minicheck:ctx8k",
+      "revision": "sha256-78b0a71988a541f68f360986abbc7e8213e734b85f3553225993e0391a56dbef",
+      "params_m": 7738,
+      "note": "4-bit (Q4_K_M) build of Bespoke-MiniCheck-7B run with Ollama on CPU, not the bf16 reference weights."
+    }
+  },
+  "tagger": {
+    "status": "rules only",
+    "reason": "RAG_TAGGER_MODEL / RAG_LLM_API_KEY not set; rule-unresolved unsupported sentences are reported as UNRESOLVED.",
+    "ragtruth_test": {
+      "none": 1185,
+      "rule": 269
+    },
+    "halu_eval": {
+      "rule": 90,
+      "none": 310
+    },
+    "halu_eval_single": {
+      "none": 514,
+      "rule": 486
+    },
+    "faithbench": {
+      "none": 520,
+      "rule": 144
+    }
+  },
+  "error_type_counts": {
+    "ragtruth_test": {
+      "UNRESOLVED": 1185,
+      "NEGATION": 5,
+      "ENTITY": 101,
+      "NUMERIC": 163
+    },
+    "halu_eval": {
+      "ENTITY": 73,
+      "NEGATION": 7,
+      "UNRESOLVED": 310,
+      "NUMERIC": 10
+    },
+    "halu_eval_single": {
+      "UNRESOLVED": 514,
+      "NUMERIC": 112,
+      "ENTITY": 323,
+      "NEGATION": 51
+    },
+    "faithbench": {
+      "UNRESOLVED": 520,
+      "NUMERIC": 73,
+      "ENTITY": 65,
+      "NEGATION": 6
+    }
+  },
+  "status": {
+    "factcg": {
+      "status": "OK"
+    },
+    "minicheck_deberta": {
+      "status": "OK"
+    },
+    "minicheck_flan_t5": {
+      "status": "OK"
+    },
+    "deberta_long_nli": {
+      "status": "OK"
+    },
+    "deberta_large_zeroshot": {
+      "status": "OK"
+    },
+    "modernbert_large_zeroshot": {
+      "status": "OK"
+    },
+    "hhem": {
+      "status": "OK"
+    },
+    "alignscore_large": {
+      "status": "OK"
+    },
+    "lettucedetect_large": {
+      "status": "OK"
+    },
+    "bespoke_minicheck_q4": {
+      "status": "OK"
+    }
+  },
+  "metrics": {
+    "factcg": {
+      "ragtruth_test": {
+        "balanced_accuracy": 0.7982815222375057,
+        "auroc": 0.8748995873452545,
+        "threshold": 0.5796949080005288,
+        "n_examples": 2954,
+        "error_type_recall": {
+          "NUMERIC": 0.9447852760736196,
+          "ENTITY": 0.9504950495049505,
+          "NEGATION": 0.8,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.7417721518987341
+        },
+        "error_type_counts": {
+          "NUMERIC": 163,
+          "ENTITY": 101,
+          "NEGATION": 5,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 1185
+        },
+        "computed_sentences": 2146,
+        "elapsed_seconds": 4188.676690099994,
+        "sentences_per_second": 0.5123336458677048
+      },
+      "halu_eval": {
+        "balanced_accuracy": 0.65625,
+        "auroc": 0.6934,
+        "threshold": 0.5796949080005288,
+        "n_examples": 800,
+        "error_type_recall": {
+          "NUMERIC": 0.8,
+          "ENTITY": 0.9726027397260274,
+          "NEGATION": 0.7142857142857143,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.5548387096774193
+        },
+        "error_type_counts": {
+          "NUMERIC": 10,
+          "ENTITY": 73,
+          "NEGATION": 7,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 310
+        },
+        "computed_sentences": 0,
+        "elapsed_seconds": 6.00004568696022e-07,
+        "sentences_per_second": 0.5416707773159166
+      },
+      "halu_eval_single": {
+        "balanced_accuracy": 0.8075,
+        "auroc": 0.851005,
+        "threshold": 0.5796949080005288,
+        "n_examples": 2000,
+        "error_type_recall": {
+          "NUMERIC": 0.9821428571428571,
+          "ENTITY": 0.9969040247678018,
+          "NEGATION": 0.9607843137254902,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.7062256809338522
+        },
+        "error_type_counts": {
+          "NUMERIC": 112,
+          "ENTITY": 323,
+          "NEGATION": 51,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 514
+        },
+        "computed_sentences": 1196,
+        "elapsed_seconds": 257.4537162000197,
+        "sentences_per_second": 4.645495189010243
+      },
+      "faithbench": {
+        "balanced_accuracy": 0.595907917383821,
+        "auroc": 0.6874021084337351,
+        "threshold": 0.5796949080005288,
+        "n_examples": 1364,
+        "error_type_recall": {
+          "NUMERIC": 0.5205479452054794,
+          "ENTITY": 0.5230769230769231,
+          "NEGATION": 0.5,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.18461538461538463
+        },
+        "error_type_counts": {
+          "NUMERIC": 73,
+          "ENTITY": 65,
+          "NEGATION": 6,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 520
+        },
+        "computed_sentences": 554,
+        "elapsed_seconds": 623.3640376999974,
+        "sentences_per_second": 0.8748218250112105
+      }
+    },
+    "minicheck_deberta": {
+      "ragtruth_test": {
+        "balanced_accuracy": 0.7698615314076112,
+        "auroc": 0.8346134800550207,
+        "threshold": 0.6078209088183939,
+        "n_examples": 2954,
+        "error_type_recall": {
+          "NUMERIC": 0.9631901840490797,
+          "ENTITY": 0.9306930693069307,
+          "NEGATION": 0.8,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.7873417721518987
+        },
+        "error_type_counts": {
+          "NUMERIC": 163,
+          "ENTITY": 101,
+          "NEGATION": 5,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 1185
+        },
+        "computed_sentences": 2146,
+        "elapsed_seconds": 3246.1304601999873,
+        "sentences_per_second": 0.6610948100551046
+      },
+      "halu_eval": {
+        "balanced_accuracy": 0.63,
+        "auroc": 0.6622,
+        "threshold": 0.6078209088183939,
+        "n_examples": 800,
+        "error_type_recall": {
+          "NUMERIC": 0.9,
+          "ENTITY": 0.958904109589041,
+          "NEGATION": 0.7142857142857143,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.5419354838709678
+        },
+        "error_type_counts": {
+          "NUMERIC": 10,
+          "ENTITY": 73,
+          "NEGATION": 7,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 310
+        },
+        "computed_sentences": 0,
+        "elapsed_seconds": 1.3999815564602613e-06,
+        "sentences_per_second": 0.707782846016295
+      },
+      "halu_eval_single": {
+        "balanced_accuracy": 0.714,
+        "auroc": 0.7317639999999999,
+        "threshold": 0.6078209088183939,
+        "n_examples": 2000,
+        "error_type_recall": {
+          "NUMERIC": 0.9910714285714286,
+          "ENTITY": 0.9566563467492261,
+          "NEGATION": 0.9411764705882353,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.6459143968871596
+        },
+        "error_type_counts": {
+          "NUMERIC": 112,
+          "ENTITY": 323,
+          "NEGATION": 51,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 514
+        },
+        "computed_sentences": 1196,
+        "elapsed_seconds": 208.82418389999657,
+        "sentences_per_second": 5.727305993317088
+      },
+      "faithbench": {
+        "balanced_accuracy": 0.5811876075731497,
+        "auroc": 0.6169255593803787,
+        "threshold": 0.6078209088183939,
+        "n_examples": 1364,
+        "error_type_recall": {
+          "NUMERIC": 0.8356164383561644,
+          "ENTITY": 0.4461538461538462,
+          "NEGATION": 0.16666666666666666,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.3096153846153846
+        },
+        "error_type_counts": {
+          "NUMERIC": 73,
+          "ENTITY": 65,
+          "NEGATION": 6,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 520
+        },
+        "computed_sentences": 554,
+        "elapsed_seconds": 525.2783886000107,
+        "sentences_per_second": 1.0028839908265188
+      }
+    },
+    "minicheck_flan_t5": {
+      "ragtruth_test": {
+        "balanced_accuracy": 0.7762773956900504,
+        "auroc": 0.8415369096744614,
+        "threshold": 0.8957111760042608,
+        "n_examples": 2954,
+        "error_type_recall": {
+          "NUMERIC": 0.8834355828220859,
+          "ENTITY": 0.8613861386138614,
+          "NEGATION": 0.6,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.7316455696202532
+        },
+        "error_type_counts": {
+          "NUMERIC": 163,
+          "ENTITY": 101,
+          "NEGATION": 5,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 1185
+        },
+        "computed_sentences": 2146,
+        "elapsed_seconds": 3743.161303300003,
+        "sentences_per_second": 0.5733121888463818
+      },
+      "halu_eval": {
+        "balanced_accuracy": 0.625,
+        "auroc": 0.64504375,
+        "threshold": 0.8957111760042608,
+        "n_examples": 800,
+        "error_type_recall": {
+          "NUMERIC": 0.7,
+          "ENTITY": 0.9041095890410958,
+          "NEGATION": 0.7142857142857143,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.3741935483870968
+        },
+        "error_type_counts": {
+          "NUMERIC": 10,
+          "ENTITY": 73,
+          "NEGATION": 7,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 310
+        },
+        "computed_sentences": 0,
+        "elapsed_seconds": 6.00004568696022e-07,
+        "sentences_per_second": 0.5870301236047406
+      },
+      "halu_eval_single": {
+        "balanced_accuracy": 0.746,
+        "auroc": 0.7625630000000001,
+        "threshold": 0.8957111760042608,
+        "n_examples": 2000,
+        "error_type_recall": {
+          "NUMERIC": 0.8035714285714286,
+          "ENTITY": 0.9504643962848297,
+          "NEGATION": 0.7058823529411765,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.45330739299610895
+        },
+        "error_type_counts": {
+          "NUMERIC": 112,
+          "ENTITY": 323,
+          "NEGATION": 51,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 514
+        },
+        "computed_sentences": 1196,
+        "elapsed_seconds": 237.42720850001206,
+        "sentences_per_second": 5.037333368639337
+      },
+      "faithbench": {
+        "balanced_accuracy": 0.5417685025817556,
+        "auroc": 0.6109778399311532,
+        "threshold": 0.8957111760042608,
+        "n_examples": 1364,
+        "error_type_recall": {
+          "NUMERIC": 0.3287671232876712,
+          "ENTITY": 0.3230769230769231,
+          "NEGATION": 0.3333333333333333,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.10384615384615385
+        },
+        "error_type_counts": {
+          "NUMERIC": 73,
+          "ENTITY": 65,
+          "NEGATION": 6,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 520
+        },
+        "computed_sentences": 554,
+        "elapsed_seconds": 584.059070599993,
+        "sentences_per_second": 0.8710922170224326
+      }
+    },
+    "deberta_long_nli": {
+      "ragtruth_test": {
+        "balanced_accuracy": 0.7388849151765245,
+        "auroc": 0.8088101788170562,
+        "threshold": 0.5622148399753496,
+        "n_examples": 2954,
+        "error_type_recall": {
+          "NUMERIC": 0.8650306748466258,
+          "ENTITY": 0.8118811881188119,
+          "NEGATION": 0.6,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.760337552742616
+        },
+        "error_type_counts": {
+          "NUMERIC": 163,
+          "ENTITY": 101,
+          "NEGATION": 5,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 1185
+        },
+        "computed_sentences": 2142,
+        "elapsed_seconds": 1479.5567907000077,
+        "sentences_per_second": 1.447730843090232
+      },
+      "halu_eval": {
+        "balanced_accuracy": 0.6312500000000001,
+        "auroc": 0.6989062500000001,
+        "threshold": 0.5622148399753496,
+        "n_examples": 800,
+        "error_type_recall": {
+          "NUMERIC": 0.7,
+          "ENTITY": 0.9041095890410958,
+          "NEGATION": 0.5714285714285714,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.45483870967741935
+        },
+        "error_type_counts": {
+          "NUMERIC": 10,
+          "ENTITY": 73,
+          "NEGATION": 7,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 310
+        },
+        "computed_sentences": 0,
+        "elapsed_seconds": 6.00004568696022e-07,
+        "sentences_per_second": 1.5192473359317202
+      },
+      "halu_eval_single": {
+        "balanced_accuracy": 0.7775,
+        "auroc": 0.8595155000000001,
+        "threshold": 0.5622148399753496,
+        "n_examples": 2000,
+        "error_type_recall": {
+          "NUMERIC": 0.9196428571428571,
+          "ENTITY": 0.913312693498452,
+          "NEGATION": 0.7450980392156863,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.585603112840467
+        },
+        "error_type_counts": {
+          "NUMERIC": 112,
+          "ENTITY": 323,
+          "NEGATION": 51,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 514
+        },
+        "computed_sentences": 1196,
+        "elapsed_seconds": 57.45021650000126,
+        "sentences_per_second": 20.818024245391204
+      },
+      "faithbench": {
+        "balanced_accuracy": 0.5560628227194492,
+        "auroc": 0.5839199655765921,
+        "threshold": 0.5622148399753496,
+        "n_examples": 1364,
+        "error_type_recall": {
+          "NUMERIC": 0.5753424657534246,
+          "ENTITY": 0.38461538461538464,
+          "NEGATION": 0.5,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.20192307692307693
+        },
+        "error_type_counts": {
+          "NUMERIC": 73,
+          "ENTITY": 65,
+          "NEGATION": 6,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 520
+        },
+        "computed_sentences": 554,
+        "elapsed_seconds": 227.78541360000963,
+        "sentences_per_second": 2.095142282348248
+      }
+    },
+    "deberta_large_zeroshot": {
+      "ragtruth_test": {
+        "balanced_accuracy": 0.7296762952773956,
+        "auroc": 0.7950265933058229,
+        "threshold": 0.5800972175598145,
+        "n_examples": 2954,
+        "error_type_recall": {
+          "NUMERIC": 0.7668711656441718,
+          "ENTITY": 0.7029702970297029,
+          "NEGATION": 0.8,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.7122362869198312
+        },
+        "error_type_counts": {
+          "NUMERIC": 163,
+          "ENTITY": 101,
+          "NEGATION": 5,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 1185
+        },
+        "computed_sentences": 2146,
+        "elapsed_seconds": 2739.1456836000143,
+        "sentences_per_second": 0.7834559559386222
+      },
+      "halu_eval": {
+        "balanced_accuracy": 0.665,
+        "auroc": 0.721090625,
+        "threshold": 0.5800972175598145,
+        "n_examples": 800,
+        "error_type_recall": {
+          "NUMERIC": 0.8,
+          "ENTITY": 0.958904109589041,
+          "NEGATION": 0.8571428571428571,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.603225806451613
+        },
+        "error_type_counts": {
+          "NUMERIC": 10,
+          "ENTITY": 73,
+          "NEGATION": 7,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 310
+        },
+        "computed_sentences": 0,
+        "elapsed_seconds": 7.00005330145359e-07,
+        "sentences_per_second": 0.9653466456862533
+      },
+      "halu_eval_single": {
+        "balanced_accuracy": 0.7555,
+        "auroc": 0.7975135,
+        "threshold": 0.5800972175598145,
+        "n_examples": 2000,
+        "error_type_recall": {
+          "NUMERIC": 0.9642857142857143,
+          "ENTITY": 0.9473684210526315,
+          "NEGATION": 0.9607843137254902,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.6906614785992218
+        },
+        "error_type_counts": {
+          "NUMERIC": 112,
+          "ENTITY": 323,
+          "NEGATION": 51,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 514
+        },
+        "computed_sentences": 1196,
+        "elapsed_seconds": 188.90663310000673,
+        "sentences_per_second": 6.331169956148869
+      },
+      "faithbench": {
+        "balanced_accuracy": 0.551157487091222,
+        "auroc": 0.6096202667814115,
+        "threshold": 0.5800972175598145,
+        "n_examples": 1364,
+        "error_type_recall": {
+          "NUMERIC": 0.3972602739726027,
+          "ENTITY": 0.24615384615384617,
+          "NEGATION": 0.5,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.21346153846153845
+        },
+        "error_type_counts": {
+          "NUMERIC": 73,
+          "ENTITY": 65,
+          "NEGATION": 6,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 520
+        },
+        "computed_sentences": 554,
+        "elapsed_seconds": 475.10667559999274,
+        "sentences_per_second": 1.0063269218099227
+      }
+    },
+    "modernbert_large_zeroshot": {
+      "ragtruth_test": {
+        "balanced_accuracy": 0.717060522696011,
+        "auroc": 0.7973353966070609,
+        "threshold": 0.7497239112854004,
+        "n_examples": 2954,
+        "error_type_recall": {
+          "NUMERIC": 0.7607361963190185,
+          "ENTITY": 0.6831683168316832,
+          "NEGATION": 0.6,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.639662447257384
+        },
+        "error_type_counts": {
+          "NUMERIC": 163,
+          "ENTITY": 101,
+          "NEGATION": 5,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 1185
+        },
+        "computed_sentences": 2146,
+        "elapsed_seconds": 2106.2912318000162,
+        "sentences_per_second": 1.018852458577653
+      },
+      "halu_eval": {
+        "balanced_accuracy": 0.6475,
+        "auroc": 0.6976343749999999,
+        "threshold": 0.7497239112854004,
+        "n_examples": 800,
+        "error_type_recall": {
+          "NUMERIC": 1.0,
+          "ENTITY": 0.958904109589041,
+          "NEGATION": 0.8571428571428571,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.5580645161290323
+        },
+        "error_type_counts": {
+          "NUMERIC": 10,
+          "ENTITY": 73,
+          "NEGATION": 7,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 310
+        },
+        "computed_sentences": 0,
+        "elapsed_seconds": 4.999747034162283e-07,
+        "sentences_per_second": 1.0851098361156881
+      },
+      "halu_eval_single": {
+        "balanced_accuracy": 0.7715000000000001,
+        "auroc": 0.8069459999999999,
+        "threshold": 0.7497239112854004,
+        "n_examples": 2000,
+        "error_type_recall": {
+          "NUMERIC": 0.9732142857142857,
+          "ENTITY": 0.9659442724458205,
+          "NEGATION": 0.8627450980392157,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.5972762645914397
+        },
+        "error_type_counts": {
+          "NUMERIC": 112,
+          "ENTITY": 323,
+          "NEGATION": 51,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 514
+        },
+        "computed_sentences": 1196,
+        "elapsed_seconds": 157.43009529999108,
+        "sentences_per_second": 7.597022651361297
+      },
+      "faithbench": {
+        "balanced_accuracy": 0.5465189328743545,
+        "auroc": 0.6021611445783133,
+        "threshold": 0.7497239112854004,
+        "n_examples": 1364,
+        "error_type_recall": {
+          "NUMERIC": 0.3424657534246575,
+          "ENTITY": 0.27692307692307694,
+          "NEGATION": 0.5,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.12884615384615383
+        },
+        "error_type_counts": {
+          "NUMERIC": 73,
+          "ENTITY": 65,
+          "NEGATION": 6,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 520
+        },
+        "computed_sentences": 554,
+        "elapsed_seconds": 365.099627699994,
+        "sentences_per_second": 1.3397341303248749
+      }
+    },
+    "hhem": {
+      "ragtruth_test": {
+        "balanced_accuracy": 0.7263915635029803,
+        "auroc": 0.8084248051352589,
+        "threshold": 0.3706026551069226,
+        "n_examples": 2954,
+        "error_type_recall": {
+          "NUMERIC": 0.9631901840490797,
+          "ENTITY": 0.8811881188118812,
+          "NEGATION": 0.6,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.6481012658227848
+        },
+        "error_type_counts": {
+          "NUMERIC": 163,
+          "ENTITY": 101,
+          "NEGATION": 5,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 1185
+        },
+        "computed_sentences": 2142,
+        "elapsed_seconds": 1229.139379499975,
+        "sentences_per_second": 1.7426827548812123
+      },
+      "halu_eval": {
+        "balanced_accuracy": 0.60375,
+        "auroc": 0.6334375,
+        "threshold": 0.3706026551069226,
+        "n_examples": 800,
+        "error_type_recall": {
+          "NUMERIC": 0.9,
+          "ENTITY": 0.958904109589041,
+          "NEGATION": 1.0,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.3709677419354839
+        },
+        "error_type_counts": {
+          "NUMERIC": 10,
+          "ENTITY": 73,
+          "NEGATION": 7,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 310
+        },
+        "computed_sentences": 0,
+        "elapsed_seconds": 6.00004568696022e-07,
+        "sentences_per_second": 1.564667230163668
+      },
+      "halu_eval_single": {
+        "balanced_accuracy": 0.709,
+        "auroc": 0.7143825000000001,
+        "threshold": 0.3706026551069226,
+        "n_examples": 2000,
+        "error_type_recall": {
+          "NUMERIC": 0.9464285714285714,
+          "ENTITY": 0.9473684210526315,
+          "NEGATION": 0.9803921568627451,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.4474708171206226
+        },
+        "error_type_counts": {
+          "NUMERIC": 112,
+          "ENTITY": 323,
+          "NEGATION": 51,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 514
+        },
+        "computed_sentences": 1196,
+        "elapsed_seconds": 58.01819230002002,
+        "sentences_per_second": 20.61422379062278
+      },
+      "faithbench": {
+        "balanced_accuracy": 0.5785714285714285,
+        "auroc": 0.63,
+        "threshold": 0.3706026551069226,
+        "n_examples": 1364,
+        "error_type_recall": {
+          "NUMERIC": 0.6301369863013698,
+          "ENTITY": 0.35384615384615387,
+          "NEGATION": 0.0,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.18653846153846154
+        },
+        "error_type_counts": {
+          "NUMERIC": 73,
+          "ENTITY": 65,
+          "NEGATION": 6,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 520
+        },
+        "computed_sentences": 554,
+        "elapsed_seconds": 219.14741279999726,
+        "sentences_per_second": 2.302027757526725
+      }
+    },
+    "alignscore_large": {
+      "ragtruth_test": {
+        "balanced_accuracy": 0.7263810178817056,
+        "auroc": 0.7813443374598807,
+        "threshold": 0.44012561313807963,
+        "n_examples": 2954,
+        "error_type_recall": {
+          "NUMERIC": 0.8834355828220859,
+          "ENTITY": 0.8811881188118812,
+          "NEGATION": 0.6,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.6582278481012658
+        },
+        "error_type_counts": {
+          "NUMERIC": 163,
+          "ENTITY": 101,
+          "NEGATION": 5,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 1185
+        },
+        "computed_sentences": 2146,
+        "elapsed_seconds": 1670.5245228999993,
+        "sentences_per_second": 1.2846264574880855
+      },
+      "halu_eval": {
+        "balanced_accuracy": 0.645,
+        "auroc": 0.685403125,
+        "threshold": 0.44012561313807963,
+        "n_examples": 800,
+        "error_type_recall": {
+          "NUMERIC": 0.8,
+          "ENTITY": 0.9726027397260274,
+          "NEGATION": 0.5714285714285714,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.5709677419354838
+        },
+        "error_type_counts": {
+          "NUMERIC": 10,
+          "ENTITY": 73,
+          "NEGATION": 7,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 310
+        },
+        "computed_sentences": 0,
+        "elapsed_seconds": 4.999747034162283e-07,
+        "sentences_per_second": 1.1980045448081407
+      },
+      "halu_eval_single": {
+        "balanced_accuracy": 0.756,
+        "auroc": 0.7881655,
+        "threshold": 0.44012561313807963,
+        "n_examples": 2000,
+        "error_type_recall": {
+          "NUMERIC": 0.9910714285714286,
+          "ENTITY": 0.9690402476780186,
+          "NEGATION": 0.8823529411764706,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.6147859922178989
+        },
+        "error_type_counts": {
+          "NUMERIC": 112,
+          "ENTITY": 323,
+          "NEGATION": 51,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 514
+        },
+        "computed_sentences": 1196,
+        "elapsed_seconds": 169.8490459000168,
+        "sentences_per_second": 7.041546766792181
+      },
+      "faithbench": {
+        "balanced_accuracy": 0.5581626506024097,
+        "auroc": 0.5802646299483649,
+        "threshold": 0.44012561313807963,
+        "n_examples": 1364,
+        "error_type_recall": {
+          "NUMERIC": 0.3150684931506849,
+          "ENTITY": 0.27692307692307694,
+          "NEGATION": 0.5,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.17884615384615385
+        },
+        "error_type_counts": {
+          "NUMERIC": 73,
+          "ENTITY": 65,
+          "NEGATION": 6,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 520
+        },
+        "computed_sentences": 554,
+        "elapsed_seconds": 304.03017509999336,
+        "sentences_per_second": 1.7805300470985588
+      }
+    },
+    "lettucedetect_large": {
+      "ragtruth_test": {
+        "balanced_accuracy": 0.8478005502063274,
+        "auroc": 0.9181118752865658,
+        "threshold": 0.299176961183548,
+        "n_examples": 2954,
+        "error_type_recall": {
+          "NUMERIC": 0.9570552147239264,
+          "ENTITY": 0.9504950495049505,
+          "NEGATION": 0.4,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.729957805907173
+        },
+        "error_type_counts": {
+          "NUMERIC": 163,
+          "ENTITY": 101,
+          "NEGATION": 5,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 1185
+        },
+        "computed_sentences": 2146,
+        "elapsed_seconds": 2123.2331747999997,
+        "sentences_per_second": 1.0107227154653633
+      },
+      "halu_eval": {
+        "balanced_accuracy": 0.5875,
+        "auroc": 0.61879375,
+        "threshold": 0.299176961183548,
+        "n_examples": 800,
+        "error_type_recall": {
+          "NUMERIC": 0.9,
+          "ENTITY": 0.9452054794520548,
+          "NEGATION": 0.5714285714285714,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.3580645161290323
+        },
+        "error_type_counts": {
+          "NUMERIC": 10,
+          "ENTITY": 73,
+          "NEGATION": 7,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 310
+        },
+        "computed_sentences": 0,
+        "elapsed_seconds": 7.00005330145359e-07,
+        "sentences_per_second": 1.045466587590154
+      },
+      "halu_eval_single": {
+        "balanced_accuracy": 0.6585,
+        "auroc": 0.7241599999999999,
+        "threshold": 0.299176961183548,
+        "n_examples": 2000,
+        "error_type_recall": {
+          "NUMERIC": 1.0,
+          "ENTITY": 0.9876160990712074,
+          "NEGATION": 0.9019607843137255,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.5350194552529183
+        },
+        "error_type_counts": {
+          "NUMERIC": 112,
+          "ENTITY": 323,
+          "NEGATION": 51,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 514
+        },
+        "computed_sentences": 1196,
+        "elapsed_seconds": 253.49590420001186,
+        "sentences_per_second": 4.718024947086873
+      },
+      "faithbench": {
+        "balanced_accuracy": 0.5959294320137694,
+        "auroc": 0.6677409638554217,
+        "threshold": 0.299176961183548,
+        "n_examples": 1364,
+        "error_type_recall": {
+          "NUMERIC": 0.7945205479452054,
+          "ENTITY": 0.5692307692307692,
+          "NEGATION": 0.3333333333333333,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.17884615384615385
+        },
+        "error_type_counts": {
+          "NUMERIC": 73,
+          "ENTITY": 65,
+          "NEGATION": 6,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 520
+        },
+        "computed_sentences": 554,
+        "elapsed_seconds": 366.6233085000131,
+        "sentences_per_second": 1.3655591225017845
+      }
+    },
+    "bespoke_minicheck_q4": {
+      "ragtruth_test": {
+        "balanced_accuracy": 0.81514030261348,
+        "auroc": 0.8957464465841357,
+        "threshold": 0.6134599287064754,
+        "n_examples": 2954,
+        "error_type_recall": {
+          "NUMERIC": 0.803680981595092,
+          "ENTITY": 0.7722772277227723,
+          "NEGATION": 0.8,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.7383966244725738
+        },
+        "error_type_counts": {
+          "NUMERIC": 163,
+          "ENTITY": 101,
+          "NEGATION": 5,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 1185
+        },
+        "computed_sentences": 2152,
+        "elapsed_seconds": 5603.990207900002,
+        "sentences_per_second": 0.3840120914141327
+      },
+      "halu_eval": {
+        "balanced_accuracy": 0.63875,
+        "auroc": 0.663375,
+        "threshold": 0.6134599287064754,
+        "n_examples": 800,
+        "error_type_recall": {
+          "NUMERIC": 0.8,
+          "ENTITY": 0.958904109589041,
+          "NEGATION": 0.7142857142857143,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.45483870967741935
+        },
+        "error_type_counts": {
+          "NUMERIC": 10,
+          "ENTITY": 73,
+          "NEGATION": 7,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 310
+        },
+        "computed_sentences": 0,
+        "elapsed_seconds": 2.200016751885414e-06,
+        "sentences_per_second": 0.09983488921158701
+      },
+      "halu_eval_single": {
+        "balanced_accuracy": 0.771,
+        "auroc": 0.789346,
+        "threshold": 0.6134599287064754,
+        "n_examples": 2000,
+        "error_type_recall": {
+          "NUMERIC": 0.9642857142857143,
+          "ENTITY": 0.9473684210526315,
+          "NEGATION": 0.7647058823529411,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.5739299610894941
+        },
+        "error_type_counts": {
+          "NUMERIC": 112,
+          "ENTITY": 323,
+          "NEGATION": 51,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 514
+        },
+        "computed_sentences": 1196,
+        "elapsed_seconds": 2577.363650700019,
+        "sentences_per_second": 0.46404006655217744
+      },
+      "faithbench": {
+        "balanced_accuracy": 0.5624268502581755,
+        "auroc": 0.6377882960413082,
+        "threshold": 0.6134599287064754,
+        "n_examples": 1364,
+        "error_type_recall": {
+          "NUMERIC": 0.3150684931506849,
+          "ENTITY": 0.24615384615384617,
+          "NEGATION": 0.5,
+          "MULTI_PASSAGE": null,
+          "OTHER": null,
+          "UNRESOLVED": 0.14615384615384616
+        },
+        "error_type_counts": {
+          "NUMERIC": 73,
+          "ENTITY": 65,
+          "NEGATION": 6,
+          "MULTI_PASSAGE": 0,
+          "OTHER": 0,
+          "UNRESOLVED": 520
+        },
+        "computed_sentences": 556,
+        "elapsed_seconds": 765.0634190000128,
+        "sentences_per_second": 0.845387860795108
+      }
+    }
+  },
+  "llm_judge_usage": []
+}

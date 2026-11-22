@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Leaderboard transfer: Kendall's $\tau$ between the AUROCs of the verifiers not trained on RAGTruth, on RAGTruth test and on each other set, with a bias-corrected bootstrap interval over sentences. Noise ceiling: median $\tau$ between two bootstrap replicates of the same set, the agreement expected if only sampling differed.}
+\label{tab:rank_transfer}
+\begin{tabular}{lrrrrllr}
+\toprule
+Set & Fair verifiers & Kendall tau with RAGTruth & 95\% CI & Noise ceiling & RAGTruth's best: rank here & Best here: rank on RAGTruth & Top-5 shared \\
+\midrule
+HaluEval (output-level labels) & 25 & 0.31 & [0.15, 0.43] & 0.77 & Bespoke-MiniCheck-7B (4-bit): 12 & DeBERTa-v3-large zeroshot v2: 10 & 1 of 5 \\
+HaluEval one-sentence outputs & 25 & 0.40 & [0.33, 0.52] & 0.83 & Bespoke-MiniCheck-7B (4-bit): 7 & DeBERTa-base long NLI: 8 & 1 of 5 \\
+FaithBench & 25 & 0.65 & [0.60, 0.75] & 0.79 & Bespoke-MiniCheck-7B (4-bit): 3 & FactCG-DeBERTa: 2 & 3 of 5 \\
+\bottomrule
+\end{tabular}
+\end{table}

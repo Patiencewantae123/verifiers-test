@@ -33,7 +33,7 @@ KINDS = (
                                "minicheck_deberta", "minicheck_flan_t5", "factcg")),
     ("Token-level detectors†", ("lettucedetect_v2", "lettucedetect_large")),
     ("Prompted judges", ("qwen25_judge", "qwen3_small_judge", "qwen3_judge", "granite_guardian",
-                         "llm_judge", "bespoke_minicheck_q4")),
+                         "llm_judge", "llm_judge_logprob", "bespoke_minicheck_q4")),
 )
 # Sizes of models whose name the run takes from the environment (the local LLM judge).
 KNOWN_PARAMS = {"llama3.1:8b-ctx8k": 8030, "llama3.1:8b": 8030}

@@ -596,7 +596,7 @@ def cache_identity(settings: dict[str, Any]) -> str:
     fields = ("kind", "model", "revision", "checkpoint", "style", "max_length", "chunk_size", "dtype")
     # Optional fields are appended only when set, so other verifiers' identities (and cached
     # scores) are unchanged.
-    optional = ("support_label", "tokenizer", "tokenizer_revision")
+    optional = ("support_label", "tokenizer", "tokenizer_revision", "prompt_suffix", "top_logprobs")
     return "|".join([
         *(str(settings.get(field, "")) for field in fields),
         *(f"{field}={settings[field]}" for field in optional if settings.get(field)),

@@ -93,3 +93,24 @@ def test_ensemble_gains_are_holm_corrected_over_every_comparison() -> None:
     assert gains[("a", "stacked")]["significant"]  # 4 x 0.001 < 0.05
     assert not gains[("a", "top3")]["significant"]  # raw p 0.03, but Holm: 2 x 0.03 = 0.06
     assert not gains[("b", "stacked")]["significant"]  # significant, but a loss
+
+
+def test_judge_pairs_report_paired_difference_distinct_scores_and_holm() -> None:
+    from ragverifier.robustness import _intervals, _judge_pairs
+
+    rng = np.random.default_rng(0)
+    unsupported = np.array([True] * 50 + [False] * 50)
+    coarse = np.where(unsupported, rng.choice([0.0, 0.5, 1.0], 100, p=[0.4, 0.2, 0.4]),
+                      rng.choice([0.0, 0.5, 1.0], 100, p=[0.6, 0.2, 0.2]))
+    fine = unsupported * 0.3 + rng.random(100)
+    entries = {name: {"ids": np.arange(100), "unsupported": unsupported, "score": score, "predicted": score >= 0.5}
+               for name, score in (("llm_judge", coarse), ("llm_judge_logprob", fine))}
+    block = _intervals(entries, 200, 0, set())
+    distinct = {"ragtruth_test": {name: len(np.unique(e["score"])) for name, e in entries.items()}}
+    (pair,) = _judge_pairs({"ragtruth_test": block}, distinct)
+    rows = block["rows"]
+    assert pair["first"] == "llm_judge" and pair["second"] == "llm_judge_logprob"
+    assert pair["distinct_scores"] == {"llm_judge": 3, "llm_judge_logprob": 100}
+    assert np.isclose(pair["auroc"]["difference"], rows["llm_judge_logprob"]["auroc"] - rows["llm_judge"]["auroc"])
+    low, high = pair["auroc"]["difference_ci"]
+    assert low <= high and pair["auroc"]["p_holm"] == pair["auroc"]["p"]  # one comparison: Holm = raw

@@ -1,0 +1,801 @@
+example_id,dataset,source_id,sentence,supported,error_type,unsupported_score,predicted_unsupported
+ragtruth:29:1,ragtruth,15596,She was arrested on March 26 and could face 15 years in prison.,False,UNRESOLVED,0.32483619451522827,True
+ragtruth:43:8,ragtruth,15599,The CDC advises individuals and institutions to check their freezers for recalled products and discard them.,True,SUPPORTED,0.005779623985290527,False
+ragtruth:45:3,ragtruth,15599,Investigations into the possible connection between the ice cream and the infections are ongoing.,True,SUPPORTED,0.05616044998168945,False
+ragtruth:58:4,ragtruth,15601,"Additionally, the fact that the statement was about a sensitive topic like sexual assault may impact the legal approach.",False,UNRESOLVED,0.9191119894385338,True
+ragtruth:139:0,ragtruth,15616,"Kanye West has settled a lawsuit with paparazzi photographer Daniel Ramos, whom he assaulted in 2013 at Los Angeles International Airport.",True,SUPPORTED,0.008883953094482422,False
+ragtruth:139:3,ragtruth,15616,"The case was set for trial, but Ramos filed a dismissal after reaching a settlement with West.",True,SUPPORTED,0.012747228145599365,False
+ragtruth:180:5,ragtruth,15623,The incident took place just before 4 a.m. and the club was shut down immediately afterwards.,True,SUPPORTED,0.9971855350304395,True
+ragtruth:184:1,ragtruth,15623,"Two Atlanta Hawks players, Pero Antic and Thabo Sefolosha, were arrested on charges of obstructing governmental administration and disorderly conduct after they interfered with police attempting to secure the crime scene.",True,SUPPORTED,0.13901323080062866,False
+ragtruth:184:2,ragtruth,15623,"The stabbing occurred after a dispute between Copeland and a 22-year-old man, who stabbed Copland and two other women before fleeing the scene.",False,ENTITY,0.6806605160236359,True
+ragtruth:206:2,ragtruth,15627,"In addition to the hologram, the family also plans to release new music and collaborate with current hit artists.",True,SUPPORTED,0.22589880228042603,False
+ragtruth:206:3,ragtruth,15627,"The project has already raised $1.3 million from an Indiegogo campaign, and a commemorative Fiesta de la Flor event is planned for April 17 and 18.",False,NUMERIC,0.6916289329528809,True
+ragtruth:247:4,ragtruth,15634,"The case is pending before the D.C. Circuit, and a decision is expected soon.",True,SUPPORTED,0.07584148645401001,False
+ragtruth:270:0,ragtruth,15638,"Iman Hashi, 25, and her sister Siham, 27, are currently laying down tracks for their debut album in a recording studio in Los Angeles.",True,SUPPORTED,0.004099905490875244,False
+ragtruth:274:0,ragtruth,15638,"Sisters Iman and Siham, who were born in Mogadishu but raised in Canada as refugees, are now pursuing their passion for music in Los Angeles.",True,SUPPORTED,0.009000599384307861,False
+ragtruth:275:1,ragtruth,15638,"They have been working with producer Elijah Kelley, who has also worked with artists like Michael Jackson and Whitney Houston.",False,UNRESOLVED,0.3281768560409546,True
+ragtruth:317:2,ragtruth,15645,"Conservatives like Ted Cruz and Marco Rubio opposed the bill, while Rand Paul supported it.",True,SUPPORTED,0.19287759065628052,False
+ragtruth:348:3,ragtruth,15651,"Pope Francis is the first Pope to publicly use the word ""genocide"" in connection with the Armenian massacre.",False,UNRESOLVED,0.8525616377592087,True
+ragtruth:348:4,ragtruth,15651,"His two predecessors, John Paul II and Benedict XVI, both avoided using the term, despite acknowledging the scale of the tragedy.",True,SUPPORTED,0.12486624717712402,False
+ragtruth:349:1,ragtruth,15651,"In the past, popes have avoided using the term ""genocide"" when referring to the killings of over 1 million Armenians by the Turks, in order to maintain diplomatic ties.",True,SUPPORTED,0.16396105289459229,False
+ragtruth:413:2,ragtruth,15661,"The robot also captured images of a strange green glow, whose cause is unknown.",True,SUPPORTED,0.05486243963241577,False
+ragtruth:449:0,ragtruth,15667,"The 50th Academy of Country Music Awards took place on Sunday night at the Dallas Cowboys stadium, with hosts Blake Shelton and Luke Bryan promising a bigger and better event than ever before.",True,SUPPORTED,0.07896381616592407,False
+ragtruth:480:5,ragtruth,15673,"""We move between shock and profound sadness.""",True,SUPPORTED,0.008759558200836182,False
+ragtruth:541:13,ragtruth,15683,"Tsarnaev's relatives also arrived in Boston, but it is unclear if they plan to testify.",True,SUPPORTED,0.009028792381286621,False
+ragtruth:545:6,ragtruth,15683,"The prosecution showed graphic videos of the bombing and its aftermath, including the death of Martin Richard, who died from rapid blood loss due to shrapnel wounds.",True,SUPPORTED,0.8179193586111069,True
+ragtruth:586:2,ragtruth,15690,"The lawsuit does not name the parties, listing them as ""Jane Doe"" and ""Joe Doe"" to protect their privacy.",True,SUPPORTED,0.07553339004516602,False
+ragtruth:605:0,ragtruth,15693,"Sissa Abu Dahou, a widowed mother of two, has been dressing as a man for 43 years in order to work and provide for her family in conservative Muslim Egypt.",False,UNRESOLVED,0.017713844776153564,False
+ragtruth:611:2,ragtruth,15694,"The defense, on the other hand, is expected to argue that Tsarnaev was influenced by his older brother and that he was only 19 at the time of the crime, which could affect his moral responsibility.",True,SUPPORTED,0.13246339559555054,False
+ragtruth:615:1,ragtruth,15695,"The jury, consisting of 12 men and women, was struck by the viciousness of multiple gunshots and the lack of empathy shown by Hernandez.",True,SUPPORTED,0.9583744034171104,True
+ragtruth:618:3,ragtruth,15696,"However, maintenance personnel found no indication of a pressurisation problem.",True,SUPPORTED,0.03586608171463013,False
+ragtruth:622:0,ragtruth,15696,"SkyWest Flight 5622 made an emergency landing in Buffalo, NY due to a pressurization problem, according to initial reports from the Federal Aviation Administration (FAA).",True,SUPPORTED,0.07329332828521729,False
+ragtruth:623:0,ragtruth,15696,"On Wednesday, SkyWest Airlines Flight 5622 made an emergency landing in Buffalo, New York due to a pressurization issue.",True,SUPPORTED,0.07722365856170654,False
+ragtruth:654:2,ragtruth,15702,"He was eventually found hundreds of miles from land by the second mate of the Houston Express, a 1,000-foot long container ship.",True,SUPPORTED,0.05806612968444824,False
+ragtruth:728:0,ragtruth,15714,"A nuclear submarine being repaired in Russia caught fire due to accidental welding damage, causing an explosion that released radiation into the air.",False,UNRESOLVED,0.7398585379123688,True
+ragtruth:728:2,ragtruth,15714,The cause of the explosion remains unknown but experts have suggested that a spark may have ignited a hydrogen leak.,False,UNRESOLVED,0.9979468053206801,True
+ragtruth:774:0,ragtruth,15722,The California Public Utilities Commission has ordered Pacific Gas & Electric Co. to pay a record $1.6b penalty for unsafe operation of its gas transmission system.,True,SUPPORTED,0.005343914031982422,False
+ragtruth:775:4,ragtruth,15722,The previous record penalty was $146 million in 2008.,True,SUPPORTED,0.02215278148651123,False
+ragtruth:845:2,ragtruth,15733,"He credited Scientology with helping him cope with the death of his son, Jett.",True,SUPPORTED,0.02184891700744629,False
+ragtruth:906:7,ragtruth,15744,"Following the Rolling Stone article, UVA admitted to never having expelled a student for sexual assault and instituted a zero-tolerance policy on sexual assault going forward.",False,UNRESOLVED,0.00798124074935913,False
+ragtruth:906:8,ragtruth,15744,"However, the policy was never defined, so it is unclear what it means.",False,UNRESOLVED,0.01126110553741455,False
+ragtruth:907:10,ragtruth,15744,"In addition to the O'Melveny & Myers investigation, the U.S. Department of Education is conducting an open Title IX investigation into UVA as a result of a civil suit.",False,UNRESOLVED,0.019385039806365967,False
+ragtruth:907:12,ragtruth,15744,"Overall, there are still unresolved questions about UVA's handling of sexual assault cases, and the retraction of the Rolling Stone article has complicated the conversation surrounding this issue.",False,UNRESOLVED,0.4006820321083069,True
+ragtruth:908:4,ragtruth,15744,"Additionally, a recent study shows that women are more likely to report sexual assault to their peers rather than authority figures, citing fear of retribution.",False,UNRESOLVED,0.990929601714015,True
+ragtruth:908:5,ragtruth,15744,"As a result, many universities are implementing new measures to improve communication and support for victims, such as anonymous reporting options and peer-led response teams.",False,UNRESOLVED,0.9725695084780455,True
+ragtruth:908:6,ragtruth,15744,"However, concerns remain that these measures may not be enough to change the culture of silence surrounding sexual assault on college campuses.",False,UNRESOLVED,0.5656700730323792,True
+ragtruth:911:5,ragtruth,15744,"There are ongoing investigations into UVA's handling of sexual assault cases, including a Title IX investigation by the US Department of Education.",False,UNRESOLVED,0.07861459255218506,False
+ragtruth:911:6,ragtruth,15744,"The Columbia Journalism School has criticized Rolling Stone's reporting, stating that the mistake could have been avoided with further fact-checking.",False,UNRESOLVED,0.034903764724731445,False
+ragtruth:1109:2,ragtruth,15778,"They were separated, with Ahlam and her children being taken to one location and her husband being taken to another.",False,UNRESOLVED,0.29047566652297974,False
+ragtruth:1109:4,ragtruth,15778,She managed to escape with her children by pretending to be a Muslim and hiding her Yazidi identity.,False,ENTITY,0.9871733142063022,True
+ragtruth:1109:7,ragtruth,15778,"Vian Dakhil, a Yazidi member of Iraq's parliament, is calling for more international support to defeat ISIS and free the remaining captives.",True,SUPPORTED,0.283405601978302,False
+ragtruth:1154:0,ragtruth,15786,Two Delaware boys remain in critical condition in a hospital after falling ill with symptoms similar to those caused by pesticide exposure during a trip to the US Virgin Islands.,True,SUPPORTED,0.048481523990631104,False
+ragtruth:1156:6,ragtruth,15786,"The family is receiving treatment, and the community is wishing them a speedy recovery.",True,SUPPORTED,0.2754022479057312,False
+ragtruth:1157:4,ragtruth,15786,The EPA has also launched a criminal investigation into the matter.,False,UNRESOLVED,0.9955573659390211,True
+ragtruth:1339:3,ragtruth,15817,"The ongoing political and economic instability in Africa and the Middle East, combined with the perception that Libya's borders are relatively open, has contributed to the rise in migrants attempting to reach Europe through Libya.",True,SUPPORTED,0.17918354272842407,False
+ragtruth:1340:0,ragtruth,15817,News headline: Thousands of migrants arrive on European shores; More than 80% of them came from Africa in 2014,True,SUPPORTED,0.8039236962795258,True
+ragtruth:1342:7,ragtruth,15817,"The EU has recently implemented measures to address the issue, including increasing funding for search and rescue operations and supporting the Libyan coast guard.",False,ENTITY,0.9945502406917512,True
+ragtruth:1343:2,ragtruth,15817,"The journey is often dangerous, with migrants facing risks such as kidnapping, robbery, and death during the crossing.",True,SUPPORTED,0.14500147104263306,False
+ragtruth:1343:5,ragtruth,15817,"Women are also being trafficked for sexual exploitation in Europe, with the number of women smuggled for this purpose tripling in 2014.",True,SUPPORTED,0.06389909982681274,False
+ragtruth:1351:3,ragtruth,15819,"This assumption affects emission targets and incentivizes states to replace nuclear plants with natural gas plants, leading to an increase in real-world emissions.",True,SUPPORTED,0.087932288646698,False
+ragtruth:1453:0,ragtruth,15836,"A recent poll shows that 91% of Turks do not believe that the events of 1915, when 1.5 million ethnic Armenians were killed under the Ottoman Empire, were genocide.",True,SUPPORTED,0.009491801261901855,False
+ragtruth:1453:4,ragtruth,15836,"The Pope also referred to the mass killings as the first genocide of the 20th century, which angered Turkish President Recep Tayyip Erdogan.",True,SUPPORTED,0.008710622787475586,False
+ragtruth:1480:3,ragtruth,11317,"The debate has implications for the GOP, with some party members urging the party to adopt more inclusive policies.",True,SUPPORTED,0.07982617616653442,False
+ragtruth:1512:1,ragtruth,11323,"The holiday does not fall on the same day every year, but shifts around in spring depending on cosmic events.",True,SUPPORTED,0.01660388708114624,False
+ragtruth:1514:1,ragtruth,11323,"The Vatican marked Holy Week with several services leading up to Easter Sunday, while Eastern Orthodox Christians celebrated a week later due to their use of the Julian calendar.",False,UNRESOLVED,0.7330555617809296,True
+ragtruth:1523:2,ragtruth,11332,"Nakatani explained that the ASDF scrambles fighter jets when there are indications of an unidentified flying object, but they have only found birds or other man-made objects.",True,SUPPORTED,0.9526776485145092,True
+ragtruth:1568:3,ragtruth,11349,"During her brief career, Hill scored 94 points in four games.",False,NUMERIC,0.9966672267764807,True
+ragtruth:1596:7,ragtruth,11355,He personified its traditions and its values.”,True,SUPPORTED,0.06044268608093262,False
+ragtruth:1597:0,ragtruth,11355,"Richie Benaud, former Australia cricket captain and renowned broadcaster, has died at the age of 84.",True,SUPPORTED,0.005114614963531494,False
+ragtruth:1597:7,ragtruth,11355,"Current Australian captain Michael Clarke and former teammate Shane Warne expressed their sadness and admiration for Benaud, with Warne describing him as a legend and mentor.",True,SUPPORTED,0.008270084857940674,False
+ragtruth:1601:3,ragtruth,11355,"Benaud was revered by cricket fans around the world, and his passing has generated a wave of condolences, including from Australian Prime Minister Tony Abbott and various cricket personalities.",True,SUPPORTED,0.7203842103481293,True
+ragtruth:1620:0,ragtruth,11366,"An explosion at a bus station in Gombe, Nigeria, has killed at least five people and injured over a dozen, according to witnesses.",True,SUPPORTED,0.006203889846801758,False
+ragtruth:1646:7,ragtruth,11370,"If successful, Obama will leave a lasting legacy in Latin America beyond the handshake with Castro.",False,UNRESOLVED,0.23736494779586792,False
+ragtruth:1676:0,ragtruth,11383,"CNN recently gained access to Sanaa Airport in Yemen, which has been scarred by the ongoing conflict in the country.",True,SUPPORTED,0.010730206966400146,False
+ragtruth:1676:1,ragtruth,11383,"Unicef delivered aid via a transport plane, with the country facing a severe humanitarian crisis due to the conflict.",True,SUPPORTED,0.02770179510116577,False
+ragtruth:1685:5,ragtruth,11384,She argues that it is important for women to speak up and acknowledge the problem in order to create a change in culture and shift the power dynamics.,True,SUPPORTED,0.1122276782989502,False
+ragtruth:1700:1,ragtruth,11395,This comes after a deadly season in 2014 when an avalanche killed 16 Nepalis.,True,SUPPORTED,0.010903000831604004,False
+ragtruth:1748:0,ragtruth,11410,Canadian fighter jets bombed an ISIS garrison in Syria in the group's de facto capital of Raqqa in a successful airstrike that killed thousands of people.,False,UNRESOLVED,0.4967437982559204,True
+ragtruth:1751:0,ragtruth,11410,"Canadian fighter jets have carried out their first airstrike against ISIS in Syria, targeting a garrison near Raqqa.",True,SUPPORTED,0.006411552429199219,False
+ragtruth:1826:1,ragtruth,11768,Danielle Busby delivers her fifth daughter at Woman's Hospital of Texas via C-section.,False,UNRESOLVED,0.043997347354888916,False
+ragtruth:1826:3,ragtruth,11768,Danielle and husband Adam have four other children and are now a family of eight.,False,NUMERIC,0.025098741054534912,False
+ragtruth:1827:2,ragtruth,11768,"The Busby family welcomed five female quintuplets in Houston after IVF treatment, while the Rademacher family surprised everyone with the arrival of twin girls in Florida.",False,ENTITY,0.18856096267700195,False
+ragtruth:1891:4,ragtruth,11779,"The no-fly list, managed by the FBI, prohibits people from boarding commercial flights into or out of the United States.",True,SUPPORTED,0.009686291217803955,False
+ragtruth:1893:2,ragtruth,11779,"The government will also provide a more detailed response to requests for information, identifying the specific criteria used to place them on the list.",True,SUPPORTED,0.031123340129852295,False
+ragtruth:1894:0,ragtruth,11779,Sure!,True,SUPPORTED,0.7132490277290344,True
+ragtruth:1967:2,ragtruth,11791,"However, the cat was likely a pet belonging to an elderly couple, who have since identified the cat as their missing pet, Tiger.",False,UNRESOLVED,0.05379742383956909,False
+ragtruth:2065:4,ragtruth,11808,Reports have surfaced of entire villages being leveled by the quake or engulfed by landslides.,True,SUPPORTED,0.006704270839691162,False
+ragtruth:2069:5,ragtruth,11808,"She and her daughter-in-law were able to escape, but her two-year-old granddaughter was killed.",False,UNRESOLVED,0.08859717845916748,False
+ragtruth:2122:3,ragtruth,11817,"Despite his other talents, he acknowledged he'd lose in a fight against Thor.",False,UNRESOLVED,0.03718084096908569,False
+ragtruth:2240:0,ragtruth,11838,"The article discusses the history of race riots in the United States, starting with the Montgomery Bus Boycott in 1955 and continuing through the Detroit Riots of 1967 and the Los Angeles Riots of 1992.",False,NUMERIC,0.802648052573204,True
+ragtruth:2240:3,ragtruth,11838,The article concludes by discussing the importance of nonviolent activism and the need for continued efforts to address the root causes of social unrest.,True,SUPPORTED,0.9312451183795929,True
+ragtruth:2243:1,ragtruth,11838,"The author, a civil rights lawyer, recounts her personal experience witnessing the Miami riots in 1980 and how they were sparked by the acquittal of police officers involved in the beating death of an unarmed black man.",False,UNRESOLVED,0.9268367066979408,True
+ragtruth:2244:1,ragtruth,11839,The airstrikes were carried out in the occupied Golan Heights against four militants who crossed into the area from Syria.,True,SUPPORTED,0.01473766565322876,False
+ragtruth:2245:1,ragtruth,11839,The airstrikes killed three attackers and prevented the bombing.,True,SUPPORTED,0.04941976070404053,False
+ragtruth:2253:0,ragtruth,11840,"Cheryl, a Singapore high school student, has created a math problem that has gone viral on the internet.",False,UNRESOLVED,0.06698596477508545,False
+ragtruth:2360:4,ragtruth,11858,"Dr. Joan Duwve, the chief medical consultant with the Indiana State Department of Health, explained that communities along the Ohio River in Indiana, Kentucky, and West Virginia have faced a longstanding problem with prescription drug abuse, which often leads to increased needle sharing and the spread of infection.",True,SUPPORTED,0.005373060703277588,False
+ragtruth:2375:2,ragtruth,11860,"Leslie Morris, friend of 44 years, filed petition on April 28, stating Mitchell is unconscious and unable to provide for her needs.",False,UNRESOLVED,0.01972067356109619,False
+ragtruth:2375:5,ragtruth,11860,Fans pay tribute at WeLoveYouJoni.com.,True,SUPPORTED,0.02116215229034424,False
+ragtruth:2455:0,ragtruth,11875,"Andrew Lesnie, the Oscar-winning cinematographer known for his work on the ""Lord of the Rings"" and ""Hobbit"" films, has died at the age of 59.",True,SUPPORTED,0.0063173770904541016,False
+ragtruth:2457:2,ragtruth,11875,Leslie was known for his ability to balance technology and artistic considerations and worked on numerous other films including Rise of the Planet of the Apes and The Water Diviner.,True,SUPPORTED,0.23506206274032593,False
+ragtruth:2466:3,ragtruth,11877,"The National Sheriffs' Association, for example, has raised concerns about the potential for the app to be used to obstruct law enforcement and put the lives of police officers at risk.",True,SUPPORTED,0.9772495925426483,True
+ragtruth:2468:1,ragtruth,11877,"The app's ""traffic cop"" feature displays whether law enforcement officers are ""visible"" or ""invisible,"" making them targets.",True,SUPPORTED,0.6992360949516296,True
+ragtruth:2534:2,ragtruth,11888,"The project draws attention to the ongoing conflict between Morocco and the Polisario Front, which has been fought for 40 years, with thousands of casualties.",False,NUMERIC,0.9716120902448893,True
+ragtruth:2652:3,ragtruth,11908,The beer is due to hit shelves in Autumn.,True,SUPPORTED,0.03868234157562256,False
+ragtruth:2666:3,ragtruth,11910,The Badgers came back from a 60-56 deficit with 6:39 left in the game and went on an 8-0 run to win the game.,True,SUPPORTED,0.022718966007232666,False
+ragtruth:2669:1,ragtruth,11910,"The Badgers, who trailed by four points with under seven minutes left, went on an 8-0 run to take the lead and held on for the victory.",False,UNRESOLVED,0.025397777557373047,False
+ragtruth:2739:0,ragtruth,11922,Here is a summary of the article in 192 words:,True,SUPPORTED,0.9724639542400837,True
+ragtruth:2876:4,ragtruth,11945,This treatment of women is in direct violation of Islamic teachings and human rights.,False,UNRESOLVED,0.9560912847518921,True
+ragtruth:2896:1,ragtruth,11948,Here's the summary within 112 words:,True,SUPPORTED,0.9704145155847073,True
+ragtruth:2896:3,ragtruth,11948,"The attempt marks a crucial step towards reducing the cost of space exploration, as reusable rockets could bring down the price tag by as much as 90% according to Elon Musk.",False,NUMERIC,0.518812507390976,True
+ragtruth:3079:6,ragtruth,11979,Tsarnaev's defense attorney argued that her client's older brother was the instigator of the plot and that Tsarnaev was only following him.,True,SUPPORTED,0.010601043701171875,False
+ragtruth:3080:4,ragtruth,11979,The jury has been shown graphic images of the explosion that killed 23-year-old Martin Richard and 8-year-old Mariamne Pearl Dickson.,False,ENTITY,0.9759725593030453,True
+ragtruth:3082:2,ragtruth,11979,"The Boston Marathon bombing trial has entered its third week, with prosecutors presenting graphic videos and photographs of the explosions and their aftermath.",False,UNRESOLVED,0.527638852596283,True
+ragtruth:3082:6,ragtruth,11979,"Testimony has included heart-wrenching accounts from survivors and first responders, as well as evidence of the brothers' radicalization and their alleged motivations for the attack.",True,SUPPORTED,0.1479664444923401,False
+ragtruth:3147:2,ragtruth,11991,Authorities took the post seriously and arrested Dickens after finding a firearm and three computers at her home.,False,UNRESOLVED,0.9683403745293617,True
+ragtruth:3610:5,ragtruth,12068,"The conflict has caused widespread destruction and displacement, with at least 519 people killed and 1,700 injured in the past two weeks.",True,SUPPORTED,0.03257936239242554,False
+ragtruth:3611:1,ragtruth,12068,"The appeal comes as Shiite rebels and external Arab air forces continue to clash, with intense fighting in the southern port city of Aden.",True,SUPPORTED,0.014451682567596436,False
+ragtruth:3611:2,ragtruth,12068,"The ICRC stresses the need for food, water, medical supplies, and personnel to reach affected areas, particularly in Aden, where the wounded are in critical condition.",True,SUPPORTED,0.0671495795249939,False
+ragtruth:3640:4,ragtruth,12073,"The incident began when the driver gestured for the detective to use his blinker while parking, and escalated into a heated argument.",True,SUPPORTED,0.08519959449768066,False
+ragtruth:3863:0,ragtruth,13814,Sure!,True,SUPPORTED,0.8017011284828186,True
+ragtruth:3885:1,ragtruth,13818,Hannah Rose recently spoke to Entertainment Weekly about her brief time on Survivor 45.,True,SUPPORTED,0.03391009569168091,False
+ragtruth:3939:1,ragtruth,13827,"Big Brother 25 spoilers indicate that the house wants Bowie Jane to backdoor Cameron Hardin, but she hesitates due to his competitive prowess.",True,SUPPORTED,0.13581085205078125,False
+ragtruth:3950:1,ragtruth,13829,"The house was divided against him, partly due to his victory in previous competitions and difficulties connecting with certain houseguests.",False,UNRESOLVED,0.34422528743743896,True
+ragtruth:4009:1,ragtruth,13839,The grant aims to provide consulting and support for businesses looking to grow.,True,SUPPORTED,0.02065044641494751,False
+ragtruth:4010:1,ragtruth,13839,"Eligibility includes being the primary business owner, having at least two years of history, and being based in the US.",True,SUPPORTED,0.007367551326751709,False
+ragtruth:4011:4,ragtruth,13839,"To apply, visit ellemarketingandevents.com/salt-city-grant-for-growth.",True,SUPPORTED,0.012735247611999512,False
+ragtruth:4018:3,ragtruth,13840,"If successful, Santos would be the first member of Congress to be expelled since the Civil War.",False,ENTITY,0.9988898920128122,True
+ragtruth:4030:0,ragtruth,13842,Sure!,True,SUPPORTED,0.7623169720172882,True
+ragtruth:4033:0,ragtruth,13843,"In ""The Young and the Restless,"" Nick confronts Sally and asks her to choose between him and Adam.",True,SUPPORTED,0.09275585412979126,False
+ragtruth:4037:2,ragtruth,13843,"The brothers' rivalry intensifies, leading to a physical altercation.",True,SUPPORTED,0.45925599336624146,True
+ragtruth:4052:4,ragtruth,13846,The first clinical trial focusing on recurrent ovarian cancer is currently underway.,False,UNRESOLVED,0.36533528566360474,True
+ragtruth:4117:3,ragtruth,13857,"The most likely nominees are Felicia Cannon, Cirie Fields, and Bowie Jane, but Matt has a tough decision to make.",True,SUPPORTED,0.0062773823738098145,False
+ragtruth:4120:1,ragtruth,13857,"Matt Klotz won the final five Head of Household competition on Big Brother 25, taking power in the house after recent double evictions.",True,SUPPORTED,0.0837780237197876,False
+ragtruth:4120:5,ragtruth,13857,Fans can stream previous episodes on Paramount+ and watch live feeds on Paramount+ and Pluto TV.,True,SUPPORTED,0.039573729038238525,False
+ragtruth:4195:4,ragtruth,13870,"Additionally, Tameka talked about her recently released memoir, which is dedicated to personal growth.",True,SUPPORTED,0.043181657791137695,False
+ragtruth:4196:2,ragtruth,13870,"Tameka discussed her journey as a mother and entrepreneur, balancing her work and raising two children.",False,NUMERIC,0.7470414638519287,True
+ragtruth:4297:0,ragtruth,13887,The US Air Force has deployed an additional squadron of F-16 Fighting Falcons to the Middle East to enhance military capabilities and readiness in response to escalating tensions in the region.,True,SUPPORTED,0.01975470781326294,False
+ragtruth:4339:1,ragtruth,13894,The decision comes after Texas Attorney General Ken Paxton sued the Biden administration over the issue.,True,SUPPORTED,0.2678218483924866,False
+ragtruth:4340:4,ragtruth,13894,"The Biden administration argued that the wire was removed to provide medical aid to migrants, but Texas officials argue that it's part of an effort to stem illegal immigration.",True,SUPPORTED,0.06230515241622925,False
+ragtruth:4341:2,ragtruth,13894,"It is likely that the judge will favor the Biden administration's argument that the wire was cut to provide medical aid to migrants, but the outcome remains uncertain.",False,UNRESOLVED,0.8833742663264275,True
+ragtruth:4345:0,ragtruth,13895,Illinois Senate President Don Harmon is facing controversy as it is revealed that he has received nearly $2 million in campaign contributions from the nursing home industry trade group.,True,SUPPORTED,0.005898773670196533,False
+ragtruth:4442:1,ragtruth,13911,"Born in Kansas during the Great Depression, Wahl grew up with limited resources and faced many challenges throughout her life.",False,ENTITY,0.9790722094476223,True
+ragtruth:4442:4,ragtruth,13911,"Her commitment to justice led to her historic appointment as the first female justice of the Minnesota Supreme Court, a position she held for 26 years.",False,NUMERIC,0.3535413146018982,True
+ragtruth:4470:1,ragtruth,13916,"The worker was reportedly let go immediately after revealing her pregnancy in September 2020, and was not allowed to return despite her assurances that she could work.",True,SUPPORTED,0.007270395755767822,False
+ragtruth:4470:4,ragtruth,13916,The case underscores the need for protections for pregnant workers.,True,SUPPORTED,0.06225794553756714,False
+ragtruth:4472:0,ragtruth,13916,A Dollar General worker in Georgia was sued by the US Equal Employment Opportunity Commission (EEOC) for being fired after revealing her pregnancy.,False,UNRESOLVED,0.03779321908950806,False
+ragtruth:4574:3,ragtruth,13933,The U.S. should continue to provide diplomatic and military support to Israel to help them defend themselves and protect their rights.,False,UNRESOLVED,0.975365350022912,True
+ragtruth:4585:2,ragtruth,13935,The alert will be sent out at 2:20 p.m. EDT and will display a clear message stating that it is a test.,True,SUPPORTED,0.02200216054916382,False
+ragtruth:4587:3,ragtruth,13935,"This is a routine test to ensure the reliability and efficiency of the system, which has been used since 1963.",True,SUPPORTED,0.11548280715942383,False
+ragtruth:4588:6,ragtruth,13935,"The test is scheduled to take place at 2:20 PM EDT, and will be followed by a second test on October 11th, should there be severe weather or other significant events.",False,ENTITY,0.04765152931213379,False
+ragtruth:4800:2,ragtruth,13972,"His wife, Donna, is fearful for his health, but Eric dismisses her concerns.",True,SUPPORTED,0.6237020790576935,True
+ragtruth:5059:2,ragtruth,13499,She will become the first openly serving Black lesbian in the U.S. Senate.,True,SUPPORTED,0.030907154083251953,False
+ragtruth:5059:3,ragtruth,13499,"Butler's appointment will be effective immediately and she will serve until the next regularly scheduled election in November 2024, despite not currently residing in California.",True,SUPPORTED,0.00645977258682251,False
+ragtruth:5062:4,ragtruth,13499,She lives in Maryland but owns a home in California and will switch her voter registration.,True,SUPPORTED,0.009517788887023926,False
+ragtruth:5196:1,ragtruth,13522,The couples attended a performance by Zach Bryan.,True,SUPPORTED,0.03024113178253174,False
+ragtruth:5196:3,ragtruth,13522,"She has expressed her happiness with Robert, stating that she's grateful to have met him.",True,SUPPORTED,0.047600388526916504,False
+ragtruth:5276:3,ragtruth,13535,"Luna knows that Eric has been diagnosed with Alzheimer's disease, which is much more severe than previously stated.",False,ENTITY,0.9944834792986512,True
+ragtruth:5277:3,ragtruth,13535,Fans wonder if RJ will forgive Luna and what Luna's true motives are.,True,SUPPORTED,0.029766559600830078,False
+ragtruth:5279:0,ragtruth,13535,"Luna, the intern, reveals Eric Forrester's secret health diagnosis to Ridge Forrester, causing tension between RJ and Luna.",True,SUPPORTED,0.2586309313774109,False
+ragtruth:5412:3,ragtruth,13558,"This, Morales argued, could generate $3.2 million daily and over $1.2 billion annually in sectors like Eagle Pass/Del Rio.",True,SUPPORTED,0.0064904093742370605,False
+ragtruth:5417:2,ragtruth,13558,"The idea is met with skepticism, as some argue it would only exacerbate the problem and create further hardship for those seeking to enter the US legally.",False,UNRESOLVED,0.99096570443362,True
+ragtruth:5478:2,ragtruth,13569,His target is Blue.,True,SUPPORTED,0.07965415716171265,False
+ragtruth:5670:0,ragtruth,13601,"Finch & Fork is a highly-rated restaurant located at 31 W Carrillo St, Santa Barbara, CA.",True,SUPPORTED,0.9883597176522017,True
+ragtruth:5672:2,ragtruth,13601,"It offers outdoor seating, reservations, takeout, and is good for groups.",False,UNRESOLVED,0.0639219880104065,False
+ragtruth:5672:6,ragtruth,13601,"The decor is upscale, but the prices are reasonable.",False,UNRESOLVED,0.8433903604745865,True
+ragtruth:5674:4,ragtruth,13601,"The menu offers a variety of options, including eggs benedict, omelets, pancakes, and breakfast burritos, all made with fresh and high-quality ingredients.",False,UNRESOLVED,0.8997836634516716,True
+ragtruth:5674:6,ragtruth,13601,"The ambiance is intimate and cozy, with indoor seating and outdoor seating available during the warmer months.",False,UNRESOLVED,0.746406763792038,True
+ragtruth:5675:0,ragtruth,13601,"Finch & Fork is a breakfast and brunch restaurant located in the heart of Santa Barbara, within a luxury hotel.",True,SUPPORTED,0.934689499437809,True
+ragtruth:5675:3,ragtruth,13601,"The ambiance is described as nice, with a classy and upscale atmosphere, despite being located in a hotel lobby.",False,UNRESOLVED,0.8478208929300308,True
+ragtruth:5683:8,ragtruth,13603,"Despite the food being good, the customer felt that it was not above average.",True,SUPPORTED,0.014527380466461182,False
+ragtruth:5684:6,ragtruth,13603,"The ambiance of the restaurant is described as casual, classy, and divey.",False,UNRESOLVED,0.9090707302093506,True
+ragtruth:5685:5,ragtruth,13603,"The restaurant is suitable for groups and takes reservations, making it a great spot for families or large parties.",False,UNRESOLVED,0.9262026697397232,True
+ragtruth:5685:6,ragtruth,13603,"Although the ambiance is casual and intimate, some reviewers have described it as trendy and upscale.",False,UNRESOLVED,0.9288229048252106,True
+ragtruth:5685:7,ragtruth,13603,"The restaurant serves both burgers and takes orders for pick-up, making it a convenient option for locals and travelers alike.",False,UNRESOLVED,0.8026904314756393,True
+ragtruth:5691:3,ragtruth,13604,"According to one review, the restaurant offers a cozy and intimate atmosphere, with friendly staff and good WiFi.",False,UNRESOLVED,0.7066214084625244,True
+ragtruth:5730:3,ragtruth,13613,"The restaurant offers free Wi-Fi, outdoor seating, and is good for groups, but does not provide music.",False,UNRESOLVED,0.24924218654632568,False
+ragtruth:5737:5,ragtruth,13614,It has parking options available on the street and in a nearby lot.,True,SUPPORTED,0.6581765711307526,True
+ragtruth:5737:9,ragtruth,13614,Customers have left mixed reviews about their experiences at Taffy's Pizza.,True,SUPPORTED,0.949388649314642,True
+ragtruth:5739:8,ragtruth,13614,"In terms of hours of operation, Taffy's Pizza is open Monday through Sunday from 11:00 AM to 10:00 PM, with varying closing times on weekends.",False,NUMERIC,0.9603367373347282,True
+ragtruth:5823:3,ragtruth,13632,"The atmosphere is described as casual and intimate, with free WiFi available.",False,UNRESOLVED,0.7620830684900284,True
+ragtruth:5851:2,ragtruth,13637,The business operates from 11:30 am to 7:30 pm on weekdays and from 11:30 am to 8:00 pm on weekends.,False,UNRESOLVED,0.9878018228337169,True
+ragtruth:5853:4,ragtruth,13637,"The business is open seven days a week, with varying hours depending on the day, and offers reservations for parties of all sizes.",False,UNRESOLVED,0.9528388641774654,True
+ragtruth:5853:6,ragtruth,13637,"Overall, Hollister Brewing Company appears to offer a comfortable and welcoming atmosphere for both casual and larger groups, although some areas for improvement may exist in terms of service efficiency.",True,SUPPORTED,0.6207843124866486,True
+ragtruth:6025:6,ragtruth,13669,"One customer expressed disappointment with the coffee and chilequiles, stating that they were bitter and overcooked.",True,SUPPORTED,0.021081984043121338,False
+ragtruth:6025:11,ragtruth,13669,"Parking options include a lot, but not valet, garage, or street parking.",False,UNRESOLVED,0.7162903845310211,True
+ragtruth:6027:3,ragtruth,13669,"The business has a casual atmosphere and provides valet parking, although it is limited.",False,UNRESOLVED,0.8088745474815369,True
+ragtruth:6027:9,ragtruth,13669,"However, they did note that the eggs were overcooked.",True,SUPPORTED,0.1346583366394043,False
+ragtruth:6051:3,ragtruth,13673,Hours: Holdren's Grill operates from 4 pm to 10 pm from Monday to Saturday and from 11 am to 10 pm on Sunday.,False,NUMERIC,0.993687650654465,True
+ragtruth:6053:5,ragtruth,13673,"The restaurant is popular among locals and visitors alike, and is suitable for both casual and romantic dinners.",False,UNRESOLVED,0.926769994199276,True
+ragtruth:6053:6,ragtruth,13673,"However, some customers have reported issues with incorrect charging and poor communication from the staff.",True,SUPPORTED,0.10192632675170898,False
+ragtruth:6168:0,ragtruth,13693,"La Salsa Fresh Mexican Grill is a popular Mexican, fast food, and Tex-Mex restaurant located at 3987 State St, Ste D, Santa Barbara, CA.",True,SUPPORTED,0.9779943283647299,True
+ragtruth:6169:11,ragtruth,13693,"The operating hours are from 11:00 AM to 9:00 PM from Tuesday to Thursday and Friday to Sunday, with Monday being closed.",False,UNRESOLVED,0.96063082665205,True
+ragtruth:6171:3,ragtruth,13693,"The restaurant provides both indoor and outdoor seating, and WiFi is available for customers to enjoy while they dine.",False,UNRESOLVED,0.6178763210773468,True
+ragtruth:6172:3,ragtruth,13693,It has a rating of 4.0 stars out of 5.0 and is open from 11:00 AM to 10:00 PM from Monday to Sunday.,False,NUMERIC,0.9530715048313141,True
+ragtruth:6236:1,ragtruth,13706,"The business offers a variety of options such as coffee & tea, ice cream & frozen yogurt, restaurants, juice bars & smoothies, breakfast & brunch, food, American (New), specialty food, and outdoor seating.",True,SUPPORTED,0.8267794847488403,True
+ragtruth:6236:5,ragtruth,13706,"Customers appreciate the quality of the ingredients used in the bowls, as well as the friendly service.",False,UNRESOLVED,0.5458312630653381,True
+ragtruth:6236:7,ragtruth,13706,"Additionally, the ambiance of the restaurant is described as casual and trendy.",False,UNRESOLVED,0.5734197795391083,True
+ragtruth:6237:11,ragtruth,13706,"Overall, Backyard Bowls appears to offer healthy and nutritious options in a cozy and casual setting, although some customers may find the menu items to be less impressive than expected.",False,UNRESOLVED,0.8106886148452759,True
+ragtruth:6248:3,ragtruth,13708,Customers can park their cars either on the street or in the lot.,False,UNRESOLVED,0.7249648571014404,True
+ragtruth:6248:6,ragtruth,13708,"The ambiance of the restaurant is trendy, classy, casual, and upscale.",False,UNRESOLVED,0.9563686288893223,True
+ragtruth:6249:3,ragtruth,13708,"While some mention that the restaurant can get busy, they highly recommend it for both dine-in and take-out options.",False,UNRESOLVED,0.9303389266133308,True
+ragtruth:6250:6,ragtruth,13708,"Customers rave about the freshness of the fish and the friendly service, making it a great spot for groups and dates alike.",False,UNRESOLVED,0.7095379531383514,True
+ragtruth:6251:4,ragtruth,13708,"Lure Fish House also offers outdoor seating, takes reservations, and has free Wi-Fi.",False,UNRESOLVED,0.8877287283539772,True
+ragtruth:6254:8,ragtruth,13709,"Overall, Spudnuts & Bagels is a great place for breakfast and is highly recommended by customers.",True,SUPPORTED,0.1785159707069397,False
+ragtruth:6255:4,ragtruth,13709,"The business also offers vegetarian and vegan options, including a vegetable cream cheese that contains chopped up veggies.",False,UNRESOLVED,0.9419642016291618,True
+ragtruth:6277:2,ragtruth,13713,"The hours of operation are Monday to Thursday from 5:00 PM to 9:00 PM, Friday from 11:00 AM to 10:00 PM, and Saturday to Sunday from 12:00 PM to 10:00 PM.",False,UNRESOLVED,0.98593645170331,True
+ragtruth:6278:7,ragtruth,13713,"The restaurant does not offer reservations, parking validation, or valet services.",False,UNRESOLVED,0.8216502666473389,True
+ragtruth:6279:2,ragtruth,13713,"The restaurant has a good reputation, with an average rating of 4.0 stars based on 3 reviews.",False,NUMERIC,0.8951064720749855,True
+ragtruth:6280:2,ragtruth,13713,"Mala Town is a Chinese restaurant located in Goleta, California.",True,SUPPORTED,0.6732909381389618,True
+ragtruth:6285:4,ragtruth,13714,"Despite this negative review, Alchemy Wellness Spa remains a popular choice for those seeking a tranquil and rejuvenating spa experience.",True,SUPPORTED,0.9565131589770317,True
+ragtruth:6286:5,ragtruth,13714,"According to reviews, the staff provides excellent and heart-centered service, and the atmosphere is described as romantic and intimate.",False,UNRESOLVED,0.19904714822769165,False
+ragtruth:6410:2,ragtruth,13736,"The restaurant is open seven days a week from 11:00 AM to 10:00 PM on weekdays, and until 11:00 PM on weekends.",False,NUMERIC,0.9889689730480313,True
+ragtruth:6414:4,ragtruth,13737,"According to customer reviews, the cafe serves excellent breakfasts such as eggs, omelettes, and delicious coffee.",True,SUPPORTED,0.004887044429779053,False
+ragtruth:6417:3,ragtruth,13737,"Their menu features a range of options, including vegetarian and vegan dishes, and they are known for their quality ingredients and delicious food.",False,UNRESOLVED,0.9589495807886124,True
+ragtruth:6417:4,ragtruth,13737,"The cafe is conveniently located near Cottage Hospital, Sansum Clinic, and other nearby medical offices, making it a great spot for a quick bite or meal.",True,SUPPORTED,0.23533481359481812,False
+ragtruth:6418:10,ragtruth,13737,"Reviewers have praised the cafe's fresh and flavorful food, highlighting the eggs benedict, avocado toast, and fried rice as standout dishes.",False,UNRESOLVED,0.823270633816719,True
+ragtruth:6419:1,ragtruth,13737,"As suggested by its name, the cafe is nestled under the shade of a live oak tree, providing a tranquil setting for patrons to enjoy their meals.",False,UNRESOLVED,0.9554580114781857,True
+ragtruth:6548:2,ragtruth,13761,"The cafe is open from Monday to Sunday, and the hours vary depending on the day.",False,UNRESOLVED,0.5824043154716492,True
+ragtruth:6549:5,ragtruth,13761,The cafe also has outdoor seating and WiFi availability.,False,UNRESOLVED,0.8985875174403191,True
+ragtruth:6631:11,ragtruth,13775,"Additionally, the data does not provide information about the specific operating hours of the business.",False,UNRESOLVED,0.972194280475378,True
+ragtruth:6634:0,ragtruth,13775,Sure!,True,SUPPORTED,0.3289260268211365,True
+ragtruth:6634:3,ragtruth,13775,"The business has an average rating of 2.4 stars based on three reviews, with customers praising the friendliness of the staff and the availability of free WiFi.",False,NUMERIC,0.953977957367897,True
+ragtruth:6635:7,ragtruth,13775,"Additionally, the business has a parking lot and street parking options.",True,SUPPORTED,0.41270971298217773,True
+ragtruth:6672:0,ragtruth,13783,"The Ritz-Carlton Bacara, Santa Barbara, located at 8301 Hollister Ave, is a multi-faceted establishment offering a range of services including restaurants, beauty and spa services, event planning, and hotel accommodation.",True,SUPPORTED,0.6742646396160126,True
+ragtruth:6674:3,ragtruth,13783,"The hotel also offers various activities and events, such as wine tastings, art classes, and live music performances.",False,UNRESOLVED,0.9383383467793465,True
+ragtruth:6677:7,ragtruth,13783,"One reviewer noted that the resort's location is not within walking distance of downtown Santa Barbara, but the resort's shuttle service makes it easy to get around.",False,UNRESOLVED,0.93294657766819,True
+ragtruth:6685:1,ragtruth,13785,"It offers food, cafes, coffee & tea, bakeries, and restaurants.",True,SUPPORTED,0.01701134443283081,False
+ragtruth:6686:2,ragtruth,13785,"The business is open 24 hours a day, 7 days a week, as indicated by the ""hours"" attribute being set to None.",False,NUMERIC,0.9823379907757044,True
+ragtruth:6688:0,ragtruth,13785,Sure!,True,SUPPORTED,0.3839595317840576,True
+ragtruth:6689:3,ragtruth,13785,"The atmosphere is welcoming, with both indoor and outdoor seating options and a clean, modern interior design.",False,UNRESOLVED,0.46170204877853394,True
+ragtruth:6718:3,ragtruth,13790,The restaurant has a rating of 4.0 stars and is open Monday through Sunday from 10am to 8pm.,True,SUPPORTED,0.9335265979170799,True
+ragtruth:6763:3,ragtruth,13992,"Customers have praised the quality and taste of the food, with one customer stating that it is the best Korean food they have ever had.",True,SUPPORTED,0.3033677935600281,True
+ragtruth:6763:5,ragtruth,13992,"The restaurant does not accept credit cards, so customers are advised to bring cash to avoid additional charges.",False,UNRESOLVED,0.6069282591342926,True
+ragtruth:6768:4,ragtruth,13994,The pub is also known for live music performances.,False,UNRESOLVED,0.9082362949848175,True
+ragtruth:6772:5,ragtruth,13994,"The pub features a cozy and intimate setting, with a mix of booths and tables that can accommodate both small and large groups.",False,UNRESOLVED,0.7178075015544891,True
+ragtruth:6772:8,ragtruth,13994,"The menu offers a variety of traditional Irish dishes, such as fish and chips, shepherd's pie, and bangers and mash, as well as American favorites like burgers and sandwiches.",False,ENTITY,0.9858694355934858,True
+ragtruth:6773:1,ragtruth,13994,"With a rating of 4.0 stars and over 70 reviews, it's clear that locals and visitors alike enjoy visiting this establishment.",False,NUMERIC,0.8875721395015717,True
+ragtruth:6776:2,ragtruth,13995,The restaurant is open from Monday through Sunday from 4:00 PM to 9:00 PM.,False,NUMERIC,0.9877381036058068,True
+ragtruth:6779:3,ragtruth,13995,"The atmosphere is described as trendy and intimate, with free Wi-Fi and outdoor seating available.",False,UNRESOLVED,0.11715126037597656,False
+ragtruth:6780:1,ragtruth,13996,"The business is open from Thursday to Sunday, between 16:45 and 20:00 and has a rating of 4.5 stars.",True,SUPPORTED,0.031591713428497314,False
+ragtruth:6780:4,ragtruth,13996,The business also offers take-out but does not provide Wi-Fi or have any ambiance or music.,False,UNRESOLVED,0.23567265272140503,False
+ragtruth:6781:15,ragtruth,13996,"The customer found the sauce to be vinegary with a chili finish, resembling North Carolina style BBQ.",True,SUPPORTED,0.013636291027069092,False
+ragtruth:6782:0,ragtruth,13996,"Neighbor Tim's BBQ is a food truck located in Goleta, California.",True,SUPPORTED,0.557804673910141,True
+ragtruth:6783:0,ragtruth,13996,"Neighbor Tim's BBQ is a popular food truck and restaurant located in Goleta, California, serving delicious barbecue and Southern-style cuisine.",False,ENTITY,0.9455640912055969,True
+ragtruth:6784:4,ragtruth,13996,They have a rating of 4.5 stars based on three reviews.,False,UNRESOLVED,0.10528808832168579,False
+ragtruth:6785:2,ragtruth,13996,"The restaurant has a casual, rustic atmosphere and offers take-out and delivery options.",False,UNRESOLVED,0.46637123823165894,True
+ragtruth:6785:11,ragtruth,13996,"In summary, Neighbor Tim's BBQ is a great spot for barbecue lovers in Goleta, offering delicious meats, tasty sides, and a cozy atmosphere.",False,UNRESOLVED,0.8082282245159149,True
+ragtruth:6841:10,ragtruth,14006,A third customer discovered the business at a 4th of July event and was pleasantly surprised by the quality of the pizza made in a special oven.,True,SUPPORTED,0.4744589924812317,True
+ragtruth:6852:7,ragtruth,14008,They also commended the restaurant's delivery service.,True,SUPPORTED,0.5079440176486969,True
+ragtruth:6854:5,ragtruth,14008,"The restaurant has an average rating of 3.0 stars, based on 4 reviews.",False,UNRESOLVED,0.7637414485216141,True
+ragtruth:6854:13,ragtruth,14008,"The customer found the spicy mayo covering to be too thick, and felt that the price of $15 for the roll was not justified.",True,SUPPORTED,0.0228157639503479,False
+ragtruth:6856:3,ragtruth,14008,"The restaurant has a clean and intimate atmosphere, with outdoor seating available and free WiFi.",False,UNRESOLVED,0.5923895239830017,True
+ragtruth:6856:5,ragtruth,14008,"The restaurant accepts reservations and has a casual, trendy ambiance.",False,UNRESOLVED,0.8445677012205124,True
+ragtruth:6856:8,ragtruth,14008,Some reviewers have also noted that the sushi can be overpriced and not worth the cost.,False,UNRESOLVED,0.07776743173599243,False
+ragtruth:6857:6,ragtruth,14008,"It is considered a casual, trendy spot, suitable for groups and takeout.",False,UNRESOLVED,0.1376621127128601,False
+ragtruth:6858:0,ragtruth,14009,"Minnow Cafe, located at 9 Breakwater in Santa Barbara, CA, is a casual eatery categorized under Restaurants and Delis.",True,SUPPORTED,0.23814475536346436,False
+ragtruth:6858:5,ragtruth,14009,"The cafe offers outdoor seating and take-out services, but does not offer WiFi, music, or reservations.",False,UNRESOLVED,0.2672317624092102,False
+ragtruth:6860:8,ragtruth,14009,"One reviewer noted that the prices were reasonable, while another criticized the staff for being snarky and serving the food on paper plates with poor quality condiments.",False,UNRESOLVED,0.06520432233810425,False
+ragtruth:6903:0,ragtruth,14017,"Celebration Cruises is a popular local business located in Santa Barbara, California, offering a range of boating experiences including whale watching tours, sunset cruises, and private charters.",False,UNRESOLVED,0.9326220154762268,True
+ragtruth:6913:1,ragtruth,14019,It specializes in Indian cuisine and is known for its good food and friendly staff.,True,SUPPORTED,0.7537927180528641,True
+ragtruth:6914:2,ragtruth,14019,The hours of operation are Monday through Sunday from 4:30pm to 9:30pm.,False,UNRESOLVED,0.9905971251428127,True
+ragtruth:6915:3,ragtruth,14019,"Customers can park their vehicles in a lot or valet style, but street parking is not available.",False,UNRESOLVED,0.8791476339101791,True
+ragtruth:6916:7,ragtruth,14019,"Overall, The India Club provides a casual and intimate dining experience with delicious Indian cuisine.",False,UNRESOLVED,0.8226050734519958,True
+ragtruth:6917:3,ragtruth,14019,The restaurant is closed on Sundays.,False,UNRESOLVED,0.06901568174362183,False
+ragtruth:6917:5,ragtruth,14019,One reviewer particularly enjoyed the chai tea and the little salad bar.,True,SUPPORTED,0.01752769947052002,False
+ragtruth:6919:11,ragtruth,14020,"While there have been some negative experiences reported, there are also positive aspects highlighted in the reviews.",True,SUPPORTED,0.9186940416693687,True
+ragtruth:6920:4,ragtruth,14020,"However, according to some customers, there are issues with their hours of operation and delivery services.",True,SUPPORTED,0.5830719172954559,True
+ragtruth:6920:5,ragtruth,14020,One customer noted that the restaurant was closed permanently and another stated that their DoorDash order was delivered late and not worth the price.,False,UNRESOLVED,0.4527745842933655,True
+ragtruth:6921:2,ragtruth,14020,"With a rating of 4.0 out of two stars, the business offers a variety of dishes, including poke, seafood, and Vietnamese cuisine.",False,ENTITY,0.7806783467531204,True
+ragtruth:6924:6,ragtruth,14021,They also appreciated the specials offered by the restaurant.,True,SUPPORTED,0.6928173303604126,True
+ragtruth:6924:9,ragtruth,14021,"Despite this, the restaurant received a four-star review from a local who stated it has the ""best seafood in town.""",True,SUPPORTED,0.8082879930734634,True
+ragtruth:6926:3,ragtruth,14021,The restaurant accepts reservations and offers WiFi.,False,UNRESOLVED,0.9888037778437138,True
+ragtruth:6928:7,ragtruth,14021,"Overall, Santa Barbara Bay Cafe appears to be a popular spot for seafood lovers looking for fresh and delicious meals in a casual setting.",False,UNRESOLVED,0.4813721179962158,True
+ragtruth:6929:1,ragtruth,14021,"With a 3.5-star rating and a menu featuring fresh seafood dishes, this establishment is known for its casual atmosphere and outdoor seating.",False,UNRESOLVED,0.14665955305099487,False
+ragtruth:6932:3,ragtruth,14022,The restaurant provides parking facilities on the street and in a garage.,False,UNRESOLVED,0.9066167101264,True
+ragtruth:6935:2,ragtruth,14022,"The menu includes a range of dishes, from traditional French onion soup and escargots to more contemporary creations, all made with fresh and locally sourced ingredients.",False,UNRESOLVED,0.891856238245964,True
+ragtruth:6973:4,ragtruth,14030,"One customer had a great experience, mentioning the polite and respectful behavior of the employees.",True,SUPPORTED,0.010343194007873535,False
+ragtruth:6973:9,ragtruth,14030,"Another negative review criticized the business for consistently getting orders wrong, running out of bread bowls, and providing a bad attitude towards customers.",True,SUPPORTED,0.059367597103118896,False
+ragtruth:6974:2,ragtruth,14030,"It is open from Monday to Sunday, from 8:0 to 15:0, offering street parking, lot parking, and WiFi.",False,UNRESOLVED,0.960506234318018,True
+ragtruth:6975:0,ragtruth,14030,Here is an objective overview of Panera Bread based on the structured data provided:,True,SUPPORTED,0.5839393436908722,True
+ragtruth:6976:4,ragtruth,14030,"The restaurant is open from 8am to 5pm, Monday through Sunday, and offers outdoor seating, WiFi, takeout, and reservations.",False,NUMERIC,0.9413698129355907,True
+ragtruth:6976:5,ragtruth,14030,"The ambiance is casual and welcoming, with a rating of 4 out of 5 stars for atmosphere.",False,NUMERIC,0.5424665808677673,True
+ragtruth:6980:4,ragtruth,14031,They also have parking available with street access and a validated lot.,False,UNRESOLVED,0.9010114371776581,True
+ragtruth:6982:7,ragtruth,14031,"Overall, Domingo's Cafe appears to be a delightful local eatery with delicious food and a welcoming ambiance.",True,SUPPORTED,0.07065194845199585,False
+ragtruth:6983:3,ragtruth,14031,"The restaurant is known for its crispy hash browns, perfectly cooked eggs, and generous portion sizes.",False,UNRESOLVED,0.7955845594406128,True
+ragtruth:7000:4,ragtruth,14034,"According to the attributes section of the structured data, the business does not offer BusinessParking, RestaurantsReservations, OutdoorSeating, WiFi, or RestaurantsTakeOut.",False,UNRESOLVED,0.10832637548446655,False
+ragtruth:7001:3,ragtruth,14034,"While the business does not offer Wi-Fi or take-out services, it is known for its beautiful ocean views and proximity to the beach.",False,UNRESOLVED,0.9162839204072952,True
+ragtruth:7004:2,ragtruth,14035,"The restaurant's ambiance is casual, and the music and parking options are limited.",False,UNRESOLVED,0.30826467275619507,True
+ragtruth:7004:3,ragtruth,14035,"According to reviews, the restaurant's sandwiches are great and the staff is generally friendly.",False,UNRESOLVED,0.27329301834106445,False
+ragtruth:7007:3,ragtruth,14035,"Wi-Fi is not available, but take-out and catering services are offered.",False,UNRESOLVED,0.5187291204929352,True
+ragtruth:7011:3,ragtruth,14036,"The restaurant serves delicious food, including burgers, ravioli, and creme brule, and has a bar area where customers can enjoy their drinks.",True,SUPPORTED,0.37905335426330566,True
+ragtruth:7012:3,ragtruth,14036,"The menu features American traditional cuisine, and the restaurant has a full bar with a selection of craft beers and cocktails.",False,UNRESOLVED,0.9559008926153183,True
+ragtruth:7015:2,ragtruth,14037,The restaurant is open from 7:00 am to 9:00 pm from Monday to Sunday.,False,UNRESOLVED,0.9789510201662779,True
+ragtruth:7015:12,ragtruth,14037,"They were recommended the happy hour menu, which they found to be delicious and highly recommended.",True,SUPPORTED,0.016130506992340088,False
+ragtruth:7016:2,ragtruth,14037,They are open from 7am to 9:30pm on weekdays and 7am to 10pm on weekends.,False,NUMERIC,0.9895686293020844,True
+ragtruth:7018:4,ragtruth,14037,"The restaurant's ambiance is casual and inviting, with outdoor seating available and free WiFi.",False,UNRESOLVED,0.8804252073168755,True
+ragtruth:7020:1,ragtruth,14038,"It is categorized under Nightlife, Seafood, American (Traditional), Bars, and Restaurants.",True,SUPPORTED,0.015513896942138672,False
+ragtruth:7023:3,ragtruth,14038,"However, the majority of reviews highlight the restaurant's ambiance, with one reviewer describing it as ""trendy"" and ""classy.""",False,UNRESOLVED,0.8475022166967392,True
+ragtruth:7024:0,ragtruth,14038,Sure!,True,SUPPORTED,0.84918612241745,True
+ragtruth:7024:6,ragtruth,14038,They accept reservations and offer takeout and delivery options.,False,UNRESOLVED,0.7153540253639221,True
+ragtruth:7024:9,ragtruth,14038,"However, other reviewers have been dissatisfied with the quality of their meals, with one reviewer describing the fish as tasting like metal and mud.",True,SUPPORTED,0.02927607297897339,False
+ragtruth:7025:4,ragtruth,14038,"The restaurant offers outdoor seating, takeout, and validated parking, and is considered a good spot for groups and casual dining.",False,UNRESOLVED,0.19941139221191406,False
+ragtruth:7027:9,ragtruth,14039,Another customer mentioned the lack of service and attention they received when they visited.,True,SUPPORTED,0.16433095932006836,False
+ragtruth:7028:3,ragtruth,14039,"Some customers have praised the outdoor seating and the variety of options on the menu, while others have criticized the poor service and the quality of the food.",False,UNRESOLVED,0.8153554052114487,True
+ragtruth:7028:4,ragtruth,14039,"One customer had a particularly negative experience, reporting that the bartender was extremely rude and unfriendly, and that the food was gross due to allegedly being undercooked.",False,UNRESOLVED,0.5426462292671204,True
+ragtruth:7029:4,ragtruth,14039,"Additionally, several reviewers express frustration with the lack of attention and service they received during their visits.",True,SUPPORTED,0.5652097761631012,True
+ragtruth:7030:7,ragtruth,14039,The ambience is casual and there is live music sometimes.,False,UNRESOLVED,0.41578036546707153,True
+ragtruth:7031:2,ragtruth,14039,"Some reviewers have praised the restaurant for its friendly staff and good food, while others have had negative experiences with slow service and poorly prepared dishes.",False,UNRESOLVED,0.6040452718734741,True
+ragtruth:7035:6,ragtruth,14040,"Despite this closure, Denny's has maintained a positive reputation among locals and visitors alike.",True,SUPPORTED,0.9541633389890194,True
+ragtruth:7037:5,ragtruth,14040,"Unfortunately, the restaurant has recently closed due to the landlord increasing the rent to an unsustainable amount.",False,UNRESOLVED,0.018330633640289307,False
+ragtruth:7051:5,ragtruth,14043,"They found the service to be poor, the ambiance dark, and the smell from the kitchen unpleasant.",False,UNRESOLVED,0.03423655033111572,False
+ragtruth:7051:9,ragtruth,14043,"However, during their recent visit, they found the Pad Thai to be bland, although the chicken and shrimp were cooked well.",True,SUPPORTED,0.08600455522537231,False
+ragtruth:7053:6,ragtruth,14043,They also allow takeout orders and catering services.,False,UNRESOLVED,0.5128312110900879,True
+ragtruth:7054:6,ragtruth,14043,The restaurant has a limited outdoor seating area and does not offer WiFi or takeout.,False,UNRESOLVED,0.9587558507919312,True
+ragtruth:7054:8,ragtruth,14043,"The ambiance is described as casual and unremarkable, with no music or notable decor.",False,UNRESOLVED,0.18682843446731567,False
+ragtruth:7055:4,ragtruth,14043,The restaurant's ambiance is casual and does not have outdoor seating or Wi-Fi available.,False,UNRESOLVED,0.8869437947869301,True
+ragtruth:7065:2,ragtruth,14045,"The business has a convenient location on North Fairview Avenue, with extended hours from Monday to Friday (10:00 AM - 10:00 PM) and Saturday and Sunday (10:00 AM - 10:00 PM).",False,ENTITY,0.873721569776535,True
+ragtruth:7066:2,ragtruth,14045,"Panda Express is a Chinese fast-food restaurant located in Goleta, California, with a rating of 2.5 stars out of 5 based on 3 customer reviews.",False,UNRESOLVED,0.9651980772614479,True
+ragtruth:7066:7,ragtruth,14045,"The third review specifically mentioned that the restaurant needs to update its hours on Yelp as the employees claimed that they close at 8 pm, despite the listing stating 9:30 pm.",False,UNRESOLVED,0.19767546653747559,False
+ragtruth:7086:7,ragtruth,14051,"Others, however, have praised the bar's team, its abundance of TVs for sports viewing, and reasonably priced drinks, making it a frequent visit for them.",True,SUPPORTED,0.29453784227371216,False
+ragtruth:7088:11,ragtruth,14051,"He tried contacting the business several times, but there was no response.",False,UNRESOLVED,0.029660403728485107,False
+ragtruth:7088:14,ragtruth,14051,He also appreciated the affordable prices of the drinks and the availability of multiple TVs for various sports events.,False,UNRESOLVED,0.6882373690605164,True
+ragtruth:7089:3,ragtruth,14051,The bar has a rating of 2.5 stars and has received mixed reviews from customers.,True,SUPPORTED,0.3336334228515625,True
+ragtruth:7090:2,ragtruth,14051,"The bar offers a casual and relaxed atmosphere, with both indoor and outdoor seating options.",False,UNRESOLVED,0.5762499868869781,True
+ragtruth:7090:4,ragtruth,14051,"The bar features a variety of drinks, including cocktails, beer, and wine, and offers happy hour specials during certain hours.",False,UNRESOLVED,0.9619661420583725,True
+ragtruth:7102:2,ragtruth,14053,"With a rating of 4.5 stars and over 100 reviews, the business has received positive feedback from customers, particularly for its peaceful and scenic surroundings, delicious food, and friendly staff.",False,NUMERIC,0.6267644166946411,True
+ragtruth:7102:6,ragtruth,14053,"Additionally, the business provides amenities such as WiFi and parking, as well as on-site restaurants and event planning services.",False,UNRESOLVED,0.29960548877716064,False
+ragtruth:7134:0,ragtruth,14059,"Savoy Cafe & Deli, located at 24 W Figueroa St, Santa Barbara, CA, is a highly-rated restaurant known for its diverse offerings.",True,SUPPORTED,0.9651509486138821,True
+ragtruth:7135:6,ragtruth,14059,"The business operates from Monday to Saturday, opening at 7:30 am and closing at 4:00 pm.",True,SUPPORTED,0.9441983848810196,True
+ragtruth:7136:4,ragtruth,14059,"The ambiance is classy and casual, with a touristic vibe.",False,UNRESOLVED,0.578396737575531,True
+ragtruth:7143:2,ragtruth,14060,"The business has a 4.0-star rating and is open from 9:00 AM to 6:00 PM from Monday to Saturday, and 9:00 AM to 5:00 PM on Sunday.",False,UNRESOLVED,0.7765462845563889,True
+ragtruth:7152:2,ragtruth,14062,"It operates from Tuesday to Sunday, with varying hours.",True,SUPPORTED,0.19020062685012817,False
+ragtruth:7152:5,ragtruth,14062,"Vino Divino is praised for its welcoming atmosphere, quality wine selection, and family-owned charm.",True,SUPPORTED,0.017757415771484375,False
+ragtruth:7154:4,ragtruth,14062,"In addition to wine tastings, Vino Divino also offers outdoor seating and free Wi-Fi.",False,UNRESOLVED,0.3660924434661865,True
+ragtruth:7154:5,ragtruth,14062,Many customers have also noted the convenience of street parking and the availability of takeout options.,False,UNRESOLVED,0.9814685508608818,True
+ragtruth:7155:3,ragtruth,14062,"The wine shop is open Monday through Sunday from 12 pm to 8 pm, with extended hours on weekends.",False,NUMERIC,0.992791639175266,True
+ragtruth:7161:2,ragtruth,14063,"The business offers a variety of wines, beers, and cocktails in a relaxed and intimate atmosphere.",False,UNRESOLVED,0.5779896676540375,True
+ragtruth:7161:9,ragtruth,14063,"Overall, Santa Barbara Wine Therapy appears to provide a enjoyable experience for those looking for a casual wine tasting or drink in downtown Santa Barbara.",True,SUPPORTED,0.9026293382048607,True
+ragtruth:7162:9,ragtruth,14063,"Overall, Santa Barbara Wine Therapy appears to offer a lively and upscale atmosphere with a focus on wine and nightlife, but may have some issues with customer service and consistency in pricing.",False,UNRESOLVED,0.6511617302894592,True
+ragtruth:7202:2,ragtruth,14070,Their hours of operation are Monday through Saturday from 11:00 am to 9:00 pm.,False,NUMERIC,0.9534945078194141,True
+ragtruth:7202:8,ragtruth,14070,"Overall, Valentino's Take N Bake Pizza appears to be a well-regarded establishment in the Santa Barbara area for its convenient takeout options and delicious sandwiches.",True,SUPPORTED,0.8981751129031181,True
+ragtruth:7205:5,ragtruth,14070,"The restaurant's hours of operation are from 11am to 7pm, Monday through Saturday, and it offers both dine-in and take-out options.",False,UNRESOLVED,0.959366362541914,True
+ragtruth:7205:7,ragtruth,14070,The restaurant has a casual atmosphere and offers free Wi-Fi to its patrons.,False,UNRESOLVED,0.9598587900400162,True
+ragtruth:7212:1,ragtruth,14072,"They specialize in Barbeque, Korean food and offer a variety of dining options.",True,SUPPORTED,0.7678330540657043,True
+ragtruth:7214:7,ragtruth,14072,"Overall, iGrill Korean BBQ appears to be a casual restaurant that offers great food and a pleasant dining experience.",False,UNRESOLVED,0.800216868519783,True
+ragtruth:7232:1,ragtruth,14076,"The business offers deli sandwiches, desserts, and other menu items such as pizza and paninis.",False,UNRESOLVED,0.9780553989112377,True
+ragtruth:7232:3,ragtruth,14076,"According to reviews on Google, customers have praised the quality of the deli sandwiches, calling them ""awesome"" and ""delicious.""",False,ENTITY,0.7714593261480331,True
+ragtruth:7233:0,ragtruth,14076,"Eastside Deli is a popular restaurant located in Truckee, California, serving a variety of delicious sandwiches, desserts, and other menu items.",True,SUPPORTED,0.45704519748687744,True
+ragtruth:7239:2,ragtruth,14077,"The business hours are from 7:00 AM to 10:30 PM from Monday to Sunday, and the restaurant provides free WiFi.",False,NUMERIC,0.9787792600691319,True
+ragtruth:7239:3,ragtruth,14077,"The establishment has valet parking, but no garage or street parking available.",False,UNRESOLVED,0.8951888605952263,True
+ragtruth:7240:3,ragtruth,14077,They have a rating of 4.0 stars based on customer reviews and are open from 7am to 10:30pm Monday through Thursday and 7am to 11pm Friday and Saturday.,False,NUMERIC,0.774541899561882,True
+ragtruth:7240:5,ragtruth,14077,Customers can make reservations and order takeout.,False,UNRESOLVED,0.4291353225708008,True
+ragtruth:7240:6,ragtruth,14077,"The ambiance is casual and hipster-inspired, with a divey vibe.",False,UNRESOLVED,0.5455101728439331,True
+ragtruth:7241:2,ragtruth,14077,"The restaurant is situated within a hotel and has a modern and trendy atmosphere, with outdoor seating available.",False,UNRESOLVED,0.7090606391429901,True
+ragtruth:7256:3,ragtruth,14080,The ambiance of the restaurant is casual and upscale.,False,UNRESOLVED,0.8406287878751755,True
+ragtruth:7258:12,ragtruth,14080,"However, their long history of patronage in the area suggests that they may still be a popular choice for locals.",True,SUPPORTED,0.9657196998596191,True
+ragtruth:7259:3,ragtruth,14080,"The restaurant is open seven days a week, with extended hours on weekends.",False,NUMERIC,0.8636595904827118,True
+ragtruth:7260:8,ragtruth,14081,"However, other reviews were less positive, indicating the restaurant was under construction and another criticising the diminishing quality and flavor of their food over the years.",True,SUPPORTED,0.4442155361175537,True
+ragtruth:7262:2,ragtruth,14081,"They do not have parking facilities available, and WiFi is not available at the restaurant.",False,UNRESOLVED,0.9152188375592232,True
+ragtruth:7264:3,ragtruth,14081,"The restaurant has been open since 1988 and offers outdoor seating, takeout, and reservations.",False,NUMERIC,0.9602641947567463,True
+ragtruth:7280:8,ragtruth,14084,"In addition to a wide selection of beers, the business also offers wine and spirits.",True,SUPPORTED,0.24491679668426514,False
+ragtruth:7282:5,ragtruth,14084,"One of the standout features of Third Window Brewing is its diverse selection of beers, including seasonal and specialty brews.",False,UNRESOLVED,0.923880010843277,True
+ragtruth:7292:0,ragtruth,14086,"Opal Restaurant & Bar is located in Santa Barbara, California, and offers a variety of cuisines such as seafood, American, sandwiches, steakhouses, restaurants, bars, and nightlife.",True,SUPPORTED,0.14605069160461426,False
+ragtruth:7294:6,ragtruth,14086,"The menu offers a range of options, including appetizers, soups, salads, chorus, and desserts, with prices ranging from $10 to $30.",False,NUMERIC,0.9843789031729102,True
+ragtruth:7294:7,ragtruth,14086,The restaurant also serves brunch on weekends and has a special menu for New Year's Eve.,False,ENTITY,0.988232241012156,True
+ragtruth:7295:6,ragtruth,14086,"In addition to its impressive food and service, Opal Restaurant & Bar also offers a variety of amenities, including free Wi-Fi, validated parking, and live music performances.",False,UNRESOLVED,0.887083388864994,True
+ragtruth:7296:3,ragtruth,14087,"The bistro is open every day, with extended hours from Wednesday to Sunday.",True,SUPPORTED,0.8441994786262512,True
+ragtruth:7298:7,ragtruth,14087,"It's worth noting that the restaurant has closed down since the last review, but it seems to have been popular among customers before its closure.",False,UNRESOLVED,0.8835639357566833,True
+ragtruth:7316:2,ragtruth,14090,"Customers can park on the street or use valet parking, and reservations are accepted.",False,UNRESOLVED,0.8118236660957336,True
+ragtruth:7320:6,ragtruth,14091,"The venue also offers take-out options, making it a versatile choice for different dining preferences.",True,SUPPORTED,0.8841549530625343,True
+ragtruth:7446:2,ragtruth,14113,"The business does not offer parking facilities, Wi-Fi, or outdoor seating, but they do provide takeout and are suitable for groups.",False,UNRESOLVED,0.3574373126029968,True
+ragtruth:7446:7,ragtruth,14113,"However, they only operate in Santa Barbara on Mondays and Thursdays, and travel to Lompoc and Vandenberg the remaining days of the week.",False,UNRESOLVED,0.0068280696868896484,False
+ragtruth:7448:4,ragtruth,14113,"They do provide WiFi, however, and are suitable for groups.",False,UNRESOLVED,0.9751557968556881,True
+ragtruth:7450:4,ragtruth,14113,"Their menu features a variety of churros, including classic cinnamon sugar, chocolate dipped, and caramel drizzled, all made fresh daily using traditional family recipes.",False,UNRESOLVED,0.9468985982239246,True
+ragtruth:7451:5,ragtruth,14113,"The truck is open Monday and Thursday in Santa Barbara, and Tuesday, Wednesday, Friday, and Sunday in Lompoc, Vandenberg, and Lompoc.",False,UNRESOLVED,0.5591991245746613,True
+ragtruth:7506:0,ragtruth,14123,"Sushi GoGo is a casual dining sushi bar and restaurant located at 119 Harbor Way, Ste B, Santa Barbara, CA.",True,SUPPORTED,0.9793221913278103,True
+ragtruth:7508:2,ragtruth,14123,"According to the structured data, Sushi GoGo has outdoor seating available and is open seven days a week from 11 am to 9 pm.",False,NUMERIC,0.9629304707050323,True
+ragtruth:7509:5,ragtruth,14123,"However, some customers have noted that the atmosphere inside the restaurant is not particularly impressive, and the service can be slow.",False,UNRESOLVED,0.05493956804275513,False
+ragtruth:7579:11,ragtruth,14135,"Overall, Del Pueblo Cafe has received a rating of 4.0 stars.",True,SUPPORTED,0.15301388502120972,False
+ragtruth:7600:7,ragtruth,14138,"According to customer reviews, the food at Jeannine's is delicious, with many patrons raving about the banana Kahlua French toast and the Norwegian benedict.",True,SUPPORTED,0.23849332332611084,False
+ragtruth:7601:7,ragtruth,14138,"Overall, Jeannine's American Bakery Restaurant is a great spot for anyone looking for a tasty breakfast or brunch in a charming setting.",True,SUPPORTED,0.4353765845298767,True
+ragtruth:7781:2,ragtruth,14169,"Customers have given the establishment a rating of 2.5 stars, with some reviews expressing disappointment with the quality of service and food.",True,SUPPORTED,0.5981025397777557,True
+ragtruth:7783:2,ragtruth,14171,"The business operates from 11:00 am to 9:00 pm, Tuesday through Sunday.",True,SUPPORTED,0.9246081411838531,True
+ragtruth:7787:2,ragtruth,14171,"The menu offers a variety of options, including vegetarian and vegan burgers, salads, and juice bowls, and the restaurant is particularly famous for its squash blossom quesadilla and mushroom burger.",True,SUPPORTED,0.7726427167654037,True
+ragtruth:7917:4,ragtruth,14194,"The menu includes items such as pad thai, pineapple fried rice, egg rolls, and papaya salad, among others.",True,SUPPORTED,0.198603093624115,False
+ragtruth:7918:11,ragtruth,14194,"Zen Yai Thai Cuisine offers outdoor seating, WiFi, takeout, and reservations.",False,UNRESOLVED,0.14317089319229126,False
+ragtruth:7918:13,ragtruth,14194,The restaurant accepts credit cards and does not have valet parking or validated parking.,False,UNRESOLVED,0.9787223096936941,True
+ragtruth:7919:2,ragtruth,14194,"Customers have praised the restaurant's Pad Thai, curry, and egg rolls, with some commenting that the food is a bit pricey but worth it.",False,UNRESOLVED,0.9559780284762383,True
+ragtruth:7951:10,ragtruth,14200,Customer reviews provide additional insights into the business.,True,SUPPORTED,0.8651239424943924,True
+ragtruth:7954:6,ragtruth,14200,"The restaurant offers free WiFi and takes reservations, but does not have outdoor seating or validated parking.",False,UNRESOLVED,0.4574139714241028,True
+ragtruth:7955:6,ragtruth,14200,"They also mention that they are good for groups, but there is no specific mention of a children's menu.",False,UNRESOLVED,0.9836726039648056,True
+ragtruth:7985:4,ragtruth,14205,"The restaurant offers takeout and reservations, and is open seven days a week from 11am to 2pm.",False,UNRESOLVED,0.978496216237545,True
+ragtruth:8053:4,ragtruth,14219,Some have praised the restaurant for its amazing Ethiopian flavors and variety of dishes.,True,SUPPORTED,0.1915048360824585,False
+ragtruth:8055:3,ragtruth,14219,"The business hours are as follows: Monday to Friday from 0:00 to 20:30, Saturday and Sunday from 17:30 to 21:00.",False,UNRESOLVED,0.07935076951980591,False
+ragtruth:8078:2,ragtruth,14223,"Customers can order online or through the restaurant's mobile app, and the business offers a wide range of discounts and promotions.",False,UNRESOLVED,0.9209258183836937,True
+ragtruth:8080:2,ragtruth,14223,The restaurant has a rating of 4.5 stars and is known for its good food and easy ordering process.,True,SUPPORTED,0.046164512634277344,False
+ragtruth:8081:4,ragtruth,14223,"The atmosphere is casual and welcoming, with friendly and efficient staff.",False,UNRESOLVED,0.8029732704162598,True
+ragtruth:8153:6,ragtruth,14236,They accept reservations for groups and offer takeout services.,False,UNRESOLVED,0.10771584510803223,False
+ragtruth:8153:11,ragtruth,14236,"Overall, Montecito Confections seems like a charming bakery and restaurant that offers high-quality cakes and pastries, excellent customer service, and a cozy atmosphere.",False,UNRESOLVED,0.9244051799178123,True
+ragtruth:8216:3,ragtruth,14249,The restaurant has a rating of 2.5 stars out of 5 on Google reviews.,False,NUMERIC,0.8392637372016907,True
+ragtruth:8218:4,ragtruth,14249,"The restaurant is open Monday through Sunday from 7:00 am to 22:00 pm, with extended hours on Saturday and Sunday.",False,UNRESOLVED,0.8575543910264969,True
+ragtruth:8218:5,ragtruth,14249,"The menu includes sandwiches, salads, and soups, and the restaurant offers both dine-in and take-out options.",False,UNRESOLVED,0.8394478112459183,True
+ragtruth:8219:5,ragtruth,14249,"The restaurant offers sandwiches, salads, and soups, and has outdoor seating available.",False,UNRESOLVED,0.6260404288768768,True
+ragtruth:8239:4,ragtruth,14254,"Despite not having a parking garage or valet service, there is street parking available.",False,UNRESOLVED,0.9077215567231178,True
+ragtruth:8241:3,ragtruth,14254,"However, others have praised the friendly service and generous portion sizes.",True,SUPPORTED,0.9670257046818733,True
+ragtruth:8242:6,ragtruth,14254,"The deli offers indoor and outdoor seating, as well as takeout and delivery options.",False,UNRESOLVED,0.06712758541107178,False
+ragtruth:8317:10,ragtruth,14268,The restaurant offers free WiFi and outdoor seating.,True,SUPPORTED,0.17906755208969116,False
+ragtruth:8383:7,ragtruth,14282,They also complimented the friendly staff and the fantastic hibiscus margarita.,True,SUPPORTED,0.0950552225112915,False
+ragtruth:8384:1,ragtruth,14282,"They offer a variety of cuisines including Mexican, Salad, Event Planning & Services, Desserts, Food, Nightlife.",True,SUPPORTED,0.22174829244613647,False
+ragtruth:8384:3,ragtruth,14282,The business has four stars rating on Google and has received several reviews from customers.,False,ENTITY,0.6230762004852295,True
+ragtruth:8385:2,ragtruth,14282,"The restaurant is known for its outdoor seating and takeout services, with WiFi available but not guaranteed.",False,UNRESOLVED,0.6757308840751648,True
+ragtruth:8386:10,ragtruth,14282,"Customers can place reservations online or by phone, but the restaurant does not accept Yelp reservations.",False,ENTITY,0.9720444809645414,True
+ragtruth:8387:0,ragtruth,14282,"Los Arroyos Mexican Restaurant & Take Out is a popular dining spot in Santa Barbara, CA that offers a variety of traditional Mexican dishes, salads, and desserts.",True,SUPPORTED,0.5582959055900574,True
+ragtruth:8422:4,ragtruth,14289,"The menu features a variety of dishes, including breakfast options, salads, sandwiches, and entrees such as ribeye and chicken.",False,UNRESOLVED,0.9647271521389484,True
+ragtruth:8422:9,ragtruth,14289,"The restaurant's ambiance is described as ""casual"" and ""unpretentious,"" with no live music or upscale atmosphere.",False,UNRESOLVED,0.3467153310775757,True
+ragtruth:8423:1,ragtruth,14289,"It has a 3.5-star rating and offers a variety of dishes, including tacos, burritos, salads, and breakfast items.",False,UNRESOLVED,0.9547041952610016,True
+ragtruth:8423:3,ragtruth,14289,"While some reviewers have had positive experiences, others have found the food to be underwhelming or overpriced.",True,SUPPORTED,0.3203434944152832,True
+ragtruth:8423:5,ragtruth,14289,"Wi-Fi is not available, but the atmosphere is casual and suitable for families.",True,SUPPORTED,0.9623020179569721,True
+ragtruth:8464:5,ragtruth,14496,"Customers can enjoy a wide selection of dishes at reasonable prices, with most meals ranging from $10 to $20.",False,NUMERIC,0.9114097580313683,True
+ragtruth:8473:10,ragtruth,14498,"Another customer mentioned that Your Place Thai Restaurant is their favorite authentic Thai restaurant in Santa Barbara, praising the soups and Pad Thai dishes.",True,SUPPORTED,0.014823555946350098,False
+ragtruth:8476:8,ragtruth,14498,"The restaurant offers both indoor and outdoor seating, but there is no WiFi available.",False,UNRESOLVED,0.33261680603027344,True
+ragtruth:8509:12,ragtruth,14504,"However, specific details about Wi-Fi availability, whether the restaurant is good for groups, and the presence of music are not provided in the structured data.",True,SUPPORTED,0.21107876300811768,False
+ragtruth:8556:6,ragtruth,14513,"Some customers praise the service and food, particularly the salads and desserts.",True,SUPPORTED,0.09785312414169312,False
+ragtruth:8556:8,ragtruth,14513,Some customers also find the pricing to be on the higher side.,True,SUPPORTED,0.31805503368377686,True
+ragtruth:8558:4,ragtruth,14513,"The restaurant does not take reservations, but there is outdoor seating available.",False,UNRESOLVED,0.7241541743278503,True
+ragtruth:8561:0,ragtruth,14513,"Our Daily Bread is a bakery and restaurant located in Santa Barbara, CA that offers a variety of breakfast and lunch options, including gluten-free and vegetarian dishes.",False,UNRESOLVED,0.6787781715393066,True
+ragtruth:8569:1,ragtruth,14515,"It offers a variety of food options including pizza, sandwiches, chicken wings, and other restaurant dishes.",True,SUPPORTED,0.15010881423950195,False
+ragtruth:8570:8,ragtruth,14515,"Despite these negative experiences, other customers have had positive interactions with Domino's Pizza.",False,UNRESOLVED,0.9942447664216161,True
+ragtruth:8571:1,ragtruth,14515,"While some have praised the restaurant's convenience and takeout options, others have had disappointing experiences with their food and service.",False,UNRESOLVED,0.7064932584762573,True
+ragtruth:8572:16,ragtruth,14515,* Music: None,False,UNRESOLVED,0.18991130590438843,False
+ragtruth:8572:23,ragtruth,14515,"Overall, this Domino's Pizza location in Santa Barbara has received negative reviews from customers, primarily due to issues with the quality of their orders and customer service.",True,SUPPORTED,0.6989773511886597,True
+ragtruth:8624:3,ragtruth,14524,The restaurant has outdoor seating and is WiFi enabled.,False,UNRESOLVED,0.3427286744117737,True
+ragtruth:8625:5,ragtruth,14524,"While the restaurant does not offer business parking or reservations, it has Wifi available and allows takeout orders.",False,UNRESOLVED,0.21926665306091309,False
+ragtruth:8658:1,ragtruth,14530,"Open every day of the week, the restaurant offers free Wi-Fi and takeout service, and is good for groups.",False,UNRESOLVED,0.8607209771871567,True
+ragtruth:8659:3,ragtruth,14530,"It is open from 11:00 am to 9:00 pm from Tuesday to Sunday, with reduced hours on Fridays (11:00 am to 3:00 pm).",False,UNRESOLVED,0.9723470248281956,True
+ragtruth:8662:4,ragtruth,14530,"The menu includes salads, gyros, and other Greek-inspired dishes, and the restaurant is open seven days a week from 11am to 10pm.",False,NUMERIC,0.9649474024772644,True
+ragtruth:8662:6,ragtruth,14530,"Some reviewers mention that the wait can be long, especially if ordering in-person, but this is offset by the high quality of the food and service.",True,SUPPORTED,0.06180393695831299,False
+ragtruth:8668:4,ragtruth,14531,"The bar is open from 11am to 2am every day, except for Tuesdays when it is closed.",False,UNRESOLVED,0.9958545663394034,True
+ragtruth:8668:8,ragtruth,14531,"According to customer reviews, the service is friendly and attentive, and the atmosphere is described as divey and intimate.",False,UNRESOLVED,0.061279118061065674,False
+ragtruth:8671:1,ragtruth,14532,"The restaurant has received positive reviews from customers, with an average rating of 5.0 stars.",True,SUPPORTED,0.1414545774459839,False
+ragtruth:8673:1,ragtruth,14532,"With a rating of 5.0 stars, the business has received positive reviews from customers for its delicious food and friendly service.",False,UNRESOLVED,0.472439706325531,True
+ragtruth:8674:5,ragtruth,14532,"The restaurant has a casual atmosphere and does not offer reservations or outdoor seating, but it does have WiFi and takes orders for takeout.",False,UNRESOLVED,0.7270261347293854,True
+ragtruth:8726:2,ragtruth,14541,"The hours of operation vary depending on the day of the week, with Monday to Saturday open from 2 pm to 2 am and Sunday open from 2 pm to 2 am.",False,UNRESOLVED,0.9893431114032865,True
+ragtruth:8730:2,ragtruth,14542,"Known for their unique sandwich creations like ""The Goucho"", they are praised for their tasty and generously filled offerings.",True,SUPPORTED,0.4888027310371399,True
+ragtruth:8732:3,ragtruth,14542,"They do not provide reservations, validation for parking, WiFi or music.",False,UNRESOLVED,0.34920454025268555,True
+ragtruth:8732:4,ragtruth,14542,Their ambiance is described as casual and trendy.,False,UNRESOLVED,0.7187167406082153,True
+ragtruth:8735:3,ragtruth,14542,Other popular sandwiches include the Goodland club and the Cuban.,True,SUPPORTED,0.13132184743881226,False
+ragtruth:8754:2,ragtruth,14546,"It does not offer WiFi and is not suitable for outdoor seating, but it does provide lot parking.",True,SUPPORTED,0.9210879728198051,True
+ragtruth:8755:9,ragtruth,14546,One customer mentioned that they enjoyed the take-out experience and the taste of the dishes.,True,SUPPORTED,0.06896519660949707,False
+ragtruth:8756:5,ragtruth,14546,"However, it is known for being a great place for groups and offering delicious options for takeout.",True,SUPPORTED,0.8236777931451797,True
+ragtruth:8768:1,ragtruth,14548,The business operates between Monday and Sunday from 8:00 AM to 2:00 PM and offers free WiFi to its customers.,False,NUMERIC,0.9854751182720065,True
+ragtruth:8770:6,ragtruth,14548,"The band's attributes include free WiFi, outdoor seating, and a validated parking garage.",False,UNRESOLVED,0.19836372137069702,False
+ragtruth:8780:2,ragtruth,14551,Customers can order takeout or reserve a table at the restaurant.,False,UNRESOLVED,0.4513850212097168,True
+ragtruth:8782:2,ragtruth,14551,"Cabo's Baja Grill & Cantina, previously known as Cielo, is a restaurant located in Carpinteria, California.",False,UNRESOLVED,0.4753204584121704,True
+ragtruth:8783:0,ragtruth,14551,"Cabo's Baja Grill & Cantina, located in Carpinteria, CA, is a Mexican restaurant that has been recently renovated and rebranded as Cielo.",True,SUPPORTED,0.8066138178110123,True
+ragtruth:8785:2,ragtruth,14552,Verdé is open from 11:00 am to 11:00 pm every day of the week.,False,UNRESOLVED,0.9788455367088318,True
+ragtruth:8786:1,ragtruth,14552,"It serves Spanish cuisine as well as tapas/small plates, Tex-Mex, American (New), American (Traditional), and Mexican dishes.",True,SUPPORTED,0.042343080043792725,False
+ragtruth:8789:8,ragtruth,14552,"* Hours: 11 am - 11 pm, seven days a week",False,NUMERIC,0.852541521191597,True
+ragtruth:8908:3,ragtruth,14575,The restaurant has a rating of 3.5 stars out of 5 based on 3 reviews.,False,NUMERIC,0.9507957808673382,True
+ragtruth:8909:4,ragtruth,14575,"The ambiance is described as romantic and intimate, making it a great spot for a special dinner or date night.",False,UNRESOLVED,0.6975660622119904,True
+ragtruth:9001:8,ragtruth,14592,"Crushcakes & Co has received an overall rating of 4.5 stars, indicating the high quality of their products and services.",True,SUPPORTED,0.7236818373203278,True
+ragtruth:9004:1,ragtruth,14592,Here's an objective overview of Crushcakes & Co based on the provided structured data:,True,SUPPORTED,0.4554774761199951,True
+ragtruth:9005:0,ragtruth,14592,"Crushcakes & Co is a popular bakery and cafe located in the heart of Montecito, CA.",True,SUPPORTED,0.805199921131134,True
+ragtruth:9067:9,ragtruth,14603,"Overall, this local business has garnered a positive reputation for its great beer selection, friendly staff, inviting atmosphere, and tasty vegan food options.",True,SUPPORTED,0.16989004611968994,False
+ragtruth:9069:4,ragtruth,14603,"While some customers have expressed appreciation for the business's knowledgeable staff, others have noted that the service can sometimes be slow.",False,UNRESOLVED,0.9629938788712025,True
+ragtruth:9071:2,ragtruth,14603,"The atmosphere is described as casual, trendy, and intimate, with outdoor seating and free WiFi available.",False,UNRESOLVED,0.1703314185142517,False
+ragtruth:9072:7,ragtruth,14604,"However, some customers have raised concerns about the ingredients used in their pastries, the taste, and their service.",True,SUPPORTED,0.15771454572677612,False
+ragtruth:9076:4,ragtruth,14604,"The bakery has a cozy atmosphere and outdoor seating, and is known for its exquisite desserts and friendly customer service.",False,UNRESOLVED,0.5252600610256195,True
+ragtruth:9081:5,ragtruth,14605,"The menu includes appetizers, soups, salads, seafood, steaks, and desserts, with options for vegetarians and vegans.",False,UNRESOLVED,0.8465219438076019,True
+ragtruth:9081:6,ragtruth,14605,"The business has a parking lot, street parking, and valet parking options.",False,UNRESOLVED,0.3780258297920227,True
+ragtruth:9082:6,ragtruth,14605,"Reservations are accepted, and the restaurant accepts credit cards.",False,UNRESOLVED,0.9448768459260464,True
+ragtruth:9082:12,ragtruth,14605,"Another reviewer praised the restaurant's location and view, but noted that the lighting was a bit too bright.",True,SUPPORTED,0.6240964829921722,True
+ragtruth:9083:2,ragtruth,14605,"The menu features a variety of seafood options, including oysters, lobster, and halibut, as well as steak options such as filet mignon and ribeye.",False,UNRESOLVED,0.8505602777004242,True
+ragtruth:9156:6,ragtruth,14618,"Customers praised the variety of wings and sandwiches, with the bourbon wing being a particular favorite.",True,SUPPORTED,0.11929678916931152,False
+ragtruth:9200:5,ragtruth,14625,"Customers appreciate the simplicity of using the machines, as well as the ability to adjust various settings to suit their needs.",True,SUPPORTED,0.08974945545196533,False
+ragtruth:9202:0,ragtruth,14625,Sure!,True,SUPPORTED,0.31737756729125977,True
+ragtruth:9210:3,ragtruth,14627,It has a casual ambiance but does not offer restaurant reservations or music.,False,UNRESOLVED,0.7275797128677368,True
+ragtruth:9212:3,ragtruth,14627,"In particular, some customers have reported being ignored and mistreated by the staff.",True,SUPPORTED,0.16781896352767944,False
+ragtruth:9214:0,ragtruth,14627,Sure!,True,SUPPORTED,0.9332117661833763,True
+ragtruth:9214:2,ragtruth,14627,"805 Kabob is a Mediterranean restaurant located in Goleta, CA.",True,SUPPORTED,0.5905919075012207,True
+ragtruth:9526:3,ragtruth,14680,"The business has a rating of 4.5 stars based on 3 reviews, with customers praising the unique concept, friendly staff, and fast service.",True,SUPPORTED,0.3387484550476074,True
+ragtruth:9526:8,ragtruth,14680,"Reservations are not accepted, but takeout and online ordering are available.",False,UNRESOLVED,0.9685878418385983,True
+ragtruth:9526:10,ragtruth,14680,"Overall, Hustle & Grind Coffee Company is a solid choice for coffee and snacks in downtown Santa Barbara.",True,SUPPORTED,0.7428542077541351,True
+ragtruth:9527:5,ragtruth,14680,"While some customers have noted that the coffee can be quite hot, the quality and uniqueness of the offerings make up for any minor drawbacks.",True,SUPPORTED,0.2561737298965454,False
+ragtruth:9542:2,ragtruth,14683,American Ale has a rating of 4.0 stars on Google.,False,ENTITY,0.21911507844924927,False
+ragtruth:9542:3,ragtruth,14683,"The business has a variety of categories, including burgers and bars.",True,SUPPORTED,0.04193568229675293,False
+ragtruth:9552:2,ragtruth,14685,It opens daily from 9 am till midnight or later.,False,UNRESOLVED,0.9860955141484737,True
+ragtruth:9552:4,ragtruth,14685,"However, it does not offer WiFi or take reservations.",False,UNRESOLVED,0.29348939657211304,False
+ragtruth:9553:2,ragtruth,14685,"The bar is open from 9:00 am to 12:00 am every day of the week, offering a variety of drinks and a lively atmosphere.",False,UNRESOLVED,0.9794572871178389,True
+ragtruth:9553:4,ragtruth,14685,One customer mentioned that the bar was often quiet and that the bartender seemed to be unavailable at times.,True,SUPPORTED,0.3934438228607178,True
+ragtruth:9554:0,ragtruth,14685,"Old Town Tavern is a dive bar located in Goleta, California.",True,SUPPORTED,0.7936062663793564,True
+ragtruth:9554:3,ragtruth,14685,The reviews suggest that the atmosphere is casual and trendy.,False,UNRESOLVED,0.65052729845047,True
+ragtruth:9554:6,ragtruth,14685,"Overall, Old Town Tavern appears to be a popular spot for those looking for a casual and fun evening out.",False,UNRESOLVED,0.8546916097402573,True
+ragtruth:9555:1,ragtruth,14685,"The bar offers a cozy atmosphere, outdoor seating, and WiFi.",False,UNRESOLVED,0.4441230297088623,True
+ragtruth:9556:8,ragtruth,14685,"Overall, Old Town Tavern seems to be a mixed bag when it comes to customer satisfaction, with some patrons enjoying the atmosphere and service while others are disappointed by the lack of attention from the staff.",True,SUPPORTED,0.9718022476881742,True
+ragtruth:9578:10,ragtruth,14689,"Overall, Night Lizard Brewing Company seems like a great spot for customers looking for a relaxed and enjoyable night out, whether they're in the mood for good food, excellent drinks, or engaging in fun activities like trivia night.",True,SUPPORTED,0.25358498096466064,False
+ragtruth:9579:2,ragtruth,14689,"The brewery offers a variety of food and drink options, including beer, wine, and kombucha, as well as a cozy atmosphere for dining and socializing.",False,UNRESOLVED,0.13819342851638794,False
+ragtruth:9581:5,ragtruth,14689,"The menu offers a range of options, including Mediterranean cuisine, and the staff is known to be friendly.",True,SUPPORTED,0.8492865413427353,True
+ragtruth:9585:1,ragtruth,14690,"Sublime is a restaurant located in Santa Barbara, CA, offering American (New) cuisine with outdoor seating and WiFi available.",False,UNRESOLVED,0.10415428876876831,False
+ragtruth:9601:11,ragtruth,14694,It is suitable for groups and also offers takeout service.,True,SUPPORTED,0.10390764474868774,False
+ragtruth:9678:8,ragtruth,14710,"Despite not having Wi-Fi or music, the ambiance is appreciated for being casual and good for groups.",False,UNRESOLVED,0.588367760181427,True
+ragtruth:9679:4,ragtruth,14710,"One reviewer mentioned that every sushi roll or dish they have tried at the restaurant has been absolutely delicious, giving it a perfect rating of 10/10.",True,SUPPORTED,0.02780783176422119,False
+ragtruth:9682:0,ragtruth,14710,Sure!,True,SUPPORTED,0.585825115442276,True
+ragtruth:9682:1,ragtruth,14710,Here's an objective overview of Sushi Tyme based on the provided structured data:,True,SUPPORTED,0.383622407913208,True
+ragtruth:9682:6,ragtruth,14710,Customers can enjoy their meals in a casual and intimate atmosphere with a hipster vibe.,False,UNRESOLVED,0.41151827573776245,True
+ragtruth:9682:7,ragtruth,14710,"The ambiance is trendy and upscale, yet relaxed and inviting.",False,UNRESOLVED,0.8890975937247276,True
+ragtruth:9683:5,ragtruth,14710,"Some customers have noted that the restaurant has faced challenges in the past, including a fire, but it has always maintained a strong reputation for its tasty food and friendly service.",True,SUPPORTED,0.07692146301269531,False
+ragtruth:9729:5,ragtruth,14719,"In terms of attributes, the restaurant has a Business Parking garage, street parking, validated parking, and valet parking options available.",False,UNRESOLVED,0.8385813236236572,True
+ragtruth:9730:4,ragtruth,14719,"The restaurant has a cozy and intimate atmosphere, with outdoor seating available and WiFi access.",False,UNRESOLVED,0.45622044801712036,True
+ragtruth:9731:2,ragtruth,14719,"Their menu features a variety of dishes, including seafood, steak, and pasta, all of which are made with attention to detail and presentation.",False,UNRESOLVED,0.8428476601839066,True
+ragtruth:9731:3,ragtruth,14719,"The restaurant also offers a full bar with a selection of cocktails, wine, and beer.",False,UNRESOLVED,0.9605839140713215,True
+ragtruth:9731:8,ragtruth,14719,"The restaurant's prices are moderate, with most entrees ranging from $15 to $30.",False,NUMERIC,0.987304151058197,True
+ragtruth:9768:0,ragtruth,14726,"Kaptain's Firehouse BBQ, located at 6543 Pardall Rd, Isla Vista, CA, is a local restaurant offering food delivery services.",True,SUPPORTED,0.9390190355479717,True
+ragtruth:9769:6,ragtruth,14726,"A third customer had a more balanced opinion, mentioning that they have returned to the restaurant multiple times.",True,SUPPORTED,0.43115144968032837,True
+ragtruth:9769:13,ragtruth,14726,It is important for potential customers to consider both positive and negative experiences shared in the reviews before making a decision to visit.,True,SUPPORTED,0.5313143134117126,True
+ragtruth:9770:1,ragtruth,14726,"They offer food delivery services and sell chicken wings, sandwiches, and other American cuisine.",False,UNRESOLVED,0.7663334459066391,True
+ragtruth:9771:4,ragtruth,14726,"However, there have been some complaints regarding the availability of certain menu items and the lack of outdoor seating.",False,UNRESOLVED,0.2273792028427124,False
+ragtruth:9775:12,ragtruth,14727,"They mentioned that they had been to the establishment multiple times and found the food, particularly the pasta, to be consistently disappointing.",True,SUPPORTED,0.019630491733551025,False
+ragtruth:9777:0,ragtruth,14727,"Nestled in the heart of Santa Barbara, California, Peabody's is a popular waterfront bar and restaurant offering a cozy atmosphere and delicious American cuisine.",False,UNRESOLVED,0.6418290436267853,True
+ragtruth:9778:1,ragtruth,14727,"The establishment is known for its outdoor seating and WiFi availability, and it is open late on weeknights.",False,UNRESOLVED,0.6175036132335663,True
+ragtruth:9779:3,ragtruth,14727,"However, the bartenders, particularly Warren, have been praised for their excellent service and willingness to accommodate customers' needs.",True,SUPPORTED,0.39356356859207153,True
+ragtruth:9834:5,ragtruth,14737,"Customers have praised the restaurant's dishes like Pad Thai, Som Tum and Khoa Soi.",True,SUPPORTED,0.6939097046852112,True
+ragtruth:9835:9,ragtruth,14737,It is advisable to check the restaurant's website or contact them directly for the most accurate and up-to-date information.,False,UNRESOLVED,0.8944860249757767,True
+ragtruth:9836:1,ragtruth,14737,The restaurant specializes in Asian fusion cuisine with a focus on Thai and Taiwanese dishes.,True,SUPPORTED,0.48768019676208496,True
+ragtruth:9837:3,ragtruth,14737,"The restaurant has a cozy atmosphere and offers outdoor seating, making it a great spot for both casual and intimate dining experiences.",False,UNRESOLVED,0.911477766931057,True
+ragtruth:9839:2,ragtruth,14737,The restaurant had a rating of 4.5 stars and was praised for its friendly and polite staff.,True,SUPPORTED,0.12261313199996948,False
+ragtruth:9839:3,ragtruth,14737,"The atmosphere was described as classy and upscale, but not trendy or touristy.",False,UNRESOLVED,0.7735376060009003,True
+ragtruth:9842:1,ragtruth,14738,"The business operates from Monday to Sunday, with hours of operation ranging from 5:30 PM to 11:00 PM.",False,NUMERIC,0.9899470955133438,True
+ragtruth:9872:0,ragtruth,14745,"Sam's To Go is a deli and restaurant located in Goleta, California.",True,SUPPORTED,0.850207969546318,True
+ragtruth:9878:4,ragtruth,14746,"Customers can park their cars on the street, but there is no validated parking available.",True,SUPPORTED,0.8186366409063339,True
+ragtruth:9880:0,ragtruth,14746,Sure!,True,SUPPORTED,0.5934537947177887,True
+ragtruth:9912:5,ragtruth,14752,"Some customers have raised concerns about the restaurant's pricing and service, but overall, Choppa Poke maintains a 4-star rating.",True,SUPPORTED,0.8089252710342407,True
+ragtruth:9914:3,ragtruth,14752,The restaurant has a large parking lot with street parking available.,False,UNRESOLVED,0.9018089398741722,True
+ragtruth:9915:3,ragtruth,14752,"Despite this, the majority of customers have enjoyed their visits to Chopping Poke, highlighting the freshness and taste of the fish, as well as the friendly and fast service.",False,UNRESOLVED,0.8411819785833359,True
+ragtruth:9916:8,ragtruth,14752,"It offers free WiFi and takeout, and has outdoor seating available.",False,UNRESOLVED,0.12183672189712524,False
+ragtruth:9916:9,ragtruth,14752,"According to reviewers, the ambiance is trendy and casual, with a mix of touristy and hipster vibes.",False,UNRESOLVED,0.8975549563765526,True
+ragtruth:9917:3,ragtruth,14752,"However, some customers have noted that the prices are a bit high, with a medium bowl costing around $20.",True,SUPPORTED,0.19651859998703003,False
+ragtruth:9918:0,ragtruth,14753,"DJ Flamezz Entertainment, located in Santa Barbara, CA, is a highly-rated local business specializing in a wide range of services including DJing, party equipment rentals, wedding planning, event planning, and photo booth rentals.",True,SUPPORTED,0.355785608291626,True
+ragtruth:9920:2,ragtruth,14753,Their hours are Monday through Sunday from 9:00 am to 9:30 pm.,False,NUMERIC,0.7641018033027649,True
+ragtruth:9922:3,ragtruth,14753,"With over 5 stars on review platforms, their clients rave about their exceptional service, flexibility, and ability to create a memorable experience.",True,SUPPORTED,0.06632006168365479,False
+ragtruth:9938:1,ragtruth,14756,"The restaurant offers a variety of Italian, Mediterranean, and Middle Eastern cuisine.",False,ENTITY,0.9332999289035797,True
+ragtruth:9940:3,ragtruth,14756,The restaurant has a 3.5-star rating and is open Monday through Sunday from 7:00 AM to 20:00 PM.,False,UNRESOLVED,0.2344486117362976,False
+ragtruth:10002:6,ragtruth,14767,"There's a parking lot available, but no street parking or valet service.",True,SUPPORTED,0.5274673700332642,True
+ragtruth:10006:4,ragtruth,14767,"They offer free WiFi and takeout, and are open seven days a week.",False,UNRESOLVED,0.9820953216403723,True
+ragtruth:10007:7,ragtruth,14767,"Overall, Mediterra Market and Cafe is a hidden gem that serves delicious, authentic Mediterranean cuisine at reasonable prices.",False,UNRESOLVED,0.3651455044746399,True
+ragtruth:10016:8,ragtruth,14769,"However, the atmosphere and happiness hour were reportedly wonderful.",True,SUPPORTED,0.04369312524795532,False
+ragtruth:10018:3,ragtruth,14769,It has a rating of 3.5 out of 5 stars based on reviews from Yelp users.,True,SUPPORTED,0.9035810083150864,True
+ragtruth:10018:4,ragtruth,14769,"The restaurant offers outdoor seating, takeout, and reservations, but does not provide WiFi or validate parking.",False,UNRESOLVED,0.45339691638946533,True
+ragtruth:10018:6,ragtruth,14769,"The menu includes tacos, burritos, quesadillas, and other Mexican dishes, as well as happy hour specials with discounted margaritas.",False,UNRESOLVED,0.8824957832694054,True
+ragtruth:10069:2,ragtruth,14778,It has received an average rating of 4 stars from customers.,True,SUPPORTED,0.3162127733230591,True
+ragtruth:10071:3,ragtruth,14778,"The restaurant has a convenient location and offers outdoor seating, WiFi, and reservations.",False,UNRESOLVED,0.9322322830557823,True
+ragtruth:10112:0,ragtruth,14785,"Metropolulos Fine Foods is a restaurant and deli located in Santa Barbara, California.",True,SUPPORTED,0.8205174952745438,True
+ragtruth:10114:2,ragtruth,14785,"Metropulos Fine Foods is a restaurant located in Santa Barbara, CA that offers a variety of delicious menu items, including sandwiches, soups, salads, and specialty foods.",True,SUPPORTED,0.22521686553955078,False
+ragtruth:10207:3,ragtruth,14802,Customers have left mixed reviews about the business.,True,SUPPORTED,0.5996555089950562,True
+ragtruth:10333:3,ragtruth,14825,"On Saturdays and Sundays, the restaurant opens at 10:00 AM and closes at 10:00 PM.",True,SUPPORTED,0.9881290514022112,True
+ragtruth:10337:2,ragtruth,14825,"The staff is friendly and attentive, with a reputation for providing excellent service.",True,SUPPORTED,0.43248051404953003,True
+ragtruth:10354:1,ragtruth,14828,Here's an objective overview of Sandpiper Grill based on the provided structured data:,True,SUPPORTED,0.5489786267280579,True
+ragtruth:10354:8,ragtruth,14828,"The restaurant is open seven days a week from 7am to 6pm, and reservations are not accepted.",False,NUMERIC,0.9891941463574767,True
+ragtruth:10354:9,ragtruth,14828,"WiFi is available, and the ambiance is casual and inviting.",False,UNRESOLVED,0.8234065771102905,True
+ragtruth:10355:1,ragtruth,14828,"The restaurant is open for breakfast, lunch, and dinner, and offers a variety of menu options including sandwiches, salads, and burgers.",False,UNRESOLVED,0.76136314868927,True
+ragtruth:10363:1,ragtruth,14830,It falls under the categories of Bars and Nightlife.,True,SUPPORTED,0.052812933921813965,False
+ragtruth:10365:2,ragtruth,14830,"The atmosphere is classy, casual, and intimate, making it suitable for both groups and individuals.",False,UNRESOLVED,0.2519773244857788,False
+ragtruth:10460:3,ragtruth,14846,"Customers can park their vehicles on the street or in the lot, and they can also take out their orders.",False,UNRESOLVED,0.34922611713409424,True
+ragtruth:10462:5,ragtruth,14846,The business offers free parking and accepts reservations for parties of all sizes.,False,UNRESOLVED,0.9818866420537233,True
+ragtruth:10545:3,ragtruth,14860,The venue has a capacity of around 50 people and is known for its intimate setting.,False,NUMERIC,0.9818884171545506,True
+ragtruth:10736:5,ragtruth,14894,"Despite this, the majority of customers seem to enjoy the restaurant and would recommend it to others.",True,SUPPORTED,0.9873443832620978,True
+ragtruth:10738:9,ragtruth,14894,They also provide validated parking and valet services.,False,UNRESOLVED,0.7951831668615341,True
+ragtruth:10801:5,ragtruth,14905,"The service also received criticism, with employees being described as unfriendly and unhelpful.",True,SUPPORTED,0.0543675422668457,False
+ragtruth:10804:2,ragtruth,14905,This Subway location has a rating of 1.5 out of 5 stars based on three customer reviews.,True,SUPPORTED,0.905978724360466,True
+ragtruth:10805:1,ragtruth,14905,"According to customer reviews, the restaurant has a mediocre reputation with an average rating of 1.5 stars out of 5.",True,SUPPORTED,0.6661330759525299,True
+ragtruth:10819:15,ragtruth,14908,"Overall, Epic Bowl has received an average rating of 3.5 stars.",True,SUPPORTED,0.23928087949752808,False
+ragtruth:10821:2,ragtruth,14908,"The business offers breakfast, brunch, and juice bar services, and has a small parking lot with limited street parking.",False,UNRESOLVED,0.8839990347623825,True
+ragtruth:10822:2,ragtruth,14908,"They are open Monday through Sunday from 11am to 4pm, with outdoor seating available.",True,SUPPORTED,0.9862106628715992,True
+ragtruth:10880:3,ragtruth,14918,They also offer Spanish tapas in the evenings and killer late night eats.,True,SUPPORTED,0.02784264087677002,False
+ragtruth:10881:2,ragtruth,14918,The business has a rating of 3.5 out of 5 stars and offers both indoor and outdoor seating options.,False,NUMERIC,0.23711800575256348,False
+ragtruth:10883:1,ragtruth,14918,"It offers a variety of dishes including Spanish tapas, tacos, and burritos.",False,UNRESOLVED,0.9653423763811588,True
+ragtruth:11104:7,ragtruth,14958,Customers can expect to pay around $5-$15 per entree.,False,NUMERIC,0.8301039487123489,True
+ragtruth:11105:2,ragtruth,14958,"The menu includes traditional American favorites like chicken kabobs, breakfast muffin sandwiches, and unique creations like the ""Notch sausage"" sandwich.",False,ENTITY,0.8929416388273239,True
+ragtruth:11180:4,ragtruth,14972,The restaurant has a classy ambiance with a romantic atmosphere.,False,UNRESOLVED,0.87200728058815,True
+ragtruth:11183:1,ragtruth,14972,"According to customer reviews, the food and service are of high quality, with one reviewer comparing it to some of the best Italian restaurants in major cities like New York and Los Angeles.",True,SUPPORTED,0.04421520233154297,False
+ragtruth:11190:3,ragtruth,14974,"However, it does not offer WiFi or live music.",False,UNRESOLVED,0.44368666410446167,True
+ragtruth:11192:5,ragtruth,14974,"The ambiance is casual, with no Wi-Fi, music, or toursity vibe.",True,SUPPORTED,0.12300562858581543,False
+ragtruth:11195:1,ragtruth,14974,"The restaurant is located on Pine Avenue and offers ample parking space, including a private lot and street parking.",False,ENTITY,0.9024019837379456,True
+ragtruth:11287:2,ragtruth,14990,The restaurant operates from 8:30 am to 9:30 pm every day of the week.,True,SUPPORTED,0.9779229685664177,True
+ragtruth:11289:4,ragtruth,14990,"While some reviewers have noted issues with service, the majority of patrons have praised the friendly and accommodating staff.",True,SUPPORTED,0.7930803596973419,True
+ragtruth:11293:8,ragtruth,14991,"The bistro provides wine samples and a fantastic cheese plate appetizer that includes blue cheese, Brie, and boscottis.",True,SUPPORTED,0.177476704120636,False
+ragtruth:11296:6,ragtruth,14991,"The bistro has received positive reviews from customers, who praise the friendly service, intimate ambiance, and excellent food.",False,UNRESOLVED,0.7191552221775055,True
+ragtruth:11442:1,ragtruth,15018,"The restaurant is categorized under Tuscan, Seafood, Wine Bars, Restaurants, Bars, and Nightlife.",True,SUPPORTED,0.02649444341659546,False
+ragtruth:11445:4,ragtruth,15018,"Attributes: BusinessParking: Garage, street parking available; RestaurantsReservations: Yes; OutdoorSeating: Yes; WiFi: No; RestaurantsTakeOut: Yes; RestaurantsGoodForGroups: Yes; Music: DJ, live music occasionally, karaoke occasionally",False,UNRESOLVED,0.9253013134002686,True
+ragtruth:11446:8,ragtruth,15018,"The restaurant's ambiance is classy and casual, with a cozy and intimate atmosphere.",False,UNRESOLVED,0.9648196138441563,True
+ragtruth:11447:3,ragtruth,15018,"The restaurant offers a variety of wines and has a validated parking garage, street parking, and valet services available.",False,UNRESOLVED,0.9634520225226879,True
+ragtruth:11458:0,ragtruth,15020,Sure!,True,SUPPORTED,0.38172590732574463,True
+ragtruth:11458:9,ragtruth,15020,"Overall, The Lark appears to be a trendy and upscale dining spot with delicious food and a cozy atmosphere.",False,UNRESOLVED,0.4380705952644348,True
+ragtruth:11459:3,ragtruth,15020,"The ambiance is trendy and upscale, with outdoor seating and heat lamps for a cozy atmosphere.",False,UNRESOLVED,0.31054550409317017,True
+ragtruth:11486:4,ragtruth,15025,"The restaurant offers takeout, is suitable for groups, and allows music.",False,UNRESOLVED,0.1455535888671875,False
+ragtruth:11487:0,ragtruth,15025,"Based on the provided structured data, here is an objective overview of Cafe del Sol:",True,SUPPORTED,0.3961491584777832,True
+ragtruth:11524:3,ragtruth,15031,"They are open Monday through Sunday from 10am to 8pm, with extended hours on weekends.",False,UNRESOLVED,0.9720662236213684,True
+ragtruth:11525:0,ragtruth,15031,"The Spot is a popular restaurant located in Carpinteria, California, offering a diverse menu that includes Mexican, American traditional, and seafood dishes.",False,UNRESOLVED,0.2524418830871582,False
+ragtruth:11904:2,ragtruth,14300,"They can be paid based on different combinations of hourly and commission rates, which can vary depending on their specialization.",True,SUPPORTED,0.08752542734146118,False
+ragtruth:12044:6,ragtruth,14323,"6. Once the grill is heated, leave the porterhouse steak out at room temperature for about an hour before cooking.",False,UNRESOLVED,0.9963157456368208,True
+ragtruth:12044:7,ragtruth,14323,7. Preheat the grill to high heat.,False,UNRESOLVED,0.9765159357339144,True
+ragtruth:12070:2,ragtruth,14327,"Additionally, Magellan of Virginia is the Behavioral Health Services Administrator (BHSA) for Virginia's Medicaid and FAMIS programs, and it hosts weekly call sessions for providers to address their questions and issues.",True,SUPPORTED,0.04320394992828369,False
+ragtruth:12135:0,ragtruth,14339,"Based on the provided passages, here is how to cook pollock:",True,SUPPORTED,0.47406208515167236,True
+ragtruth:12219:12,ragtruth,14353,Passage 3 does not provide instructions for folding a quilt.,False,NEGATION,0.9982805282343179,True
+ragtruth:12231:3,ragtruth,14355,3. Massaging and stimulating soft tissue in the mouth to reduce the risk of gingivitis.,True,SUPPORTED,0.018494009971618652,False
+ragtruth:12233:2,ragtruth,14355,"* Providing a stronger stream of water to clean around the gum line, leaving the mouth feeling cleaner (Passage 2)",False,UNRESOLVED,0.1448909044265747,False
+ragtruth:12261:2,ragtruth,14360,1. Open Control Panel.,False,ENTITY,0.978640902787447,True
+ragtruth:12261:17,ragtruth,14360,"5. Under Browsing history, select Use the current tab.",False,UNRESOLVED,0.9803422745317221,True
+ragtruth:12263:2,ragtruth,14360,Method 1:,True,SUPPORTED,0.7487025558948517,True
+ragtruth:12297:4,ragtruth,14366,2. Burn the flag in a proper ceremony.,False,UNRESOLVED,0.2290058135986328,False
+ragtruth:12297:6,ragtruth,14366,The flag must be folded in the customary triangle fold.,False,UNRESOLVED,0.022419989109039307,False
+ragtruth:12334:4,ragtruth,14373,"4. Seeking contact: If your coworker consistently finds reasons to be near you or seek you out discreetly, it may indicate that they have feelings for you (Passage 3).",True,SUPPORTED,0.06017756462097168,False
+ragtruth:12334:8,ragtruth,14373,"Additionally, it's crucial to respect your coworker's boundaries and maintain a professional work environment.",True,SUPPORTED,0.8768012747168541,True
+ragtruth:12345:16,ragtruth,14375,"* Cook the bratwurst on the preheated grill for 10-14 minutes, turning occasionally to brown evenly (step 2).",True,SUPPORTED,0.05640631914138794,False
+ragtruth:12345:18,ragtruth,14375,"Additionally, some recipes may recommend cooking the onions after cooking the bratwurst to avoid overcooking them.",False,UNRESOLVED,0.020728766918182373,False
+ragtruth:12437:16,ragtruth,14390,* Poor absorption of sugars or acids in food,True,SUPPORTED,0.24178755283355713,False
+ragtruth:12449:1,ragtruth,14392,"Essential amino acids are also referred to as ""limiting"" amino acids, meaning that the body cannot synthesize them and thus they must be obtained from outside sources.",False,UNRESOLVED,0.985565104521811,True
+ragtruth:12449:2,ragtruth,14392,"In contrast, non-essential amino acids are considered ""dispensable"" because the body can either synthesize them or obtain them from the diet.",False,UNRESOLVED,0.770486131310463,True
+ragtruth:12459:2,ragtruth,14394,"The average temperature ranges from 22°F to 85°F throughout the year, with an average annual snowfall of 15.3 inches.",False,NUMERIC,0.6038951575756073,True
+ragtruth:12459:10,ragtruth,14394,(Passage 3),True,SUPPORTED,0.30816346406936646,True
+ragtruth:12459:14,ragtruth,14394,The passages do not provide information on the average temperature range in Indiana during different times of the year or the frequency of heatwaves.,True,SUPPORTED,0.9969396376982331,True
+ragtruth:12460:3,ragtruth,14394,"Fort Wayne receives an average of 35 inches of snow per year, with the most snow falling in February (12.3 inches).",False,NUMERIC,0.9977106230799109,True
+ragtruth:12460:7,ragtruth,14394,"The summer months are hot and humid, with temperatures ranging from 70°F to 90°F (21°C to 32°C).",False,NUMERIC,0.61534383893013,True
+ragtruth:12470:4,ragtruth,14396,4. Connect your iPhone to the USB cable and plug the other end of the USB cable into a USB port on the computer.,True,SUPPORTED,0.26775848865509033,False
+ragtruth:12470:6,ragtruth,14396,"6. After the sync is complete, the audiobook will be on your iPhone.",True,SUPPORTED,0.39544981718063354,True
+ragtruth:12471:6,ragtruth,14396,* Connect your iPhone to the computer and wait for iTunes to sync.,False,UNRESOLVED,0.02300351858139038,False
+ragtruth:12523:2,ragtruth,14405,"The windward side receives more rain and is wetter, while the leeward side is drier but still receives some rain.",True,SUPPORTED,0.006299614906311035,False
+ragtruth:12555:3,ragtruth,14410,"2. Passage 2 outlines the steps required to transfer a Water Stock Certificate: (a) The seller must return the Water Stock Certificate and sign the back of the certificate, (b) the new owner of the property must provide proof of ownership, (c) a fee of $75.00 must be paid to process the transfer, and (d) a new Water Stock Certificate will be issued to the new owner.",True,SUPPORTED,0.060749053955078125,False
+ragtruth:12623:0,ragtruth,14421,What are the dimensions of the shed in passage 3?,True,SUPPORTED,0.5926691293716431,True
+ragtruth:12692:2,ragtruth,14433,"In terms of their political relationship, Vietnam and India support each other's interests, including India's support for Vietnam's independence and its opposition to American involvement in the Vietnam War.",True,SUPPORTED,0.09004217386245728,False
+ragtruth:12694:2,ragtruth,14433,"In contrast, the education system in India is not as equitable, with poorer children facing challenges in accessing quality education.",False,UNRESOLVED,0.8653910905122757,True
+ragtruth:12695:4,ragtruth,14433,"3. Religion: India is a diverse country with a majority of Hindus, while Vietnam has a majority of Buddhists.",False,ENTITY,0.9621629677712917,True
+ragtruth:12706:3,ragtruth,14435,1. Preheat your oven to 400°F (205°C).,True,SUPPORTED,0.008413434028625488,False
+ragtruth:12840:3,ragtruth,14458,"Then, using a zipper foot, sew across the top between the edge of your zipper sandwich and the zipper teeth.",True,SUPPORTED,0.02725541591644287,False
+ragtruth:12842:9,ragtruth,14458,8. Flip the lining to the bottom of the main zipper gusset and stitch on the seam line.,True,SUPPORTED,0.1826527714729309,False
+ragtruth:12842:16,ragtruth,14458,15. Add any additional decorative elements such as buttons or elastic.,False,UNRESOLVED,0.973924471065402,True
+ragtruth:12844:12,ragtruth,14458,"12. The width of the zipper between the gusset should measure 1/2"".",True,SUPPORTED,0.3234453797340393,True
+ragtruth:12901:2,ragtruth,14468,"Once it does, turn off the heat, cover the pan with a lid, and let the eggs stand for 17 minutes.",True,SUPPORTED,0.016373038291931152,False
+ragtruth:12902:0,ragtruth,14468,"To bake hard boiled eggs, place the cold eggs in a single layer in a pan with enough cold water to cover them by about 1 inch.",True,SUPPORTED,0.01368027925491333,False
+ragtruth:12903:2,ragtruth,14468,1. Place eggs into a saucepan and pour in cold water to cover.,True,SUPPORTED,0.00890117883682251,False
+ragtruth:12903:15,ragtruth,14468,"Based on these passages, to bake hard-boiled eggs, follow these steps:",False,UNRESOLVED,0.15545624494552612,False
+ragtruth:12905:3,ragtruth,14468,"Therefore, I cannot provide a solution to the question using the given passages.",True,SUPPORTED,0.9935819623060524,True
+ragtruth:12917:1,ragtruth,14470,"It is intended to be used for warming food, rather than for storage.",False,NEGATION,0.20119237899780273,False
+ragtruth:13041:12,ragtruth,15092,It seems that passage 3 does not provide enough information to perform a factory reset on an HTC One VX.,True,SUPPORTED,0.9711695406585932,True
+ragtruth:13043:10,ragtruth,15092,3. Release the held buttons and use the Volume buttons to scroll to the Recovery Mode option.,True,SUPPORTED,0.12148398160934448,False
+ragtruth:13073:1,ragtruth,15097,The level of PSA is measured in nanograms per milliliter (ng/mL) of blood.,True,SUPPORTED,0.08905327320098877,False
+ragtruth:13105:9,ragtruth,15103,9. Add a legend if necessary to explain the colors or patterns used.,False,UNRESOLVED,0.9783671554178,True
+ragtruth:13136:3,ragtruth,15108,3. This will open the Power Options window.,True,SUPPORTED,0.09250432252883911,False
+ragtruth:13158:5,ragtruth,15112,"Add wine and cook for 8-10 minutes, stirring and scraping any brown bits.",True,SUPPORTED,0.008578121662139893,False
+ragtruth:13161:8,ragtruth,15112,6. Return the prime rib to the oven and baste it with the au jus every 20-30 minutes during the last 20-30 minutes of cooking.,False,NUMERIC,0.9944765507243574,True
+ragtruth:13161:11,ragtruth,15112,"8. Once the prime rib reaches the desired internal temperature, remove it from the oven and let it rest for 10-15 minutes before slicing and serving.",False,UNRESOLVED,0.91879041492939,True
+ragtruth:13163:9,ragtruth,15112,"It's recommended to use a meat thermometer to ensure the roast reaches a safe internal temperature of at least 145°F for medium-rare, 160°F for medium, and 170°F for well-done.",False,NUMERIC,0.9926100117154419,True
+ragtruth:13211:4,ragtruth,15120,"The third passage provides additional information that chicken breast will always come out tender as long as there is enough moisture, and suggests cooking it for 4 hours on high if you're short on time.",True,SUPPORTED,0.01688981056213379,False
+ragtruth:13231:3,ragtruth,15124,"Mark the hinge placement on the connecting sides of the frames, ensuring it is the same distance from the bottom edges.",True,SUPPORTED,0.08962684869766235,False
+ragtruth:13290:5,ragtruth,15135,"In rare cases, fungi can lead to this condition.",True,SUPPORTED,0.42731690406799316,True
+ragtruth:13293:1,ragtruth,15135,"1. Group A beta-hemolytic streptococci (Streptococcus pyogenes): This type of bacteria is the most common cause of necrotizing fasciitis, accounting for around 70% of cases.",False,NUMERIC,0.9854452311992645,True
+ragtruth:13309:0,ragtruth,15138,"Chard is a vegetable that has large, fleshy but tender deep green leaves and thick, crisp stalks.",True,SUPPORTED,0.07456380128860474,False
+ragtruth:13362:1,ragtruth,15147,"First, lay a towel in the sink before filling it with hot water.",True,SUPPORTED,0.014719069004058838,False
+ragtruth:13374:0,ragtruth,15149,"To peel potatoes fast, you should first wash the whole, unpeeled potatoes.",True,SUPPORTED,0.2881367802619934,False
+ragtruth:13375:3,ragtruth,15149,3. Transfer the boiled potatoes to a bowl of ice water and let them cool for a few seconds.,True,SUPPORTED,0.24310541152954102,False
+ragtruth:13376:0,ragtruth,15149,"To peel potatoes quickly, follow these steps:",True,SUPPORTED,0.15043741464614868,False
+ragtruth:13428:2,ragtruth,15158,"Also, remove the broken lift chain from the lift arm.",True,SUPPORTED,0.04671788215637207,False
+ragtruth:13428:8,ragtruth,15158,"If the flush is slow, adjust the chain to make it tighter on the lift arm.",True,SUPPORTED,0.01287001371383667,False
+ragtruth:13466:2,ragtruth,15164,The most precipitation occurs in January with 0 inches.,True,SUPPORTED,0.013422608375549316,False
+ragtruth:13491:0,ragtruth,15168,"Based on the provided passages, here is how crab traps work:",True,SUPPORTED,0.5172713696956635,True
+ragtruth:13532:3,ragtruth,15175,"However, under the FEHA, a person only needs to have a mental or physical disability that limits a major life activity, not necessarily a substantial limitation.",True,SUPPORTED,0.017595350742340088,False
+ragtruth:13740:4,ragtruth,15210,"Additionally, MSM powder can help relieve muscular aches and pains and reduce inflammation due to injury or inflammatory diseases such as arthritis.",True,SUPPORTED,0.04425090551376343,False
+ragtruth:13917:2,ragtruth,15239,* Dizziness (mentioned in passage 5),False,UNRESOLVED,0.13359856605529785,False
+ragtruth:14007:0,ragtruth,15254,"Based on the provided passages, the main difference between an adverb clause and an adjective clause is as follows:",True,SUPPORTED,0.8972701877355576,True
+ragtruth:14055:9,ragtruth,15262,"Once the temperature reaches 150°F, remove the roast from the oven and let it rest for 30 minutes before slicing and serving.",True,SUPPORTED,0.05943012237548828,False
+ragtruth:14055:15,ragtruth,15262,5. Remove the roast from the oven and let it rest for 30 minutes before slicing and serving.,True,SUPPORTED,0.20314276218414307,False
+ragtruth:14056:0,ragtruth,15262,"Based on the given passages, here is how you can cook a frozen pork loin roast in the oven:",True,SUPPORTED,0.21884435415267944,False
+ragtruth:14097:2,ragtruth,15269,"Warm season grasses should be fertilized when the grass turns green in the early spring, while cool season grasses should be fertilized in the fall.",False,UNRESOLVED,0.9160965904593468,True
+ragtruth:14131:0,ragtruth,15275,"Examples of potential energy include a car parked on a hill, a ball at the top of a ramp, and a satellite in orbit.",False,UNRESOLVED,0.9696889445185661,True
+ragtruth:14133:2,ragtruth,15275,* Gravitational potential energy: A ball rolling down a hill has gravitational potential energy due to its height (Passage 3).,False,UNRESOLVED,0.9688558224588633,True
+ragtruth:14133:3,ragtruth,15275,* Elastic potential energy: A stretched rubber band has elastic potential energy due to its stretching (Passage 3).,False,UNRESOLVED,0.9905191957950592,True
+ragtruth:14134:3,ragtruth,15275,* An airplane in flight has a large amount of kinetic energy due to its large mass and fast velocity (Passage 1).,True,SUPPORTED,0.02963268756866455,False
+ragtruth:14135:13,ragtruth,15275,+ A satellite in orbit (Passage 2),True,SUPPORTED,0.4542692303657532,True
+ragtruth:14282:0,ragtruth,15300,Unable to answer based on given passages.,True,SUPPORTED,0.8589111566543579,True
+ragtruth:14283:5,ragtruth,15300,"Nonetheless, this passage does provide some insight into the overall cost range for a deck construction project, which could be used as a rough estimate for the cost of a second floor installation.",False,UNRESOLVED,0.8964076489210129,True
+ragtruth:14284:0,ragtruth,15300,"Based on the provided passages, the average cost to install a second floor in a house cannot be determined.",False,UNRESOLVED,0.922551840543747,True
+ragtruth:14291:6,ragtruth,15301,"If you mailed your taxes, you will have to wait 3 or 4 weeks after mailing in your taxes.",True,SUPPORTED,0.008201122283935547,False
+ragtruth:14294:0,ragtruth,15302,"Based on the given passages, it is clear that the effect of a carbon footprint is a measure of the negative impact of human activities on the environment.",True,SUPPORTED,0.713403582572937,True
+ragtruth:14295:2,ragtruth,15302,"Passage 2 mentions that the average per capita carbon footprint is 6 tons per year, with a third of that created by automobile emissions.",True,SUPPORTED,0.0060225725173950195,False
+ragtruth:14296:1,ragtruth,15302,The carbon footprint is typically measured in tons of CO2 released into the atmosphere.,True,SUPPORTED,0.017274141311645508,False
+ragtruth:14322:0,ragtruth,15308,"Based on the passages, patterned rollers can work well for both painting and skincare applications.",True,SUPPORTED,0.2647514343261719,False
+ragtruth:14368:3,ragtruth,15315,3. Wear gloves when removing ticks to avoid infection.,True,SUPPORTED,0.1601274609565735,False
+ragtruth:14396:1,ragtruth,15320,"According to the given passages, changes in body weight after a bowel movement are typically due to water and electrolyte loss, not fat loss.",False,UNRESOLVED,0.870723083615303,True
+ragtruth:14397:0,ragtruth,15320,"Based on the provided passages, the answer to the question ""When you have a bowel movement, do you lose weight?"" is:",True,SUPPORTED,0.32808661460876465,True
+ragtruth:14691:2,ragtruth,15369,"Satin paint is easier to work with, but flat paint will give a more aged look.",True,SUPPORTED,0.016607582569122314,False
+ragtruth:14700:0,ragtruth,15371,"Based on the passages, rocks refer to something solid, large, and grounded, often part of the earth's crust and sometimes exposed on the surface or underlying the soil.",True,SUPPORTED,0.04917651414871216,False
+ragtruth:14701:0,ragtruth,15371,"Based on the given passages, a rock is defined as the hard material of the earth's crust that is normally exposed on the surface or underlying the soil.",True,SUPPORTED,0.027321279048919678,False
+ragtruth:14705:0,ragtruth,15371,"Based on the provided passages, it appears that the main difference between a rock and a stone is their size.",True,SUPPORTED,0.7284400165081024,True
+ragtruth:14715:5,ragtruth,15373,+ Whole wheat flour,False,ENTITY,0.9648821465671062,True
+ragtruth:14715:12,ragtruth,15373,* Rye berries,False,UNRESOLVED,0.8828196451067924,True
+ragtruth:14715:13,ragtruth,15373,* Rye flour,False,UNRESOLVED,0.7528209835290909,True
+ragtruth:14715:14,ragtruth,15373,* Malted rye flour,False,UNRESOLVED,0.9778283648192883,True
+ragtruth:14715:19,ragtruth,15373,* Barley sugar,False,UNRESOLVED,0.942933477461338,True
+ragtruth:14715:22,ragtruth,15373,* Triticale bread,False,UNRESOLVED,0.8032761812210083,True
+ragtruth:14717:8,ragtruth,15373,It is always best to check the ingredient label to determine if a food contains gluten.,False,UNRESOLVED,0.821690633893013,True
+ragtruth:14751:5,ragtruth,15379,2. Switch to the Data tab in the Microsoft Excel ribbon and locate the Sort & Filter group.,True,SUPPORTED,0.010321259498596191,False
+ragtruth:14753:5,ragtruth,15379,The names correspond to the headings typed in the first row of your data.,True,SUPPORTED,0.026245713233947754,False
+ragtruth:14763:3,ragtruth,15381,"Therefore, the normal range for BNP is likely to be between 0-1 ng/mL or closer to 0.",False,NUMERIC,0.9898613039404154,True
+ragtruth:14764:4,ragtruth,15381,"Given this context, it can be inferred that a normal BNP level would be within the range that is typical for a healthy individual and does not indicate heart failure.",False,UNRESOLVED,0.6544418036937714,True
+ragtruth:14773:2,ragtruth,15383,"Serving others should not be for self-serving motives, but out of love with no expectations of anything in return (passage 3).",True,SUPPORTED,0.8164763301610947,True
+ragtruth:14777:3,ragtruth,15383,"When we truly know God, our natural response is a desire to love and serve Him in return, and serving others is a way to do so.",True,SUPPORTED,0.13299590349197388,False
+ragtruth:14803:0,ragtruth,15388,"Based on passage 3, the average temperature in Bucharest, Romania in summer (July and August) is around 23 °C (73 °F).",True,SUPPORTED,0.013391733169555664,False
+ragtruth:14817:4,ragtruth,15390,"Accordingly, the answer to the question is:",True,SUPPORTED,0.42907869815826416,True
+ragtruth:14818:5,ragtruth,15390,4. Use a door panel removal tool to pry the door panel off of the HHR rear door.,True,SUPPORTED,0.0702446699142456,False
+ragtruth:14844:4,ragtruth,15395,Be careful not to let the crumbs brown.,True,SUPPORTED,0.016411304473876953,False
+ragtruth:14845:1,ragtruth,15395,Push torn pieces or chunks of white bread through the shredding disk of a food processor to make coarse crumbs.,True,SUPPORTED,0.043260157108306885,False
+ragtruth:14846:9,ragtruth,15395,"Note: Depending on the recipe, you may want to adjust the cooking time or ingredient proportions accordingly.",False,UNRESOLVED,0.8370972722768784,True
+ragtruth:14848:11,ragtruth,15395,4. Being careful not to let the crumbs brown.,True,SUPPORTED,0.409162700176239,True
+ragtruth:14856:0,ragtruth,15397,"To breed a Shugabeats in My Singing Monsters, you must first obtain the Shugabush Monster from another island.",True,SUPPORTED,0.044361412525177,False
+ragtruth:14856:4,ragtruth,15397,The order of the monsters does not matter.,True,SUPPORTED,0.08242422342300415,False
+ragtruth:14859:3,ragtruth,15397,2. Hatch the Shugabush Monster to create an egg.,False,UNRESOLVED,0.3244870901107788,True
+ragtruth:14997:2,ragtruth,15420,(Passage 1),True,SUPPORTED,0.6058483421802521,True
+ragtruth:14998:6,ragtruth,15420,* GS1 Originated UPC and EAN codes,True,SUPPORTED,0.14804214239120483,False
+ragtruth:15006:1,ragtruth,15422,"They can be either monozygotic (identical), meaning they develop from one zygote that splits and forms two embryos, or dizygotic (fraternal), meaning they develop from two different eggs with each being fertilized by its own sperm cell.",True,SUPPORTED,0.030394911766052246,False
+ragtruth:15010:3,ragtruth,15422,"Dizygotic (fraternal) twins, on the other hand, occur when two different eggs are fertilized by separate sperm cells.",True,SUPPORTED,0.4012404680252075,True
+ragtruth:15102:6,ragtruth,15438,"Ensure that if your jewelry has gemstones, they won't be affected by the saltwater.",True,SUPPORTED,0.02279365062713623,False
+ragtruth:15106:6,ragtruth,15438,Rinse the jewelry with cool water and buff it dry with a soft cloth.,True,SUPPORTED,0.02518928050994873,False
+ragtruth:15107:0,ragtruth,15438,"Based on the given passages, here's a brief answer to the question ""How to clean tarnished jewelry at home"":",True,SUPPORTED,0.5183662176132202,True
+ragtruth:15129:3,ragtruth,15442,"2. Check the French white pages (Pages Jaunes): You can use the English version of the French white pages, http://www.pagesjaunes.fr/, to search for someone in France.",True,SUPPORTED,0.050242483615875244,False
+ragtruth:15130:5,ragtruth,15442,"4. Click ""trouver"" to search for the name, and the search results will display name, address, and phone number for all listings that match your search criteria.",True,SUPPORTED,0.2186087965965271,False
+ragtruth:15195:8,ragtruth,15453,"The passage explains how one copy of the lien entry form, along with supporting documents, will be attached to the titling documentation, while another copy will be sent to the Michigan Liquor Control Commission.",False,ENTITY,0.5756441056728363,True
+ragtruth:15199:1,ragtruth,15454,It is formed by the collapsing of the ground.,True,SUPPORTED,0.7262351214885712,True
+ragtruth:15201:3,ragtruth,15454,"3. Location: Calderas are found at the top of volcanoes, while craters can be found on the surface of other planetary bodies such as the moon or asteroids.",False,UNRESOLVED,0.9606473632156849,True
+ragtruth:15201:4,ragtruth,15454,"Therefore, based on the given passages, a caldera is different from a crater in terms of its formation, size, and location.",True,SUPPORTED,0.6123917400836945,True
+ragtruth:15273:5,ragtruth,15466,5. Detoxification: Cupping can help detoxify the body by removing impurities and toxins through the skin (Passage 1).,False,UNRESOLVED,0.9519657269120216,True
+ragtruth:15345:5,ragtruth,15478,Unable to answer based on given passages.,True,SUPPORTED,0.9699113294482231,True
+ragtruth:15345:7,ragtruth,15478,* Building muscle strength and endurance,False,UNRESOLVED,0.9489276073873043,True
+ragtruth:15461:4,ragtruth,15497,"Therefore, the choice between refined and unrefined coconut oil depends on personal preferences regarding flavor, aroma, and cooking methods.",True,SUPPORTED,0.6863435208797455,True
+ragtruth:15465:8,ragtruth,15498,"Note: If you need to change your address for a business, you will need to provide additional documentation, such as proof of ownership or authorization, to verify your identity.",False,UNRESOLVED,0.7495608031749725,True
+ragtruth:15466:3,ragtruth,15498,"Additionally, you can use the USPS website to check the status of your address change and view any updates to your account.",False,UNRESOLVED,0.990773287601769,True
+ragtruth:15552:4,ragtruth,15513,"Also, if you're traveling with pets, make sure to read about air travel with pets, pet vaccinations, pet-friendly hotels, and rules for pets on German trains.",True,SUPPORTED,0.025836467742919922,False
+ragtruth:15555:4,ragtruth,15513,4. Plan your itinerary: Decide on the places you want to visit and create an itinerary that suits your interests and budget (Passage 2).,True,SUPPORTED,0.5565631091594696,True
+ragtruth:15555:6,ragtruth,15513,6. Pack accordingly: Make sure to pack appropriate clothing and gear for the season and activities you plan to do in Germany (Passage 2).,False,UNRESOLVED,0.9598139524459839,True
+ragtruth:15556:18,ragtruth,15513,* Pack appropriately for the season and activities you plan to do.,False,UNRESOLVED,0.9514989405870438,True
+ragtruth:15557:7,ragtruth,15513,"6. Pack appropriately: Germany can get quite chilly, especially in the winter months, so pack warm clothing and comfortable shoes for sightseeing.",False,UNRESOLVED,0.9913331978023052,True
+ragtruth:15627:7,ragtruth,15525,"Therefore, the answer to the question is: You can use Favotter.net, Favstar.fm, or a web-based website to track who likes your tweets, or you can set up your Twitter account settings to receive email notifications.",True,SUPPORTED,0.029763877391815186,False
+ragtruth:15628:0,ragtruth,15525,"Based on the given passages, here is how you can tell who liked your tweet:",True,SUPPORTED,0.32657819986343384,True
+ragtruth:15648:1,ragtruth,15529,This can allow both employers and employees to save money.,True,SUPPORTED,0.03497803211212158,False
+ragtruth:15648:4,ragtruth,15529,The employer then pays a corresponding amount into the relevant pension scheme.,True,SUPPORTED,0.933838427066803,True
+ragtruth:15675:4,ragtruth,15533,4. Poor hygiene: Passage 2 mentions that poor hygiene and topical applications can contribute to oily skin.,True,SUPPORTED,0.10024726390838623,False
+ragtruth:15677:1,ragtruth,15533,1. Genetics: Oily skin can be inherited from one's parents.,True,SUPPORTED,0.15534305572509766,False
+ragtruth:15753:4,ragtruth,15546,This process continues until the customer's account is debited no more than five times within a 24-hour period.,False,NUMERIC,0.998270146897994,True
+ragtruth:15755:4,ragtruth,15546,This process continues until your account is closed or your balance is depleted.,False,UNRESOLVED,0.9976413766853511,True
+ragtruth:15777:10,ragtruth,15550,9. Closing openings on a backpack or tent.,False,UNRESOLVED,0.850223571062088,True
+ragtruth:15788:0,ragtruth,15552,"Based on the given passages, people born in October may possess a great interest in form and structure, making them suitable for careers in architecture, interior design, or related fields.",True,SUPPORTED,0.03971832990646362,False
+ragtruth:15900:3,ragtruth,15572,"As a switch, it uses a small amount of electricity to control a gate on a larger supply of electricity.",True,SUPPORTED,0.06564420461654663,False
+ragtruth:15900:4,ragtruth,15572,The transistor works when the electrons and the holes start moving across the two junctions between the n-type and p-type silicon.,True,SUPPORTED,0.022395610809326172,False
+ragtruth:16056:2,ragtruth,12167,Video guides showing what each skill move looks like are available at the top of the relevant page.,False,UNRESOLVED,0.013667285442352295,False
+ragtruth:16060:0,ragtruth,12167,"Based on the given passages, here is how to perform skill moves in FIFA 16 on Xbox One:",True,SUPPORTED,0.6626369059085846,True
+ragtruth:16060:2,ragtruth,12167,"This will allow your player to perform various skill moves such as flip fouls, step-overs, and heel-to-heel turns.",False,UNRESOLVED,0.9927308233454823,True
+ragtruth:16360:1,ragtruth,12218,"Therefore, the 1099-PATR form should be placed on line 6 of the 1040 form as an attachment.",False,NUMERIC,0.9710711538791656,True
+ragtruth:16418:12,ragtruth,12228,"6. Finally, use the ""Line"" tool in GeoGebra to connect the top of the cone to the bottom of the cone.",False,ENTITY,0.96551064401865,True
+ragtruth:16419:0,ragtruth,12228,"Based on the provided passages, here is how you can draw a truncated cone in GeoGebra:",False,UNRESOLVED,0.36330318450927734,True
+ragtruth:16419:2,ragtruth,12228,"2. Use the command ""Cone"" in GeoGebra to create the cone.",False,UNRESOLVED,0.9606854803860188,True
+ragtruth:16420:0,ragtruth,12228,"Based on the given passages, here are the steps to draw a truncated cone in GeoGebra:",False,UNRESOLVED,0.29216867685317993,False
+ragtruth:16420:3,ragtruth,12228,This line will serve as the axis of symmetry for the cone.,False,UNRESOLVED,0.994043858256191,True
+ragtruth:16420:9,ragtruth,12228,Note that the exact dimensions of the cone can be adjusted based on the measurements provided in the passages.,False,UNRESOLVED,0.5747221112251282,True
+ragtruth:16421:1,ragtruth,12228,1. Draw a circle with a diameter equal to the base diameter of the truncated cone.,False,UNRESOLVED,0.9289055615663528,True
+ragtruth:16421:2,ragtruth,12228,2. Draw a second circle with a diameter equal to the top diameter of the truncated cone.,False,UNRESOLVED,0.9519267231225967,True
+ragtruth:16421:3,ragtruth,12228,3. Draw a line connecting the center of the two circles.,False,UNRESOLVED,0.9452848806977272,True
+ragtruth:16421:5,ragtruth,12228,5. Draw a vertical line from the point where the line intersects the first circle to the center of the second circle.,False,UNRESOLVED,0.9869536552578211,True
+ragtruth:16421:10,ragtruth,12228,"Alternatively, you can also use the 3D capabilities of GeoGebra to create a truncated cone.",False,UNRESOLVED,0.9966038300190121,True
+ragtruth:16421:16,ragtruth,12228,Either method should allow you to create a truncated cone in GeoGebra.,True,SUPPORTED,0.8076057136058807,True
+ragtruth:16456:1,ragtruth,12234,"The passages only provide contact information and a brief statement about the company's mission and values, but do not include any information about the company's physical location.",True,SUPPORTED,0.9215126931667328,True
+ragtruth:16469:2,ragtruth,12236,"Therefore, the answer to the question would be: cycling.",False,UNRESOLVED,0.9661169573664665,True
+ragtruth:16563:4,ragtruth,12252,"Make a list of all employees and their duties, and create a chart of work days and hours for each day.",True,SUPPORTED,0.008256494998931885,False
+ragtruth:16635:17,ragtruth,12264,"Based on the provided passages, there is no specific instruction on how to force the removal of a printer if the above steps fail.",True,SUPPORTED,0.9565719664096832,True
+ragtruth:16662:3,ragtruth,12269,"Over the last 10 to 15 years, technology has drastically changed attitudes and processes in the workplace.",True,SUPPORTED,0.0080985426902771,False
+ragtruth:16664:1,ragtruth,12269,"Specifically, technology has improved efficiency and increased productivity in the workplace (passage 1) and has transformed the way businesses operate and what is perceived as possible in the workplace (passage 2).",True,SUPPORTED,0.09838080406188965,False
+ragtruth:16664:3,ragtruth,12269,"Overall, these changes have greatly impacted the way work is done and have led to a more dynamic and flexible workplace.",True,SUPPORTED,0.8092826157808304,True
+ragtruth:16774:2,ragtruth,12287,Differences:,True,SUPPORTED,0.2672725319862366,False
+ragtruth:16799:5,ragtruth,12291,"* Good source of vitamins, minerals, and antioxidants",True,SUPPORTED,0.14651274681091309,False
+ragtruth:16881:4,ragtruth,12305,This step is important as it helps prevent rot and ensures the potatoes have the best chance of growing successfully.,False,UNRESOLVED,0.9781895913183689,True
+ragtruth:16897:6,ragtruth,12308,"After showering, pat or stroke your hair with a towel to dry it, avoiding rubbing motions that can cause damage.",True,SUPPORTED,0.0073580145835876465,False
+ragtruth:16898:1,ragtruth,12308,1. Rinse your hair thoroughly with water until there are no more suds coming out.,True,SUPPORTED,0.9349916949868202,True
+ragtruth:16898:9,ragtruth,12308,"9. Once your hair is dry, use a hair dryer to complete the drying process.",True,SUPPORTED,0.15495425462722778,False
+ragtruth:16905:13,ragtruth,12309,* Fights fleas when bathed in an ACV-soap mixture,True,SUPPORTED,0.07273495197296143,False
+ragtruth:16907:6,ragtruth,12309,"* Soothe itchy ears by using a diluted solution of apple cider vinegar (50% water, 50% vinegar) on a cotton swab or gauze pad.",True,SUPPORTED,0.028840243816375732,False
+ragtruth:16934:3,ragtruth,12314,"On the other hand, when you breathe out, your diaphragm relaxes and moves upward into the chest cavity, reducing the space in the chest cavity.",True,SUPPORTED,0.034539103507995605,False
+ragtruth:16937:4,ragtruth,12314,"The intercostal muscles between the ribs also contract, expanding the ribcage and further increasing the space in the chest cavity.",True,SUPPORTED,0.935994029045105,True
+ragtruth:17100:2,ragtruth,12342,These services offer toll-free and US local numbers that can be forwarded to any US number or used with SIP devices for outgoing calls.,True,SUPPORTED,0.08696049451828003,False
+ragtruth:17105:9,ragtruth,12342,"Some examples of companies offering this service include Twilio, Vonage, and RingCentral.",False,ENTITY,0.9967728247866035,True
+ragtruth:17115:3,ragtruth,12344,"In extreme cases where the entire sewer line needs to be replaced, the cost can range from $3,000 to $12,000.",True,SUPPORTED,0.039592444896698,False
+ragtruth:17235:19,ragtruth,12364,"1. Stir sugar, cream, and milk together in a saucepan over low heat until the sugar has dissolved.",True,SUPPORTED,0.13458353281021118,False
+ragtruth:17236:6,ragtruth,12364,"Note that the passages do not provide a specific recipe for making ice cream, but rather provide general steps and tips for making ice cream using an ice cream maker.",True,SUPPORTED,0.8696098774671555,True
+ragtruth:17237:5,ragtruth,12364,"3. Pour cold ice cream mix into an ice cream maker, turn on the machine, and churn according to manufacturer's directions, 20 to 25 minutes.",True,SUPPORTED,0.3538752794265747,True
+ragtruth:17255:3,ragtruth,12367,"* Math: Measuring water and comparing quantities helps children understand mathematical concepts such as volume, capacity, and fractions.",True,SUPPORTED,0.8017147481441498,True
+ragtruth:17255:6,ragtruth,12367,"* Collaboration: Water play often involves group activities, fostering teamwork, communication, and social skills.",False,UNRESOLVED,0.9192232638597488,True
+ragtruth:17399:4,ragtruth,12391,* Dumbbell bench presses,True,SUPPORTED,0.15950781106948853,False
+ragtruth:17399:6,ragtruth,12391,"Modified tri-set for the chest, pushups, and dumbbell bench presses.",True,SUPPORTED,0.03252589702606201,False
+ragtruth:17516:1,ragtruth,12414,1. Begin by bringing a large pot of water to a boil.,True,SUPPORTED,0.34351664781570435,True
+ragtruth:17519:9,ragtruth,12414,2. Crack egg into pod.,True,SUPPORTED,0.2611774802207947,False
+ragtruth:17569:0,ragtruth,12423,The diaphragm muscle contracts to take air into the lungs and relaxes to let it out.,True,SUPPORTED,0.008103907108306885,False
+ragtruth:17571:1,ragtruth,12423,"1. The diaphragm muscle contracts to take air into the lungs, moving down from the bottom of the rib cage towards the abdominal region.",True,SUPPORTED,0.025849580764770508,False
+ragtruth:17754:0,ragtruth,12455,"SMS stands for Short Message Service, commonly referred to as a text message, and allows you to send a text message of up to 160 characters to another device.",True,SUPPORTED,0.10242187976837158,False
+ragtruth:17754:4,ragtruth,12455,"SMS is restricted to sending text-only messages, whereas MMS allows a combination of text, pictures, sounds, and videos.",True,SUPPORTED,0.00740736722946167,False
+ragtruth:17758:8,ragtruth,12455,"* SMS messages are limited to 160 characters and can be split into multiple parts, while MMS messages can carry a larger size of content.",True,SUPPORTED,0.02519279718399048,False

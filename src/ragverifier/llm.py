@@ -30,6 +30,7 @@ class CachedChatClient:
                 "(cache_key TEXT PRIMARY KEY, response TEXT NOT NULL, usage_json TEXT)"
             )
         self.usage: list[dict[str, Any]] = []
+        self.fresh_calls = 0  # requests answered by the server, not the cache (for timing)
 
     def complete_json(self, system: str, user: str) -> tuple[dict[str, Any], dict[str, Any]]:
         if not self.model or not self.api_key:
@@ -87,5 +88,6 @@ class CachedChatClient:
                 (cache_key, json.dumps(result), json.dumps(usage)),
             )
         self.usage.append(usage)
+        self.fresh_calls += 1
         time.sleep(0.05)
         return result, usage

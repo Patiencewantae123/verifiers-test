@@ -1,8 +1,13 @@
-"""Copy the latest charts, result files and processed data into one folder."""
+"""Copy the latest charts, result files and processed data into one folder, and merge each
+run's per-verifier predictions into one table (outputs/merged/)."""
 import argparse
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
+
+import yaml
+
+from ragverifier.merged import write_merged
 
 RESULT_SUFFIXES = {".json", ".csv", ".md", ".yaml"}
 
@@ -13,12 +18,17 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=Path("data/processed"))
     parser.add_argument("--out", type=Path, default=Path("outputs"))
     parser.add_argument("--paper", type=Path, default=Path("paper"), help="Output of scripts/03_paper.py.")
+    parser.add_argument("--screening", type=Path, help="Run copied to results/ (default: newest finished run).")
+    parser.add_argument("--confirm", type=Path, help="Confirmatory run, copied to results/confirmatory/.")
     args = parser.parse_args()
 
     # Newest finished run (a running one has no stage1_table.md yet).
     runs = [run for run in sorted(args.results.glob("01_diagnose_*")) if (run / "stage1_table.md").exists()]
-    sources = [args.results / "data_overview", *runs[-1:]]
-    groups: dict[str, list[Path]] = {"graphs": [], "results": [], "data": []}
+    screening = args.screening or (runs[-1] if runs else None)
+    sources = [args.results / "data_overview", *([screening] if screening else [])]
+    groups: dict[str, list[Path]] = {"graphs": [], "results": [], "results/confirmatory": [], "data": []}
+    if args.confirm:  # its charts are in the paper figures (Table 5, Figure 7)
+        groups["results/confirmatory"] = sorted(p for p in args.confirm.glob("*") if p.suffix in RESULT_SUFFIXES)
     for folder in sources:
         for path in sorted(folder.glob("*")):
             if path.suffix == ".png":
@@ -37,10 +47,13 @@ def main() -> None:
     lines = [
         "# Stage 1 outputs", "",
         f"Collected {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC by `scripts/collect_outputs.py` from "
-        + ", ".join(f"`{folder.as_posix()}`" for folder in [*sources, args.data]) + ".",
+        + ", ".join(f"`{folder.as_posix()}`" for folder in [*sources, *([args.confirm] if args.confirm else []),
+                                                             args.data]) + ".",
         "Re-run that script after a new Stage 1 run to refresh this folder.", "",
     ]
     for group, paths in groups.items():
+        if not paths and group == "results/confirmatory":
+            continue
         target = args.out / group
         shutil.rmtree(target, ignore_errors=True)  # drop files from an older run
         target.mkdir(parents=True)
@@ -50,6 +63,18 @@ def main() -> None:
             size = path.stat().st_size
             shown = f"{size / 2**20:.1f} MB" if size >= 2**20 else f"{size / 2**10:.0f} KB"
             lines.append(f"- `{path.name}` ({shown}), from `{path.parent.as_posix()}`")
+        lines.append("")
+    # One table per run: all sets, all verifiers, with the evidence documents.
+    tiers = {tier: run for tier, run in (("screening", screening), ("confirmatory", args.confirm)) if run}
+    if tiers:
+        config = yaml.safe_load((next(iter(tiers.values())) / "config.yaml").read_text(encoding="utf-8"))
+        target = args.out / "merged"
+        shutil.rmtree(target, ignore_errors=True)
+        lines += ["## merged/", ""]
+        for path in write_merged(target, tiers, config, Path(config["data_dir"]), args.data):
+            size = path.stat().st_size
+            shown = f"{size / 2**20:.1f} MB" if size >= 2**20 else f"{size / 2**10:.0f} KB"
+            lines.append(f"- `{path.name}` ({shown})")
         lines.append("")
     (args.out / "README.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))

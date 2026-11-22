@@ -1,0 +1,28 @@
+verifier,name,family,params,model,revision,trained_on_ragtruth,threshold,auroc_ragtruth_test,auroc_halu_eval,auroc_halu_eval_single,auroc_faithbench
+roberta_large_mnli,RoBERTa-large MNLI,"Zero-shot NLI, 3-way",356M,FacebookAI/roberta-large-mnli,2a8f12d27941090092df78e4ba6f0928eb5eac98,no,0.7704671823617537,0.6355,0.6348,0.7217,0.4902
+roberta_large_anli,RoBERTa-large ANLI,"Zero-shot NLI, 3-way",355M,ynie/roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli,5b605abab9b75bc87ab66cfc049ef58d9d64b8ed,no,0.879901147626806,0.7364,0.6578,0.7656,0.5337
+bart_large_mnli,BART-large MNLI,"Zero-shot NLI, 3-way",407M,facebook/bart-large-mnli,d7645e127eaf1aefc7862fd59a17a5aa8558b8ce,no,0.4510808383667609,0.712,0.6213,0.7147,0.5248
+deberta_base_nli,DeBERTa-v3-base NLI,"Zero-shot NLI, 3-way",184M,MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli,6f5cf0a2b59cabb106aca4c287eed12e357e90eb,no,0.38022024154663087,0.7315,0.6455,0.7465,0.5361
+deberta_large_nli,DeBERTa-v3-large NLI,"Zero-shot NLI, 3-way",435M,MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli,b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7,no,0.5300126552581788,0.8074,0.69,0.8044,0.5769
+deberta_long_nli,DeBERTa-base long NLI,"Zero-shot NLI, 3-way",184M,tasksource/deberta-base-long-nli,04dcf11f844b07bc57015169fca2b7d6df8299d5,no,0.5617704849690199,0.809,0.6989,0.8543,0.5883
+crossencoder_deberta_base,CrossEncoder DeBERTa-v3-base,"Zero-shot NLI, 3-way",184M,cross-encoder/nli-deberta-v3-base,6c749ce3425cd33b46d187e45b92bbf96ee12ec7,no,0.41130167230823644,0.5574,0.5861,0.5506,0.4958
+deberta_large_zeroshot,DeBERTa-v3-large zeroshot v2,Binary entailment,435M,MoritzLaurer/deberta-v3-large-zeroshot-v2.0,cf44676c28ba7312e5c5f8f8d2c22b3e0c9cdae2,no,0.6800297927856446,0.8026,0.7211,0.7868,0.6031
+modernbert_large_zeroshot,ModernBERT-large zeroshot v2,Binary entailment,396M,MoritzLaurer/ModernBERT-large-zeroshot-v2.0,a51e07b524299e309dd2b88d48b0cfa2bd9ec598,no,0.39977874755859377,0.7868,0.6976,0.7969,0.6134
+bge_m3_zeroshot,BGE-M3 zeroshot v2,Binary entailment,568M,MoritzLaurer/bge-m3-zeroshot-v2.0,9abf1c8aaeb82a2447809c20753ed0b106b76652,no,0.7800799369812011,0.767,0.6635,0.7729,0.6282
+albert_vitaminc,ALBERT-xlarge VitaminC,Fact verification,59M,tals/albert-xlarge-vitaminc-mnli,3082ba54344bd9ddada2be1c5e9b4131721d2a5d,no,0.30201338591286914,0.7879,0.6303,0.7612,0.5898
+hhem,HHEM-2.1-Open,Grounding classifiers,110M,vectara/hallucination_evaluation_model,de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8,no,0.3608460469124839,0.8113,0.6334,0.7187,0.6388
+alignscore_base,AlignScore-base,Grounding classifiers,125M,yzha/AlignScore,8509e78d25bb914939fc585c626500c9b2944249,no,0.5199744816031306,0.7574,0.671,0.7703,0.5941
+alignscore_large,AlignScore-large,Grounding classifiers,355M,yzha/AlignScore,8509e78d25bb914939fc585c626500c9b2944249,no,0.43999593790154906,0.768,0.6854,0.7911,0.5763
+minicheck_roberta,MiniCheck-RoBERTa,Grounding classifiers,355M,lytang/MiniCheck-RoBERTa-Large,74c8919647e61ed0f71bc177d94f10930f090068,no,0.5819205282954499,0.8257,0.6766,0.7628,0.6618
+minicheck_deberta,MiniCheck-DeBERTa,Grounding classifiers,435M,lytang/MiniCheck-DeBERTa-v3-Large,2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb,no,0.6175686648115516,0.8482,0.6622,0.7263,0.6135
+minicheck_flan_t5,MiniCheck-Flan-T5,Grounding classifiers,783M,lytang/MiniCheck-Flan-T5-Large,96eafd01cee2d16cf81aaa2fb226b14f422a37b3,no,0.8259031448839232,0.8551,0.645,0.763,0.5974
+factcg,FactCG-DeBERTa,Grounding classifiers,435M,yaxili96/FactCG-DeBERTa-v3-Large,0430e3509dbd28d2dff7a117c0eae25359ff3e80,no,0.386990441121161,0.8836,0.6934,0.8456,0.6708
+lettucedetect_v2,LettuceDetect v2,Token-level detectors,308M,KRLabsOrg/lettucedect-v2-mmbert-base,e4b105921ef7e58340279ebd0b4d24af428ca197,yes,0.1395408844947815,0.9061,0.6272,0.7993,0.7112
+lettucedetect_large,LettuceDetect-large,Token-level detectors,396M,KRLabsOrg/lettucedect-large-modernbert-en-v1,22296c700ef0ba4ab3e5c9afffa0185caaf61e52,yes,0.299176961183548,0.9184,0.6188,0.7315,0.6611
+qwen25_judge,Qwen2.5-0.5B judge,Prompted judges,494M,Qwen/Qwen2.5-0.5B-Instruct,7ae557604adf67be50417f59c2c2f167def9a775,no,0.03346986841410399,0.6,0.4993,0.5453,0.4706
+qwen3_small_judge,Qwen3-0.6B judge,Prompted judges,752M,Qwen/Qwen3-0.6B,c1899de289a04d12100db370d81485cdf75e47ca,no,0.02952762296423316,0.771,0.5917,0.7606,0.577
+qwen3_judge,Qwen3-1.7B judge,Prompted judges,2.0B,Qwen/Qwen3-1.7B,70d244cc86ccca08cf5af4e1e306ecf908b1ad5e,no,0.01999999993203464,0.7284,0.6347,0.7549,0.5448
+granite_guardian,Granite Guardian 3.2,Prompted judges,3.3B,ibm-granite/granite-guardian-3.2-3b-a800m,3de033d89b499a18d9a573b5192bf3b967ef48c5,no,0.6532116707181558,0.7796,0.6454,0.8371,0.5071
+llm_judge,"LLM judge (Llama-3.1-8B, local)",Prompted judges,8.0B,llama3.1:8b-ctx8k,,no,0.01,0.6532,0.686,0.7925,0.5683
+llm_judge_logprob,"LLM judge, P(Yes) (Llama-3.1-8B, 4-bit)",Prompted judges,8.0B,llama3.1:8b-ctx8k,sha256-667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29,no,0.030041266019294802,0.8185,0.6836,0.8335,0.6408
+bespoke_minicheck_q4,Bespoke-MiniCheck-7B (4-bit),Prompted judges,7.7B,bespoke-minicheck:ctx8k,sha256-78b0a71988a541f68f360986abbc7e8213e734b85f3553225993e0391a56dbef,no,0.6132759737870067,0.8967,0.6634,0.7936,0.6579

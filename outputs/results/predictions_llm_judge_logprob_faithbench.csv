@@ -1,0 +1,801 @@
+example_id,dataset,source_id,sentence,supported,error_type,unsupported_score,predicted_unsupported
+faithbench:1:0:0,faithbench,1:0,"The film ""Poseidon"" grossed $181,674,817 at the worldwide box office, with a production budget of $160 million.",False,UNRESOLVED,0.0004743270943892153,False
+faithbench:1:3:0,faithbench,1:3,"The film Poseidon was a moderate financial success, generating worldwide box office revenue of over $181 million against a production budget of $160 million.",False,NUMERIC,0.00446958100886663,False
+faithbench:1:8:0,faithbench,1:8,"The film ""Poseidon"" earned $181,674,817 at the global box office, while its production budget was $160 million.",False,UNRESOLVED,0.00029512483879223783,False
+faithbench:1:10:1,faithbench,1:10,This song is featured on singer-songwriter James Taylor's fourteenth studio album.,False,UNRESOLVED,0.9555840354357852,True
+faithbench:1:11:1,faithbench,1:11,It is associated with singer-songwriter James Taylor's fourteenth studio album.,False,UNRESOLVED,0.8489903019905023,True
+faithbench:1:11:3,faithbench,1:11,The information provided seems to be incorrect or misleading.,False,UNRESOLVED,0.7163135964696116,True
+faithbench:1:11:5,faithbench,1:11,"The correct information should be that ""Hourglass"" is a song by Disclosure, and it is not directly related to James Taylor's album.",False,UNRESOLVED,0.3821144226477754,True
+faithbench:1:13:0,faithbench,1:13,"Disclosure, a British electronic duo, released a song titled ""Hourglass"".",False,UNRESOLVED,0.02302283979608788,False
+faithbench:1:13:1,faithbench,1:13,"James Taylor, a singer-songwriter, also has a studio album named 'Hourglass', which is his fourteenth.",False,UNRESOLVED,0.9307757419232021,True
+faithbench:1:20:0,faithbench,1:20,"The passage indicates that as of a certain point, over 10 million cases of COVID-19 have been reported in more than 190 countries and 200 territories, leading to over 500,000 deaths.",False,NUMERIC,0.6369425785715459,True
+faithbench:1:25:0,faithbench,1:25,Here is a concise summary of the passage:,True,SUPPORTED,0.20431646735154074,True
+faithbench:1:30:0,faithbench,1:30,"On February 22, 2020, there were 77,984 confirmed cases of a virus, present in all provinces of China and more than two dozen other countries.",False,UNRESOLVED,0.0018716764052120194,False
+faithbench:1:32:2,faithbench,1:32,"- 77,984 cases have been confirmed",True,SUPPORTED,0.0012717365453521756,False
+faithbench:1:32:4,faithbench,1:32,- Cases have been confirmed in over 25 other countries outside of China,False,NUMERIC,0.04314462681625619,True
+faithbench:1:37:0,faithbench,1:37,"As of February 22, 2020, there were 77,984 confirmed cases of the virus, including cases in all provinces of China and over two dozen other countries.",False,UNRESOLVED,0.0012160369706470942,False
+faithbench:1:38:1,faithbench,1:38,These cases have been reported in all provinces of China as well as in more than two dozen other countries.,True,SUPPORTED,0.0008244823505357823,False
+faithbench:1:40:0,faithbench,1:40,"On February 22, 2020, there were 78,629 confirmed cases of a virus, with infections reported in all provinces of China and over two dozen other countries.",False,UNRESOLVED,0.0008596929567008527,False
+faithbench:1:42:1,faithbench,1:42,"As of February 22, 2020:",True,SUPPORTED,0.016308761343461153,False
+faithbench:1:42:2,faithbench,1:42,"- 78,629 cases have been confirmed",True,SUPPORTED,0.0017078807501917925,False
+faithbench:1:43:0,faithbench,1:43,"As of February 22, 2020, nearly 78,629 cases of the disease were confirmed, spreading across all of China's provinces and over 24 other countries.",False,NUMERIC,0.0013993981776844189,False
+faithbench:1:45:0,faithbench,1:45,"As of February 22, 2020, there were 78,629 confirmed cases of an unknown illness, spread across China and 26 other countries.",False,NUMERIC,0.09566615003951107,True
+faithbench:1:47:0,faithbench,1:47,"As of February 22, 2020, there were 78,629 confirmed cases of the virus, including cases in all provinces of China and over two dozen other countries.",False,UNRESOLVED,0.0008038037729560799,False
+faithbench:1:48:1,faithbench,1:48,These cases have been reported in all provinces of China as well as in more than two dozen other countries.,True,SUPPORTED,0.0010314545137715125,False
+faithbench:2:3:0,faithbench,2:3,Veeram is an Indian film title used for two different movies.,True,SUPPORTED,0.0036113968094761972,False
+faithbench:2:4:1,faithbench,2:4,"The first is an Indian Tamil action film from 2014, directed by Siva and produced by Vijaya Productions.",True,SUPPORTED,0.004609003032998271,False
+faithbench:2:9:2,faithbench,2:9,The second is a 2016 Indian epic historical drama film written and directed by Jayaraj.,True,SUPPORTED,0.051475238403021595,True
+faithbench:2:12:2,faithbench,2:12,1. Sheryl Lee:,False,UNRESOLVED,0.3104505643280099,True
+faithbench:2:12:3,faithbench,2:12,"- Appeared in the film ""Café Society"" in 2016",False,ENTITY,0.007211471237598577,False
+faithbench:2:12:4,faithbench,2:12,"- Reprised her role as Laura Palmer in the 2017 Showtime revival of ""Twin Peaks""",False,UNRESOLVED,0.034816859393203226,True
+faithbench:2:12:5,faithbench,2:12,2. Sheryl Lee Ralph:,False,UNRESOLVED,0.6046023023450147,True
+faithbench:2:13:1,faithbench,2:13,"That same year, Sheryl Lee Ralph played Madame Morrible in the Broadway production of 'Wicked'.",False,UNRESOLVED,0.022369331119175606,False
+faithbench:2:15:2,faithbench,2:15,"In 2016, Sheryl Lee appeared in Café Society and completed the revival of Twin Peaks.",True,SUPPORTED,0.05636251212286181,True
+faithbench:2:21:1,faithbench,2:21,"He starred in the film ""Finding Dory,"" directed by Andrew Stanton and co-directed by Angus MacLane, with a screenplay written by Stanton and Victoria Strouse.",False,UNRESOLVED,0.13194988029043475,True
+faithbench:2:22:0,faithbench,2:22,"Based solely on the information provided in the passage, here is a concise summary covering the core pieces of information:",True,SUPPORTED,0.19411465960552843,True
+faithbench:2:25:0,faithbench,2:25,"There is no information about Albert Lawrence Brooks in the passage, but rather a mention of Albert Lawrence Einstein.",False,NEGATION,0.9695737741075774,True
+faithbench:2:25:1,faithbench,2:25,"The passage actually appears to be discussing the movie ""Finding Dory"".",False,UNRESOLVED,0.5509617906596214,True
+faithbench:2:26:1,faithbench,2:26,The passage provides information about two individuals.,False,NUMERIC,0.11468030322425693,True
+faithbench:2:29:1,faithbench,2:29,"He was involved in the film ""Finding Dory,"" which was directed by Andrew Stanton with co-direction by Angus MacLane, and the screenplay was written by Stanton and Victoria Strouse.",False,UNRESOLVED,0.018604772354387844,False
+faithbench:2:30:0,faithbench,2:30,The passage provides information about two individuals with similar names but different professions and nationalities.,False,NUMERIC,0.01250758522412998,False
+faithbench:2:30:2,faithbench,2:30,"On the other hand, Tim Roth, born December 6, 1975, is a Canadian musician, serving as the guitarist, backing vocalist, and the only remaining founding member of the Canadian melodic death metal and progressive metal band, Into Eternity.",False,UNRESOLVED,0.17183961777136036,True
+faithbench:2:32:2,faithbench,2:32,"1. Timothy Simon Roth: An English actor and director born on May 14, 1961.",True,SUPPORTED,0.011166071863531246,False
+faithbench:2:32:3,faithbench,2:32,"2. Tim Roth: A Canadian musician born on December 6, 1975.",False,UNRESOLVED,0.5386433886639415,True
+faithbench:2:34:1,faithbench,2:34,"The first is an English actor and director born on May 14, 1961.",False,UNRESOLVED,0.002476554093139627,False
+faithbench:2:34:2,faithbench,2:34,"The second is a guitarist and founding member of the Canadian band Into Eternity, born on December 6, 1975.",True,SUPPORTED,0.06831389581298153,True
+faithbench:2:35:1,faithbench,2:35,"The passage describes two individuals with the name Tim Roth: one is an English actor and director born on May 14, 1961, and the other is a musician born on December 6, 1975, who is a founding member of the Canadian band Into Eternity.",False,NUMERIC,0.01862916571649431,False
+faithbench:2:36:1,faithbench,2:36,The passage mentions two individuals named Tim Roth.,True,SUPPORTED,0.08254380152685181,True
+faithbench:2:36:2,faithbench,2:36,"One is an English actor and director, Timothy Simon Roth, born on May 14, 1961.",True,SUPPORTED,0.08922773552251817,True
+faithbench:2:36:3,faithbench,2:36,"The other is a Canadian musician, Tim Roth, born on December 6, 1975, who is the guitarist and vocalist of the band Into Eternity.",False,UNRESOLVED,0.16754244340462543,True
+faithbench:2:37:0,faithbench,2:37,"Timothy Simon Roth, born May 14, 1961, is an English actor and director.",True,SUPPORTED,0.002687807909141915,False
+faithbench:2:39:0,faithbench,2:39,The passage describes two individuals named Tim Roth.,True,SUPPORTED,0.05527756586305366,True
+faithbench:2:40:3,faithbench,2:40,Police Scotland is currently conducting ongoing inquiries into the incident.,False,UNRESOLVED,0.004076357615241499,False
+faithbench:2:41:0,faithbench,2:41,"A car crash on the A9 north of Berriedale in Caithness happened around 14:00, resulting in several minor injuries.",False,UNRESOLVED,0.00022460560743564617,False
+faithbench:2:42:0,faithbench,2:42,"Here's a concise summary of the passage, covering the core pieces of information:",True,SUPPORTED,0.021505926695143618,False
+faithbench:2:42:2,faithbench,2:42,"One person died, and several others sustained minor injuries.",False,UNRESOLVED,0.06430739088131743,True
+faithbench:2:42:4,faithbench,2:42,Police Scotland is currently investigating the incident.,False,UNRESOLVED,0.003321732230919472,False
+faithbench:2:43:0,faithbench,2:43,A crash on the A9 in Caithness resulted in one person being taken to hospital with serious injuries and several others sustaining minor injuries.,False,UNRESOLVED,0.004203279669157678,False
+faithbench:2:45:0,faithbench,2:45,Here is a concise summary of the passage:,False,UNRESOLVED,0.0246421785382841,False
+faithbench:2:45:1,faithbench,2:45,"A multi-vehicle crash occurred on the A9 north of Berriedale in Caithness at around 14:00, resulting in minor injuries to several people.",False,UNRESOLVED,0.00019299043896892076,False
+faithbench:2:45:2,faithbench,2:45,"The road was closed with diversions put in place, and police investigations are ongoing.",False,UNRESOLVED,0.0005720696815061377,False
+faithbench:2:46:0,faithbench,2:46,Here is a concise summary of the passage:,True,SUPPORTED,0.0246421785382841,False
+faithbench:2:46:1,faithbench,2:46,"A road incident occurred on the A9 in Caithness at 14:00, resulting in multiple minor injuries and one fatality (implied, but not explicitly stated).",False,UNRESOLVED,0.1207527408250878,True
+faithbench:2:46:2,faithbench,2:46,"The road was closed, with diversions in place, and police inquiries are ongoing.",False,UNRESOLVED,0.0005974619144728521,False
+faithbench:2:47:2,faithbench,2:47,Police Scotland is currently investigating the incident.,False,UNRESOLVED,0.003321732230919472,False
+faithbench:2:48:2,faithbench,2:48,"As a result, the road was closed and alternative routes were established via the A897 Helmsdale to Melvich road.",False,UNRESOLVED,0.008129489291406666,False
+faithbench:2:48:3,faithbench,2:48,Police Scotland is currently conducting investigations into the incident.,False,UNRESOLVED,0.0020517116829799065,False
+faithbench:3:0:0,faithbench,3:0,"The passage discusses a multi-camera television series called ""The Millers,"" which aired on CBS from October 3, 2013, to July 18, 2015, spanning two seasons and 34 episodes.",True,SUPPORTED,0.0005983281576533717,False
+faithbench:3:1:1,faithbench,3:1,"The show was canceled by CBS on November 14, 2014, after four episodes into its second season.",True,SUPPORTED,0.0010832804680589447,False
+faithbench:3:7:1,faithbench,3:7,"The show was canceled by CBS on November 14, 2014, after only four episodes of its second season.",False,UNRESOLVED,0.0018611520121618597,False
+faithbench:3:8:2,faithbench,3:8,"However, CBS announced the cancellation of the show on November 14, 2014, after only four episodes of the second season had aired.",True,SUPPORTED,0.001774384866265355,False
+faithbench:3:9:0,faithbench,3:9,"""The Millers"" was a multi-camera series that aired on CBS from October 3, 2013, to July 18, 2015, running for 34 episodes over two seasons.",True,SUPPORTED,0.00020623766632932305,False
+faithbench:3:11:1,faithbench,3:11,"The University of Mississippi, located in Lake Providence, has approximately 55% of its undergraduates and 60% of its overall student population from Mississippi.",False,UNRESOLVED,0.18099501495115267,True
+faithbench:3:13:1,faithbench,3:13,"The University of Mississippi, located nearby, has a diverse student body, with 55% of undergraduates and 60% overall from Mississippi, 23% minorities, and international students from 90 countries.",False,UNRESOLVED,0.007952667926134915,False
+faithbench:3:15:0,faithbench,3:15,There is no passage provided.,False,UNRESOLVED,0.722126473720843,True
+faithbench:3:24:0,faithbench,3:24,"The passage describes a football match where Morton scored first through McManus's goal, followed by a second goal for Morton due to a deflection.",False,UNRESOLVED,0.0005675403401763646,False
+faithbench:3:25:1,faithbench,3:25,"Morton scored twice in the first half, with McManus netting twice and Ross Forbes also scoring, before Alloa pulled back with a shot by Kyle McAusland.",False,UNRESOLVED,0.9983803675267057,True
+faithbench:3:25:2,faithbench,3:25,Morton then scored again in the second half to seal a comfortable win.,False,UNRESOLVED,0.954598007574893,True
+faithbench:3:30:4,faithbench,3:30,The passage does not provide any details about the content of this novel.,True,SUPPORTED,0.10048003045758958,True
+faithbench:3:31:0,faithbench,3:31,"Homer is the ancient Greek author credited with writing the Iliad and the Odyssey, two significant epic poems in Greek literature.",False,UNRESOLVED,0.012420463581564456,False
+faithbench:3:32:6,faithbench,3:32,"This summary covers the main points about Homer and his works, as well as the brief mention of The Thicket and its author, as described in the passage.",True,SUPPORTED,0.7777215347048005,True
+faithbench:3:33:0,faithbench,3:33,"The ancient Greeks attributed the authorship of the foundational epic poems, the Iliad and the Odyssey, to Homer.",False,UNRESOLVED,0.000986029985025172,False
+faithbench:3:34:0,faithbench,3:34,"The passage provides information about Homer, credited by ancient Greeks as the author of the Iliad and Odyssey, which are central works of ancient Greek literature.",False,UNRESOLVED,0.01880403883106907,False
+faithbench:3:34:1,faithbench,3:34,"It also mentions ""The Thicket,"" a mystery/suspense novel authored by Joe R. Lansdale.",True,SUPPORTED,0.9829388909235243,True
+faithbench:3:35:1,faithbench,3:35,"The passage mentions Homer, an ancient Greek author, and his epic poems the Iliad and the Odyssey, which are central works of ancient Greek literature.",False,UNRESOLVED,0.1245684564740076,True
+faithbench:3:36:1,faithbench,3:36,The passage mentions two separate pieces of information.,True,SUPPORTED,0.38809065490618355,True
+faithbench:3:36:3,faithbench,3:36,"Secondly, it mentions ""The Thicket"", a mystery/suspense novel written by American author Joe R. Lansdale.",True,SUPPORTED,0.9895988136469552,True
+faithbench:3:37:1,faithbench,3:37,The Thicket is a mystery/suspense novel written by American author Joe R. Lansdale.,True,SUPPORTED,0.014720340940267085,False
+faithbench:3:39:0,faithbench,3:39,"Homer is the name given by the ancient Greeks to the author of the Iliad and the Odyssey, two central works of ancient Greek literature. "" The Thicket"" is a mystery/suspense novel by American author Joe R. Lansdale.",True,SUPPORTED,0.24367548439531572,True
+faithbench:3:40:0,faithbench,3:40,The passage provides information about two distinct entities:,True,SUPPORTED,0.06621403060538877,True
+faithbench:3:40:1,faithbench,3:40,1. French Montana: He is an American rapper and his debut studio album is titled Excuse My French.,False,UNRESOLVED,0.002885763283758447,False
+faithbench:3:41:3,faithbench,3:41,"(Note: The passage provided does not directly relate to the rapper French Montana's album, but rather to the Egyptian film ""Excuse My French.""",False,UNRESOLVED,0.9887323235555548,True
+faithbench:3:42:1,faithbench,3:42,The passage mentions three distinct topics:,True,SUPPORTED,0.033045848883908935,True
+faithbench:3:42:3,faithbench,3:42,"2. "" Excuse My French"" is also the title of a 2014 Egyptian comedy film directed by Amr Salama, based on his personal experiences in an Egyptian public middle school after returning from Saudi Arabia.",True,SUPPORTED,0.09615469867976334,True
+faithbench:3:45:1,faithbench,3:45,The passage mentions two distinct topics:,True,SUPPORTED,0.04584764453963286,True
+faithbench:3:48:0,faithbench,3:48,"The passage discusses three different topics: the debut studio album by American rapper French Montana called ""Excuse My French,"" a 2014 Egyptian comedy film also titled ""Excuse My French,"" and the British hip hop recording artist, actor, film director, and producer known as Plan B or Ben Drew.",True,SUPPORTED,0.2630347702603837,True
+faithbench:4:0:7,faithbench,4:0,"As of the game, Nottingham leads the league with 28 points, followed by Sheffield Steelers with 27 points and Belfast with 25 points.",True,SUPPORTED,0.0021417868267672446,False
+faithbench:4:2:5,faithbench,4:2,The passage mentions that the teams will play again the following night.,False,UNRESOLVED,0.30374471033821293,True
+faithbench:4:4:0,faithbench,4:4,The passage describes a hockey game between the Giants and the Panthers.,False,UNRESOLVED,0.02013475050253155,False
+faithbench:4:4:1,faithbench,4:4,"Key events include goals from Derrick Walser, Jeff Dimmen, Mike Forney, Andy Bohmback, Mike Radja, and David Ling.",False,UNRESOLVED,0.17274291768098926,True
+faithbench:4:4:2,faithbench,4:4,"The score oscillated throughout the game, ending at 4-2 in favor of the Giants.",False,UNRESOLVED,0.02198632079250984,False
+faithbench:4:5:0,faithbench,4:5,Here is a concise summary of the passage:,True,SUPPORTED,0.012668413316460514,False
+faithbench:4:7:0,faithbench,4:7,"The Nottingham Panthers and the Sheffield Giants played a close game, with the Giants winning 4-3.",False,NUMERIC,0.9997174846776847,True
+faithbench:4:7:1,faithbench,4:7,"The Giants were short-handed for the opener, but Jeff Dimmen tied the game for the Panthers.",False,UNRESOLVED,0.03822452020477518,True
+faithbench:4:8:0,faithbench,4:8,The passage describes a hockey game between the Giants and the Panthers.,False,UNRESOLVED,0.02013475050253155,False
+faithbench:4:10:0,faithbench,4:10,"Anne Rice, born in New Orleans, lived in various places including Texas and San Francisco.",True,SUPPORTED,0.002789093680219401,False
+faithbench:4:12:0,faithbench,4:12,"Here's a concise summary of the passage, covering the core pieces of information:",True,SUPPORTED,0.023746926690588088,False
+faithbench:4:15:0,faithbench,4:15,Here is a concise summary of the passage:,True,SUPPORTED,0.04059909142469387,True
+faithbench:4:16:1,faithbench,4:16,The passage describes two separate topics.,True,SUPPORTED,0.2183273916390841,True
+faithbench:4:16:2,faithbench,4:16,"Firstly, it mentions Anne Rice, an author born in New Orleans, who spent time in Texas and San Francisco.",False,UNRESOLVED,0.121273136575348,True
+faithbench:4:22:4,faithbench,4:22,- Produced by Aaron Spelling,True,SUPPORTED,0.0033143271706815858,False
+faithbench:4:22:5,faithbench,4:22,"- Starred Sally Field, Eleanor Parker, Julie Harris, Jessica Walter, and Walter Brennan",True,SUPPORTED,0.0034196047500278937,False
+faithbench:4:22:9,faithbench,4:22,The passage provides basic information about these two separate films that share the same title but are from different years and genres.,False,NUMERIC,0.007575476055583841,False
+faithbench:4:24:2,faithbench,4:24,"The second is a 1995 film starring Holly Hunter, Robert Downey Jr., Anne Bancroft, Charles Durning, Dylan McDermott, Geraldine Chaplin, Steve Guttenberg, Cynthia Stevenson, Claire Danes, Austin Pendleton, and David Strathairn.",True,SUPPORTED,0.0029012320930698055,False
+faithbench:4:25:1,faithbench,4:25,"The passage describes two films titled ""Home for the Holidays"".",True,SUPPORTED,0.01583970989539507,False
+faithbench:4:26:1,faithbench,4:26,"There are two films titled ""Home for the Holidays"".",False,NUMERIC,0.011838334923935712,False
+faithbench:4:27:1,faithbench,4:27,"A second film with the same name was released in 1995, starring Holly Hunter, Robert Downey Jr., Anne Bancroft, Charles Durning, Dylan McDermott, Geraldine Chaplin, Steve Guttenberg, Cynthia Stevenson, Claire Danes, Austin Pendleton, and David Strathairn.",True,SUPPORTED,0.006800261991563805,False
+faithbench:4:28:3,faithbench,4:28,"The film premiered on ABC on November 28, 1972.",True,SUPPORTED,0.00040104505382421163,False
+faithbench:4:30:0,faithbench,4:30,"In the provided passage, it is stated that Cameron Smith, a 21-year-old football player who has scored five goals this season while on loan from Dundee United to United, previously made his Aberdeen debut in 2012 and scored four times in 89 appearances for the Pittodrie side.",False,ENTITY,0.8592096010103026,True
+faithbench:4:30:2,faithbench,4:30,The passage concludes with the information that St Mirren will host Falkirk on Saturday.,True,SUPPORTED,0.016146350947188304,False
+faithbench:4:32:1,faithbench,4:32,"Cammy Smith, a 21-year-old footballer, has been loaned from Aberdeen to St Mirren.",False,UNRESOLVED,0.04549399903819007,True
+faithbench:4:32:2,faithbench,4:32,"He previously played for Dundee United, scoring five goals this season.",True,SUPPORTED,0.9569547903023645,True
+faithbench:4:32:5,faithbench,4:32,"St Mirren, currently at the bottom of the Championship, are set to play Falkirk in their next match.",False,UNRESOLVED,0.004576105021906307,False
+faithbench:4:33:1,faithbench,4:33,"The 21-year-old has been in good form, scoring five goals this season, including four in 89 appearances for Aberdeen since his debut in 2012.",False,UNRESOLVED,0.32082586596687035,True
+faithbench:4:33:3,faithbench,4:33,The move provides St. Mirren with an additional attacking option as they prepare to face Falkirk in their upcoming Championship fixture.,False,UNRESOLVED,0.00848731932809077,False
+faithbench:4:34:0,faithbench,4:34,The passage discusses the transfer of Cammy Smith from Dundee United to St Mirren on loan.,False,UNRESOLVED,0.4989228414271788,True
+faithbench:4:35:0,faithbench,4:35,Here is a concise summary of the passage:,False,UNRESOLVED,0.010930214125825954,False
+faithbench:4:35:1,faithbench,4:35,"Aberdeen loaned Cammy Smith, a 21-year-old Scotland Under-21 cap, to St Mirren in July.",False,UNRESOLVED,0.5671754423463398,True
+faithbench:4:35:3,faithbench,4:35,"St Mirren boss Jack Ross sees Smith as a ""brilliant acquisition"" and a good fit for the team.",True,SUPPORTED,0.0002158455918598312,False
+faithbench:4:36:1,faithbench,4:36,"Cammy Smith, a 21-year-old Scotland Under-21 cap, has joined St Mirren on loan from Aberdeen, having previously been loaned to Dundee United.",False,UNRESOLVED,0.03647780196606809,True
+faithbench:4:37:1,faithbench,4:37,Smith has scored five goals for Dundee United this season and has made 89 appearances for Aberdeen.,False,UNRESOLVED,0.6963311122320972,True
+faithbench:4:38:0,faithbench,4:38,The passage discusses the loan of 21-year-old player Cammy Smith from Aberdeen to St Mirren.,False,UNRESOLVED,0.09797340784968278,True
+faithbench:4:38:2,faithbench,4:38,"St Mirren's manager, Jack Ross, believes that Smith is a valuable addition to the team and will provide another attacking option.",False,UNRESOLVED,0.0009307822923250164,False
+faithbench:4:40:5,faithbench,4:40,"- A 2014 Egyptian film comedy directed by Amr Salama, which was initially deemed too sensitive by the censorship board and required script adjustments to preserve its core concept of religious discrimination.",False,UNRESOLVED,0.002615299343725841,False
+faithbench:4:41:2,faithbench,4:41,"Note: The passage provided does not mention French Montana, so the summary does not include information about the rapper's debut studio album.",False,UNRESOLVED,0.36806758594986444,True
+faithbench:4:42:5,faithbench,4:42,"The film faced censorship issues due to its sensitive content about religious discrimination, requiring script adjustments.",False,UNRESOLVED,0.000592566914928927,False
+faithbench:4:44:0,faithbench,4:44,"The passage provides summaries of three distinct works: Billy Ray Cyrus's contributions to country music, French Montana's debut studio album titled ""Excuse My French,"" and a 2014 Egyptian comedy film also named ""Excuse My French"" directed by Amr Salama, which faced initial censorship issues due to its focus on religious discrimination.",False,NUMERIC,0.0569445562347638,True
+faithbench:4:48:4,faithbench,4:48,The film is based on Salama's personal experiences at a public middle school in Egypt after returning from Saudi Arabia and explores the theme of religious discrimination.,True,SUPPORTED,0.0015148815280239258,False
+faithbench:4:49:1,faithbench,4:49,"Additionally, ""Excuse My French"" is a 2014 Egyptian comedy film directed by Amr Salama, based on his experiences at a public middle school in Egypt after returning from Saudi Arabia.",True,SUPPORTED,0.005037900002412998,False
+faithbench:5:0:3,faithbench,5:0,"Milner holds the record for the most capped England Under-21 player with 46 caps, which he earned from 2004.",True,SUPPORTED,0.0006590706183235984,False
+faithbench:5:0:5,faithbench,5:0,"Milner has announced his decision to step away from the England team, wishing success for the team, staff, and supporters in the future.",False,UNRESOLVED,0.09450812907430917,True
+faithbench:5:1:0,faithbench,5:1,"Former Manchester City player, 30, won 61 caps for England, making his debut in 2009.",False,UNRESOLVED,0.007125422285305438,False
+faithbench:5:1:2,faithbench,5:1,"Milner, who holds the record for most capped England Under-21 player with 46 caps, scored his only international goal in England's 5-0 win over Moldova during the 2014 Fifa World Cup qualifiers.",True,SUPPORTED,0.0025336552864048123,False
+faithbench:5:2:0,faithbench,5:2,Here's a concise summary of the passage:,True,SUPPORTED,0.01862163527383842,False
+faithbench:5:2:1,faithbench,5:2,"James Milner, a 30-year-old former Manchester City player, has retired from international football after earning 61 caps for England.",False,ENTITY,0.016704593019395086,False
+faithbench:5:3:0,faithbench,5:3,"The 30-year-old former Manchester City player, James Milner, had a successful international career with England, earning 61 caps and participating in four major tournaments.",False,NUMERIC,0.05390877606084421,True
+faithbench:5:3:1,faithbench,5:3,"Despite his limited playing time at Euro 2016, he holds the record for the most appearances for the England Under-21 team with 46 caps and scored his only international goal during the 2014 World Cup qualifiers.",False,UNRESOLVED,0.01164542572288585,False
+faithbench:5:3:2,faithbench,5:3,"Milner's decision to retire from international football was a pragmatic one, and he wished the team well for the future.",False,UNRESOLVED,0.01255862109598771,False
+faithbench:5:4:2,faithbench,5:4,Milner stated that the decision to retire was based on common sense.,False,UNRESOLVED,0.03464905817316899,True
+faithbench:5:4:3,faithbench,5:4,"Additionally, he holds the record for the most caps as an England Under-21 player with 46 appearances, scoring once in a 2014 World Cup qualifier against Moldova.",False,UNRESOLVED,0.03334886913539037,True
+faithbench:5:5:1,faithbench,5:5,"James Milner, a 30-year-old former Manchester City player, won 61 England caps, including appearances at two World Cups and two European Championships, and holds the record for most capped England Under-21 player with 46 caps.",False,ENTITY,0.0033286676485392297,False
+faithbench:5:6:1,faithbench,5:6,"James Milner, a 30-year-old former Manchester City player, has announced his retirement from international football.",False,ENTITY,0.5083367250348323,True
+faithbench:5:7:3,faithbench,5:7,He scored his only international goal in a 5-0 victory over Moldova in 2014.,True,SUPPORTED,0.006391118667254059,False
+faithbench:5:8:0,faithbench,5:8,"The passage discusses the retirement of a former Manchester City player, who won 61 caps for England.",False,UNRESOLVED,0.014216939442218579,False
+faithbench:5:9:0,faithbench,5:9,"James Milner, a former Manchester City player, retired from international football at age 30 after earning 61 caps for England since his senior debut in 2009.",False,ENTITY,0.3883443514155247,True
+faithbench:5:9:2,faithbench,5:9,"Milner also holds the record for the most capped England Under-21 player with 46 caps, starting in 2004.",True,SUPPORTED,0.003431037462709563,False
+faithbench:5:9:3,faithbench,5:9,He scored his sole international goal during England's 5-0 win over Moldova in the 2014 World Cup qualifiers.,True,SUPPORTED,0.0024924701941021477,False
+faithbench:5:10:0,faithbench,5:10,"Brad Wilk is a drummer who gained prominence as a member of the rock bands Rage Against the Machine (1991-2000, 2007-2011) and Audioslave (2001-2007).",False,NUMERIC,0.002910543974891544,False
+faithbench:5:11:0,faithbench,5:11,"Brad Wilk is a renowned drummer, known for his work with rock bands Rage Against the Machine (1991-2000, 2007-2011) and Audioslave (2001-2007).",False,NUMERIC,0.0021221109256633897,False
+faithbench:5:11:3,faithbench,5:11,"Rage Against the Machine is a German heavy metal band, established in 1984 by Peter ""Peavy"" Wagner.",False,UNRESOLVED,0.9882934258660138,True
+faithbench:5:12:1,faithbench,5:12,Brad Wilk is a drummer known for his work with two rock bands: Rage Against the Machine (1991-2000; 2007-11) and Audioslave (2001-07).,True,SUPPORTED,0.0029218080516483225,False
+faithbench:5:14:0,faithbench,5:14,"Brad Wilk is a drummer who has played in several notable rock bands including Rage Against the Machine, Audioslave, and Prophets of Rage.",False,UNRESOLVED,0.0021014198072557555,False
+faithbench:5:16:2,faithbench,5:16,He co-founded Rage Against the Machine in 1991 and currently plays in Prophets of Rage.,False,UNRESOLVED,0.00685693168616297,False
+faithbench:5:17:0,faithbench,5:17,Brad Wilk is a drummer best known for his work with Rage Against the Machine and Audioslave.,True,SUPPORTED,0.0011552489549639944,False
+faithbench:5:20:1,faithbench,5:20,He joined Kilmarnock as assistant boss to Allan Johnson last summer but took over when Johnson resigned in February.,False,UNRESOLVED,0.13431328977572987,True
+faithbench:5:21:2,faithbench,5:21,"Since then, Locke has lost only once in seven games.",True,SUPPORTED,0.081152905447747,True
+faithbench:5:21:3,faithbench,5:21,He will speak at a press conference on Friday morning.,True,SUPPORTED,0.0037474903168925877,False
+faithbench:5:21:4,faithbench,5:21,Note: The passage does not mention Gary Locke shaking hands with chairman Jim Mann.,False,NEGATION,0.970649536739314,True
+faithbench:5:23:2,faithbench,5:23,Locke took over the managerial duties in February when his predecessor left and has since led the team to an impressive record of only one loss in seven games.,False,UNRESOLVED,0.0021839835072624547,False
+faithbench:5:26:1,faithbench,5:26,"Gary Locke, Kilmarnock's interim manager, has been appointed to the role on a permanent basis, signing a three-year deal.",True,SUPPORTED,0.00010821330451660227,False
+faithbench:5:27:2,faithbench,5:27,Locke has a three-year contract and has only lost one game in seven since taking over.,False,UNRESOLVED,0.0012870901581973904,False
+faithbench:5:29:2,faithbench,5:29,"Since taking charge, Locke has led the team to six wins out of seven games.",False,NUMERIC,0.9969630947712299,True
+faithbench:5:29:3,faithbench,5:29,He will discuss his new role at a press conference on Friday morning.,False,UNRESOLVED,0.0030967287210812433,False
+faithbench:5:31:0,faithbench,5:31,"Rupert Murdoch, born on December 13, 1972, is an Australian, British, and American businessman, the younger son of media mogul Rupert Murdoch.",False,UNRESOLVED,0.031249786530984425,True
+faithbench:5:31:1,faithbench,5:31,He currently serves as the chairman and acting CEO of Fox News.,False,UNRESOLVED,0.21841757617967084,True
+faithbench:5:31:2,faithbench,5:31,Murdoch also holds the positions of CEO of 21st Century Fox and chairman of Sky plc.,False,UNRESOLVED,0.008768939367989281,False
+faithbench:5:31:4,faithbench,5:31,"Summary: Rupert Murdoch, born in 1972, is the chairman and acting CEO of Fox News, and the younger son of media mogul Rupert Murdoch.",False,UNRESOLVED,0.21515484293496046,True
+faithbench:5:31:5,faithbench,5:31,He is the CEO of 21st Century Fox and chairman of Sky plc.,False,UNRESOLVED,0.004778101678957314,False
+faithbench:5:33:0,faithbench,5:33,"Rupert Murdoch, the media mogul, is the chairman and CEO of Fox News, and previously held the same positions at News Corporation, which was the world's second-largest media conglomerate.",False,UNRESOLVED,0.03516257099481246,True
+faithbench:5:34:2,faithbench,5:34,"As the son of a media mogul, Murdoch has held significant positions in various media companies, including being the chairman and CEO of News Corporation, now known as News Corp and 21st Century Fox, following a company split in 2013.",False,UNRESOLVED,0.003386582142693606,False
+faithbench:5:35:0,faithbench,5:35,"Here is a concise summary of the passage, covering the core pieces of information described:",True,SUPPORTED,0.03585648035711442,True
+faithbench:5:35:3,faithbench,5:35,"His son, James Murdoch, is a businessman and the younger son of Rupert Murdoch.",True,SUPPORTED,0.0008039052934126767,False
+faithbench:5:40:0,faithbench,5:40,"Gary Locke, the former Hearts boss, has been appointed as the permanent manager of Kilmarnock after a successful interim period.",True,SUPPORTED,0.00029401663820471935,False
+faithbench:5:40:2,faithbench,5:40,"Locke has lost only once in seven games since taking charge at Rugby Park, and he will speak at a press conference on Friday morning after signing a three-year deal with the club.",True,SUPPORTED,0.003699504924532415,False
+faithbench:5:41:5,faithbench,5:41,This information was added in the original prompt but is not present in the provided passage.,False,UNRESOLVED,0.5938176814343759,True
+faithbench:5:44:2,faithbench,5:44,Locke took over from Allan Johnston at the start of February and has maintained an undefeated record in seven games.,False,UNRESOLVED,0.6421283218672718,True
+faithbench:5:46:0,faithbench,5:46,Here is a concise summary of the passage:,True,SUPPORTED,0.0047616220455841685,False
+faithbench:6:2:1,faithbench,6:2,"Sarah Storey, a British Paralympian, won a time trial event in Switzerland, finishing over two minutes ahead of her closest competitor.",False,ENTITY,0.00033664744544170677,False
+faithbench:6:4:0,faithbench,6:4,"The passage describes British Paralympian Sarah Storey's victory in a cycling event in Nottwil, Switzerland, where she won by over two minutes ahead of Anna Harkowska from Poland.",False,ENTITY,0.0019979560961014275,False
+faithbench:6:4:2,faithbench,6:4,"She is noted as Britain's most decorated female Paralympian with 22 medals, including 11 golds, 8 silvers, and 3 bronzes across cycling and swimming disciplines.",True,SUPPORTED,0.0022313239473139568,False
+faithbench:6:5:1,faithbench,6:5,"Sarah Storey won a cycling title in Nottwil, Switzerland, finishing over two minutes ahead of Anna Harkowska.",False,ENTITY,0.00021781912015916838,False
+faithbench:6:6:0,faithbench,6:6,Here is a concise summary of the passage:,True,SUPPORTED,0.023478122277263425,False
+faithbench:6:6:1,faithbench,6:6,"Dame Sarah Storey won a cycling title in Nottwil, Switzerland, finishing over 2 minutes ahead of the runner-up.",False,ENTITY,0.0003268779960308166,False
+faithbench:6:6:3,faithbench,6:6,"Storey is Britain's most decorated female Paralympian with 22 medals, including 11 gold, and is targeting further success at the 2016 Rio Paralympics.",False,NUMERIC,0.05371678175974903,True
+faithbench:6:7:0,faithbench,6:7,"British Paralympian Sarah Storey won the women's time trial at the Para-cycling Road World Championships in Switzerland, finishing over two minutes ahead of the second-place finisher.",False,ENTITY,0.0005080215449903003,False
+faithbench:6:8:0,faithbench,6:8,"The passage discusses the recent victory of British athlete Sarah Storey in a cycling race in Nottwil, Switzerland.",False,ENTITY,0.01031883735129202,False
+faithbench:6:8:1,faithbench,6:8,"Storey finished over two minutes ahead of her competitor, Anna Harkowska from Poland.",False,UNRESOLVED,0.0037388771982695967,False
+faithbench:6:12:1,faithbench,6:12,The passage describes two British professional boxers:,True,SUPPORTED,0.00403521001278262,False
+faithbench:6:12:2,faithbench,6:12,"1. Chris Eubank (born August 8, 1966):",True,SUPPORTED,0.22392748747629643,True
+faithbench:6:12:5,faithbench,6:12,"2. Chris Eubank Jr. (born September 18, 1989):",True,SUPPORTED,0.01836592111721158,False
+faithbench:6:12:7,faithbench,6:12,- Current holder of the IBO super-middleweight title (since February 2017),True,SUPPORTED,0.0004067147671675819,False
+faithbench:6:12:12,faithbench,6:12,The passage provides basic biographical information and highlights the boxing achievements and rankings of both father and son.,True,SUPPORTED,0.001722708521952776,False
+faithbench:6:18:0,faithbench,6:18,The passage provides information about two British professional boxers named Chris Eubank and Chris Eubank Jr. Chris Eubank competed from 1985 to 1998 and held various titles during his career.,False,NUMERIC,0.3626076450131023,True
+faithbench:6:18:3,faithbench,6:18,"As of May 2017, Eubank Jr. is ranked as the fifth best super middleweight by BoxRec, the seventh best middleweight by The Ring magazine, and the eighth best middleweight by the Transnational Boxing Rankings Board.",True,SUPPORTED,0.0014475194454821594,False
+faithbench:6:19:0,faithbench,6:19,"Christopher Livingstone Eubank, known as Chris Eubank, is a British former professional boxer who competed from 1985 to 1998.",True,SUPPORTED,0.013841368909455087,False
+faithbench:6:20:0,faithbench,6:20,The passage provides information about two individuals named James Jones.,True,SUPPORTED,0.002714199989181987,False
+faithbench:6:20:2,faithbench,6:20,"The second James Jones is a basketball player who has won three NBA championships, two with the Miami Heat and one with the Cleveland Cavaliers.",False,ENTITY,0.0046540590753810784,False
+faithbench:6:20:3,faithbench,6:20,"In 2017, he and teammate LeBron James reached the NBA Finals for the seventh consecutive year.",True,SUPPORTED,0.03581977263688263,True
+faithbench:6:20:4,faithbench,6:20,He also finished third in the NBA in three-point percentage during the 2007-08 season and won the Three-Point Contest in 2011.,True,SUPPORTED,0.06571177911119896,True
+faithbench:6:21:2,faithbench,6:21,"Jones and LeBron James reached the NBA Finals for seven consecutive years in 2017, and Jones finished third in three-point percentage during the 2007-08 season and won the Three-Point Contest in 2011.",True,SUPPORTED,0.3613847856377298,True
+faithbench:6:22:3,faithbench,6:22,"- Won the 1952 National Book Award for his first novel, ""From Here to Eternity""",True,SUPPORTED,0.007287490448325995,False
+faithbench:6:22:5,faithbench,6:22,2. James Jones (basketball player):,True,SUPPORTED,0.35771127338537423,True
+faithbench:6:23:2,faithbench,6:23,"- James Jones, the basketball player, excelled in his senior year, averaging 25 points per game and receiving prestigious awards.",True,SUPPORTED,0.0023965851869061083,False
+faithbench:6:26:1,faithbench,6:26,There are two notable individuals named James Jones.,True,SUPPORTED,0.008504641963313242,False
+faithbench:6:26:3,faithbench,6:26,"The other is a basketball player who has won three NBA championships, was a three-time NBA Finals participant, and won the Three-Point Contest in 2011.",False,UNRESOLVED,0.16937554381821718,True
+faithbench:6:27:3,faithbench,6:27,He has won three NBA championships and finished third in the NBA in three-point percentage during the 2007-2008 season.,True,SUPPORTED,0.002149583665544519,False
+faithbench:6:28:0,faithbench,6:28,The passage discusses two individuals named James Jones.,True,SUPPORTED,0.005216421237631219,False
+faithbench:6:28:2,faithbench,6:28,"The second James Jones is a basketball player who has achieved various accolades, including averaging 25 points per game as a senior, winning three NBA championships, and reaching the NBA Finals seven consecutive years with teammate LeBron James.",True,SUPPORTED,0.013512706282514109,False
+faithbench:6:28:3,faithbench,6:28,He also finished third in three-point percentage during the 2007-08 season and won the Three-Point Contest in 2011.,True,SUPPORTED,0.06457082323562036,True
+faithbench:6:29:2,faithbench,6:29,"The second, a basketball player, averaged 25 points per game in high school, earning significant honors, and won three NBA championships.",False,UNRESOLVED,0.003990006361033416,False
+faithbench:6:33:0,faithbench,6:33,"Paul Sheerin, a former Aberdeen player, has been appointed as the new manager of Aberdeen FC, replacing Neil Cooper.",False,ENTITY,0.011752382415739837,False
+faithbench:6:33:2,faithbench,6:33,"Despite Arbroath's recent relegation, Sheerin's managerial success includes leading them to their first-ever national trophy by winning the Scottish Third Division title in 2011.",True,SUPPORTED,0.015600014603172174,False
+faithbench:6:34:1,faithbench,6:34,Sheerin previously led Arbroath to their first national trophy by winning the Scottish Third Division title and securing promotion in 2011.,True,SUPPORTED,0.0009237586730936886,False
+faithbench:6:35:2,faithbench,6:35,"Sheerin, a former Aberdeen midfielder, has been player-manager at Arbroath since 2010 and has guided the team to their first national trophy in 2011.",False,UNRESOLVED,0.9175013916065933,True
+faithbench:6:36:2,faithbench,6:36,"Sheerin was previously player-manager at Arbroath, a position he held since 2010.",True,SUPPORTED,0.13810224466554877,True
+faithbench:6:37:0,faithbench,6:37,"Paul Sheerin, former midfielder for Aberdeen, has been appointed as the new manager of the team.",False,UNRESOLVED,0.017759484234164735,False
+faithbench:6:38:1,faithbench,6:38,"Sheerin, a former midfielder for Aberdeen, has been the player-manager at Arbroath since 2010.",False,UNRESOLVED,0.968040034995413,True
+faithbench:6:38:3,faithbench,6:38,"Aberdeen's CEO, Duncan Fraser, stated that Sheerin was chosen by boss Derek McInnes after a thorough selection process.",True,SUPPORTED,0.000780486707618544,False
+faithbench:6:38:4,faithbench,6:38,"Despite Arbroath's desire to retain Sheerin's services, they understood his desire to return to Aberdeen.",True,SUPPORTED,0.15017189323512747,True
+faithbench:6:39:5,faithbench,6:39,He led Arbroath to their first national trophy by winning the Scottish Third Division title and securing promotion in 2011.,True,SUPPORTED,0.0040487692440845935,False
+faithbench:6:40:0,faithbench,6:40,"Rage Against the Machine's lead vocalist, Zack de la Rocha, left the band in the same year due to creative differences, causing the band to disband.",False,ENTITY,0.9755813139688909,True
+faithbench:6:40:1,faithbench,6:40,"De la Rocha pursued a low-key solo career, while the remaining members formed Audioslave with Chris Cornell, the former frontman of Soundgarden.",True,SUPPORTED,0.002367328948288283,False
+faithbench:6:41:0,faithbench,6:41,"Rage Against the Machine, a rap metal band, experienced a breakup in 1997 due to tensions, leading vocalist Zack de la Rocha to pursue a solo career.",False,NUMERIC,0.5411398308053159,True
+faithbench:6:41:2,faithbench,6:41,"In April 2007, Rage Against the Machine reunited and performed at Coachella Valley Music and Arts Festival.",True,SUPPORTED,0.0013939763343778777,False
+faithbench:6:41:3,faithbench,6:41,"Their fourth studio album, ""Renegades,"" was released on December 5, 2000, by Epic Records.",True,SUPPORTED,0.0003763842409442164,False
+faithbench:6:42:1,faithbench,6:42,"Rage Against the Machine broke up in 2000 due to internal tensions, with de la Rocha leaving to pursue a solo career.",False,UNRESOLVED,0.757616481402649,True
+faithbench:6:44:0,faithbench,6:44,"The passage discusses the dissolution of Rage Against the Machine due to growing tensions and Zack de la Rocha's departure, which led to the formation of Audioslave by the remaining members.",False,ENTITY,0.017682592109437456,False
+faithbench:6:46:1,faithbench,6:46,Rage Against the Machine broke up in 2000 after vocalist de la Rocha quit due to creative differences.,False,UNRESOLVED,0.9924370746882392,True
+faithbench:6:47:0,faithbench,6:47,"Rage Against the Machine's fourth studio album, *Renegades*, was released in 2000.",True,SUPPORTED,0.001114488816746917,False
+faithbench:6:47:1,faithbench,6:47,The band broke up in 2000 after lead singer Zack de la Rocha left due to creative differences.,False,ENTITY,0.998254166631642,True
+faithbench:6:47:2,faithbench,6:47,De la Rocha began a solo career while the rest of the band formed Audioslave with Chris Cornell.,True,SUPPORTED,0.001468129217155778,False
+faithbench:6:47:3,faithbench,6:47,"Audioslave disbanded in 2007, the same year Rage Against the Machine reunited and performed at Coachella.",True,SUPPORTED,0.015334290039322074,False
+faithbench:6:48:1,faithbench,6:48,It mentions that tensions within the band led to the departure of vocalist Zack de la Rocha and the subsequent breakup of the band.,False,ENTITY,0.05103209241540163,True
+faithbench:6:48:5,faithbench,6:48,"The passage also briefly mentions that ""Renegades"" is the band's fourth studio album, released in 2000.",True,SUPPORTED,0.029479953225660438,False
+faithbench:6:49:0,faithbench,6:49,Rage Against the Machine experienced a breakup when de la Rocha quit due to growing tensions in the band.,False,UNRESOLVED,0.0022366133141301647,False
+faithbench:6:49:3,faithbench,6:49,"Their fourth studio album, ""Renegades,"" was released on December 5, 2000, by Epic Records.",True,SUPPORTED,0.0003763842409442164,False
+faithbench:7:0:1,faithbench,7:0,"UKIP spent the most at £2,956,737, followed by the Conservatives at £2,980,815, Labour at £1,027,339, Lib Dems at £1,580,575, and the Green Party at £534,249.",False,UNRESOLVED,0.5435178281317868,True
+faithbench:7:2:1,faithbench,7:2,The passage details campaign spending for the May European Parliament elections in the UK.,False,ENTITY,0.0003045698435016897,False
+faithbench:7:2:6,faithbench,7:2,"The top six highest-spending parties, including the SNP, spent a total of £9,347,087.",True,SUPPORTED,0.002781617639527334,False
+faithbench:7:3:1,faithbench,7:3,"UKIP, the winning party, spent nearly £3 million, closely followed by the Tories.",False,NUMERIC,0.022284977477013523,False
+faithbench:7:4:6,faithbench,7:4,"The Lib Dems lost most of their seats, while UKIP won.",True,SUPPORTED,0.18682532730979806,True
+faithbench:7:5:1,faithbench,7:5,"The UK's main parties spent a total of £9,347,087 on their European election campaigns.",True,SUPPORTED,0.00844335938389762,False
+faithbench:7:6:1,faithbench,7:6,The passage reports on the campaign expenditure of major UK parties in the May European election.,True,SUPPORTED,0.0007445167294827248,False
+faithbench:7:6:2,faithbench,7:6,"The spending figures are: UKIP (£2,956,737), Tories (£2,980,815), Lib Dems (£1,580,575), Labour (£1,027,339), and Green Party (£534,249).",True,SUPPORTED,0.011766678544770093,False
+faithbench:7:6:3,faithbench,7:6,"The figures translate to a cost per vote of 68p for UKIP, 26p for Labour, 79p for the Conservatives, and £1.45 for the Lib Dems.",True,SUPPORTED,0.009764104578311783,False
+faithbench:7:8:1,faithbench,7:8,"UKIP spent £2,956,737, the Tories spent £2,980,815, the Lib Dems spent £1,580,575, Labour spent £1,027,339, and the Green Party spent £534,249.",True,SUPPORTED,0.007189829490879318,False
+faithbench:7:8:2,faithbench,7:8,"The figures cover the campaign period from 23 January to polling day, 22 May.",True,SUPPORTED,0.006205879983376739,False
+faithbench:7:8:3,faithbench,7:8,"The passage also mentions the cost per vote for each party, with UKIP spending 68p per vote, Labour spending 26p per vote, the Conservatives spending 79p per vote, and the Lib Dems spending £1.45 per vote.",True,SUPPORTED,0.002564395854450674,False
+faithbench:7:9:3,faithbench,7:9,"UKIP's spending was 68p per vote, Labour's 26p, the Conservatives' 79p, and the Lib Dems' £1.45.",True,SUPPORTED,0.017365961210602854,False
+faithbench:7:10:0,faithbench,7:10,"The passage describes a live-action remake of the Disney film ""Beauty and the Beast.""",False,UNRESOLVED,0.00306221098046644,False
+faithbench:7:10:1,faithbench,7:10,"Emma Watson has been cast as Belle, Dan Stevens as the Beast, and Luke Evans as Gaston.",True,SUPPORTED,0.0017033567920839987,False
+faithbench:7:12:5,faithbench,7:12,"Josh Gad will play LeFou, Gaston's sidekick.",True,SUPPORTED,0.0007880109037020633,False
+faithbench:7:13:0,faithbench,7:13,"Emma Watson will star as Belle in the live-action remake of Beauty and the Beast, alongside Dan Stevens as the Beast, Kevin Kline as Belle's father Maurice, and Emma Thompson as Mrs. Potts.",False,ENTITY,0.8940477295830491,True
+faithbench:7:14:0,faithbench,7:14,"The passage describes the casting and release details for a new live-action adaptation of ""Beauty and the Beast.""",False,UNRESOLVED,0.00047254444996192024,False
+faithbench:7:15:0,faithbench,7:15,Here is a concise summary of the passage:,True,SUPPORTED,0.00941056062221679,False
+faithbench:7:17:0,faithbench,7:17,"The live-action adaptation of Disney's Beauty and the Beast will star Emma Watson as Belle, Dan Stevens as the Beast, and Luke Evans as Gaston.",False,UNRESOLVED,0.000943029791162231,False
+faithbench:7:18:0,faithbench,7:18,"The passage describes the casting and production details of the upcoming live-action adaptation of the film ""Beauty and the Beast.""",False,UNRESOLVED,0.00023547412047209004,False
+faithbench:7:18:2,faithbench,7:18,"Other cast members include Kevin Kline, who will play Maurice, and Josh Gad, who will play LeFou.",True,SUPPORTED,0.0009542930621797563,False
+faithbench:7:19:4,faithbench,7:19,"Emma Watson has been cast as Belle, Dan Stevens as the Beast, and Luke Evans as Gaston.",True,SUPPORTED,0.0017033567920839987,False
+faithbench:7:20:3,faithbench,7:20,She was defeated for re-election in 1994 by George W. Bush.,True,SUPPORTED,0.0035945445626712758,False
+faithbench:7:21:0,faithbench,7:21,"Dorothy Ann Willis Richards (September 1, 1933 - September 13, 2006) was an American politician and the 45th Governor of Texas from 1991 to 1995.",True,SUPPORTED,0.0014032658499977257,False
+faithbench:7:22:1,faithbench,7:22,Dorothy Ann Willis Richards was an American Democratic politician who served as the 45th Governor of Texas from 1991 to 1995.,True,SUPPORTED,0.0007034900785048981,False
+faithbench:7:23:1,faithbench,7:23,She was the second female governor of Texas and known for her feminism and wit.,False,UNRESOLVED,0.0008457600094687878,False
+faithbench:7:24:4,faithbench,7:24,"The passage also mentions that Ann Richards, likely Dorothy's mother or another individual with the same name, was an American jazz singer married to pianist Stan Kenton, who lived from October 1, 1935, to April 1, 1982.",False,UNRESOLVED,0.5227028232080055,True
+faithbench:7:25:0,faithbench,7:25,Here is a concise summary of the passage:,True,SUPPORTED,0.03464383454376341,True
+faithbench:7:28:3,faithbench,7:28,She was defeated for re-election in 1994 by George W. Bush.,True,SUPPORTED,0.0035945445626712758,False
+faithbench:7:29:1,faithbench,7:29,"A Democrat, she gained national attention as the state treasurer of Texas and delivered the keynote address at the 1988 Democratic National Convention.",True,SUPPORTED,0.004249765867366695,False
+faithbench:7:30:0,faithbench,7:30,"The passage describes an upcoming live-action adaptation of the Disney film ""Beauty and the Beast.""",False,UNRESOLVED,0.001433816687270273,False
+faithbench:7:32:4,faithbench,7:32,Josh Gad will play LeFou.,True,SUPPORTED,0.0006000322690304927,False
+faithbench:7:34:0,faithbench,7:34,"The passage describes the casting and release details for a new live-action adaptation of ""Beauty and the Beast.""",False,UNRESOLVED,0.0004825338959161263,False
+faithbench:7:34:1,faithbench,7:34,Key points include:,True,SUPPORTED,0.1491156184024206,True
+faithbench:7:34:4,faithbench,7:34,- Luke Evans will play Gaston.,True,SUPPORTED,0.1866932451563602,True
+faithbench:7:34:6,faithbench,7:34,- Kevin Kline and the star playing Mrs. Potts (transformed from a teapot) are also cast.,True,SUPPORTED,0.035835658218843824,True
+faithbench:7:34:7,faithbench,7:34,- Bill Condon is directing.,True,SUPPORTED,0.00048609682837597035,False
+faithbench:7:35:0,faithbench,7:35,Here is a concise summary of the passage:,True,SUPPORTED,0.010305909621041831,False
+faithbench:7:35:1,faithbench,7:35,"The live-action film adaptation of Beauty and the Beast has announced its cast, including Emma Watson as Belle, Dan Stevens as the Beast, Luke Evans as Gaston, and Josh Gad as LeFou.",False,UNRESOLVED,0.0002758772540376597,False
+faithbench:7:37:1,faithbench,7:37,"Emma Watson will play Belle, Dan Stevens will play the Beast, and Luke Evans will play Gaston.",True,SUPPORTED,0.0020914006805268226,False
+faithbench:7:39:0,faithbench,7:39,"The passage discusses the casting and production details of the live-action ""Beauty and the Beast"" film.",False,UNRESOLVED,0.00027340403473596897,False
+faithbench:7:39:3,faithbench,7:39,The film is set to release in US cinemas on 17 March 2017.,True,SUPPORTED,0.0001360723973711231,False
+faithbench:7:39:5,faithbench,7:39,"Bill Condon will direct the movie, with filming starting at Shepperton Studios in May.",True,SUPPORTED,0.0007351174910679159,False
+faithbench:7:40:3,faithbench,7:40,Anderson could potentially play against his old club on February 18.,True,SUPPORTED,0.0006714180631809397,False
+faithbench:7:40:8,faithbench,7:40,The passage also mentions a dedicated page for all the latest football transfers.,True,SUPPORTED,0.021145591631041016,False
+faithbench:7:41:0,faithbench,7:41,"Centre-back Anderson, 27, has left Barrow by mutual consent to join National League rivals, potentially playing against his former club on 18 February.",True,SUPPORTED,0.0012315310333882445,False
+faithbench:7:41:3,faithbench,7:41,Gulls are four points above the relegation zone with only one win in their last six games.,True,SUPPORTED,0.0023707991892397695,False
+faithbench:7:42:0,faithbench,7:42,Here's a concise summary of the passage:,True,SUPPORTED,0.013547080475470374,False
+faithbench:7:47:1,faithbench,7:47,"Striker Keating, 21, has joined Barrow from Finn Harps, subject to international clearance.",False,UNRESOLVED,0.3967285120569477,True
+faithbench:7:47:2,faithbench,7:47,Barrow manager Kevin Nicholson described Anderson as a leader and Keating as hungry to prove himself.,False,UNRESOLVED,0.0004043303130121245,False
+faithbench:7:47:3,faithbench,7:47,Barrow is currently four points above the relegation zone.,False,UNRESOLVED,0.4623459622212691,True
+faithbench:7:48:0,faithbench,7:48,"The passage discusses the transfer of two players, Anderson and Keating, to National League rivals of Barrow and Torquay United, respectively.",False,NUMERIC,0.3041829582137402,True
+faithbench:8:0:4,faithbench,8:0,"Gulls boss Kevin Nicholson recommended Keating, who has played for Sligo Rovers, Galway United, Finn Harps, and Port Vale.",False,UNRESOLVED,0.9509296785770082,True
+faithbench:8:0:5,faithbench,8:0,Nicholson believes Keating is the leader-type he has been seeking.,False,UNRESOLVED,0.026634191455143452,False
+faithbench:8:1:0,faithbench,8:1,"Centre-back Anderson, 27, has left Barrow by mutual consent to join National League rivals, potentially playing against his former club on 18 February.",False,UNRESOLVED,0.0009538298168906278,False
+faithbench:8:1:1,faithbench,8:1,"Striker Keating, 21, recommended by Micky Adams, has played for Sligo Rovers, Galway United, and Finn Harps, pending international clearance.",False,NEGATION,0.01075801210617977,False
+faithbench:8:1:2,faithbench,8:1,"Gulls manager Kevin Nicholson praises Keating's stature, leadership qualities, and hunger to prove himself, as the team currently sits four points above the relegation zone with only one win in their last six games.",False,UNRESOLVED,0.011031548754137144,False
+faithbench:8:2:4,faithbench,8:2,"2. Keating, a 21-year-old striker from Ireland, is joining the team pending international clearance.",False,ENTITY,0.02656095552725346,False
+faithbench:8:2:6,faithbench,8:2,"Torquay United's manager, Kevin Nicholson, comments on both players, describing Anderson as a leader and Keating as young and eager.",False,ENTITY,0.006487727273952415,False
+faithbench:8:3:1,faithbench,8:3,"Meanwhile, 21-year-old striker Keating, with experience in Ireland, joins the Gulls, who are seeking reinforcement as they sit just above the relegation zone with recent poor form.",False,ENTITY,0.05833367966235481,True
+faithbench:8:4:0,faithbench,8:4,"The passage discusses two new signings for Torquay United, a National League football club.",False,NUMERIC,0.06413098494240987,True
+faithbench:8:4:1,faithbench,8:4,"Anderson, 27, a centre-back, is joining from Barrow, where he has cancelled his contract by mutual agreement.",False,UNRESOLVED,0.0010120700760394286,False
+faithbench:8:4:4,faithbench,8:4,"Manager Kevin Nicholson expresses that Anderson brings leadership qualities, while Keating is described as eager to prove himself.",False,UNRESOLVED,0.0017518436839367713,False
+faithbench:8:5:1,faithbench,8:5,The Plymouth Argyle (Gulls) team has made two new signings: centre-back Anderson and striker Keating.,False,NUMERIC,0.004181271209735438,False
+faithbench:8:5:2,faithbench,8:5,"Anderson, 27, joins from Barrow and has a possible return to face his old club on 18 February.",True,SUPPORTED,0.0019117105702414205,False
+faithbench:8:6:0,faithbench,8:6,Here is a concise summary of the passage:,False,UNRESOLVED,0.026678932470837302,False
+faithbench:8:6:2,faithbench,8:6,"Anderson brings leadership experience, while Keating is young and hungry to prove himself.",False,UNRESOLVED,0.0035671197394004928,False
+faithbench:8:8:3,faithbench,8:8,"Keating, a 21-year-old striker, was recommended to the team's manager by Micky Adams.",True,SUPPORTED,0.002470591903080299,False
+faithbench:8:8:4,faithbench,8:8,Keating's move is subject to international clearance.,True,SUPPORTED,0.003974105950284912,False
+faithbench:8:10:1,faithbench,8:10,"Beckford, from Montego Bay United, has also received offers from Belgian clubs and is considered one of the hottest prospects to emerge from the Caribbean.",True,SUPPORTED,0.0021652110891575704,False
+faithbench:8:10:2,faithbench,8:10,"Additionally, West Ham has announced that season tickets for their Olympic Stadium will cost as little as £289, making it the club with the cheapest pricing strategy in the Barclays Premier League for the 2016-2017 season.",False,NUMERIC,0.777702064877561,True
+faithbench:8:13:1,faithbench,8:13,"Beckford, aged 17, is considered a top prospect from the Caribbean.",True,SUPPORTED,0.0032849082607984137,False
+faithbench:8:14:3,faithbench,8:14,"Additionally, West Ham has announced that season tickets for their new Olympic Stadium will start at £289, making them the cheapest in the Premier League for the 2016-2017 season.",False,NUMERIC,0.9399744019464138,True
+faithbench:8:15:0,faithbench,8:15,Here is a concise summary of the passage:,False,UNRESOLVED,0.10164726044176164,True
+faithbench:8:16:0,faithbench,8:16,Here is a concise summary of the passage:,False,UNRESOLVED,0.10164726044176164,True
+faithbench:8:18:0,faithbench,8:18,The passage discusses West Ham's interest in signing Jamaican starlet Deshane Beckford after he impressed during a trial with the club.,False,UNRESOLVED,0.0009428320892208575,False
+faithbench:8:18:2,faithbench,8:18,He is considered one of the top prospects from the Caribbean.,True,SUPPORTED,0.0022677249350266937,False
+faithbench:8:18:4,faithbench,8:18,"The club hopes this will help fill the 54,000 capacity stadium when they move there in the 2016-2017 season.",False,NUMERIC,0.38883693253151663,True
+faithbench:8:21:2,faithbench,8:21,He also has offers from Belgian clubs.,True,SUPPORTED,0.02021774095659823,False
+faithbench:8:21:3,faithbench,8:21,"West Ham aims to secure Beckford's signature, and they have announced affordable season tickets at the Olympic Stadium, priced as low as £289, to attract fans for the 2016-17 Premier League season.",False,UNRESOLVED,0.5147033546452624,True
+faithbench:8:21:4,faithbench,8:21,"Note: The passage provided does not contain information about Beckford's offers from Belgian clubs, so it was not included in the summary.",False,UNRESOLVED,0.19621182870341036,True
+faithbench:8:22:1,faithbench,8:22,West Ham United are in talks to sign 17-year-old Jamaican forward Deshane Beckford from Montego Bay United.,True,SUPPORTED,0.0016446514995178685,False
+faithbench:8:22:3,faithbench,8:22,"He is considered a top prospect from the Caribbean and has attracted interest from other European clubs, including some in Belgium.",False,UNRESOLVED,0.0020696918134778253,False
+faithbench:8:23:0,faithbench,8:23,"West Ham are in negotiations to sign Jamaican forward Deshane Beckford, who has attracted interest from numerous European clubs.",False,UNRESOLVED,0.010408234053533638,False
+faithbench:8:24:2,faithbench,8:24,"Additionally, West Ham announced that their season tickets for the upcoming season at the Olympic Stadium will start at £289, making them the cheapest in the Premier League.",False,UNRESOLVED,0.6550447412982404,True
+faithbench:8:25:0,faithbench,8:25,Here is a concise summary of the passage:,False,UNRESOLVED,0.08984561898194765,True
+faithbench:8:25:1,faithbench,8:25,"West Ham United are in talks to sign 17-year-old Jamaican forward Deshane Beckford, who impressed on trial with the club.",False,UNRESOLVED,0.0007687443978013908,False
+faithbench:8:27:0,faithbench,8:27,West Ham is in talks to sign 17-year-old Jamaican forward Deshane Beckford after he impressed during a trial with the club.,False,UNRESOLVED,0.0014873654644359524,False
+faithbench:8:27:2,faithbench,8:27,"West Ham is also planning to offer the cheapest season tickets in the Premier League in an effort to fill their new 54,000-capacity stadium at the Olympic Stadium.",True,SUPPORTED,0.1467036275354543,True
+faithbench:8:28:2,faithbench,8:28,He is considered one of the top prospects from the Caribbean.,True,SUPPORTED,0.002305313921163621,False
+faithbench:8:28:3,faithbench,8:28,"Additionally, West Ham has announced that season tickets for the Olympic Stadium will be priced as low as £289, making it the cheapest pricing strategy in the Premier League.",True,SUPPORTED,0.38982551854053205,True
+faithbench:8:29:0,faithbench,8:29,West Ham are negotiating a deal for 17-year-old Jamaican forward Deshane Beckford after he impressed during a trial with their academy.,True,SUPPORTED,0.0012127284273584227,False
+faithbench:8:29:1,faithbench,8:29,"Beckford, from Montego Bay United, has also attracted interest from Belgian clubs and other European teams.",False,UNRESOLVED,0.021285600826213225,False
+faithbench:8:29:2,faithbench,8:29,"West Ham are close to signing him, recognizing him as a top Caribbean prospect.",False,UNRESOLVED,0.0012780432839474276,False
+faithbench:8:31:4,faithbench,8:31,Note: The passage provided does not contain information about the pricing of season tickets for Beckford's potential transfer or the specifics of the deal with West Ham.,False,UNRESOLVED,0.8571134168400917,True
+faithbench:8:32:3,faithbench,8:32,"He is considered a top prospect from the Caribbean and has attracted interest from other European clubs, including some in Belgium.",False,UNRESOLVED,0.0020028677313103094,False
+faithbench:8:32:5,faithbench,8:32,"This pricing strategy aims to fill the 54,000-seat stadium when the team moves there for the 2016-24 season.",True,SUPPORTED,0.06098796175685273,True
+faithbench:8:35:0,faithbench,8:35,Here is a concise summary of the passage:,False,UNRESOLVED,0.11857692949967491,True
+faithbench:8:35:1,faithbench,8:35,"West Ham United are in talks to sign 17-year-old Jamaican forward Deshane Beckford, who has impressed on trial with the club.",False,UNRESOLVED,0.0008704730901991642,False
+faithbench:8:36:0,faithbench,8:36,Here is a concise summary of the passage:,False,UNRESOLVED,0.11857692949967491,True
+faithbench:8:38:0,faithbench,8:38,The passage discusses West Ham's interest in signing Jamaican starlet Deshane Beckford after he impressed during a trial with the club.,False,UNRESOLVED,0.0006987369352411399,False
+faithbench:8:40:1,faithbench,8:40,"The three 7-2 co-favorites for this race are Mr Mole, trained by Paul Nicholls, Irish raider Special Tiara, and Nicky Henderson's Sprinter Sacre.",True,SUPPORTED,0.06029305065626611,True
+faithbench:8:40:6,faithbench,8:40,Other runners in the Celebration Chase include Mick Channon's Somersby.,True,SUPPORTED,7.081461618085871e-05,False
+faithbench:8:41:1,faithbench,8:41,"Mr. Mole, ridden by Nicky Henderson's sprinter Sacre due to Barry Geraghty's injury, will compete against six rivals.",False,UNRESOLVED,0.9994759374689913,True
+faithbench:8:41:4,faithbench,8:41,Other runners include Mick Channon's Somersby.,True,SUPPORTED,0.0002455117660442596,False
+faithbench:8:42:1,faithbench,8:42,"The Grade One Celebration Chase at Sandown on Saturday features seven runners, with Mr Mole, Special Tiara, and Sprinter Sacre as co-favorites at 7-2 odds.",True,SUPPORTED,0.004475041856234152,False
+faithbench:8:43:3,faithbench,8:43,The full line-up for the Celebration Chase will be confirmed on Friday morning.,False,UNRESOLVED,0.7325597043887973,True
+faithbench:8:44:2,faithbench,8:44,"This race marks McCoy's last in a Grade One event, with his final schedule not confirmed until Friday.",False,UNRESOLVED,0.07212699407786982,True
+faithbench:8:48:5,faithbench,8:48,"Other runners in the race include Somersby, trained by Mick Channon.",False,UNRESOLVED,0.00034591706878117634,False
+faithbench:9:0:1,faithbench,9:0,"The second, Francis I (Francois Ier, born on 12 September 1494 and died on 31 March 1547), was the first King of France from the Angouleme branch of the House of Valois, reigning from 1515 until his death.",True,SUPPORTED,0.012973122290950823,False
+faithbench:9:0:3,faithbench,9:0,"When his wars against Charles V were unsuccessful, Francis I formed a Franco-Ottoman alliance with Suleiman the Magnificent, a controversial move for a Christian king.",False,UNRESOLVED,0.004881905835507627,False
+faithbench:9:1:1,faithbench,9:1,"Known as ""Francis of the Large Nose"" and the ""Knight-King,"" he engaged in wars against Holy Roman Emperor Charles V. Francis I formed a controversial Franco-Ottoman alliance with Suleiman the Magnificent, Holy Roman Emperor, and Holy Roman Emperor.",False,UNRESOLVED,0.37238125550551937,True
+faithbench:9:1:2,faithbench,9:1,His wife held the real powers of his positions as Holy Roman Emperor and Grand Duke of Tuscany.,False,UNRESOLVED,0.4505492183638814,True
+faithbench:9:1:3,faithbench,9:1,Francis I (Francis I of the Holy Roman Empire) was Holy Roman Emperor and Grand Duke of Tuscany from 1708 to 1765.,False,ENTITY,0.9979961058929718,True
+faithbench:9:1:5,faithbench,9:1,"He was involved in wars against his rival, Holy Roman Emperor and King of Spain Charles V, and formed a Franco-Ottoman alliance with Suleiman the Magnificent.",False,UNRESOLVED,0.0009521030154370225,False
+faithbench:9:2:1,faithbench,9:2,The passage describes two different historical figures named Francis I:,True,SUPPORTED,0.14359416661446922,True
+faithbench:9:2:5,faithbench,9:2,"This Francis I was involved in wars against his rival, Charles V, who was both Holy Roman Emperor and King of Spain.",True,SUPPORTED,0.0050856302936908016,False
+faithbench:9:3:3,faithbench,9:3,"Known for his personal involvement in wars against Charles V, he formed a controversial alliance with the Ottoman Sultan, Suleiman the Magnificent.",False,UNRESOLVED,0.002612500069922419,False
+faithbench:9:5:0,faithbench,9:5,Here is a concise summary of the passage:,True,SUPPORTED,0.04978381387426578,True
+faithbench:9:5:1,faithbench,9:5,The passage describes two historical figures named Francis I:,True,SUPPORTED,0.05480862325853808,True
+faithbench:9:7:1,faithbench,9:7,"The Italian War of 1536-1538 was a conflict between Francis I and Charles V.  There was also a Holy Roman Emperor named Francis I, who reigned from 1708-1765, but his wife held the real power.",False,UNRESOLVED,0.019135916755032567,False
+faithbench:9:9:3,faithbench,9:9,"After unsuccessful attempts, he formed a controversial alliance with the Muslim sultan Suleiman the Magnificent.",False,UNRESOLVED,0.017346643417645025,False
+faithbench:9:10:4,faithbench,9:10,He has since been released.,True,SUPPORTED,0.0005670742313039767,False
+faithbench:9:10:7,faithbench,9:10,"Francesco Dracone, a 19-year-old from Italy, spun out on turn one during the race.",False,UNRESOLVED,0.5312635206523337,True
+faithbench:9:11:3,faithbench,9:11,"The race was challenging due to rain-induced traction issues, and Dracone finished 23rd.",False,UNRESOLVED,0.0021983538019099136,False
+faithbench:9:11:4,faithbench,9:11,"Francesco Dracone, a 19-year-old Italian driver, spun out on turn one during the race.",False,ENTITY,0.5430421974570879,True
+faithbench:9:12:2,faithbench,9:12,"Phillips, a front-outside tire changer for Dale Coyne Racing, was hit by Francesco Dracone's car as it spun while exiting the pit box on lap 25.",True,SUPPORTED,0.003205905356434613,False
+faithbench:9:12:3,faithbench,9:12,Phillips received stitches for a leg injury at the infield care center and was released.,True,SUPPORTED,0.0001302732955481556,False
+faithbench:9:13:3,faithbench,9:13,"The race was challenging due to wet conditions from rain, causing traction issues for many drivers.",True,SUPPORTED,0.0005589753413541843,False
+faithbench:9:14:0,faithbench,9:14,A pit crew member named Todd Phillips from Dayle Coyne Racing was injured during the IndyCar Grand Prix of Louisiana when Francesco Dracone's car spun and struck Phillips' leg while exiting the pit box on lap 25.,True,SUPPORTED,0.0002777235535259548,False
+faithbench:9:14:3,faithbench,9:14,"Dracone did not finish the race, ending up in 23rd place.",True,SUPPORTED,0.002172776964576184,False
+faithbench:9:15:3,faithbench,9:15,"Dracone, who was changing tires and fuel at the time, spun and clipped Phillips, and did not finish the race, coming in 23rd.",False,UNRESOLVED,0.9492827855163624,True
+faithbench:9:16:0,faithbench,9:16,Here is a concise summary of the passage:,True,SUPPORTED,0.02026123747822739,False
+faithbench:9:16:1,faithbench,9:16,"During the inaugural IndyCar Grand Prix of Louisiana, a pit crew member, Todd Phillips, was hit by Francesco Dracone's car on lap 25.",True,SUPPORTED,0.0010564743770553608,False
+faithbench:9:17:2,faithbench,9:17,Phillips was treated at the infield care center and released after receiving stitches for a cut on his leg.,True,SUPPORTED,0.0006825343662323347,False
+faithbench:9:18:4,faithbench,9:18,Dracone did not finish the race and ended up in 23rd place.,True,SUPPORTED,0.002161410371171457,False
+faithbench:9:20:1,faithbench,9:20,"Widnes took a 14-6 lead at half-time, with Castleford's Paddy Flynn scoring twice against his parent club.",False,UNRESOLVED,0.024077469800163454,False
+faithbench:9:20:4,faithbench,9:20,The match was nervy towards the end as Castleford made it a close scoreline.,False,UNRESOLVED,0.18667876284282603,True
+faithbench:9:20:6,faithbench,9:20,"Key players for Widnes included Mellor, Ah Van, and Lloyd White, while for Castleford, Flynn and Larne Patrick stood out.",False,UNRESOLVED,0.0011803527758912358,False
+faithbench:9:21:0,faithbench,9:21,Widnes and Castleford played a match where Widnes won 38-12.,False,UNRESOLVED,0.00014321623755186863,False
+faithbench:9:21:2,faithbench,9:21,"Paddy Flynn scored another early in the second half, but Widnes maintained their lead with additional tries from Lloyd White, Joe Mellor, and Chris Bridge.",False,UNRESOLVED,0.028971667264886647,False
+faithbench:9:22:3,faithbench,9:22,"In the second half, Widnes extended their lead to 38-12 with additional tries from Ah Van, White (2), and Mellor.",True,SUPPORTED,0.0028166646532120643,False
+faithbench:9:23:1,faithbench,9:23,"Tries from Leuluai, Ah Van, Bridge, and Flynn gave Widnes a comfortable lead at half-time.",False,UNRESOLVED,0.9771173242653941,True
+faithbench:9:24:0,faithbench,9:24,Widnes won against Castleford with a final score of 38-25.,False,NUMERIC,0.9951298460015762,True
+faithbench:9:24:2,faithbench,9:24,"Despite Castleford's late efforts through Larne Patrick, Luke Gale, and Flynn's hat-trick, Widnes maintained their lead.",True,SUPPORTED,0.003113834509157476,False
+faithbench:9:25:1,faithbench,9:25,Widnes defeated Castleford 38-26 in a rugby league match.,False,UNRESOLVED,0.0127287225847319,False
+faithbench:9:25:3,faithbench,9:25,"Despite a late rally, Widnes held on for the win, moving above Wakefield into seventh place in the league table.",False,UNRESOLVED,0.00024416893147416463,False
+faithbench:9:26:1,faithbench,9:26,"Widnes Vikings defeated Castleford Tigers 38-26, with tries from Macgraff Leuluai, Ah Van, Chris Bridge, Lloyd White (2), and Joe Mellor.",False,UNRESOLVED,0.006023879059304904,False
+faithbench:9:27:1,faithbench,9:27,"Widnes had a 26-point lead before Castleford scored three tries in four minutes, making the final score closer.",False,UNRESOLVED,0.04853183695046792,True
+faithbench:9:28:0,faithbench,9:28,Widnes Vikings secured a victory over Castleford Tigers with a score of 38-30.,False,NUMERIC,0.9999422974371369,True
+faithbench:9:28:4,faithbench,9:28,"Castleford managed to score three tries in four minutes, but Widnes held on for the win.",True,SUPPORTED,0.0014425247094570492,False
+faithbench:9:30:3,faithbench,9:30,"He is fit and eager to start, having made nearly 400 senior appearances at clubs like Bristol City, Brentford, and Bristol Rovers.",False,UNRESOLVED,0.0018224453967232712,False
+faithbench:9:30:4,faithbench,9:30,"St Mirren is currently eighth in the Championship, seven points ahead of bottom side Alloa.",True,SUPPORTED,0.005449773365221899,False
+faithbench:9:31:0,faithbench,9:31,"Clarkson, 30, is set to make his St Mirren debut in the Championship against Alloa on Saturday after joining Premiership Well for a second spell in July.",False,UNRESOLVED,0.4173591379815538,True
+faithbench:9:31:1,faithbench,9:31,He scored nine goals at Dundee last season and has been fit and training hard.,False,UNRESOLVED,0.0009325683908264493,False
+faithbench:9:31:2,faithbench,9:31,"With two caps for Scotland in 2008 and one international goal, Clarkson has made nearly 400 senior appearances.",False,NUMERIC,0.1435503243081243,True
+faithbench:9:31:4,faithbench,9:31,"St Mirren, currently eighth in the Championship, aims to win more games and climb the table.",False,UNRESOLVED,0.0006576440383763149,False
+faithbench:9:31:5,faithbench,9:31,"Note: The summary provided covers the core pieces of information from the passage, including Clarkson's background, his current team, his previous teams, and St Mirren's position in the Championship.",True,SUPPORTED,0.0063303007564043945,False
+faithbench:9:32:1,faithbench,9:32,"David Clarkson, a 30-year-old footballer, has joined St Mirren and may debut against Alloa in the Championship on Saturday.",False,ENTITY,0.00029378886439557217,False
+faithbench:9:33:2,faithbench,9:33,"Clarkson feels ready and fit, having maintained his match fitness by playing for the U20s.",False,UNRESOLVED,0.00824559030759675,False
+faithbench:9:33:4,faithbench,9:33,"St Mirren aims to win games and climb the table, starting with the crucial match against Alloa on Saturday.",False,UNRESOLVED,0.0014756025310329601,False
+faithbench:9:34:1,faithbench,9:34,He is preparing to make his debut in the Championship match against Alloa on Saturday.,True,SUPPORTED,0.0017644297085777083,False
+faithbench:9:34:4,faithbench,9:34,"With over 400 senior club appearances and two caps for Scotland, Clarkson mentions his anticipation to start playing.",False,NUMERIC,0.006644509208157401,False
+faithbench:9:34:5,faithbench,9:34,"St Mirren currently holds eighth place in the Championship, seven points ahead of the bottom team, Alloa.",True,SUPPORTED,0.001322672282688786,False
+faithbench:9:35:2,faithbench,9:35,"Clarkson, 30, has previously played for Premiership Well and scored 9 goals for Dundee last season.",True,SUPPORTED,0.013496394788958144,False
+faithbench:9:36:0,faithbench,9:36,Here is a concise summary of the passage:,True,SUPPORTED,0.0031968535778021945,False
+faithbench:9:36:3,faithbench,9:36,He has a wealth of experience with almost 400 senior appearances and has been capped twice for Scotland.,False,UNRESOLVED,0.0007435892953476797,False
+faithbench:9:38:0,faithbench,9:38,"The passage discusses the recent signing of Clarkson, a 30-year-old football player, by Premiership Well for a second spell.",False,UNRESOLVED,0.9873434357340718,True
+faithbench:9:38:4,faithbench,9:38,"Clarkson has previously played for teams such as Bristol City, Brentford, and Bristol Rovers, and has made almost 400 senior appearances at club level.",True,SUPPORTED,0.00031033337344510414,False
+faithbench:9:39:4,faithbench,9:39,"St Mirren, currently eighth in the Championship, aim to climb the table with Clarkson's help.",False,UNRESOLVED,0.00041295793046702833,False
+faithbench:9:41:0,faithbench,9:41,"Bolton-born boxer Amir Khan spent a family day at a safari park in Northern California, where he posed with animals such as giraffes and sea lions.",True,SUPPORTED,0.00037583489694337224,False
+faithbench:9:42:3,faithbench,9:42,Khan was accompanied by his wife Faryal Makhdoom Khan and daughter Lamysa.,True,SUPPORTED,0.000393105304651975,False
+faithbench:9:45:0,faithbench,9:45,Here is a concise summary of the passage:,True,SUPPORTED,0.039858037158733484,True
+faithbench:9:45:2,faithbench,9:45,"After announcing his next fight against Chris Algieri on May 30, Khan enjoyed time off with his family, posing with animals including a rare white tiger, giraffes, and sea lions.",False,UNRESOLVED,0.0007698720185772556,False
+faithbench:9:47:0,faithbench,9:47,"Amir Khan, a boxer from Bolton, enjoyed a family trip to a safari park in Northern California.",True,SUPPORTED,0.00039372556797823144,False
+faithbench:9:47:2,faithbench,9:47,Khan announced that he will fight Chris Algieri on May 30th.,True,SUPPORTED,0.00019526492797150574,False
+faithbench:10:0:0,faithbench,10:0,"The Su-24 jet was downed by F-16 fighters on November 24, 2015, over Syria.",False,NUMERIC,0.0009262547291785106,False
+faithbench:10:0:5,faithbench,10:0,"Russia accuses Turkey of ignoring warnings to leave its airspace, while Turkey insists that the jet was in Turkish airspace.",False,ENTITY,0.09981005140643506,True
+faithbench:10:0:6,faithbench,10:0,The two countries have different positions in Syria despite both being ostensibly opposed to the Islamic State militant group.,True,SUPPORTED,0.0009629335799963279,False
+faithbench:10:1:3,faithbench,10:1,"Turkey claims the jet ignored warnings to leave Syrian airspace, while Russia asserts it was shot down within Syrian airspace.",False,UNRESOLVED,0.005175655386665978,False
+faithbench:10:3:3,faithbench,10:3,"The incident highlights the complex dynamics between the two countries in Syria, despite their shared opposition to IS.",False,UNRESOLVED,0.0017486177096643907,False
+faithbench:10:3:5,faithbench,10:3,"Russia demands an apology and continues to apply sanctions, impacting Turkey's economy.",False,UNRESOLVED,0.0006942922244573824,False
+faithbench:10:4:4,faithbench,10:4,"The Su-24 was shot down by Turkish F-16 fighters on November 24, 2015, killing one crew member and injuring the other, who was later rescued.",False,NUMERIC,0.035549758982277635,True
+faithbench:10:5:2,faithbench,10:5,"The incident has strained relations between Russia and Turkey, with Russia imposing sanctions in response.",False,UNRESOLVED,0.00031094341637916134,False
+faithbench:10:6:0,faithbench,10:6,Here is a concise summary of the passage:,True,SUPPORTED,0.028971880499174985,False
+faithbench:10:6:3,faithbench,10:6,"The incident has strained relations between Russia and Turkey, with Russia imposing sanctions in response to Turkey's claim that the jet ignored warnings to leave its airspace.",False,UNRESOLVED,0.10374010164284442,True
+faithbench:10:6:5,faithbench,10:6,"The incident occurred on November 24, resulting in the death of the pilot and a Russian marine, and has led to a war of words between the two countries.",False,UNRESOLVED,0.001305958500919746,False
+faithbench:10:7:1,faithbench,10:7,"The downing of the jet has caused a crisis in relations between Russia and Turkey, with Russia imposing sanctions on Turkey.",True,SUPPORTED,0.0003266636560488312,False
+faithbench:10:13:2,faithbench,10:13,"Chelsea already have a similar arrangement with Vitesse Arnhem in Holland, where they loan out players like Josh McEachran, Bertrand Traore, and Wallace.",True,SUPPORTED,0.018650448069299164,False
+faithbench:10:14:1,faithbench,10:14,"Mouscron recently ended its partnership with Lille and is now open to a new deal, with Chelsea being the preferred option.",False,UNRESOLVED,0.00494627970798267,False
+faithbench:10:15:3,faithbench,10:15,Mouscron are currently 21st in the Belgian Pro League.,False,UNRESOLVED,0.0075378571159100405,False
+faithbench:10:16:2,faithbench,10:16,"Mouscron is currently 13th in the Belgian Pro League and had a previous partnership with Lille, which is ending.",False,UNRESOLVED,0.02238506126088824,False
+faithbench:10:17:1,faithbench,10:17,"Mouscron's previous partnership with Lille is ending, leaving room for a new deal with Chelsea.",True,SUPPORTED,0.003152035270615361,False
+faithbench:10:19:1,faithbench,10:19,"Mouscron's previous partnership with Lille is ending, creating an opportunity for Chelsea.",True,SUPPORTED,0.0020918306607067283,False
+faithbench:10:20:0,faithbench,10:20,"In the passage, an explosion at a paraxylene (px) producing chemical plant in Zhangzhou city, Fujian province, China, caused a fire.",True,SUPPORTED,0.00014813395316959355,False
+faithbench:10:20:2,faithbench,10:20,"The fire, which occurred at an oil storage facility after an oil leak, is now under control after 600 firefighters were sent to extinguish it.",False,UNRESOLVED,0.0006715717909888674,False
+faithbench:10:20:3,faithbench,10:20,"The plant, which is reportedly carcinogenic, has a history of protests due to pollution concerns, and was relocated to a more remote location in 2007 following public backlash.",False,UNRESOLVED,0.0009760235559610475,False
+faithbench:10:20:5,faithbench,10:20,"There was no mention of toxic chemical spills in this incident, but the plant has a history of explosions, with the last one occurring in July 2013.",False,UNRESOLVED,0.0037844082289573144,False
+faithbench:10:21:1,faithbench,10:21,"The plant, located in Zhangzhou city, produces paraxylene (PX), a carcinogenic chemical used in polyester production.",False,UNRESOLVED,0.0016425419596415303,False
+faithbench:10:21:4,faithbench,10:21,The plant had previously experienced an explosion in 2013 with no casualties.,False,UNRESOLVED,0.001901113736512472,False
+faithbench:10:22:2,faithbench,10:22,"The plant produces paraxylene (PX), a potentially carcinogenic chemical used in polyester production.",True,SUPPORTED,0.0005912419714952932,False
+faithbench:10:23:0,faithbench,10:23,An explosion at a chemical plant in China's Fujian province injured six people and caused a large fire.,True,SUPPORTED,7.688756268964259e-05,False
+faithbench:10:23:1,faithbench,10:23,"The plant produces paraxylene (PX), a potentially carcinogenic substance.",True,SUPPORTED,0.0010160484900960665,False
+faithbench:10:23:4,faithbench,10:23,Over 600 firefighters controlled the blaze.,True,SUPPORTED,0.00014969699079592225,False
+faithbench:10:25:1,faithbench,10:25,"A chemical plant in Zhangzhou City, Fujian Province, China, experienced a huge fire and explosion after an oil leak on Monday night, injuring 6 people, 5 of whom were hospitalized with glass injuries.",True,SUPPORTED,0.00044595691233706436,False
+faithbench:10:25:3,faithbench,10:25,"The plant, which produces the carcinogenic chemical paraxylene, has a history of controversy and was relocated from a densely populated area in 2007 due to pollution concerns.",False,UNRESOLVED,0.0001607872808321309,False
+faithbench:10:26:3,faithbench,10:26,"Over 600 firefighters were deployed to control the fire, which is now under control.",True,SUPPORTED,9.513353068957286e-05,False
+faithbench:10:28:1,faithbench,10:28,The plant produces a carcinogenic chemical called paraxylene (px) used in the production of polyester films and fabrics.,False,UNRESOLVED,0.00013817192172393966,False
+faithbench:10:29:1,faithbench,10:29,"The plant produces paraxylene (PX), a carcinogenic chemical used in polyester production.",False,UNRESOLVED,0.0003573315490708051,False
+faithbench:10:29:5,faithbench,10:29,The plant had a previous explosion in 2013 without casualties or toxic leaks.,False,UNRESOLVED,0.0011913843871993457,False
+faithbench:10:29:6,faithbench,10:29,"The construction of PX plants has led to protests in China, and this plant was relocated from Xiamen to a more remote area due to pollution concerns.",False,UNRESOLVED,0.000798606324503015,False
+faithbench:10:30:2,faithbench,10:30,"The victim clearly recalled the events, having only consumed half a can of Foster's.",False,UNRESOLVED,0.9265132074895027,True
+faithbench:10:31:0,faithbench,10:31,"A 15-year-old girl, now 34 and called Davina, was charged with rape after meeting a man named David Ayrton in a Portsmouth garage in 2004.",False,UNRESOLVED,0.08574663825243412,True
+faithbench:10:31:3,faithbench,10:31,"Judge Ian Pearson remanded her into custody, stating she would likely be held at a male prison due to the risk of self-harm and non-attendance.",False,UNRESOLVED,0.00028706810731438104,False
+faithbench:10:34:2,faithbench,10:34,"The judge remanded her into custody, likely at a male prison in Winchester, due to concerns about her potential risk to herself and non-attendance.",False,UNRESOLVED,0.001093022834598445,False
+faithbench:10:34:3,faithbench,10:34,Ayrton has learning difficulties and previously attempted suicide.,True,SUPPORTED,0.0037539907890221658,False
+faithbench:10:34:5,faithbench,10:34,"The victim, who had consumed alcohol, clearly remembered the incident and reported it to a care home worker in 2014.",False,UNRESOLVED,0.0014907829524617444,False
+faithbench:10:35:1,faithbench,10:35,"A 15-year-old girl was raped by a 34-year-old woman, Davina, in a Portsmouth garage in 2004.",False,UNRESOLVED,0.01932886149935875,False
+faithbench:10:35:2,faithbench,10:35,"Davina, who had previously changed her name from David Ayrton, denied the charge.",True,SUPPORTED,0.004828621694824009,False
+faithbench:10:35:5,faithbench,10:35,Davina had previously attempted to commit suicide and had informed a care worker about the attack in 2014.,False,UNRESOLVED,0.07619448623994407,True
+faithbench:10:36:2,faithbench,10:36,"Ayrton, who has learning difficulties, denied the charge but will be sentenced on March 4.",True,SUPPORTED,0.1040010982662668,True
+faithbench:10:36:3,faithbench,10:36,She has been remanded in custody and is likely to be held in a male prison in Winchester due to concerns about her risk to herself and potential failure to attend court.,False,UNRESOLVED,0.0003966521761412656,False
+faithbench:10:36:4,faithbench,10:36,"The victim reported that Ayrton attacked her while two others were asleep in the garage, and that she had shouted and sworn at Ayrton to stop but was not heard.",False,UNRESOLVED,0.001058779816300759,False
+faithbench:10:36:5,faithbench,10:36,Ayrton had previously disclosed the attack to a care home worker in 2014.,True,SUPPORTED,0.0016579206559602655,False
+faithbench:10:37:0,faithbench,10:37,"Davina Ayrton, 34, was found guilty of raping a 15-year-old girl in 2004.",False,UNRESOLVED,0.015252460756744135,False
+faithbench:10:37:1,faithbench,10:37,"The victim said she shouted at Ayrton to stop the attack, but her friends did not wake up.",True,SUPPORTED,0.001347953657404588,False
+faithbench:10:38:0,faithbench,10:38,"The passage describes a court case involving a 34-year-old defendant named Davina, who is accused of raping a 15-year-old girl in a garage in Portsmouth in 2004.",True,SUPPORTED,0.005028072432567199,False
+faithbench:10:38:2,faithbench,10:38,"The judge has remanded her into custody, stating that she is likely to be held in a male prison due to the risk she poses to herself and the likelihood of her failing to attend court if released on bail.",False,UNRESOLVED,0.0005929191607669804,False
+faithbench:10:39:0,faithbench,10:39,"In the autumn of 2004, a 15-year-old girl met David Ayrton, now known as Davina, in a Portsmouth garage.",True,SUPPORTED,0.002388153745423671,False
+faithbench:10:40:5,faithbench,10:40,"Mo Farah won gold in the men's 10,000 meters during the 2016 IAAF World Athletics Championships in Moscow.",True,SUPPORTED,0.9778123513105098,True
+faithbench:10:42:2,faithbench,10:42,"The IAAF Council made this decision by bypassing the usual bidding process, citing a unique opportunity to host the event in the USA for the first time.",True,SUPPORTED,0.0002586783974160012,False
+faithbench:10:42:4,faithbench,10:42,"IAAF President Lamine Diack emphasized the strategic importance of this decision, highlighting the collaboration between public authorities, the private sector, the National Olympic Committee, NBC, and public enthusiasm.",True,SUPPORTED,0.00011407975485711042,False
+faithbench:10:45:0,faithbench,10:45,Here is a concise summary of the passage:,True,SUPPORTED,0.00900620798059848,False
+faithbench:10:46:2,faithbench,10:46,"This decision was made by the IAAF Council, who saw a ""unique strategic opportunity"" to host the event in the USA for the first time.",True,SUPPORTED,0.00019663246108436727,False
+faithbench:10:47:1,faithbench,10:47,The council bypassed the usual bidding process because they saw a unique opportunity to host the championships in the United States for the first time.,True,SUPPORTED,0.0019060604657450408,False
+faithbench:10:49:2,faithbench,10:49,"Eugene had previously failed in its bid to host the 2019 event, which was awarded to Doha.",True,SUPPORTED,0.004797213808204304,False
+faithbench:10:49:3,faithbench,10:49,"However, a recent presentation convinced the IAAF of Eugene's capability to stage the championships.",True,SUPPORTED,0.004171410639178474,False
+faithbench:10:49:4,faithbench,10:49,"The decision was influenced by the collaboration of public authorities, the private sector, the national Olympic committee, NBC, and an enthusiastic public.",True,SUPPORTED,0.0015362353578172172,False
+faithbench:11:0:0,faithbench,11:0,The city of Eugene in the United States has been awarded the rights to host the 2021 IAAF World Championships.,True,SUPPORTED,0.0006758286664143576,False
+faithbench:11:0:6,faithbench,11:0,"This decision departs from the usual procedure, but Diack is pleased that the Council understood the opportunity to access a key market and made a decision in the interest of the global development of the sport.",True,SUPPORTED,0.005574301332125664,False
+faithbench:11:1:1,faithbench,11:1,"This decision was made by the IAAF Council, who saw the chance to host the event for the first time in the USA.",True,SUPPORTED,0.0003094505186154173,False
+faithbench:11:1:4,faithbench,11:1,"This is not the first time a championship was awarded without a bidding process, as the 2007 World Championships in Osaka, Japan, was also granted without a bidding process.",True,SUPPORTED,0.0044392148464383885,False
+faithbench:11:2:2,faithbench,11:2,"The IAAF Council made this decision by bypassing the usual bidding process, citing a unique opportunity to host the event in the USA for the first time.",True,SUPPORTED,0.00028011530606930624,False
+faithbench:11:3:0,faithbench,11:3,"The city of Eugene, USA, has been chosen to host the 2021 IAAF World Championships, bypassing the typical bidding process.",False,UNRESOLVED,0.0005238238532268014,False
+faithbench:11:5:1,faithbench,11:5,The city of Eugene in the United States has been awarded the rights to host the 2021 IAAF World Championships.,True,SUPPORTED,0.0006758286664143576,False
+faithbench:11:6:4,faithbench,11:6,IAAF President Lamine Diack stated that the decision was made to take advantage of a unique opportunity to access a key market and promote the global development of athletics.,False,UNRESOLVED,0.00041014021888430285,False
+faithbench:11:9:4,faithbench,11:9,"The decision was influenced by the collaboration of public authorities, the private sector, the national Olympic committee, NBC, and an enthusiastic public.",False,UNRESOLVED,0.001426654937773164,False
+faithbench:11:9:5,faithbench,11:9,This move is seen as beneficial for the global development of athletics.,False,UNRESOLVED,0.0008906544028707275,False
+faithbench:11:11:1,faithbench,11:11,"Playing alongside Gary Player and Ben Crenshaw, Nicklaus achieved his first hole-in-one on Augusta's hallowed turf, but was later surpassed by Camilo Villegas, who also scored a hole-in-one on the fourth and eighth holes.",True,SUPPORTED,0.022167631308358082,False
+faithbench:11:11:2,faithbench,11:11,Nicklaus is one of five men to complete the career grand slam and holds the record for being the youngest person to wear a green jacket in 1963.,False,UNRESOLVED,0.005158634179000088,False
+faithbench:11:12:5,faithbench,11:12,"The passage mentions Nicklaus' impressive career, including his six Masters wins and status as one of five men to complete the career grand slam.",False,NUMERIC,0.25357280665369664,True
+faithbench:11:12:6,faithbench,11:12,It also notes that Rory McIlroy could achieve this feat if he wins the upcoming Masters.,False,UNRESOLVED,0.34013234561452066,True
+faithbench:11:13:3,faithbench,11:13,"Nicklaus, the youngest Masters winner in 1963 and a six-time champion, is part of an elite group to achieve the career Grand Slam, a feat that Rory McIlroy could emulate with a win.",False,NUMERIC,0.01690501964807667,False
+faithbench:11:14:0,faithbench,11:14,"Jack Nicklaus, at 75 years old, hit an ace during the par-3 contest at Augusta National, adding to his legendary golf career.",True,SUPPORTED,8.955657064935174e-05,False
+faithbench:11:16:0,faithbench,11:16,Here is a concise summary of the passage:,True,SUPPORTED,0.012388451999819972,False
+faithbench:11:18:0,faithbench,11:18,"The passage describes how Jack Nicklaus, at the age of 75, hit a hole-in-one during the par-3 contest at Augusta National.",True,SUPPORTED,0.00010415827323795313,False
+faithbench:11:19:2,faithbench,11:19,"Playing alongside Gary Player and Ben Crenshaw, Nicklaus celebrated his first ace at Augusta, despite being overshadowed by Camilo Villegas, who made two aces that day.",True,SUPPORTED,0.002464901196393643,False
+faithbench:11:20:2,faithbench,11:20,"However, his achievement was eclipsed by Camilo Villegas, who also made two holes-in-one on the same day, one on the fourth and another on the eighth.",True,SUPPORTED,0.14562293393673476,True
+faithbench:11:20:4,faithbench,11:20,"Nicklaus is a renowned golfer, having won the Masters Tournament six times, with his first victory coming in 1963 at the age of 22, making him the youngest person to wear a green jacket.",False,NUMERIC,0.9628819999690945,True
+faithbench:11:20:5,faithbench,11:20,He is one of five men to complete the career Grand Slam.,True,SUPPORTED,0.001912049374480862,False
+faithbench:11:20:6,faithbench,11:20,"Rory McIlroy, a current favorite, can achieve this accolade if he wins his third major in succession.",True,SUPPORTED,0.010498498565731595,False
+faithbench:11:21:0,faithbench,11:21,"At 75 years old, Jack Nicklaus continues to impress with his golf skills, including a hole-in-one at the Par-3 contest during Masters Week at Augusta National.",True,SUPPORTED,9.14651504764219e-05,False
+faithbench:11:22:1,faithbench,11:22,"Jack Nicklaus, at 75 years old, hit a hole-in-one during the par-3 contest at Augusta National.",True,SUPPORTED,0.0001868637168940257,False
+faithbench:11:24:4,faithbench,11:24,He is one of only five men to complete the career grand slam.,True,SUPPORTED,0.000928120137265287,False
+faithbench:11:25:3,faithbench,11:25,"Nicklaus, a six-time Masters champion and one of five men to complete the career grand slam, was playing alongside Gary Player and Ben Crenshaw at the time of his achievement.",True,SUPPORTED,0.00954279707576311,False
+faithbench:11:28:1,faithbench,11:28,This was his first hole-in-one at Augusta and was followed by another hole-in-one by Camilo Villegas.,False,UNRESOLVED,0.2014638138111019,True
+faithbench:11:30:1,faithbench,11:30,This is the first sighting of the species in WA and only the second in Australia.,True,SUPPORTED,0.0007118934335220706,False
+faithbench:11:31:0,faithbench,11:31,"An Omura's whale, previously feared extinct, washed up on a remote Eighty Mile Beach in Western Australia.",False,ENTITY,0.8210920362716934,True
+faithbench:11:31:6,faithbench,11:31,"Note: The passage mentions 67 vertebrae, but the correct number is 53.",True,SUPPORTED,0.9054213129363012,True
+faithbench:11:31:7,faithbench,11:31,This has been corrected in the summary.,True,SUPPORTED,0.38173037132599574,True
+faithbench:11:37:0,faithbench,11:37,"An Omura's whale, a species rarely seen and thought to be extinct, was found washed up on a beach in Western Australia.",True,SUPPORTED,0.0002576446075861494,False
+faithbench:11:37:4,faithbench,11:37,The whale's carcass has been buried and will be recovered in a few years for further scientific investigation.,True,SUPPORTED,0.0002256065813948105,False
+faithbench:11:41:0,faithbench,11:41,"An Omura's whale, previously thought extinct, washed up on a remote Eighty Mile Beach in Western Australia.",False,ENTITY,0.9114677909365758,True
+faithbench:11:41:1,faithbench,11:41,This is the first sighting in the region and only the second in Australia.,True,SUPPORTED,0.002457540156184379,False
+faithbench:11:41:5,faithbench,11:41,"The species is usually found in Indonesian waters, the Philippines, and the Sea of Japan.",True,SUPPORTED,0.0019649117910306435,False
+faithbench:11:41:7,faithbench,11:41,"This seems to be an error, as the number of vertebrae should be 53, not 5.68.",False,UNRESOLVED,0.08871985326285459,True
+faithbench:11:41:8,faithbench,11:41,I have retained the,False,UNRESOLVED,0.9920911664205614,True
+faithbench:11:42:1,faithbench,11:42,"An Omura's whale, a rare species once feared extinct, was found washed up on a remote beach in Exmouth, Western Australia, following Cyclone Olwyn.",True,SUPPORTED,0.00018556190030405428,False
+faithbench:11:42:3,faithbench,11:42,The 5.68m juvenile female was identified through DNA profiling.,True,SUPPORTED,0.0004803493233606071,False
+faithbench:11:42:4,faithbench,11:42,"The discovery is significant for scientists as little is known about this species, which was first described in 2003.",True,SUPPORTED,0.0008383016597452997,False
+faithbench:11:42:5,faithbench,11:42,"Omura's whales typically inhabit tropical and subtropical waters, including Indonesian waters, the Philippines, and the Sea of Japan.",True,SUPPORTED,0.001286825688429194,False
+faithbench:11:44:2,faithbench,11:44,"The whale, identified through DNA profiling, is significant for whale scientists due to the limited knowledge about the species, which was only described scientifically in 2003.",True,SUPPORTED,0.000234875939181034,False
+faithbench:11:45:3,faithbench,11:45,The whale was identified through DNA profiling and is significant for scientists as little is known about the species.,True,SUPPORTED,8.523428730755622e-05,False
+faithbench:11:46:0,faithbench,11:46,Here is a concise summary of the passage:,True,SUPPORTED,0.007145717346828451,False
+faithbench:11:47:1,faithbench,11:47,This is the first sighting of the species in Western Australia and only the second in Australia.,True,SUPPORTED,0.0004511289355829673,False
+faithbench:11:47:2,faithbench,11:47,The whale was identified through DNA profiling and is a juvenile female.,True,SUPPORTED,4.1748351858994504e-05,False
+faithbench:11:48:3,faithbench,11:48,"The identification of the whale was initially difficult, but it was eventually confirmed to be an Omura's whale through DNA profiling.",True,SUPPORTED,0.00017863499090120527,False
+faithbench:11:49:1,faithbench,11:49,"The Omura's whale, discovered on Exmouth beach after Cyclone Olwyn, marks the first sighting in Western Australia and the second in Australia.",True,SUPPORTED,0.0007379703183756359,False
+faithbench:11:49:5,faithbench,11:49,"The carcass has been buried, with plans to recover the skeleton for further study and potential museum display.",True,SUPPORTED,0.00012242366666948,False
+faithbench:12:1:0,faithbench,12:1,"An Omura's whale, previously feared extinct, washed up on a remote Eighty-Eight Beach in Western Australia.",False,NUMERIC,0.874191396937279,True
+faithbench:12:1:2,faithbench,12:1,"The discovery, made after Tropical Cyclone Olwyn, provided scientists with an opportunity to learn more about the species, which was only described in scientific journals in 2003.",False,UNRESOLVED,0.0003223567015436801,False
+faithbench:12:1:8,faithbench,12:1,Summary:,False,UNRESOLVED,0.020429152192624533,False
+faithbench:12:1:9,faithbench,12:1,"A previously feared extinct Omura's whale washed up on a remote beach in Western Australia, providing scientists with a chance to learn more about the species.",False,ENTITY,6.962579037095296e-05,False
+faithbench:12:1:10,faithbench,12:1,This is the first sighting in the region and only the second in Australia.,False,UNRESOLVED,0.003807516453682269,False
+faithbench:12:2:1,faithbench,12:2,"An Omura's whale, a rare species once feared extinct, was found washed up on a remote beach in Exmouth, Western Australia, following Cyclone Olwyn.",True,SUPPORTED,0.0001818302817527817,False
+faithbench:12:2:5,faithbench,12:2,"Omura's whales typically inhabit tropical and subtropical waters, including Indonesian waters, the Philippines, and the Sea of Japan.",True,SUPPORTED,0.0022458891931067537,False
+faithbench:12:2:7,faithbench,12:2,"The carcass has been buried, and the skeleton will be recovered later for further research and possible museum display.",True,SUPPORTED,0.00010299835622795683,False
+faithbench:12:3:4,faithbench,12:3,"The species is typically found in tropical and subtropical waters, and its unique features include a sleek body, 53-60 vertebrae, and four digits on each pectoral fin.",True,SUPPORTED,0.012820003368353095,False
+faithbench:12:4:3,faithbench,12:4,"The discovery is considered highly significant for whale scientists due to the limited knowledge about this species, which was only described scientifically in 2003.",False,UNRESOLVED,0.00017723446049544567,False
+faithbench:12:7:0,faithbench,12:7,"An Omura's whale, a species rarely seen and thought to be extinct, was found washed up on a beach in Western Australia.",False,ENTITY,0.0003509727798696183,False
+faithbench:12:8:4,faithbench,12:8,"The carcass has been buried, and the skeleton will be recovered in a few years for further scientific investigation and possibly for public display in museums.",True,SUPPORTED,0.0007728311243538899,False
+faithbench:12:9:0,faithbench,12:9,"A species of whale, feared extinct, was found on a West Australian beach, providing scientists a chance to study it.",True,SUPPORTED,0.00012323787872303704,False
+faithbench:12:9:2,faithbench,12:9,"Initially difficult to identify, it was confirmed through DNA profiling.",True,SUPPORTED,0.0004385182264955434,False
+faithbench:12:9:3,faithbench,12:9,"Environment Minister Albert Jacob highlighted the significance of the find, noting the species was first described in 2003 and is typically found in tropical waters like Indonesia, the Philippines, and the Sea of Japan.",False,UNRESOLVED,0.00960833653276294,False
+faithbench:12:9:4,faithbench,12:9,The whale has a sleek body and unique skeletal features.,True,SUPPORTED,0.0002993796980653718,False
+faithbench:12:12:1,faithbench,12:12,"Conor McGregor, a 26-year-old Irish MMA fighter, is preparing for a featherweight title fight against Jose Aldo on July 11 in Las Vegas.",False,ENTITY,0.00013576809736970397,False
+faithbench:12:13:2,faithbench,12:13,"McGregor believes he has a stronger motivation to win the title compared to Aldo, who will be defending it for the eighth time.",True,SUPPORTED,0.0006293691482837094,False
+faithbench:12:15:0,faithbench,12:15,Here is a concise summary of the passage:,True,SUPPORTED,0.005869831082618293,False
+faithbench:12:15:2,faithbench,12:15,"McGregor has unveiled a new tattoo of a tiger on his stomach, with the phrase ""if you see the tiger, it's too late.",True,SUPPORTED,0.00010019476118527937,False
+faithbench:12:20:0,faithbench,12:20,"In the European Cup match between Cardiff Blues and Gloucester, Gloucester won 34-23, with unanswered second-half tries from Jonny May, Mark Atkinson, Henry Purdy, and Tom Marshall securing the victory.",True,SUPPORTED,0.6262884733432238,True
+faithbench:12:21:4,faithbench,12:21,The match featured notable players like Sam Warburton and Billy Burns.,True,SUPPORTED,0.00010295491630119002,False
+faithbench:12:22:0,faithbench,12:22,This passage summarizes a rugby match between Gloucester and Cardiff Blues in a European Cup competition.,True,SUPPORTED,8.856067186757688e-05,False
+faithbench:12:22:4,faithbench,12:22,Cardiff Blues led 23-20 at halftime.,True,SUPPORTED,0.9041235709413094,True
+faithbench:12:23:0,faithbench,12:23,"Gareth Anscombe's drop-goal gave the Blues a narrow lead over Gloucester, but the hosts responded with four unanswered tries in the second half to secure victory.",True,SUPPORTED,0.001323153521808007,False
+faithbench:12:25:3,faithbench,12:25,"Cardiff Blues had led 20-13 at halftime, but Gloucester's Jonny May, Tom Marshall, Mark Atkinson, and Henry Purdy scored in the second half to secure the victory.",True,SUPPORTED,0.007457933534451344,False
+faithbench:12:28:1,faithbench,12:28,"The Blues took the lead with a drop-goal from Gareth Anscombe, but Gloucester responded with tries from Ross Moriarty and Tom Marshall.",True,SUPPORTED,0.1549011086193638,True
+faithbench:12:29:0,faithbench,12:29,"Gloucester secured a 46-26 victory over Cardiff Blues, despite a strong start from the Blues, who led 23-20 at halftime after a Gareth Anscombe drop-goal and Alex Cuthbert's second try.",True,SUPPORTED,0.9999936441918892,True
+faithbench:12:29:3,faithbench,12:29,"This win allows Gloucester to progress to play La Rochelle, while the Blues continue their struggle to advance beyond the quarter-finals in European competitions since 2010.",True,SUPPORTED,0.00217645731841265,False
+faithbench:12:30:1,faithbench,12:30,"The quake was felt in cities such as Milan, Florence, and Milan, but there were no immediate reports of injuries or significant damage.",False,UNRESOLVED,0.02324365788611904,False
+faithbench:12:30:2,faithbench,12:30,"The area is prone to earthquakes, with a previous incident in May 2021 causing over 20 deaths.",False,NUMERIC,0.9948713789910549,True
+faithbench:12:30:3,faithbench,12:30,The quake struck at 15:48 GMT and was followed by several aftershocks.,False,UNRESOLVED,0.00018766265764735834,False
+faithbench:12:31:2,faithbench,12:31,"Italy, prone to earthquakes, experienced a deadly quake in L'Aquila in 2009, resulting in 300 deaths.",True,SUPPORTED,0.001399798304612787,False
+faithbench:12:31:5,faithbench,12:31,"The quake was described as a ""medium-strong"" and ""fairly shallow"" earthquake, coming as a surprise to the INGV.",False,UNRESOLVED,0.00043329595680530186,False
+faithbench:12:32:0,faithbench,12:32,Here's a concise summary of the passage:,True,SUPPORTED,0.006965623226780737,False
+faithbench:12:32:8,faithbench,12:32,"It concludes by discussing a controversial case where scientists were convicted of manslaughter for providing reassuring information before the L'Aquila earthquake, which may have influenced people's decisions to stay in their homes during the quake.",True,SUPPORTED,0.00029165125018759674,False
+faithbench:12:34:0,faithbench,12:34,"A magnitude-4.8 earthquake struck near Lucca, Italy, at a depth of 15.5 km, causing tremors felt as far as Milan and Florence.",True,SUPPORTED,0.00025334710223678947,False
+faithbench:12:35:1,faithbench,12:35,"A magnitude-4.8 earthquake struck 35km north of Lucca, Italy, at a depth of 15.5km, causing aftershocks and minor disruptions, but no reported injuries or damage.",True,SUPPORTED,0.0003292135343746505,False
+faithbench:12:35:3,faithbench,12:35,"Italy is prone to earthquakes, and the country is still recovering from a deadly quake in L'Aquila in 2009 that killed almost 300 people.",True,SUPPORTED,0.00015077827458154225,False
+faithbench:12:36:2,faithbench,12:36,"The quake was felt as far away as Milan and Florence, but there were no immediate reports of injuries or damage.",True,SUPPORTED,0.0022146803420661776,False
+faithbench:12:37:1,faithbench,12:37,"The tremor was felt as far away as Milan and Florence, causing buildings to shake and people to evacuate into the streets.",True,SUPPORTED,0.026924440417678608,False
+faithbench:12:37:4,faithbench,12:37,"The earthquake was described as a ""medium-strong"" and ""fairly shallow"" tremor, typical for the area.",True,SUPPORTED,0.0007787660253854023,False
+faithbench:12:38:5,faithbench,12:38,"Italy is still recovering from the aftermath of the L'Aquila earthquake, where six scientists and an ex-official were convicted of manslaughter for providing inaccurate information about the danger of the tremors.",True,SUPPORTED,0.00033207190990247604,False
+faithbench:12:40:3,faithbench,12:40,"Bobby Brown, her father, previously stated that her condition had improved, but a source with knowledge of her condition and an attorney for the Brown family have since clarified that while her condition has improved, the quality of her life remains uncertain as she is undergoing rehabilitation.",True,SUPPORTED,0.01960526672413443,False
+faithbench:12:41:1,faithbench,12:41,"Despite no longer being in a medically induced coma, she remains unresponsive.",True,SUPPORTED,0.0014476908006495481,False
+faithbench:12:41:4,faithbench,12:41,"Bobby Brown, her father, stated that she is awake and undergoing a long rehabilitation process.",False,UNRESOLVED,0.8765390603038,True
+faithbench:12:42:1,faithbench,12:42,"Bobbi Kristina Brown, daughter of Bobby Brown and Whitney Houston, has been diagnosed with ""global and irreversible brain damage"" according to her grandmother, Cissy Houston.",True,SUPPORTED,0.00030980028424765216,False
+faithbench:12:46:0,faithbench,12:46,Here is a concise summary of the passage:,True,SUPPORTED,0.30058477048428567,True
+faithbench:12:46:2,faithbench,12:46,"Despite being out of a medically induced coma, Brown does not respond to visitors or familiar voices and has a tracheostomy in her throat.",True,SUPPORTED,0.002287588598036794,False
+faithbench:12:47:0,faithbench,12:47,"Bobbi Kristina Brown, daughter of Bobby Brown and Whitney Houston, has suffered global and irreversible brain damage.",True,SUPPORTED,0.001097580207885196,False
+faithbench:12:47:1,faithbench,12:47,"Though she is no longer in a medically induced coma, she remains unresponsive and does not react to visitors or familiar voices.",True,SUPPORTED,0.0027486667454829083,False
+faithbench:12:47:3,faithbench,12:47,"While her father, Bobby Brown, stated that she is awake and watching him, her grandmother, Cissy Houston, and an attorney for the family said that she will have a long life but the quality of her life will not be known for years to come.",False,UNRESOLVED,0.20703399816432966,True
+faithbench:12:49:2,faithbench,12:49,She has a tracheostomy and her condition has been unchanged for nearly three months.,True,SUPPORTED,0.00035010069545915457,False
+faithbench:14:1:0,faithbench,14:1,"Militants armed with guns and grenades attacked a hospital in Afghanistan, killing all four attackers after a two-hour standoff with commandos.",False,UNRESOLVED,0.11182674693252315,True
+faithbench:14:1:3,faithbench,14:1,"Previously, IS mainly targeted civilian gatherings and rival Taliban forces in the east.",False,UNRESOLVED,0.009042949259275512,False
+faithbench:14:1:5,faithbench,14:1,The Taliban has denied involvement in the attack.,True,SUPPORTED,0.0002759421667594131,False
+faithbench:14:1:6,faithbench,14:1,"The attack began at 09:00 local time (04:30 GMT) when an attacker wearing a white coat and carrying a Kalashnikov opened fire on hospital staff, patients, and guards.",False,UNRESOLVED,0.0012351418028480055,False
+faithbench:14:1:7,faithbench,14:1,The attacker's entry was facilitated by detonating explosives at the hospital gate.,True,SUPPORTED,0.00020967497518953326,False
+faithbench:14:1:8,faithbench,14:1,The Afghan government claims to have rooted out IS militants from bases in the east but has yet to dislodge them from mountainous areas they control.,False,UNRESOLVED,0.0016424420877374502,False
+faithbench:14:2:7,faithbench,14:2,Afghan security forces ended the operation after more than six hours.,False,UNRESOLVED,0.00016019926917976157,False
+faithbench:14:3:1,faithbench,14:3,"This incident marks a shift in IS strategy, as they directly engaged security forces in the capital for the first time.",True,SUPPORTED,0.0003324608224666292,False
+faithbench:14:4:3,faithbench,14:4,The attack highlights IS's growing capabilities and potential for more assaults.,False,UNRESOLVED,0.00028752805431264683,False
+faithbench:14:5:5,faithbench,14:5,The Afghan government has vowed to avenge the attack and IS has been expanding its attacks in Afghanistan and Pakistan in recent months.,False,UNRESOLVED,0.0007275293323490972,False
+faithbench:14:6:1,faithbench,14:6,"Militants affiliated with the Islamic State (IS) attacked a 400-bed hospital in Kabul, Afghanistan, killing an unknown number of people and wounding over 50.",False,UNRESOLVED,0.0002723259916665999,False
+faithbench:14:7:0,faithbench,14:7,"On January 20, 2017, militants armed with guns and grenades attacked a hospital in Kabul, Afghanistan.",False,NUMERIC,0.005580661026391098,False
+faithbench:14:8:0,faithbench,14:8,"Militants armed with guns and grenades attacked a hospital in Kabul, Afghanistan, killing staff and patients.",False,UNRESOLVED,0.00010615833259774998,False
+faithbench:14:8:6,faithbench,14:8,The attack on the hospital suggests that IS now has the resources and military training to expand their attacks.,True,SUPPORTED,0.0003359939628115871,False
+faithbench:14:9:4,faithbench,14:9,"This attack marks a shift in IS tactics in Afghanistan, directly engaging security forces in the capital for the first time.",True,SUPPORTED,0.00027337745394195867,False
+faithbench:14:9:7,faithbench,14:9,"The attack, condemned by Afghan leaders, highlights IS's growing capability and the ongoing threat to security forces.",False,UNRESOLVED,0.0005073876800244514,False
+faithbench:14:10:2,faithbench,14:10,"Other shortlisted authors include former Booker winner Howard Jacobson, Ali Smith, Joshua Ferris, Karen Joy Fowler, and David Mitchell.",False,ENTITY,0.9889849820946287,True
+faithbench:14:10:4,faithbench,14:10,The passage also mentions that the shortlist has been criticized for being weak and that there may be reluctance to make Howard Jacobson a two-time winner due to Hilary Mantel's recent double win.,False,UNRESOLVED,0.0002685270799447359,False
+faithbench:14:11:4,faithbench,14:11,"Mukherjee's novel, set in 1967 Calcutta, explores family secrets and political activism.",False,UNRESOLVED,0.0003808694061609996,False
+faithbench:14:11:6,faithbench,14:11,"The Booker Prize, now in its 46th year, awards £2,500 and a specially bound edition of the winning book to the shortlisted authors.",False,UNRESOLVED,0.10530609470815544,True
+faithbench:14:14:8,faithbench,14:14,- The judging panel includes AC Grayling and four other members.,False,NUMERIC,0.0008654165940669145,False
+faithbench:14:15:0,faithbench,14:15,"Here is a concise summary of the passage, covering the core pieces of information described:",True,SUPPORTED,0.00601156803524161,False
+faithbench:14:16:3,faithbench,14:16,"The shortlist also includes Howard Jacobson's ""J"", Ali Smith's ""How To Be Both"", Joshua Ferris's ""To Rise Again at a Decent Hour"", Karen Joy Fowler's ""We Are All Completely Beside Ourselves"", and Richard Flanagan's ""The Narrow Road to the Deep North"".",True,SUPPORTED,0.01049887579068931,False
+faithbench:14:16:5,faithbench,14:16,"The winner will be announced on Tuesday night at London's Guildhall, with each shortlisted author receiving £2,500 and a specially bound edition of their book.",True,SUPPORTED,0.00018256401202099148,False
+faithbench:14:18:4,faithbench,14:18,The winner will be announced at London's Guildhall.,True,SUPPORTED,0.0001621585016881033,False
+faithbench:14:19:2,faithbench,14:19,The winner will be announced at London's Guildhall.,True,SUPPORTED,0.0001621585016881033,False
+faithbench:14:20:2,faithbench,14:20,"However, Carney chose a third option due to personal reasons.",True,SUPPORTED,0.0006798325752871426,False
+faithbench:14:20:5,faithbench,14:20,"The extension was not influenced by political pressure, Brexit-related economic predictions, or any tension with the Prime Minister, Theresa May.",False,ENTITY,0.259177647365038,True
+faithbench:14:21:2,faithbench,14:21,"The extension was seen as a way to provide stability during the Brexit negotiations, which were expected to begin in 2018.",False,UNRESOLVED,0.2953005767945408,True
+faithbench:14:21:3,faithbench,14:21,Carney's decision was not influenced by political pressure or criticism of the Bank's pre-referendum economic forecasts.,False,UNRESOLVED,0.14829081677802258,True
+faithbench:14:22:4,faithbench,14:22,"The passage emphasizes that this was a personal decision, not influenced by political pressure or criticism of the Bank's economic forecasts.",True,SUPPORTED,0.01726289573202633,False
+faithbench:14:23:0,faithbench,14:23,"Mark Carney, the Governor of the Bank of England, surprised many by announcing a one-year extension to his term, rather than the expected options of staying until 2021 or leaving in 2018.",True,SUPPORTED,0.0005463952950772732,False
+faithbench:14:23:3,faithbench,14:23,Mr. Carney emphasized that his decision was personal and not influenced by political pressure or criticism of the Bank's pre-referendum forecasts.,False,UNRESOLVED,0.012279573076321437,False
+faithbench:14:24:2,faithbench,14:24,Carney intended to return to Canada after his daughter's A-levels and GCSEs were completed.,False,UNRESOLVED,0.00381223668660835,False
+faithbench:14:25:4,faithbench,14:25,"He will now leave in 2019, allowing a new Governor to take over during the completion of the Article 50 process.",False,NUMERIC,0.8956568121436308,True
+faithbench:14:27:3,faithbench,14:27,"He felt that a one-year extension would allow him to see the Article 50 process through, while also allowing his family to return to Canada.",False,UNRESOLVED,0.0014807689828445492,False
+faithbench:14:28:2,faithbench,14:28,"However, the main reason for his decision was personal - his daughters would be finishing their exams in 2018, and he wanted to return to Canada and its education system.",False,UNRESOLVED,0.015440986176735283,False
+faithbench:14:29:2,faithbench,14:29,"Carney's choice came amidst the backdrop of Brexit negotiations, where his continued presence was seen as stabilizing for the economy.",False,UNRESOLVED,0.0066212349141659965,False
+faithbench:14:29:4,faithbench,14:29,He acknowledged the importance of his role but felt unable to commit beyond 2019 due to family considerations.,True,SUPPORTED,0.24613708900581677,True
+faithbench:14:31:7,faithbench,14:31,Gill was married twice and had three children.,False,NUMERIC,0.03630083611673718,True
+faithbench:14:32:3,faithbench,14:32,"He had been with the Sunday Times since 1993 and was described as the ""heart and soul"" of the paper.",True,SUPPORTED,0.0004313064057019922,False
+faithbench:14:32:7,faithbench,14:32,He often caused controversy with his sharp critiques and provocative comments.,True,SUPPORTED,0.00039609134495610654,False
+faithbench:14:32:9,faithbench,14:32,"He was married twice, including to current Home Secretary Amber Rudd, and had four children.",True,SUPPORTED,0.3675734916360509,True
+faithbench:14:36:0,faithbench,14:36,"Here is a concise summary of the passage, covering the core pieces of information described:",True,SUPPORTED,0.024418180320512795,False
+faithbench:14:36:1,faithbench,14:36,"Adrian Gill, a renowned columnist and author, has passed away after being diagnosed with a severe form of cancer.",True,SUPPORTED,0.00018393672152539065,False
+faithbench:14:36:4,faithbench,14:36,"Tributes have poured in from writers, broadcasters, and journalists, who have praised Gill's unique writing style and his ability to tackle controversy.",False,UNRESOLVED,0.000425946376073294,False
+faithbench:14:37:1,faithbench,14:37,"Gill was known for his witty and fearless writing style, and his columns often caused controversy.",False,UNRESOLVED,0.00017535079444164214,False
+faithbench:14:40:4,faithbench,14:40,"They have also been accused of hacking a device used by a member of Joe Biden's team during his visit to Kiev, allegedly obtaining documents detailing Washington's military assistance to Ukraine.",True,SUPPORTED,0.005322200408713784,False
+faithbench:14:41:0,faithbench,14:41,"The passage discusses the activities of three groups involved in cyber warfare: Ukrainian Cyber Troops, Cyber Berkut, and Anonymous International.",True,SUPPORTED,0.00011288181150670429,False
+faithbench:14:41:2,faithbench,14:41,They have also targeted electronic payment systems and hacked network printers to print pro-Ukrainian messages.,True,SUPPORTED,0.0003404072299355576,False
+faithbench:14:42:1,faithbench,14:42,The passage describes three main hacking groups involved in the Ukraine-Russia conflict:,False,UNRESOLVED,0.0007520413626930234,False
+faithbench:14:42:3,faithbench,14:42,They claim to provide information to Ukrainian security services.,True,SUPPORTED,0.011082185583207393,False
+faithbench:14:43:1,faithbench,14:43,"These groups engage in various cyber activities, such as releasing official documents, hijacking electronic systems, and conducting DDoS attacks.",True,SUPPORTED,0.0004947863901640925,False
+faithbench:14:43:2,faithbench,14:43,"The Ukrainian Cyber Troops, led by Yevhen Dokukin, have targeted Russian servers and email accounts, while Cyber Berkut, an anti-Western group, has disrupted Ukrainian government websites and claimed to possess sensitive information.",True,SUPPORTED,0.00031890674760925997,False
+faithbench:14:44:5,faithbench,14:44,All groups operate independently of government sponsorship and use hacking to influence the conflict.,False,UNRESOLVED,0.7560868095244208,True
+faithbench:14:46:2,faithbench,14:46,"* The Ukrainian Cyber Troops, led by Yevhen Dokukin, have hacked into Russian interior ministry servers, email accounts, and CCTV cameras, and have used distributed denial-of-service (DDoS) attacks to disrupt rebel websites and funding.",True,SUPPORTED,0.0005550911161049665,False
+faithbench:14:48:2,faithbench,14:48,They use distributed denial-of-service (DDoS) attacks and target rebel accounts in electronic payment systems.,True,SUPPORTED,0.0003267358395458997,False
+faithbench:14:49:0,faithbench,14:49,The passage discusses the activities of various hacking groups involved in the Ukraine conflict.,True,SUPPORTED,4.117583535778735e-05,False
+faithbench:15:0:0,faithbench,15:0,"Veteran actor Robert Hardy, known for roles in All Creatures Great and Small, playing Winston Churchill several times, and more recently in the Harry Potter films, is downsizing his home and selling his extensive collection of antiques in a £100,000 auction.",True,SUPPORTED,0.0005457735752009141,False
+faithbench:15:0:1,faithbench,15:0,"The collection includes over 200 items such as furniture, paintings, swords, flintlock rifles, silverware, crystal chandeliers, and books dating back to the 17th century.",True,SUPPORTED,0.0005916027360295395,False
+faithbench:15:1:1,faithbench,15:1,"The collection includes over 200 items, such as a hand-painted limewood diorama of the Battle of Agincourt, a longbow with a mother-of-pearl handle, and a portrait of Hardy holding the bow.",True,SUPPORTED,0.0004831533190401416,False
+faithbench:15:2:1,faithbench,15:2,"Veteran actor Robert Hardy, 89, is auctioning off his extensive collection of antiques, estimated to be worth £100,000, as he downsizes his home.",False,UNRESOLVED,0.00026380768728284654,False
+faithbench:15:2:7,faithbench,15:2,"4. Rare books, some dating back to the 17th century",False,UNRESOLVED,0.0021841994190600067,False
+faithbench:15:2:8,faithbench,15:2,"The auction, consisting of 238 lots, will be held by Dominic Winter Auctioneers in Gloucestershire.",True,SUPPORTED,0.0002802846507075074,False
+faithbench:15:2:9,faithbench,15:2,"Hardy, known for roles in ""All Creatures Great and Small"" and as Winston Churchill in various productions, expressed sadness at parting with his collection but hopes the new owners will derive as much joy from the items as he has.",True,SUPPORTED,0.00020457137199969555,False
+faithbench:15:3:3,faithbench,15:3,"The auction will be held by Dominic Winter Auctioneers in Gloucestershire, offering a unique opportunity for collectors.",False,UNRESOLVED,0.00012178680146934795,False
+faithbench:15:4:0,faithbench,15:4,"Veteran actor Robert Hardy, 89, is auctioning over 200 antiques and collectibles, including a 3D diorama of the Battle of Agincourt, to downsize his home.",True,SUPPORTED,0.00018727215458547164,False
+faithbench:15:5:1,faithbench,15:5,"Robert Hardy, a veteran actor known for his roles in ""All Creatures Great and Small"" and Winston Churchill, is selling his collection of over 200 antiques at a £100,000 auction.",False,UNRESOLVED,0.00020288269585777563,False
+faithbench:15:5:3,faithbench,15:5,"Hardy, 89, is downsizing his home and has entrusted the auction to Dominic Winter Auctioneers.",True,SUPPORTED,0.00019997228249679644,False
+faithbench:15:6:2,faithbench,15:6,"The collection includes items such as a hand-painted diorama of the Battle of Agincourt, a longbow with a mother-of-pearl handle, and a portrait of Hardy holding the bow.",True,SUPPORTED,0.00038520591572910323,False
+faithbench:15:8:4,faithbench,15:8,"Despite retiring from stage acting, Hardy plans to continue working in television.",True,SUPPORTED,0.010663795999406256,False
+faithbench:15:9:0,faithbench,15:9,"Veteran actor Robert Hardy, known for roles in ""All Creatures Great and Small"" and as Winston Churchill, is auctioning his extensive collection of antiques worth £100,000 due to downsizing.",False,UNRESOLVED,0.00030215305566749784,False
+faithbench:15:9:2,faithbench,15:9,"Hardy, a military historian and expert on the medieval longbow, expressed sadness over selling his collection but hopes new owners will find joy in the items.",True,SUPPORTED,0.00015535624359508393,False
+faithbench:15:9:3,faithbench,15:9,"The auction, managed by Dominic Winter Auctioneers, features 238 lots and will take place in Gloucestershire.",True,SUPPORTED,0.00045361096304075144,False
+faithbench:15:10:0,faithbench,15:10,"Veteran actor Robert Hardy, known for roles in All Creatures Great and Small, playing Winston Churchill several times, and more recently in the Harry Potter films, is downsizing his home and selling his extensive collection of antiques in a £100,000 auction.",True,SUPPORTED,0.0005743052238152968,False
+faithbench:15:10:1,faithbench,15:10,"The collection includes over 200 items such as furniture, paintings, swords, flintlock rifles, silverware, crystal chandeliers, and books dating back to the 17th century.",True,SUPPORTED,0.0005566818261928397,False
+faithbench:15:10:3,faithbench,15:10,"The diorama, created by artist L.M. Rendall in the 1960s, is estimated to sell for £4,000 to £6,000, while the longbow and portrait are expected to fetch up to £2,000.",False,UNRESOLVED,0.0037498983178388956,False
+faithbench:15:11:0,faithbench,15:11,"Veteran actor Robert Hardy, known for his roles in ""All Creatures Great and Small"" and portraying Winston Churchill, is selling his collection of antiques, including a 3D diorama of the Battle of Agincourt, for £100,000 in a £100,000 auction.",False,UNRESOLVED,0.00691053500607286,False
+faithbench:15:12:1,faithbench,15:12,"Veteran actor Robert Hardy, 89, is auctioning off his extensive collection of antiques, estimated to be worth £100,000, as he downsizes his home.",True,SUPPORTED,0.0002548137590439037,False
+faithbench:15:12:2,faithbench,15:12,"The collection includes over 200 items gathered throughout his career, reflecting his interests in military history and medieval longbows.",False,UNRESOLVED,0.0005110843328716141,False
+faithbench:15:12:3,faithbench,15:12,Notable items in the auction include:,True,SUPPORTED,0.009245132814490131,False
+faithbench:15:12:5,faithbench,15:12,2. A yew longbow with a mother-of-pearl handle,True,SUPPORTED,0.0018435477457673377,False
+faithbench:15:12:7,faithbench,15:12,"4. Rare books, some dating back to the 17th century",False,UNRESOLVED,0.0019047438489721014,False
+faithbench:15:13:0,faithbench,15:13,"Robert Hardy, an 89-year-old veteran actor and military historian, is auctioning off his extensive collection of antiques, valued at £100,000.",False,UNRESOLVED,0.0005214137796073492,False
+faithbench:15:13:3,faithbench,15:13,"The auction will be held by Dominic Winter Auctioneers in Gloucestershire, featuring 238 lots, including rare books and historical items.",False,UNRESOLVED,9.816448150556933e-05,False
+faithbench:15:14:0,faithbench,15:14,"Veteran actor Robert Hardy, 89, is auctioning over 200 antiques and collectibles, including a 3D diorama of the Battle of Agincourt, to downsize his home.",True,SUPPORTED,0.00023234686414386196,False
+faithbench:15:14:3,faithbench,15:14,"He plans to use the auction to spread joy and pleasure to new owners, as downsizing brings him sadness.",False,UNRESOLVED,0.0003219346388100286,False
+faithbench:15:17:0,faithbench,15:17,"Robert Hardy, a veteran actor known for his roles in ""All Creatures Great and Small"" and as Winston Churchill, is selling his collection of antiques at auction.",True,SUPPORTED,0.00036708149130071366,False
+faithbench:15:19:0,faithbench,15:19,"Veteran actor Robert Hardy, known for roles in ""All Creatures Great and Small"" and as Winston Churchill, is auctioning his extensive collection of antiques worth £100,000 due to downsizing.",True,SUPPORTED,0.00028830715338989954,False
+faithbench:15:21:1,faithbench,15:21,"The collection, which includes furniture, swords, flintlock rifles, silverware, and crystal chandeliers, is being sold by Dominic Winter Auctioneers in Gloucestershire.",True,SUPPORTED,0.008103019419228974,False
+faithbench:15:21:4,faithbench,15:21,"Hardy's collection reflects his interests in classic literature, military history, and the medieval longbow.",False,UNRESOLVED,0.0005565267829186205,False
+faithbench:15:22:2,faithbench,15:22,"The collection includes over 200 items gathered throughout his career, reflecting his interests in military history and medieval longbows.",False,UNRESOLVED,0.0005386491641375946,False
+faithbench:15:22:6,faithbench,15:22,"3. Paintings, furniture, weapons, silverware, and crystal chandeliers",True,SUPPORTED,0.0014790918653793117,False
+faithbench:15:23:0,faithbench,15:23,"Robert Hardy, an 89-year-old veteran actor, is auctioning off his extensive collection of antiques, valued at £100,000, as he downsizes his home.",False,UNRESOLVED,0.00027304357889990083,False
+faithbench:15:24:0,faithbench,15:24,"Veteran actor Robert Hardy, 89, is auctioning over 200 antiques and collectibles, including a historical diorama and medieval longbow, due to downsizing his home.",False,UNRESOLVED,0.0003036501701930705,False
+faithbench:15:24:1,faithbench,15:24,"The auction, organized by Dominic Winter Auctioneers, features items from his extensive collection amassed through his interests in classic literature and military history.",False,UNRESOLVED,0.0005178337486766438,False
+faithbench:15:25:0,faithbench,15:25,"Here is a concise summary of the passage, covering the core pieces of information described:",True,SUPPORTED,0.013888412806140171,False
+faithbench:15:25:1,faithbench,15:25,"Robert Hardy, a veteran actor known for his roles in ""All Creatures Great and Small"" and ""Harry Potter"" films, is selling his vast collection of antiques, including over 200 items, in a £100,000 auction.",True,SUPPORTED,0.0006810387201886536,False
+faithbench:15:26:1,faithbench,15:26,"Veteran actor Robert Hardy, 89, is selling his collection of over 200 antiques, estimated to be worth £100,000, in an auction on Saturday.",False,UNRESOLVED,0.0003271734783455438,False
+faithbench:15:27:3,faithbench,15:27,The auction will take place on Saturday at Dominic Winter Auctioneers in Gloucestershire.,True,SUPPORTED,0.0001219794837823418,False
+faithbench:15:29:0,faithbench,15:29,"Veteran actor Robert Hardy, known for roles in ""All Creatures Great and Small"" and as Winston Churchill, is auctioning his extensive antique collection worth £100,000 due to downsizing.",False,UNRESOLVED,0.00027772578575646634,False
+faithbench:15:30:1,faithbench,15:30,"Heavy drinking is defined as exceeding an average of one drink per day for women and two drinks per day for men, while binge drinking is defined as four or more drinks for women and five or more drinks for men on a single occasion.",False,UNRESOLVED,0.017414035110218662,False
+faithbench:15:30:2,faithbench,15:30,The study found that the increase in heavy drinking is largely driven by women's drinking habits as social norms change.,True,SUPPORTED,0.00023901633608280903,False
+faithbench:15:31:1,faithbench,15:31,"Binge drinking, defined as four or more drinks for women and five or more for men on a single occasion at least once a month, also increased significantly.",False,UNRESOLVED,0.0005797644966929472,False
+faithbench:15:31:4,faithbench,15:31,"Despite these increases, the percentage of people who drink any alcohol has remained relatively unchanged over time.",True,SUPPORTED,0.0017293079673063039,False
+faithbench:15:32:4,faithbench,15:32,4. The study tracked adult drinking patterns at the county level for the first time.,True,SUPPORTED,0.0025155666137155475,False
+faithbench:15:32:8,faithbench,15:32,"8. Alcohol-related deaths and economic costs are significant, with 88,600 U.S. deaths attributed to alcohol in 2010 and an estimated cost of over $220",False,UNRESOLVED,0.0004739138964814371,False
+faithbench:15:35:2,faithbench,15:35,The study defines heavy drinking as exceeding one drink per day for women and two drinks per day for men.,False,UNRESOLVED,0.0704488390900555,True
+faithbench:15:35:3,faithbench,15:35,"Binge drinking, defined as four or more drinks for women and five or more drinks for men on a single occasion, increased more than seven times the rate among men.",False,UNRESOLVED,0.051682374975703604,True
+faithbench:15:35:4,faithbench,15:35,"Women's binge drinking rates rose by nearly 36% in Santa Clara County, CA, between 2002 and 2012, compared to 23% among men.",True,SUPPORTED,0.010150649549434454,False
+faithbench:15:36:3,faithbench,15:36,"The study defined heavy drinking as exceeding an average of one drink per day for women and two drinks per day for men, and binge drinking as four or more drinks for women and five or more drinks for men on a single occasion.",False,UNRESOLVED,0.0011645876404269284,False
+faithbench:15:37:1,faithbench,15:37,"The study, published in the American Journal of Public Health, found that the increase was largely due to rising rates among women.",True,SUPPORTED,0.0003758443047428006,False
+faithbench:15:37:3,faithbench,15:37,"In 2012, 8% of Americans were considered heavy drinkers and 18% were binge drinkers.",True,SUPPORTED,0.0002158781099049767,False
+faithbench:15:38:3,faithbench,15:38,"The increase in excessive drinking is attributed to changing social norms, increased alcohol advertising, and weakened alcohol control policies.",False,UNRESOLVED,0.014250334201807657,False
+faithbench:15:39:1,faithbench,15:39,"The Centers for Disease Control and Prevention defines heavy drinking as more than one drink per day for women and two for men, while binge drinking is four or more drinks for women and five for men on a single occasion.",False,UNRESOLVED,0.00449612963641377,False
+faithbench:15:39:4,faithbench,15:39,"Factors contributing to this rise include changing social norms, increased alcohol advertising, and cheaper alcohol prices.",False,UNRESOLVED,0.00103294921947239,False
+faithbench:15:40:0,faithbench,15:40,"he passage describes the sixth significant fight in boxing history, Floyd Mayweather vs Manny Pacquiao, which is anticipated to be the most financially successful and significant fight of the century.",False,UNRESOLVED,0.9999984359473268,True
+faithbench:15:40:3,faithbench,15:40,"In their first fight, Duran outpointed Leonard controversially in Montreal.",True,SUPPORTED,0.00705523319786816,False
+faithbench:15:41:3,faithbench,15:41,"The passage also highlights the historical significance of the Sugar Ray Leonard vs. Roberto Duran fights, which are considered part of the golden age of boxing.",True,SUPPORTED,0.000437854906997992,False
+faithbench:15:41:4,faithbench,15:41,"The first fight in 1971 ended controversially, with Duran initially declared the winner.",False,UNRESOLVED,0.215534507326815,True
+faithbench:15:42:0,faithbench,15:42,Here's a concise summary of the passage covering the core pieces of information:,True,SUPPORTED,0.12978700426563317,True
+faithbench:15:42:3,faithbench,15:42,"In their first fight, Duran won a controversial decision.",True,SUPPORTED,0.3486927622777881,True
+faithbench:15:42:5,faithbench,15:42,"In the eighth round, Leonard's tactics and psychological pressure led Duran to quit, famously saying ""No mas"" (No more).",True,SUPPORTED,0.00017636528933440143,False
+faithbench:15:44:0,faithbench,15:44,"The passage discusses the significance of boxing matches, focusing on the Floyd Mayweather vs. Manny Pacquiao fight as the most financially lucrative and impactful of the century.",False,UNRESOLVED,0.9999923907687387,True
+faithbench:15:44:1,faithbench,15:44,"It also delves into the Sugar Ray Leonard vs. Roberto Duran trilogy, highlighting the first two fights that marked the golden age of boxing.",True,SUPPORTED,0.017001618422918252,False
+faithbench:15:44:2,faithbench,15:44,"The third fight, held in New Orleans in 1980, is particularly noted for Duran's famous ""No Mas"" gesture, which shocked the boxing world and led to a three-year rebuilding period for Duran.",False,UNRESOLVED,0.05838849809281754,True
+faithbench:15:45:0,faithbench,15:45,"Here is a concise summary of the passage, covering the core pieces of information described:",True,SUPPORTED,0.10810248205076667,True
+faithbench:15:45:1,faithbench,15:45,"The passage discusses the significance of Sugar Ray Leonard vs. Roberto Duran, one of the most epic battles in boxing history.",True,SUPPORTED,0.0009454299344540118,False
+faithbench:15:45:4,faithbench,15:45,The result stunned the watching world and took three years for Duran to rebuild his reputation.,True,SUPPORTED,0.012324370973260002,False
+faithbench:15:47:0,faithbench,15:47,The fight between Sugar Ray Leonard and Roberto Duran is considered one of the most important fights in boxing history.,True,SUPPORTED,0.000287043395333364,False
+faithbench:15:47:1,faithbench,15:47,The first two fights of their trilogy were considered to be part of the golden age of boxing.,False,UNRESOLVED,0.0008592901584080215,False
+faithbench:15:47:6,faithbench,15:47,Leonard considered forcing Duran to quit to be a greater achievement than knocking him out.,True,SUPPORTED,6.754752407744924e-05,False
+faithbench:15:48:2,faithbench,15:48,"The passage then shifts to discussing the historic fights between Sugar Ray Leonard and Roberto Duran, highlighting their significance in the golden age of boxing.",True,SUPPORTED,0.011128604427345867,False
+faithbench:15:49:3,faithbench,15:49,"This second fight, held in November 1980, saw Leonard using his speed and movement to frustrate Duran, leading to his unexpected surrender.",True,SUPPORTED,0.0009397790069349821,False
+faithbench:16:0:0,faithbench,16:0,"he passage describes the sixth significant fight in boxing history, Floyd Mayweather vs Manny Pacquiao, which is anticipated to be the most financially successful and significant fight of the century.",False,UNRESOLVED,0.999999165846057,True
+faithbench:16:0:4,faithbench,16:0,"This event was met with shock and disbelief, as Duran was known for his heroic and tough fighting style.",False,UNRESOLVED,0.024429318090501084,False
+faithbench:16:0:7,faithbench,16:0,"Leonard took most pride from the trilogy for forcing Duran to say ""no mas.""",True,SUPPORTED,0.000281031299029344,False
+faithbench:16:1:1,faithbench,16:1,"The author emphasizes that determining the greatest fights involves various factors, including political, social, and cultural aspects.",True,SUPPORTED,0.00484165283890714,False
+faithbench:16:1:4,faithbench,16:1,"The first fight in 1971 ended controversially, with Duran initially declared the winner.",False,UNRESOLVED,0.27713471282824453,True
+faithbench:16:1:5,faithbench,16:1,"The rematch in 1980 saw Duran quit in the eighth round, a decision that shocked the world and led to a three-year period of rebuilding his reputation.",True,SUPPORTED,0.005596550419652013,False
+faithbench:16:1:7,faithbench,16:1,"Sugar Ray Leonard expressed pride in forcing Roberto Duran to quit rather than knocking him out, stating that it was a better outcome for him",False,UNRESOLVED,0.0001345555105244367,False
+faithbench:16:2:3,faithbench,16:2,"In their first fight, Duran won a controversial decision.",True,SUPPORTED,0.3644046315318381,True
+faithbench:16:2:5,faithbench,16:2,"In the eighth round, Leonard's tactics and psychological pressure led Duran to quit, famously saying ""No mas"" (No more).",False,UNRESOLVED,0.00018722837185014551,False
+faithbench:16:2:6,faithbench,16:2,This shocking outcome stunned the boxing world and temporarily damaged Duran's reputation in Panama.,True,SUPPORTED,0.0009102699392773417,False
+faithbench:16:2:7,faithbench,16:2,Leonard considered forcing Duran to quit a greater achievement than knocking him out.,True,SUPPORTED,0.00010395270387875133,False
+faithbench:16:3:0,faithbench,16:3,The upcoming fight between Floyd Mayweather and Manny Pacquiao is anticipated to be the most significant and financially lucrative boxing match of the century.,False,UNRESOLVED,0.4828091696128163,True
+faithbench:16:4:0,faithbench,16:4,"The passage discusses the significance of boxing matches, focusing on the Floyd Mayweather vs. Manny Pacquiao fight as the most financially lucrative and impactful of the century.",False,UNRESOLVED,0.9999960288366542,True
+faithbench:16:4:2,faithbench,16:4,"The third fight, held in New Orleans, ended with Duran's controversial ""No Mas"" gesture, which stunned the world and took years for Duran to recover from both professionally and personally.",False,UNRESOLVED,0.032814305945417566,True
+faithbench:16:6:0,faithbench,16:6,"Here is a concise summary of the passage, covering the core pieces of information described:",True,SUPPORTED,0.10936997936457182,True
+faithbench:16:6:2,faithbench,16:6,"However, the passage primarily focuses on the epic battle between Sugar Ray Leonard and Roberto Duran, which is considered one of the greatest fights in ring history.",True,SUPPORTED,0.02599504472580838,False
+faithbench:16:6:4,faithbench,16:6,"In the rematch, Leonard used his exceptional speed and movement to outmaneuver Duran, who became frustrated and quit in the eighth round, famously saying ""no mas.""",True,SUPPORTED,0.00011292515809979697,False
+faithbench:16:6:5,faithbench,16:6,"The result was a shock to the world, and it took Duran three years to rebuild his reputation.",True,SUPPORTED,0.01623210623964777,False
+faithbench:16:7:0,faithbench,16:7,The fight between Sugar Ray Leonard and Roberto Duran is considered one of the most important fights in boxing history.,True,SUPPORTED,0.00029921352565076553,False
+faithbench:16:7:2,faithbench,16:7,"Leonard won the first fight by outpointing Duran, but the scoring was controversial.",False,UNRESOLVED,0.9500273532879598,True
+faithbench:16:7:3,faithbench,16:7,"In the rematch, Leonard used his speed and movement to frustrate Duran, who eventually quit in the eighth round, saying ""no mas.""",True,SUPPORTED,0.0002120959464511074,False
+faithbench:16:8:3,faithbench,16:8,It describes their first two fights and the controversy surrounding the scoring in their first match.,False,UNRESOLVED,0.061131316550991244,True
+faithbench:16:8:5,faithbench,16:8,The passage concludes by mentioning that Duran's reputation took three years to rebuild and that Leonard took pride in making Duran quit rather than knocking him out.,False,UNRESOLVED,0.003504547821371218,False
+faithbench:16:9:0,faithbench,16:9,"The passage discusses the significance of the Floyd Mayweather vs. Manny Pacquiao fight, predicting it will be the most financially lucrative and significant fight of the century.",False,UNRESOLVED,0.9999621811554434,True
+faithbench:16:10:1,faithbench,16:10,"He considers winning the Masters as a career-long goal and believes it is ""unthinkable"" not to win it at some point.",True,SUPPORTED,0.000272563801340886,False
+faithbench:16:10:4,faithbench,16:10,McIlroy is set to tee off at the Arnold Palmer Invitational Golf Tournament on March 19.,True,SUPPORTED,0.00048785155227859534,False
+faithbench:16:11:0,faithbench,16:11,ory McIlroy believes it is unthinkable that he will not win the Masters at some point to complete the career grand slam.,False,UNRESOLVED,0.001988469970580886,False
+faithbench:16:11:3,faithbench,16:11,He views Augusta as a sanctuary from the pressure and hype surrounding the tournament.,False,UNRESOLVED,0.0010056093675540057,False
+faithbench:16:11:4,faithbench,16:11,"McIlroy experienced a significant collapse at the Augusta National in 2011, but he has since bounced back to win multiple major titles.",False,UNRESOLVED,0.0009371825570223535,False
+faithbench:16:12:4,faithbench,16:12,He would join an elite group of only five other golfers who have won all four major titles if he succeeds.,True,SUPPORTED,0.1812903825216522,True
+faithbench:16:12:6,faithbench,16:12,He's eager to start playing and hopes to win multiple green jackets in his career.,False,UNRESOLVED,0.001981359155547757,False
+faithbench:16:13:5,faithbench,16:13,"McIlroy's resilience and growth after setbacks are highlighted, along with his ability to use golf as a sanctuary from off-course distractions.",True,SUPPORTED,0.003562619684578161,False
+faithbench:16:15:1,faithbench,16:15,"Rory McIlroy, the world number one golfer, believes it is ""unthinkable"" that he will not win the Masters at some point to complete his career grand slam.",False,UNRESOLVED,0.0002547185419693454,False
+faithbench:16:15:2,faithbench,16:15,He is hoping to claim his first green jacket and become just the sixth player to win all four major titles.,True,SUPPORTED,0.0012598174876697898,False
+faithbench:16:16:1,faithbench,16:16,"Rory McIlroy, the world number one, believes it is ""unthinkable"" that he won't win the Masters at some point to complete the career Grand Slam.",False,UNRESOLVED,0.00046419492358107384,False
+faithbench:16:16:3,faithbench,16:16,"McIlroy has only one top-10 finish at the Masters in six appearances, but is confident that he can win at Augusta.",False,UNRESOLVED,0.03409144236709105,True
+faithbench:16:16:5,faithbench,16:16,"McIlroy hopes to use the golf course as his ""sanctuary"" from the pressure and hype surrounding the tournament, as he did last year despite distractions off the course.",False,UNRESOLVED,0.008086371403693726,False
+faithbench:16:17:0,faithbench,16:17,Rory McIlroy is aiming to win the Masters this year to complete his career grand slam.,False,NEGATION,0.00027551368450418057,False
+faithbench:16:17:4,faithbench,16:17,McIlroy is looking forward to using the golf course as a sanctuary from the pressure and hype surrounding the Masters.,False,UNRESOLVED,0.0007495055904871428,False
+faithbench:16:18:1,faithbench,16:18,He considers his final-round collapse at Augusta National in 2011 as the most important day of his career.,True,SUPPORTED,0.000590956981610713,False
+faithbench:16:19:2,faithbench,16:19,"Despite only one top-10 finish in six Masters appearances, McIlroy is confident he will eventually win the green jacket, viewing it as a career-long goal.",False,UNRESOLVED,0.0008879715372808183,False
+faithbench:16:19:3,faithbench,16:19,"He aims to use the golf course as a sanctuary from external pressures, similar to how he managed distractions during his successful 2014 season.",False,NUMERIC,0.06611833538894563,True
+faithbench:16:20:5,faithbench,16:20,"They plan to continue their journey through Asia, across the Pacific, and eventually cycle the length of the American continent.",True,SUPPORTED,0.031099774165135985,True
+faithbench:16:21:6,faithbench,16:21,"Their diet mainly consists of pasta, bread, rice, eggs, milk, seasonal fruits, and vegetables, with occasional free meals, wild fruits, and even dumpster",False,UNRESOLVED,0.00029149724159638346,False
+faithbench:16:22:2,faithbench,16:22,"They quit their jobs in Manchester and have been on the road for 356 days, covering almost 7,000 miles through 16 countries.",True,SUPPORTED,0.0005390124772658433,False
+faithbench:16:22:3,faithbench,16:22,"They live on less than 3 euros each per day, mainly camping or using free accommodation services.",True,SUPPORTED,0.0021012123957520057,False
+faithbench:16:22:4,faithbench,16:22,"Their journey started in London and has taken them through Western Europe, the Balkans, and into Turkey.",False,ENTITY,0.24757043559444492,True
+faithbench:16:23:2,faithbench,16:23,"They live frugally, spending less than €3 per day, relying on free accommodation, camping, and hospitality networks.",False,UNRESOLVED,0.0009744756184317804,False
+faithbench:16:24:2,faithbench,16:24,"They travel extremely frugally, living on less than three euros per person per day, primarily by camping and using hosting websites for accommodation.",True,SUPPORTED,0.001419272383273107,False
+faithbench:16:24:3,faithbench,16:24,Their diet consists mainly of simple foods and occasional free meals from locals.,False,UNRESOLVED,0.0011170819295482914,False
+faithbench:16:25:0,faithbench,16:25,Here is a concise summary of the passage:,True,SUPPORTED,0.0033462787513593995,False
+faithbench:16:25:2,faithbench,16:25,They met in 2011 and quit their restaurant jobs in Manchester to embark on their adventure.,True,SUPPORTED,0.0024009077088328334,False
+faithbench:16:26:2,faithbench,16:26,"They started in London and have covered almost 7,000 miles (11,131.92 km) through 16 countries in 356 days.",False,UNRESOLVED,0.0009815251643805478,False
+faithbench:16:26:3,faithbench,16:26,"They live on a tight budget of less than 3 euros each per day, achieved by relying on free accommodation, camping, and cooking simple meals.",True,SUPPORTED,0.0010767759912000407,False
+faithbench:16:26:4,faithbench,16:26,"They use hosting websites like Couchsurfing and Warmshowers, and sometimes receive food and hospitality from strangers.",True,SUPPORTED,0.00032565375073723146,False
+faithbench:16:28:0,faithbench,16:28,Pablo Mandado and Ilze Zebolde are a couple who have quit their jobs and embarked on a cycling journey around the world.,True,SUPPORTED,7.634707022186049e-05,False
+faithbench:16:29:0,faithbench,16:29,"Pablo Mandado and Ilze Zebolde, a couple from Spain and Latvia respectively, quit their restaurant jobs in Manchester to embark on an open-ended cycling journey around the world.",False,UNRESOLVED,0.0005635009011831782,False
+faithbench:16:29:4,faithbench,16:29,"Their journey started in London and has taken them through various European countries, and they plan to continue into Asia and eventually across the American continent.",True,SUPPORTED,0.010515015234573655,False
+faithbench:16:31:0,faithbench,16:31,"Pablo Mandado and Ilze Zebolde, a couple from Riga, Latvia and Spain respectively, embarked on a year-long cycling journey around the world in 2011.",False,UNRESOLVED,0.7720046883415396,True
+faithbench:16:34:2,faithbench,16:34,"They live on less than three euros per day, primarily by camping and using hosting websites for accommodation.",False,UNRESOLVED,0.005462659995114305,False
+faithbench:16:34:3,faithbench,16:34,"Their journey took them through Europe, and they plan to continue into Asia and eventually cycle across the American continent.",True,SUPPORTED,0.014104702055064866,False
+faithbench:16:35:2,faithbench,16:35,They quit their restaurant jobs in Manchester and set off from London last year with no specific plans or agenda.,False,UNRESOLVED,0.009409977084767096,False
+faithbench:16:37:5,faithbench,16:37,"They are currently in Armenia and plan to continue cycling through Asia, across the Pacific, and down the length of the American continent.",False,UNRESOLVED,0.09089045676077878,True
+faithbench:16:38:6,faithbench,16:38,They anticipate being on the road for several more years.,True,SUPPORTED,0.0017521574542346263,False
+faithbench:16:39:3,faithbench,16:39,"Their journey began in London and has taken them through various European countries, Turkey, Georgia, and Armenia, with plans to continue into Asia and eventually cycle across the Americas.",False,UNRESOLVED,0.010394453684036353,False
+faithbench:16:41:5,faithbench,16:41,The apartment has a history dating back to 1893 and has previously housed notable residents.,False,UNRESOLVED,0.0007818536210266736,False
+faithbench:16:41:6,faithbench,16:41,"However, potential buyers should be aware of the significant cost associated with extending the lease.",True,SUPPORTED,0.008612053755687743,False
+faithbench:16:42:9,faithbench,16:42,Experts warn potential buyers about the significant cost of extending the lease and advise checking lease terms carefully.,False,UNRESOLVED,0.000825235575640404,False
+faithbench:16:43:1,faithbench,16:43,"The flat is located in Egerton Place, an exclusive area known for its high-quality architecture.",False,UNRESOLVED,0.001648341581446111,False
+faithbench:16:43:4,faithbench,16:43,"The current lease cost is around the same as renting in the area, but extending the lease could be very expensive, potentially costing millions.",True,SUPPORTED,0.00124724509525298,False
+faithbench:16:44:1,faithbench,16:44,"This price is significantly lower than neighboring properties, making it seem like a bargain.",True,SUPPORTED,0.0032657055210196795,False
+faithbench:16:44:2,faithbench,16:44,"However, the property requires extensive renovation and the lease extension would cost millions, potentially making the total value of the property upwards of £6 million if extended.",True,SUPPORTED,0.005161651197788664,False
+faithbench:16:44:3,faithbench,16:44,"The smaller property is described as needing modernization and having 1,990 sq/ft of space, while the larger one, priced at £595,000, has 2,500 sq/ft.",True,SUPPORTED,0.15254760002275236,True
+faithbench:16:46:0,faithbench,16:46,Here is a concise summary of the passage:,True,SUPPORTED,0.008742667624842437,False
+faithbench:16:46:1,faithbench,16:46,"A three-bedroom apartment in Knightsbridge, London, is on the market for £575,000, significantly cheaper than neighboring homes.",True,SUPPORTED,0.0023999802832614936,False
+faithbench:16:46:2,faithbench,16:46,"However, the property has only three years left on its lease, making it equivalent to renting a similar flat in the area for £15,000 per month.",True,SUPPORTED,0.0067813384887475125,False
+faithbench:16:46:4,faithbench,16:46,"If extended, the property could be worth upwards of £6 million.",True,SUPPORTED,0.0004103341603592936,False
+faithbench:16:47:2,faithbench,16:47,"While the cost works out to be around the going rate for renting a three-bedroom flat in the area, extending the lease could make the property worth upwards of £6 million.",True,SUPPORTED,0.0024765117318843455,False
+faithbench:16:47:4,faithbench,16:47,"Estate agents say it is rare for properties with such short leases to come on the market, and the phone has been ringing off the hook about the apartment.",False,UNRESOLVED,0.0115306043788862,False

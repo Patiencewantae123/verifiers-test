@@ -1,6 +1,6 @@
 Method,RAGTruth test AUROC,RAGTruth test AUROC 95% CI,RAGTruth test AUROC gain,RAGTruth test BA,HaluEval (output labels) AUROC,HaluEval (output labels) AUROC 95% CI,HaluEval (output labels) AUROC gain,HaluEval (output labels) BA,HaluEval (exact labels) AUROC,HaluEval (exact labels) AUROC 95% CI,HaluEval (exact labels) AUROC gain,HaluEval (exact labels) BA,FaithBench AUROC,FaithBench AUROC 95% CI,FaithBench AUROC gain,FaithBench BA
 Best single verifier (chosen on validation),0.897,"[0.87, 0.92]",,0.816,0.663,"[0.63, 0.70]",,0.639,0.794,"[0.76, 0.82]",,0.768,0.658,"[0.62, 0.69]",,0.575
 Top-3 average,0.910,"[0.89, 0.93]",+0.013,0.822,0.685,"[0.65, 0.72]",+0.021,0.645,0.814,"[0.78, 0.84]",+0.020,0.768,0.676,"[0.64, 0.71]",+0.018,0.620
-Stacked (logistic regression),0.911,"[0.89, 0.93]",+0.015,0.831,0.698,"[0.66, 0.73]",+0.034,0.655,0.819,"[0.79, 0.85]",+0.025,0.789,0.696,"[0.66, 0.73]",+0.038,0.609
+Stacked (logistic regression),0.913,"[0.89, 0.93]",+0.017,0.841,0.705,"[0.67, 0.74]",+0.041,0.658,0.828,"[0.80, 0.86]",+0.034,0.791,0.702,"[0.67, 0.74]",+0.045,0.603
 One per model family,0.888,"[0.86, 0.91]",-0.009,0.815,0.692,"[0.66, 0.73]",+0.029,0.632,0.831,"[0.80, 0.86]",+0.037,0.782,0.653,"[0.62, 0.69]",-0.004,0.557
 Best single verifier on the test set (oracle),0.897,Bespoke-MiniCheck-7B (4-bit),,,0.721,DeBERTa-v3-large zeroshot v2,,,0.854,DeBERTa-base long NLI,,,0.671,FactCG-DeBERTa,,

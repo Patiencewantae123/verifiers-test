@@ -51,6 +51,12 @@ FAMILIES = (
     ("minicheck_deberta", "minicheck_flan_t5", "same MiniCheck data; DeBERTa-v3-large vs Flan-T5-large"),
     ("minicheck_flan_t5", "bespoke_minicheck_q4", "MiniCheck recipe; Flan-T5 0.8B vs Bespoke 7B (4-bit)"),
 )
+# Judge pairs differing in one design choice (first -> second). Holm-corrected over all of them.
+JUDGE_PAIRS = (
+    ("llm_judge", "llm_judge_logprob", "same Llama-3.1-8B; typed probability vs P(Yes) scoring"),
+    ("llm_judge_logprob", "bespoke_minicheck_q4",
+     "MiniCheck prompt and P(Yes) scoring; general Llama-3.1-8B vs fact-checking fine-tune (both 4-bit)"),
+)
 _PRONOUN_START = re.compile(
     r"^\s*(?:\(?\d{1,3}[.)]\s+|[-*•]\s+)?[\"'“‘(]*"
     r"(?:he|she|it|they|this|these|those|that|his|her|its|their|them|him|such)\b",
@@ -302,16 +308,33 @@ def _size(intervals: dict[str, Any], info: dict[str, Any], draws: int, seed: int
                 out["spearman"][dataset][f"{group}:{metric}"] = {
                     "group": group, "metric": metric, "models": len(names), "rho": float(rho),
                     "p": float(p), "rho_ci": interval(np.array(boot))}
-        out["families"][dataset] = []
-        for small, large, note in FAMILIES:
-            if small in rows and large in rows:
-                entry = {"smaller": small, "larger": large, "note": note}
-                for metric in ("auroc", "balanced_accuracy"):
-                    difference = block["_draws"][metric][large] - block["_draws"][metric][small]
-                    entry[metric] = {"difference": rows[large][metric] - rows[small][metric],
-                                     "difference_ci": interval(difference), "p": bootstrap_p(difference)}
-                out["families"][dataset].append(entry)
+        out["families"][dataset] = [{"smaller": small, "larger": large, "note": note,
+                                     **_paired_difference(block, small, large)}
+                                    for small, large, note in FAMILIES if small in rows and large in rows]
     return out
+
+
+def _paired_difference(block: dict[str, Any], first: str, second: str) -> dict[str, Any]:
+    """second minus first, per metric, with a paired bootstrap interval and p-value."""
+    entry = {}
+    for metric in ("auroc", "balanced_accuracy"):
+        difference = block["_draws"][metric][second] - block["_draws"][metric][first]
+        entry[metric] = {"difference": block["rows"][second][metric] - block["rows"][first][metric],
+                         "difference_ci": interval(difference), "p": bootstrap_p(difference)}
+    return entry
+
+
+def _judge_pairs(intervals: dict[str, Any], distinct: dict[str, dict[str, int]]) -> list[dict[str, Any]]:
+    """Each JUDGE_PAIRS comparison on each set; AUROC p-values Holm-corrected over the whole list."""
+    pairs = [{"set": dataset, "first": first, "second": second, "note": note,
+              "distinct_scores": {first: distinct[dataset][first], second: distinct[dataset][second]},
+              **_paired_difference(block, first, second)}
+             for dataset, block in intervals.items()
+             for first, second, note in JUDGE_PAIRS if first in block["rows"] and second in block["rows"]]
+    adjusted = holm({str(i): pair["auroc"]["p"] for i, pair in enumerate(pairs)})
+    for i, pair in enumerate(pairs):
+        pair["auroc"]["p_holm"] = adjusted[str(i)]
+    return pairs
 
 
 def _audit(paths: list[Path], data_dir: Path) -> dict[str, Any]:
@@ -374,6 +397,18 @@ def analyse(run_dir: Path, draws: int = 2000, audit: list[Path] | None = None) -
         out["intervals"][dataset] = _intervals(entries, draws, seed + offset,
                                                {n for n, i in info.items() if trained_on_ragtruth(i)})
     out["size"] = _size(out["intervals"], info, draws, seed)
+    # Distinct score values: a judge that types a probability gives few, so its AUROC is mostly ties.
+    distinct = {dataset: {name: int(len(np.unique(entry["score"]))) for name, entry in entries.items()}
+                for dataset, entries in predictions.items()}
+    out["judge_pairs"] = _judge_pairs(out["intervals"], distinct)
+    for dataset, block in out["intervals"].items():
+        for name, row in block["rows"].items():
+            row["distinct_scores"] = distinct[dataset][name]
+    from .deployment import analyse as deployment
+
+    fair = [n for n in info if n != LEXICAL and not trained_on_ragtruth(info[n])]
+    out["deployment"] = deployment(predictions, out["intervals"], result, fair,
+                                   int(config["validation"]["threshold_candidates"]), draws, seed)
     for block in out["intervals"].values():
         block.pop("_draws")
 

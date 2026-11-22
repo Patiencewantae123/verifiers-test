@@ -61,7 +61,7 @@ def model_rows(analysis: dict, result: dict) -> list[dict]:
     return rows
 
 
-def claim_rows(numbers: dict) -> list[dict]:
+def claim_rows(numbers: dict, analysis: dict | None = None) -> list[dict]:
     transfer = numbers["5.2_transfer"]
     out_level, exact = transfer.get("halu_eval", {}), transfer.get("halu_eval_single", {})
     best = numbers["5.1_in_domain"]
@@ -112,8 +112,16 @@ def claim_rows(numbers: dict) -> list[dict]:
         {"key": "uncertainty", "section": "6.2", "claim": "Half-width of the 95% AUROC interval (median, RAGTruth)",
          "v1": None, "v1_text": "not reported",
          "now": round(numbers["6.2_uncertainty"]["ragtruth_test"]["median_ci_half_width_auroc"], 3),
-         "now_text": "200 + 200 sentences", "now2": None, "now2_text": "400 + 400 run under way", "verdict": "Done"},
+         "now_text": "{} + {} sentences".format(*numbers["sample"]["ragtruth_test"]), "now2": None, "now2_text": "",
+         "verdict": "Done"},
     ]
+    judges = (analysis or {}).get("intervals", {}).get("ragtruth_test", {}).get("rows", {})
+    if {"llm_judge", "llm_judge_logprob"} <= set(judges):  # same Llama model, two ways of reading its verdict
+        rows.append({"key": "judge_scoring", "section": "4", "claim": "Local Llama-3.1-8B judge, AUROC on RAGTruth",
+                     "v1": None, "v1_text": "not run (no API key)",
+                     "now": round(judges["llm_judge_logprob"]["auroc"], 3), "now_text": "scored by P(Yes)",
+                     "now2": round(judges["llm_judge"]["auroc"], 3), "now2_text": "asked to type a probability",
+                     "verdict": "Revise"})
     signed = {"auroc_drop", "ba_drop"}
     for row in rows:  # text as the page shows it, one field per table column
         fmt = (lambda v, k=row["key"]: "" if v is None else (f"{v:+.3f}".replace("-", "−") if k in signed
@@ -183,7 +191,7 @@ def main() -> None:
     meta = [{"label": "05_dashboard_data.py", "value": code, "type": "code", "lang": "python"},
             {"label": "Input", "value": f"{run.as_posix()} (prediction files), via ragverifier.robustness.analyse"}]
     args.out.mkdir(parents=True, exist_ok=True)
-    for name, rows in (("models", model_rows(analysis, result)), ("claims", claim_rows(numbers)),
+    for name, rows in (("models", model_rows(analysis, result)), ("claims", claim_rows(numbers, analysis)),
                        ("error_types", error_rows(numbers)), ("runs", run_rows())):
         path = args.out / f"{name}.json"
         path.write_text(json.dumps({"rows": rows, "meta": meta}, indent=1, ensure_ascii=False), encoding="utf-8")

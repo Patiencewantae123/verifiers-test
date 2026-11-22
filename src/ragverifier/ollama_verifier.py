@@ -5,6 +5,10 @@ Follows the MiniCheck reference inference for Bespoke-MiniCheck-7B
 "Document: ...\\nClaim: ..." user turn, one generated token, and support =
 P(Yes) / (P(Yes) + P(No)) from the first token's top log-probabilities. Every sampled
 context fits in one 8k-token window, so no chunking is needed.
+
+The same protocol scores any Ollama chat model (`llm_judge_logprob` runs Llama-3.1-8B with it,
+adding only a one-word-answer line), so a general LLM and the fact-checking fine-tune are
+compared on the same prompt and scoring.
 """
 
 import json
@@ -45,10 +49,12 @@ def _support(settings: dict[str, Any], context: str, sentence: str) -> float:
         "temperature": 0,
         "max_tokens": 1,
         "logprobs": True,
-        "top_logprobs": 5,
+        "top_logprobs": int(settings.get("top_logprobs", 5)),
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": f"Document: {context}\nClaim: {sentence}"},
+            # A general chat model may open with "I"/"Since" on meta sentences ("Here is a summary
+            # in 89 words:"); `prompt_suffix` asks it for one word. Bespoke uses neither setting.
+            {"role": "user", "content": f"Document: {context}\nClaim: {sentence}{settings.get('prompt_suffix', '')}"},
         ],
     }).encode("utf-8")
     request = urllib.request.Request(
@@ -79,6 +85,9 @@ def score_ollama_minicheck(
     keys = [ScoreCache.item_key(example) for example in examples]
     cached = cache.get(identity, keys)
     todo = [(key, example) for key, example in zip(keys, examples, strict=True) if key not in cached]
+    # Sentences sharing a document run back to back, so Ollama reuses the cached document prefix
+    # instead of re-reading it (temperature 0, so the order does not change the scores).
+    todo.sort(key=lambda pair: pair[1].context)
     started = last = time.perf_counter()
     for done, (key, example) in enumerate(todo, start=1):
         if key in cached:  # duplicate sentence within this set

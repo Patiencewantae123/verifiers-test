@@ -52,3 +52,32 @@ def test_bespoke_support_normalises_yes_over_yes_and_no() -> None:
     assert support_from_top_logprobs([{"token": "No", "logprob": -0.01}]) == 0.0
     with pytest.raises(RuntimeError):
         support_from_top_logprobs([{"token": "The", "logprob": -0.1}])
+
+
+class _CountingJudge:
+    """Stand-in client: the first `fresh` answers come from the server, the rest from cache."""
+
+    def __init__(self, fresh: int) -> None:
+        self.fresh_calls = 0
+        self.remaining = fresh
+
+    def complete_json(self, system: str, user: str) -> tuple[dict, dict]:
+        if self.remaining:
+            self.remaining -= 1
+            self.fresh_calls += 1
+        return {"unsupported_probability": 0.5}, {}
+
+
+def test_judge_speed_counts_only_fresh_answers_and_survives_a_cached_rebuild(tmp_path: Path) -> None:
+    from ragverifier.baselines import score_examples
+    from ragverifier.schema import Example
+    from ragverifier.verifiers import ScoreCache
+
+    cache = ScoreCache(tmp_path / "scores.sqlite3")
+    settings = {"kind": "api_judge", "model": "judge-x"}
+    examples = [Example(f"e{i}", "d", "test", "ctx", f"s{i}", True, "SUPPORTED") for i in range(4)]
+    _, first = score_examples("llm_judge", settings, examples, _CountingJudge(fresh=2), cache, "set")
+    assert first["computed_sentences"] == 2 and first["sentences_per_second"] is not None
+    _, rebuilt = score_examples("llm_judge", settings, examples, _CountingJudge(fresh=0), cache, "set")
+    assert rebuilt["computed_sentences"] == 0
+    assert rebuilt["sentences_per_second"] == first["sentences_per_second"]  # not the cache-hit rate

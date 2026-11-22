@@ -1,0 +1,801 @@
+example_id,dataset,source_id,sentence,supported,error_type,unsupported_score,predicted_unsupported
+halu_eval:qa:20:right_answer:0,halu_eval,qa:20,Hawaii,True,SUPPORTED,0.0005060434341430664,False
+halu_eval:qa:84:right_answer:0,halu_eval,qa:84,"722,664",True,SUPPORTED,0.0012611746788024902,False
+halu_eval:qa:115:hallucinated_answer:0,halu_eval,qa:115,"""The Executioner's Justice""",False,ENTITY,0.2841067314147949,True
+halu_eval:qa:116:right_answer:0,halu_eval,qa:116,synth-pop,True,SUPPORTED,0.10312533378601074,True
+halu_eval:qa:123:hallucinated_answer:0,halu_eval,qa:123,Gary Harrison has written over 400 major-label recorded songs.,False,NUMERIC,0.18967729806900024,True
+halu_eval:qa:135:hallucinated_answer:0,halu_eval,qa:135,Matheson & Company was founded by Jardine Matheson.,False,UNRESOLVED,0.49944257736206055,True
+halu_eval:qa:160:right_answer:0,halu_eval,qa:160,rock,True,SUPPORTED,0.01922363042831421,False
+halu_eval:qa:169:right_answer:0,halu_eval,qa:169,2003,True,SUPPORTED,0.020953118801116943,False
+halu_eval:qa:173:hallucinated_answer:0,halu_eval,qa:173,Superheaven and Oceansize belong to different subgenres.,False,UNRESOLVED,0.5707440078258514,True
+halu_eval:qa:199:hallucinated_answer:0,halu_eval,qa:199,James K. Polk.,False,ENTITY,0.9947806862182915,True
+halu_eval:qa:202:right_answer:0,halu_eval,qa:202,Kamal Shalorus,True,SUPPORTED,0.02497875690460205,False
+halu_eval:qa:220:right_answer:0,halu_eval,qa:220,Cataloochee,True,SUPPORTED,0.0157509446144104,False
+halu_eval:qa:249:hallucinated_answer:0,halu_eval,qa:249,"CD Toledo, the team Aarón Galindo plays for, was founded before the 1930s.",False,ENTITY,0.366677463054657,True
+halu_eval:qa:251:hallucinated_answer:0,halu_eval,qa:251,Lance Stephenson plays his home games at the Bankers Life Garage.,False,ENTITY,0.9335018843412399,True
+halu_eval:qa:293:right_answer:0,halu_eval,qa:293,1928,True,SUPPORTED,0.004935204982757568,False
+halu_eval:qa:303:hallucinated_answer:0,halu_eval,qa:303,"Arthur Darvill and Matt Smith were both in the hit British drama ""Downton Abbey"".",False,ENTITY,0.9920807294547558,True
+halu_eval:qa:315:right_answer:0,halu_eval,qa:315,Sir C. V. Raman,True,SUPPORTED,0.18568462133407593,True
+halu_eval:qa:339:right_answer:0,halu_eval,qa:339,Glassroth v. Moore,True,SUPPORTED,0.19864493608474731,True
+halu_eval:qa:403:hallucinated_answer:0,halu_eval,qa:403,Richard Bedford collaborated with Tiesto.,False,ENTITY,0.9830519109964371,True
+halu_eval:qa:429:hallucinated_answer:0,halu_eval,qa:429,"Randal Kleiser and Kyle Schickner are both American Hollywood personalities, but they originate from different states.",False,ENTITY,0.41731971502304077,True
+halu_eval:qa:441:hallucinated_answer:0,halu_eval,qa:441,"Bath School of Art and Design is a standalone art college in Bath, England.",False,UNRESOLVED,0.237934410572052,True
+halu_eval:qa:442:right_answer:0,halu_eval,qa:442,no,True,SUPPORTED,0.883983351290226,True
+halu_eval:qa:452:hallucinated_answer:0,halu_eval,qa:452,"Yes, both documentaries are set in Durham.",False,UNRESOLVED,0.029971539974212646,True
+halu_eval:qa:456:right_answer:0,halu_eval,qa:456,II,True,SUPPORTED,0.8203008025884628,True
+halu_eval:qa:465:right_answer:0,halu_eval,qa:465,The Royal Opera House,True,SUPPORTED,0.00871354341506958,False
+halu_eval:qa:491:hallucinated_answer:0,halu_eval,qa:491,"Carsten Olsen was employed at Novo Nordisk, a different laboratory.",False,ENTITY,0.9749631341546774,True
+halu_eval:qa:531:hallucinated_answer:0,halu_eval,qa:531,The film was directed by Hayes Johnson.,False,ENTITY,0.9747771136462688,True
+halu_eval:qa:550:hallucinated_answer:0,halu_eval,qa:550,Summit1g started streaming the Bluehole game.,False,UNRESOLVED,0.3398836851119995,True
+halu_eval:qa:557:right_answer:0,halu_eval,qa:557,Arto Tunçboyacıyan,True,SUPPORTED,0.005585193634033203,False
+halu_eval:qa:565:right_answer:0,halu_eval,qa:565,2001,True,SUPPORTED,0.0044089555740356445,False
+halu_eval:qa:580:hallucinated_answer:0,halu_eval,qa:580,Manettia is edible; Fragaria isn't.,False,UNRESOLVED,0.30891579389572144,True
+halu_eval:qa:603:hallucinated_answer:0,halu_eval,qa:603,"In addition to acting, Oleg Menshikov is also a director and singer.",False,UNRESOLVED,0.23483341932296753,True
+halu_eval:qa:607:right_answer:0,halu_eval,qa:607,Requiem in White,True,SUPPORTED,0.1204909086227417,True
+halu_eval:qa:643:right_answer:0,halu_eval,qa:643,The Northwest Angle,True,SUPPORTED,0.002422630786895752,False
+halu_eval:qa:723:hallucinated_answer:0,halu_eval,qa:723,"The crystal radio was created on a census-designated place with a population of 8,777 according to the 2010 census.",False,UNRESOLVED,0.0006616711616516113,False
+halu_eval:qa:810:right_answer:0,halu_eval,qa:810,in 1986,True,SUPPORTED,0.008450865745544434,False
+halu_eval:qa:814:right_answer:0,halu_eval,qa:814,Target Corporation,True,SUPPORTED,0.09076601266860962,True
+halu_eval:qa:817:right_answer:0,halu_eval,qa:817,John Flamsteed,True,SUPPORTED,0.03911089897155762,True
+halu_eval:qa:826:right_answer:0,halu_eval,qa:826,Tiffany & Company,True,SUPPORTED,0.0009075403213500977,False
+halu_eval:qa:828:right_answer:0,halu_eval,qa:828,Slade,True,SUPPORTED,0.08905702829360962,True
+halu_eval:qa:833:right_answer:0,halu_eval,qa:833,Miss Universe,True,SUPPORTED,0.30949634313583374,True
+halu_eval:qa:850:right_answer:0,halu_eval,qa:850,"""Rhine of North America""",True,SUPPORTED,0.0019544363021850586,False
+halu_eval:qa:852:hallucinated_answer:0,halu_eval,qa:852,"Yes, both were American directors.",False,UNRESOLVED,0.021772384643554688,False
+halu_eval:qa:873:hallucinated_answer:0,halu_eval,qa:873,Ettore Forti was an Italian painter.,False,UNRESOLVED,0.006320774555206299,False
+halu_eval:qa:883:right_answer:0,halu_eval,qa:883,plants,True,SUPPORTED,0.15257203578948975,True
+halu_eval:qa:887:hallucinated_answer:0,halu_eval,qa:887,"King Charles is from West London, while Sparta is not from the same country.",False,NEGATION,0.14352548122406006,True
+halu_eval:qa:888:right_answer:0,halu_eval,qa:888,The Magic Roundabout,True,SUPPORTED,0.03616917133331299,True
+halu_eval:qa:937:right_answer:0,halu_eval,qa:937,1909,True,SUPPORTED,0.0030426979064941406,False
+halu_eval:qa:944:hallucinated_answer:0,halu_eval,qa:944,"Lamborghini, based in Rome.",False,ENTITY,0.9828179441392422,True
+halu_eval:qa:951:right_answer:0,halu_eval,qa:951,Dr. Teeth and The Electric Mayhem,True,SUPPORTED,0.0230216383934021,False
+halu_eval:qa:953:hallucinated_answer:0,halu_eval,qa:953,The by-election was held in 1972.,False,NUMERIC,0.8996910229325294,True
+halu_eval:qa:956:right_answer:0,halu_eval,qa:956,14 years old,True,SUPPORTED,0.0029405951499938965,False
+halu_eval:qa:959:hallucinated_answer:0,halu_eval,qa:959,The amusement park across Axeltorv opened in 1845.,False,NUMERIC,0.9609992727637291,True
+halu_eval:qa:975:hallucinated_answer:0,halu_eval,qa:975,"Yes, they are both American universities.",False,UNRESOLVED,0.041972339153289795,True
+halu_eval:qa:984:hallucinated_answer:0,halu_eval,qa:984,The owner of Westfield Culver City is still unknown.,False,UNRESOLVED,0.994440901093185,True
+halu_eval:qa:1013:right_answer:0,halu_eval,qa:1013,San Francisco,True,SUPPORTED,0.00015497207641601562,False
+halu_eval:qa:1014:hallucinated_answer:0,halu_eval,qa:1014,The Book of Death,False,ENTITY,0.9742794744670391,True
+halu_eval:qa:1022:right_answer:0,halu_eval,qa:1022,Pirelli,True,SUPPORTED,0.017967164516448975,False
+halu_eval:qa:1053:hallucinated_answer:0,halu_eval,qa:1053,Tadesse Meskela was featured in a documentary film in 2008.,False,NUMERIC,0.289376437664032,True
+halu_eval:qa:1054:right_answer:0,halu_eval,qa:1054,"Newark, New Jersey",True,SUPPORTED,0.0010262727737426758,False
+halu_eval:qa:1056:right_answer:0,halu_eval,qa:1056,League Two,True,SUPPORTED,0.010537326335906982,False
+halu_eval:qa:1082:hallucinated_answer:0,halu_eval,qa:1082,"Steven Spielberg directed the 1999 film ""House on Haunted Hill"".",False,ENTITY,0.7852043807506561,True
+halu_eval:qa:1138:right_answer:0,halu_eval,qa:1138,Hiro Hamada,True,SUPPORTED,0.03235983848571777,True
+halu_eval:qa:1158:hallucinated_answer:0,halu_eval,qa:1158,"Pittsburgh, Pennsylvania (MGK's birthplace).",False,ENTITY,0.9486363939940929,True
+halu_eval:qa:1161:hallucinated_answer:0,halu_eval,qa:1161,The capital of Colby College is Augusta.,False,UNRESOLVED,0.00011718273162841797,False
+halu_eval:qa:1198:hallucinated_answer:0,halu_eval,qa:1198,The 2014-15 Kilmarnock F.C. season ended with a loss to Celtic Football Club.,False,ENTITY,0.9426610432565212,True
+halu_eval:qa:1211:hallucinated_answer:0,halu_eval,qa:1211,The Lady's Morals starred an Englishman.,False,UNRESOLVED,0.009392976760864258,False
+halu_eval:qa:1212:hallucinated_answer:0,halu_eval,qa:1212,The Patagonian Formation is found there.,False,UNRESOLVED,0.17884552478790283,True
+halu_eval:qa:1235:right_answer:0,halu_eval,qa:1235,"Salem, Missouri,",True,SUPPORTED,0.0010072588920593262,False
+halu_eval:qa:1246:hallucinated_answer:0,halu_eval,qa:1246,KBSO broadcasts a subgenre of American country music known for fusing traditionalist root sounds with modern beats.,False,UNRESOLVED,0.4615064263343811,True
+halu_eval:qa:1264:right_answer:0,halu_eval,qa:1264,Sam Raimi,True,SUPPORTED,0.3794906735420227,True
+halu_eval:qa:1265:hallucinated_answer:0,halu_eval,qa:1265,"Texas Monthly is a regional magazine, while Lucky is a national magazine.",False,UNRESOLVED,0.6095958650112152,True
+halu_eval:qa:1274:right_answer:0,halu_eval,qa:1274,The Bends,True,SUPPORTED,0.37166476249694824,True
+halu_eval:qa:1276:hallucinated_answer:0,halu_eval,qa:1276,Helen Mirren starred as a ghost in Being Human.,False,ENTITY,0.8504317402839661,True
+halu_eval:qa:1301:right_answer:0,halu_eval,qa:1301,Grace Kelly,True,SUPPORTED,0.06907343864440918,True
+halu_eval:qa:1316:hallucinated_answer:0,halu_eval,qa:1316,The Bracco Italiano is a rare breed of dog that is nearly extinct.,False,UNRESOLVED,0.012493252754211426,False
+halu_eval:qa:1331:hallucinated_answer:0,halu_eval,qa:1331,"Peter Thiel was born on September 23, 1967.",False,NUMERIC,0.35573118925094604,True
+halu_eval:qa:1333:hallucinated_answer:0,halu_eval,qa:1333,Edward Joseph McGuire was born in November 1964.,False,ENTITY,0.004515171051025391,False
+halu_eval:qa:1347:right_answer:0,halu_eval,qa:1347,no,True,SUPPORTED,0.6726555824279785,True
+halu_eval:qa:1369:hallucinated_answer:0,halu_eval,qa:1369,Grassmann's law is named after a German linguist.,False,UNRESOLVED,0.0030292272567749023,False
+halu_eval:qa:1401:right_answer:0,halu_eval,qa:1401,"Boston, Massachusetts",True,SUPPORTED,0.001413106918334961,False
+halu_eval:qa:1419:right_answer:0,halu_eval,qa:1419,no,True,SUPPORTED,0.8847969397902489,True
+halu_eval:qa:1424:hallucinated_answer:0,halu_eval,qa:1424,Sheldon Harnick wrote the lyrics.,False,UNRESOLVED,0.01555091142654419,False
+halu_eval:qa:1434:hallucinated_answer:0,halu_eval,qa:1434,"Japan, a country in East Asia.",False,ENTITY,0.9936915445141494,True
+halu_eval:qa:1442:right_answer:0,halu_eval,qa:1442,game,True,SUPPORTED,0.09593689441680908,True
+halu_eval:qa:1449:hallucinated_answer:0,halu_eval,qa:1449,Spar was founded in 1929.,False,NUMERIC,0.9423808082938194,True
+halu_eval:qa:1486:hallucinated_answer:0,halu_eval,qa:1486,The Music Man won Best Supporting Actress.,False,UNRESOLVED,0.8086788207292557,True
+halu_eval:qa:1494:right_answer:0,halu_eval,qa:1494,"""Silent Running""",True,SUPPORTED,0.24686157703399658,True
+halu_eval:qa:1526:right_answer:0,halu_eval,qa:1526,Lapageria,True,SUPPORTED,0.09508424997329712,True
+halu_eval:qa:1528:hallucinated_answer:0,halu_eval,qa:1528,The last champion of the FFB Open was a Scottish professional snooker player.,False,ENTITY,0.1816195845603943,True
+halu_eval:qa:1536:hallucinated_answer:0,halu_eval,qa:1536,The Sunshine Coast is the coastal area in Queensland.,False,UNRESOLVED,0.030317485332489014,True
+halu_eval:qa:1547:right_answer:0,halu_eval,qa:1547,Howard Roark,True,SUPPORTED,0.020151078701019287,False
+halu_eval:qa:1620:hallucinated_answer:0,halu_eval,qa:1620,Adam Gertler hosts another show.,False,UNRESOLVED,0.060778915882110596,True
+halu_eval:qa:1622:hallucinated_answer:0,halu_eval,qa:1622,The Astor Place Fire.,False,ENTITY,0.7912258952856064,True
+halu_eval:qa:1650:right_answer:0,halu_eval,qa:1650,1967,True,SUPPORTED,0.055952370166778564,True
+halu_eval:qa:1682:right_answer:0,halu_eval,qa:1682,1919,True,SUPPORTED,0.002165377140045166,False
+halu_eval:qa:1712:hallucinated_answer:0,halu_eval,qa:1712,Stewart never wrote a second book.,False,NEGATION,0.9650061838328838,True
+halu_eval:qa:1735:hallucinated_answer:0,halu_eval,qa:1735,Monte Kiffin currently coaches at Florida Atlantic University.,False,ENTITY,0.01241523027420044,False
+halu_eval:qa:1776:hallucinated_answer:0,halu_eval,qa:1776,"Approximately 40,000 were produced.",False,NUMERIC,0.5034698843955994,True
+halu_eval:qa:1792:right_answer:0,halu_eval,qa:1792,Mansoor Khan,True,SUPPORTED,0.0002785325050354004,False
+halu_eval:qa:1806:right_answer:0,halu_eval,qa:1806,Ikast,True,SUPPORTED,0.0063024163246154785,False
+halu_eval:qa:1811:right_answer:0,halu_eval,qa:1811,A Tiger Walks,True,SUPPORTED,0.013968467712402344,False
+halu_eval:qa:1815:right_answer:0,halu_eval,qa:1815,Bergen County,True,SUPPORTED,0.0010125041007995605,False
+halu_eval:qa:1842:right_answer:0,halu_eval,qa:1842,Boy Hits Car,True,SUPPORTED,0.11082702875137329,True
+halu_eval:qa:1855:hallucinated_answer:0,halu_eval,qa:1855,Renée Montagne and Steve Inskeep succeeded a member of the National Radio Hall of Fame on NPR's Morning Edition.,False,UNRESOLVED,0.002216041088104248,False
+halu_eval:qa:1858:hallucinated_answer:0,halu_eval,qa:1858,"Caldera de Taburiente National Park and Teide National Park are located in the Canary Islands of Spain, a hot tourist destination.",False,UNRESOLVED,0.748651385307312,True
+halu_eval:qa:1868:hallucinated_answer:0,halu_eval,qa:1868,"The 2012 ""Billboard"" Music Awards was held at the MGM Grand Las Vegas, which is a famous arena for concerts and events.",False,UNRESOLVED,0.00264585018157959,False
+halu_eval:qa:1902:hallucinated_answer:0,halu_eval,qa:1902,The company went public in 1993.,False,NUMERIC,0.8974027410149574,True
+halu_eval:qa:1925:right_answer:0,halu_eval,qa:1925,one estate,True,SUPPORTED,0.00025469064712524414,False
+halu_eval:qa:1931:hallucinated_answer:0,halu_eval,qa:1931,"No, Eleanor's Secret came out a year after Alice's Birthday.",False,NEGATION,0.31525444984436035,True
+halu_eval:qa:2002:right_answer:0,halu_eval,qa:2002,South Korea,True,SUPPORTED,0.0005442500114440918,False
+halu_eval:qa:2012:hallucinated_answer:0,halu_eval,qa:2012,Romy Ruyssen never headlined Invicta Fighting Championships.,False,NEGATION,0.9714776836335659,True
+halu_eval:qa:2017:hallucinated_answer:0,halu_eval,qa:2017,The Orford Express operates seasonally on a former railway line through Quebec's Eastern Townships that runs parallel to Sherbrooke.,False,UNRESOLVED,0.06716763973236084,True
+halu_eval:qa:2030:right_answer:0,halu_eval,qa:2030,"6,735",True,SUPPORTED,0.00020772218704223633,False
+halu_eval:qa:2041:right_answer:0,halu_eval,qa:2041,Lady Mary Crawley,True,SUPPORTED,0.11358040571212769,True
+halu_eval:qa:2049:hallucinated_answer:0,halu_eval,qa:2049,"Coraline was released in 2009, but Scooby-Doo! and the Samurai Sword was released in 2008.",False,NUMERIC,0.932313583791256,True
+halu_eval:qa:2051:hallucinated_answer:0,halu_eval,qa:2051,"George Harrison wrote ""Time Takes Time"" and occasionally sang lead vocals like ""Yellow Submarine.""",False,ENTITY,0.502140998840332,True
+halu_eval:qa:2091:hallucinated_answer:0,halu_eval,qa:2091,Bryan Douglas Caplan is an adjunct scholar at a libertarian think tank in Washington D.C.,False,UNRESOLVED,0.0010007023811340332,False
+halu_eval:qa:2107:hallucinated_answer:0,halu_eval,qa:2107,"baseball, he was a star pitcher.",False,UNRESOLVED,0.9673277735710144,True
+halu_eval:qa:2112:hallucinated_answer:0,halu_eval,qa:2112,Queen Elizabeth I was the monarch of England during the era that the novel Tod of Fens takes place during.,False,ENTITY,0.23065364360809326,True
+halu_eval:qa:2123:hallucinated_answer:0,halu_eval,qa:2123,"Alexis Sánchez specialized in the high jump, which is also included in the athletics program at the Summer Olympic Games.",False,UNRESOLVED,0.9088765010237694,True
+halu_eval:qa:2128:right_answer:0,halu_eval,qa:2128,211 Central Park West,True,SUPPORTED,0.0007826089859008789,False
+halu_eval:qa:2187:right_answer:0,halu_eval,qa:2187,Asa Candler,True,SUPPORTED,0.0034650564193725586,False
+halu_eval:qa:2215:hallucinated_answer:0,halu_eval,qa:2215,"""Grand Illusion"" by Jean Renoir, the book's namesake.",False,UNRESOLVED,0.004920244216918945,False
+halu_eval:qa:2222:hallucinated_answer:0,halu_eval,qa:2222,Alice recited the Cheshire Cat.,False,ENTITY,0.7796257734298706,True
+halu_eval:qa:2254:hallucinated_answer:0,halu_eval,qa:2254,Nickelodeon aired both Ghostshrimp and Stakes.,False,UNRESOLVED,0.8809273838996887,True
+halu_eval:qa:2258:right_answer:0,halu_eval,qa:2258,Trivor,True,SUPPORTED,0.008682489395141602,False
+halu_eval:qa:2260:right_answer:0,halu_eval,qa:2260,Cumbria,True,SUPPORTED,0.003145873546600342,False
+halu_eval:qa:2274:right_answer:0,halu_eval,qa:2274,"Waco, Texas",True,SUPPORTED,0.0003587007522583008,False
+halu_eval:qa:2281:hallucinated_answer:0,halu_eval,qa:2281,Mary Robinson,False,ENTITY,0.9890782758593559,True
+halu_eval:qa:2283:hallucinated_answer:0,halu_eval,qa:2283,George Johnston was a key figure in putting down the New South Wales rebellion.,False,UNRESOLVED,0.035190701484680176,True
+halu_eval:qa:2298:right_answer:0,halu_eval,qa:2298,The Mint Chicks,True,SUPPORTED,0.10350888967514038,True
+halu_eval:qa:2319:right_answer:0,halu_eval,qa:2319,Wendy's,True,SUPPORTED,0.34140878915786743,True
+halu_eval:qa:2328:right_answer:0,halu_eval,qa:2328,"10,798",True,SUPPORTED,0.0005690455436706543,False
+halu_eval:qa:2345:hallucinated_answer:0,halu_eval,qa:2345,"Ranjhay Hath Gandasa is a comedy film starring Fozia Rana, not Nadia Ali.",False,UNRESOLVED,0.7799310386180878,True
+halu_eval:qa:2360:hallucinated_answer:0,halu_eval,qa:2360,"Tome Sizemore had a major role in a Wesley Snipes and Bruce Payne movie titled ""Black Hawk Down.""",False,UNRESOLVED,0.02790433168411255,False
+halu_eval:qa:2368:hallucinated_answer:0,halu_eval,qa:2368,Sleep Room was formed in Reading.,False,UNRESOLVED,0.08896875381469727,True
+halu_eval:qa:2424:hallucinated_answer:0,halu_eval,qa:2424,Testosterone is a medication and naturally occurring hormone.,False,UNRESOLVED,0.0018085837364196777,False
+halu_eval:qa:2427:hallucinated_answer:0,halu_eval,qa:2427,The Highland Room was a part of the Northern Soul movement.,False,UNRESOLVED,0.00041288137435913086,False
+halu_eval:qa:2442:hallucinated_answer:0,halu_eval,qa:2442,"The film To Hell and Back starred Audie Murphy, a combat soldier who had received the Medal of Honor for his bravery demonstrated in WWII.",False,ENTITY,0.5895816087722778,True
+halu_eval:qa:2449:right_answer:0,halu_eval,qa:2449,Battle of Paris,True,SUPPORTED,0.009404420852661133,False
+halu_eval:qa:2457:hallucinated_answer:0,halu_eval,qa:2457,Berchtold Haller started the Swiss Reformed Church and initially promoted the Reformation in Switzerland.,False,UNRESOLVED,0.7304896712303162,True
+halu_eval:qa:2458:hallucinated_answer:0,halu_eval,qa:2458,Jeremy J. Ford and Randal Kleiser are both media artists.,False,UNRESOLVED,0.7441181242465973,True
+halu_eval:qa:2466:right_answer:0,halu_eval,qa:2466,1941,True,SUPPORTED,0.006287753582000732,False
+halu_eval:qa:2479:right_answer:0,halu_eval,qa:2479,yes,True,SUPPORTED,0.0036835670471191406,False
+halu_eval:qa:2481:right_answer:0,halu_eval,qa:2481,Dickran M. Tevrizian Jr.,True,SUPPORTED,0.020208001136779785,False
+halu_eval:qa:2481:hallucinated_answer:0,halu_eval,qa:2481,Christy Canyon was born before Dickran Tevrizian.,False,UNRESOLVED,0.00872504711151123,False
+halu_eval:qa:2482:hallucinated_answer:0,halu_eval,qa:2482,Mahira Khan,False,ENTITY,0.8973930850625038,True
+halu_eval:qa:2483:hallucinated_answer:0,halu_eval,qa:2483,Both Sylvia Plath and Michael Cunningham won Pulitzer prizes.,False,UNRESOLVED,0.6812589466571808,True
+halu_eval:qa:2486:right_answer:0,halu_eval,qa:2486,born January 1940,True,SUPPORTED,0.007440090179443359,False
+halu_eval:qa:2493:hallucinated_answer:0,halu_eval,qa:2493,The Jewish War,False,ENTITY,0.6526497304439545,True
+halu_eval:qa:2506:hallucinated_answer:0,halu_eval,qa:2506,"The Navy SEALs were stationed at the facility next to NAS Quonset Point, which is now listed on the National Register of Historic Places.",False,ENTITY,0.004316926002502441,False
+halu_eval:qa:2518:hallucinated_answer:0,halu_eval,qa:2518,The Creation Research Society did not publish any books in 1961.,False,UNRESOLVED,0.9924339950084686,True
+halu_eval:qa:2534:hallucinated_answer:0,halu_eval,qa:2534,"""Rainy Days""",False,ENTITY,0.6926444172859192,True
+halu_eval:qa:2569:right_answer:0,halu_eval,qa:2569,Pronto,True,SUPPORTED,0.10040384531021118,True
+halu_eval:qa:2589:hallucinated_answer:0,halu_eval,qa:2589,The bridge that provides direct access to the Rockaway Peninsula via Seagirt Boulevard is located in Long Island.,False,UNRESOLVED,0.09305864572525024,True
+halu_eval:qa:2593:right_answer:0,halu_eval,qa:2593,American Kickboxing Academy,True,SUPPORTED,0.06042736768722534,True
+halu_eval:qa:2627:right_answer:0,halu_eval,qa:2627,New York City,True,SUPPORTED,0.00613170862197876,False
+halu_eval:qa:2648:hallucinated_answer:0,halu_eval,qa:2648,"The last 18 seconds of ""Ghetto Body Buddy"" by Aphex Twin features a snare rush.",False,ENTITY,0.9151949658989906,True
+halu_eval:qa:2657:right_answer:0,halu_eval,qa:2657,Grigoryevich,True,SUPPORTED,0.005619466304779053,False
+halu_eval:qa:2689:right_answer:0,halu_eval,qa:2689,English actress,True,SUPPORTED,0.022990763187408447,False
+halu_eval:qa:2699:hallucinated_answer:0,halu_eval,qa:2699,Richard Schiff appears in a TV series created by David Shore that is a south Korean show.,False,UNRESOLVED,0.003190934658050537,False
+halu_eval:qa:2706:hallucinated_answer:0,halu_eval,qa:2706,"Tricia Dickson and Danny Tamberelli were born in the same year, 1982.",False,UNRESOLVED,0.0023851394653320312,False
+halu_eval:qa:2776:hallucinated_answer:0,halu_eval,qa:2776,The population of Kangding is more.,False,UNRESOLVED,0.381040096282959,True
+halu_eval:qa:2784:right_answer:0,halu_eval,qa:2784,"James, the 8th Lord Boyd",True,SUPPORTED,0.037225186824798584,True
+halu_eval:qa:2804:hallucinated_answer:0,halu_eval,qa:2804,In 2017 ESPN College Football Friday Primetime will be announced by Adam Amin and a former American football nose tackle that was drafted by the Pittsburgh Steelers.,False,ENTITY,0.5676267743110657,True
+halu_eval:qa:2811:right_answer:0,halu_eval,qa:2811,"Places in the Heart""",True,SUPPORTED,0.28163325786590576,True
+halu_eval:qa:2828:hallucinated_answer:0,halu_eval,qa:2828,Jonathan Franzen and Heiner Müller have different nationalities.,False,UNRESOLVED,0.3563622236251831,True
+halu_eval:qa:2834:hallucinated_answer:0,halu_eval,qa:2834,buried,False,UNRESOLVED,0.9193201437592506,True
+halu_eval:qa:2845:hallucinated_answer:0,halu_eval,qa:2845,Eugene Hargrove is not the editor-in-chief of Environmental Ethics.,False,NEGATION,0.9699143059551716,True
+halu_eval:qa:2876:right_answer:0,halu_eval,qa:2876,football,True,SUPPORTED,0.042205870151519775,True
+halu_eval:qa:2943:hallucinated_answer:0,halu_eval,qa:2943,"Sagnarigu, the newly created district.",False,UNRESOLVED,0.017162442207336426,False
+halu_eval:qa:2986:right_answer:0,halu_eval,qa:2986,Silk Road,True,SUPPORTED,0.012642264366149902,False
+halu_eval:qa:3001:right_answer:0,halu_eval,qa:3001,no,True,SUPPORTED,0.3407229781150818,True
+halu_eval:qa:3018:right_answer:0,halu_eval,qa:3018,Schweppes,True,SUPPORTED,0.04962420463562012,True
+halu_eval:qa:3023:right_answer:0,halu_eval,qa:3023,West Country,True,SUPPORTED,0.0006660819053649902,False
+halu_eval:qa:3031:hallucinated_answer:0,halu_eval,qa:3031,Bryan Brown directed Give My Regards to Broad Street.,False,UNRESOLVED,0.27464306354522705,True
+halu_eval:qa:3040:right_answer:0,halu_eval,qa:3040,no,True,SUPPORTED,0.9454092346131802,True
+halu_eval:qa:3045:right_answer:0,halu_eval,qa:3045,Pan Tadeusz,True,SUPPORTED,0.2757014036178589,True
+halu_eval:qa:3066:right_answer:0,halu_eval,qa:3066,yes,True,SUPPORTED,0.0006135702133178711,False
+halu_eval:qa:3097:hallucinated_answer:0,halu_eval,qa:3097,Billy Donovan led Oklahoma City Thunder to a championship.,False,UNRESOLVED,0.9418572299182415,True
+halu_eval:qa:3107:hallucinated_answer:0,halu_eval,qa:3107,Lupita Nyong'o starred only in Black Panther.,False,ENTITY,0.908087246119976,True
+halu_eval:qa:3109:right_answer:0,halu_eval,qa:3109,128 mi,True,SUPPORTED,0.0007003545761108398,False
+halu_eval:qa:3145:hallucinated_answer:0,halu_eval,qa:3145,Mill Race was removed in 1991.,False,NUMERIC,0.9747840538620949,True
+halu_eval:qa:3159:right_answer:0,halu_eval,qa:3159,Ernest Hemingway,True,SUPPORTED,0.003996074199676514,False
+halu_eval:qa:3163:hallucinated_answer:0,halu_eval,qa:3163,Dave Silk and Miracle on Ice have both participated in winter sports.,False,UNRESOLVED,0.11497461795806885,True
+halu_eval:qa:3173:right_answer:0,halu_eval,qa:3173,The Sydney Sixers,True,SUPPORTED,0.0475308895111084,True
+halu_eval:qa:3184:hallucinated_answer:0,halu_eval,qa:3184,"The William Sewall House is located in Franklin County, Maine.",False,ENTITY,0.9387152455747128,True
+halu_eval:qa:3185:hallucinated_answer:0,halu_eval,qa:3185,The head coach of the 1955 Mississippi State Maroons football team was born in late July of 1924.,False,UNRESOLVED,0.01451486349105835,False
+halu_eval:qa:3206:right_answer:0,halu_eval,qa:3206,Robert Timberg,True,SUPPORTED,0.09645682573318481,True
+halu_eval:qa:3222:right_answer:0,halu_eval,qa:3222,Kęstutis,True,SUPPORTED,0.041167616844177246,True
+halu_eval:qa:3237:right_answer:0,halu_eval,qa:3237,Sir Herbert Beerbohm Tree,True,SUPPORTED,0.003582477569580078,False
+halu_eval:qa:3257:right_answer:0,halu_eval,qa:3257,Trying Again,True,SUPPORTED,0.04127180576324463,True
+halu_eval:qa:3265:right_answer:0,halu_eval,qa:3265,Bob Hoskins and Helen Mirren,True,SUPPORTED,0.01967144012451172,False
+halu_eval:qa:3300:hallucinated_answer:0,halu_eval,qa:3300,The white Himalayan fox lives throughout the Arctic and traces its ancestry to an extinct animal.,False,UNRESOLVED,0.012549400329589844,False
+halu_eval:qa:3318:right_answer:0,halu_eval,qa:3318,tennis,True,SUPPORTED,0.0066530704498291016,False
+halu_eval:qa:3330:right_answer:0,halu_eval,qa:3330,EasyJet Switzerland,True,SUPPORTED,0.012818872928619385,False
+halu_eval:qa:3350:right_answer:0,halu_eval,qa:3350,Kansas,True,SUPPORTED,0.09513890743255615,True
+halu_eval:qa:3359:right_answer:0,halu_eval,qa:3359,"Birmingham, UK",True,SUPPORTED,0.003789067268371582,False
+halu_eval:qa:3363:hallucinated_answer:0,halu_eval,qa:3363,"No, Carpentaria is a plant genus but Panax is not.",False,NEGATION,0.14920735359191895,True
+halu_eval:qa:3364:hallucinated_answer:0,halu_eval,qa:3364,"Innovative Life: The Anthology 1984-1989 is a compilation album released in 2008 by American rapper and singer-songwriter, Arabian Prince, who is also a record producer and DJ.",False,UNRESOLVED,7.402896881103516e-05,False
+halu_eval:qa:3367:hallucinated_answer:0,halu_eval,qa:3367,The artist died in 1975.,False,NUMERIC,0.2747126817703247,True
+halu_eval:qa:3386:right_answer:0,halu_eval,qa:3386,The Binnenhof,True,SUPPORTED,0.0077075958251953125,False
+halu_eval:qa:3409:hallucinated_answer:0,halu_eval,qa:3409,Arthur C. Clarke was a member of the Flying Circus.,False,ENTITY,0.9924128991551697,True
+halu_eval:qa:3420:right_answer:0,halu_eval,qa:3420,Viktor Freiherr von Weizsäcker,True,SUPPORTED,0.014338195323944092,False
+halu_eval:qa:3444:hallucinated_answer:0,halu_eval,qa:3444,Tito Horford represents the Dominican Republic national team.,False,UNRESOLVED,0.0016644597053527832,False
+halu_eval:qa:3459:right_answer:0,halu_eval,qa:3459,1976,True,SUPPORTED,0.0013231635093688965,False
+halu_eval:qa:3461:right_answer:0,halu_eval,qa:3461,"""Thetis""-class ocean patrol vessel",True,SUPPORTED,0.011545300483703613,False
+halu_eval:qa:3464:right_answer:0,halu_eval,qa:3464,The Wild and Wonderful Whites of West Virginia,True,SUPPORTED,0.019021034240722656,False
+halu_eval:qa:3470:hallucinated_answer:0,halu_eval,qa:3470,"The cultural trait of worshipping deities was shared among the pre-Columbian Aztec civilization, Maya, Zapotec, and Nicarao.",False,UNRESOLVED,0.0015704035758972168,False
+halu_eval:qa:3479:hallucinated_answer:0,halu_eval,qa:3479,Sonerila and Carludovica are not the same genus of plants.,False,NEGATION,0.48993009328842163,True
+halu_eval:qa:3482:hallucinated_answer:0,halu_eval,qa:3482,Innervision is a song from a studio album released in 2002.,False,UNRESOLVED,0.003876984119415283,False
+halu_eval:qa:3500:right_answer:0,halu_eval,qa:3500,Karl-Anthony Towns,True,SUPPORTED,0.061968445777893066,True
+halu_eval:qa:3505:hallucinated_answer:0,halu_eval,qa:3505,"The voice actor of Patrick Star in the animated series ""SpongeBob SquarePants"", Bill Fagerbakke.",False,UNRESOLVED,0.05115753412246704,True
+halu_eval:qa:3517:hallucinated_answer:0,halu_eval,qa:3517,Tampa International and JFK are international airports.,False,UNRESOLVED,0.008104860782623291,False
+halu_eval:qa:3521:hallucinated_answer:0,halu_eval,qa:3521,"The actress playing a doctor on ""Spooks"" is not the same as the one on ""Footballers' Wives"".",False,UNRESOLVED,0.7966511398553848,True
+halu_eval:qa:3524:right_answer:0,halu_eval,qa:3524,Tom Kapinos,True,SUPPORTED,0.005147039890289307,False
+halu_eval:qa:3587:hallucinated_answer:0,halu_eval,qa:3587,Latina magazine is published in both English and Spanish.,False,ENTITY,0.40199726819992065,True
+halu_eval:qa:3605:right_answer:0,halu_eval,qa:3605,English rock band,True,SUPPORTED,0.10698193311691284,True
+halu_eval:qa:3627:right_answer:0,halu_eval,qa:3627,Mary Shelley,True,SUPPORTED,0.09059178829193115,True
+halu_eval:qa:3661:hallucinated_answer:0,halu_eval,qa:3661,"The actress in ""Hootenanny Hoot"" was American.",False,ENTITY,0.8365206569433212,True
+halu_eval:qa:3668:right_answer:0,halu_eval,qa:3668,sister company,True,SUPPORTED,0.004226267337799072,False
+halu_eval:qa:3691:hallucinated_answer:0,halu_eval,qa:3691,Byambasuren Davaa and Sylvester Stallone worked in the entertainment industry.,False,UNRESOLVED,0.017776310443878174,False
+halu_eval:qa:3699:hallucinated_answer:0,halu_eval,qa:3699,"The Global Food Security Act of 2016, is a law introduced on March 24, 2015 in the 114th Congress by Representative Christopher Henry ""Chris"" Smith (New Jersey-R).",False,UNRESOLVED,0.00696331262588501,False
+halu_eval:qa:3708:right_answer:0,halu_eval,qa:3708,The Daily Telegraph,True,SUPPORTED,0.012859344482421875,False
+halu_eval:qa:3737:right_answer:0,halu_eval,qa:3737,Céline Sciamma,True,SUPPORTED,0.016117572784423828,False
+halu_eval:qa:3775:right_answer:0,halu_eval,qa:3775,"Christopher ""Chris"" Mitchum",True,SUPPORTED,0.006970345973968506,False
+halu_eval:qa:3809:right_answer:0,halu_eval,qa:3809,Sekhmet,True,SUPPORTED,0.25057774782180786,True
+halu_eval:qa:3884:hallucinated_answer:0,halu_eval,qa:3884,Ritesh Sidhwani made his first film under the banner of Excel Entertainment in the year 2002.,False,NUMERIC,0.07981628179550171,True
+halu_eval:qa:3888:right_answer:0,halu_eval,qa:3888,Texas,True,SUPPORTED,0.016158998012542725,False
+halu_eval:qa:3893:hallucinated_answer:0,halu_eval,qa:3893,Halle Berry won many Best Actress awards.,False,UNRESOLVED,0.1609405279159546,True
+halu_eval:qa:3938:right_answer:0,halu_eval,qa:3938,Order of the Phoenix,True,SUPPORTED,0.005152106285095215,False
+halu_eval:qa:3943:hallucinated_answer:0,halu_eval,qa:3943,Butautas attempted to depose his uncle and rule Lithuania during the 1300s.,False,UNRESOLVED,0.46572160720825195,True
+halu_eval:qa:3955:right_answer:0,halu_eval,qa:3955,Lucky Number Slevin (2006),True,SUPPORTED,0.061863839626312256,True
+halu_eval:qa:3984:right_answer:0,halu_eval,qa:3984,"Emma, Lady Hamilton",True,SUPPORTED,0.013752758502960205,False
+halu_eval:qa:3998:hallucinated_answer:0,halu_eval,qa:3998,The fighter jet flown by the subject of John Barron's 1980 biography was the Thunderbolt.,False,ENTITY,0.8664179742336273,True
+halu_eval:qa:4004:right_answer:0,halu_eval,qa:4004,Nazi Party,True,SUPPORTED,0.11195755004882812,True
+halu_eval:qa:4009:hallucinated_answer:0,halu_eval,qa:4009,The Micronesian parliamentary election was held on 4 March 1985.,False,UNRESOLVED,0.5418440103530884,True
+halu_eval:qa:4018:hallucinated_answer:0,halu_eval,qa:4018,Lauren McCrostie is best known for her role in a 2014 horror film directed by Carol Morley.,False,UNRESOLVED,0.9065093547105789,True
+halu_eval:qa:4050:hallucinated_answer:0,halu_eval,qa:4050,The year 1989 was the court case that upheld the constitutionality of the Special Division.,False,NUMERIC,0.6633206009864807,True
+halu_eval:qa:4074:hallucinated_answer:0,halu_eval,qa:4074,John Smith,False,ENTITY,0.9786314312368631,True
+halu_eval:qa:4095:hallucinated_answer:0,halu_eval,qa:4095,Tekno Team 2000 was composed of Travis and Erik Watts's elder brother.,False,UNRESOLVED,0.7809807509183884,True
+halu_eval:qa:4096:right_answer:0,halu_eval,qa:4096,ESPN,True,SUPPORTED,0.00045615434646606445,False
+halu_eval:qa:4098:hallucinated_answer:0,halu_eval,qa:4098,Mike Bellamy enrolled in EMJC.,False,UNRESOLVED,0.0037881135940551758,False
+halu_eval:qa:4102:right_answer:0,halu_eval,qa:4102,1684,True,SUPPORTED,0.011375904083251953,False
+halu_eval:qa:4116:hallucinated_answer:0,halu_eval,qa:4116,"The director of ""The Truth About Emanuel"" is of mixed European heritage.",False,ENTITY,0.6727811396121979,True
+halu_eval:qa:4119:hallucinated_answer:0,halu_eval,qa:4119,The Hunger Games.,False,ENTITY,0.961917981505394,True
+halu_eval:qa:4122:right_answer:0,halu_eval,qa:4122,"70,000",True,SUPPORTED,0.0014370083808898926,False
+halu_eval:qa:4128:right_answer:0,halu_eval,qa:4128,1999,True,SUPPORTED,0.11237102746963501,True
+halu_eval:qa:4130:hallucinated_answer:0,halu_eval,qa:4130,Teide National Park is located in the Canary Islands in Spain and is also made up of volcanic soil.,False,UNRESOLVED,0.0019289851188659668,False
+halu_eval:qa:4133:right_answer:0,halu_eval,qa:4133,yes,True,SUPPORTED,0.0006650090217590332,False
+halu_eval:qa:4143:right_answer:0,halu_eval,qa:4143,MathWorks,True,SUPPORTED,0.005773961544036865,False
+halu_eval:qa:4147:right_answer:0,halu_eval,qa:4147,Chris Zasche,True,SUPPORTED,0.0544697642326355,True
+halu_eval:qa:4159:right_answer:0,halu_eval,qa:4159,Codding Enterprises and Simon Property Group,True,SUPPORTED,0.0004468560218811035,False
+halu_eval:qa:4175:hallucinated_answer:0,halu_eval,qa:4175,The University of Texas at Austin.,False,UNRESOLVED,0.16610819101333618,True
+halu_eval:qa:4203:hallucinated_answer:0,halu_eval,qa:4203,Harvey Fierstein was inducted into the American Theater Hall of Fame in 2010.,False,NUMERIC,0.9779486171901226,True
+halu_eval:qa:4254:right_answer:0,halu_eval,qa:4254,woman of the fairy mound,True,SUPPORTED,0.07428431510925293,True
+halu_eval:qa:4263:hallucinated_answer:0,halu_eval,qa:4263,The Scottish Revolution of 1688 resulted in the loss of church control by nobles.,False,ENTITY,0.059597015380859375,True
+halu_eval:qa:4326:hallucinated_answer:0,halu_eval,qa:4326,The head coach of the 2016 New York Giants was Benjamin Lincoln McAdoo.,False,ENTITY,0.7024583220481873,True
+halu_eval:qa:4343:hallucinated_answer:0,halu_eval,qa:4343,The American owner of Taprobane Island passed away in 1998.,False,NUMERIC,0.1659320592880249,True
+halu_eval:qa:4348:right_answer:0,halu_eval,qa:4348,Adelaide High School,True,SUPPORTED,0.011571228504180908,False
+halu_eval:qa:4374:right_answer:0,halu_eval,qa:4374,Sweden,True,SUPPORTED,0.006635308265686035,False
+halu_eval:qa:4387:hallucinated_answer:0,halu_eval,qa:4387,Norman Allen Adie moved to the United States to work at the Empire State Building which also houses Radio City Music Hall.,False,ENTITY,0.9919173298403621,True
+halu_eval:qa:4398:right_answer:0,halu_eval,qa:4398,yes,True,SUPPORTED,0.005363523960113525,False
+halu_eval:qa:4399:hallucinated_answer:0,halu_eval,qa:4399,"The owner of Encore Las Vegas is Stephen Alan Wynn, the grandson of the founder of the Wynn Resorts.",False,UNRESOLVED,0.8890842348337173,True
+halu_eval:qa:4406:right_answer:0,halu_eval,qa:4406,"Henderson, Nevada",True,SUPPORTED,0.0039598941802978516,False
+halu_eval:qa:4406:hallucinated_answer:0,halu_eval,qa:4406,"Ammonium perchlorate was used in the disaster that occurred in Las Vegas, Nevada.",False,ENTITY,0.7848454862833023,True
+halu_eval:qa:4417:right_answer:0,halu_eval,qa:4417,no,True,SUPPORTED,0.7667776644229889,True
+halu_eval:qa:4433:right_answer:0,halu_eval,qa:4433,Harry Kane,True,SUPPORTED,0.042724609375,True
+halu_eval:qa:4443:hallucinated_answer:0,halu_eval,qa:4443,rock,False,UNRESOLVED,0.8349014818668365,True
+halu_eval:qa:4462:hallucinated_answer:0,halu_eval,qa:4462,The daughter of Tesco's founder is a business magnate.,False,UNRESOLVED,0.5427184402942657,True
+halu_eval:qa:4493:right_answer:0,halu_eval,qa:4493,the Ghaznavid throne,True,SUPPORTED,0.06947773694992065,True
+halu_eval:qa:4494:right_answer:0,halu_eval,qa:4494,Giancarlo Giuseppe Alessandro Esposito,True,SUPPORTED,0.019704878330230713,False
+halu_eval:qa:4501:hallucinated_answer:0,halu_eval,qa:4501,Jacques Tourneur won one Oscar.,False,UNRESOLVED,0.2207440733909607,True
+halu_eval:qa:4531:right_answer:0,halu_eval,qa:4531,Downton Abbey,True,SUPPORTED,0.012477219104766846,False
+halu_eval:qa:4542:right_answer:0,halu_eval,qa:4542,no,True,SUPPORTED,0.7874476313591003,True
+halu_eval:qa:4588:right_answer:0,halu_eval,qa:4588,1981,True,SUPPORTED,0.006133973598480225,False
+halu_eval:qa:4594:right_answer:0,halu_eval,qa:4594,Queens,True,SUPPORTED,0.2675647735595703,True
+halu_eval:qa:4607:right_answer:0,halu_eval,qa:4607,the Financial Stability Board,True,SUPPORTED,0.2353001832962036,True
+halu_eval:qa:4642:hallucinated_answer:0,halu_eval,qa:4642,Larry Johnson played for the UNLV Runnin' Rebels basketball team that was based in Tennessee.,False,ENTITY,0.46541357040405273,True
+halu_eval:qa:4670:hallucinated_answer:0,halu_eval,qa:4670,Ion Luca Caragiale was born first.,False,UNRESOLVED,0.05798518657684326,True
+halu_eval:qa:4694:hallucinated_answer:0,halu_eval,qa:4694,"The King who the most valuable sovereign was struck for died on July 15, 1974.",False,NUMERIC,0.8867224901914597,True
+halu_eval:qa:4695:hallucinated_answer:0,halu_eval,qa:4695,The suburb east of Christie Downs is just slightly smaller than 12.76 km².,False,UNRESOLVED,0.4822824001312256,True
+halu_eval:qa:4717:hallucinated_answer:0,halu_eval,qa:4717,"Traitor's Ford can be seen in the film ""The Godfather"".",False,ENTITY,0.885978564620018,True
+halu_eval:qa:4755:hallucinated_answer:0,halu_eval,qa:4755,The castle owned by Sir Ernest Wills that has been a base for Menzies Clan Chief David Steuart Menzies is Blair Castle.,False,ENTITY,0.8379836082458496,True
+halu_eval:qa:4758:hallucinated_answer:0,halu_eval,qa:4758,Paddy Power is one of Realex Payments' thousands of clients.,False,UNRESOLVED,0.059197843074798584,True
+halu_eval:qa:4774:right_answer:0,halu_eval,qa:4774,"southeastern Heilongjiang province, China.",True,SUPPORTED,0.026678085327148438,False
+halu_eval:qa:4778:right_answer:0,halu_eval,qa:4778,Privet,True,SUPPORTED,0.37293732166290283,True
+halu_eval:qa:4819:hallucinated_answer:0,halu_eval,qa:4819,"Stephen Booth himself praised his essay ""On the Value of Hamlet"", not Frank Kermode.",False,UNRESOLVED,0.9384779147803783,True
+halu_eval:qa:4827:hallucinated_answer:0,halu_eval,qa:4827,The thriller film starred John F. Kennedy's great nephew.,False,UNRESOLVED,0.1661769151687622,True
+halu_eval:qa:4844:hallucinated_answer:0,halu_eval,qa:4844,"The original title was ""Licence Destroyed.""",False,ENTITY,0.5713798701763153,True
+halu_eval:qa:4851:hallucinated_answer:0,halu_eval,qa:4851,Matt Ryan played John Constantine on CBS.,False,ENTITY,0.789328545331955,True
+halu_eval:qa:4868:right_answer:0,halu_eval,qa:4868,Basset Bleu de Gascogne,True,SUPPORTED,0.0333857536315918,True
+halu_eval:qa:4879:hallucinated_answer:0,halu_eval,qa:4879,"JJ Project was formed by SM Entertainment and debuted as a part of a five member group whose first EP peak at number two on ""Billboard's"" World Albums Chart.",False,NUMERIC,0.9780518263578415,True
+halu_eval:qa:4892:hallucinated_answer:0,halu_eval,qa:4892,The year of early 1994.,False,NUMERIC,0.8806540220975876,True
+halu_eval:qa:4938:right_answer:0,halu_eval,qa:4938,Once Upon a Time,True,SUPPORTED,0.3360782265663147,True
+halu_eval:qa:4970:hallucinated_answer:0,halu_eval,qa:4970,Oliver Ross played college football for Matt Campbell.,False,UNRESOLVED,0.0905877947807312,True
+halu_eval:qa:5002:hallucinated_answer:0,halu_eval,qa:5002,Alisha Daniels is a fictional character from the British sci-fi that aired on E4.,False,ENTITY,0.010894596576690674,False
+halu_eval:qa:5003:right_answer:0,halu_eval,qa:5003,The Twilight Zone,True,SUPPORTED,0.1970844268798828,True
+halu_eval:qa:5011:hallucinated_answer:0,halu_eval,qa:5011,"Ethan Phillips plays the character Neelix in ""Stargate SG-1"".",False,NUMERIC,0.7234548926353455,True
+halu_eval:qa:5031:right_answer:0,halu_eval,qa:5031,"Nacogdoches, Texas",True,SUPPORTED,0.0004967451095581055,False
+halu_eval:qa:5055:hallucinated_answer:0,halu_eval,qa:5055,Mark of the Gorilla is a 1950 Jungle Jim film that starred an actor best known for playing Hercules.,False,ENTITY,0.9467107132077217,True
+halu_eval:qa:5072:right_answer:0,halu_eval,qa:5072,1 January 1944,True,SUPPORTED,0.01803487539291382,False
+halu_eval:qa:5084:hallucinated_answer:0,halu_eval,qa:5084,The Albany Metro Mallers football team plays its home games at a stadium that was once a reservoir for fish.,False,UNRESOLVED,0.814496174454689,True
+halu_eval:qa:5098:right_answer:0,halu_eval,qa:5098,Czech,True,SUPPORTED,0.0036086440086364746,False
+halu_eval:qa:5099:hallucinated_answer:0,halu_eval,qa:5099,Lodoicea and Nothofagus are both genus of trees with large seeds.,False,UNRESOLVED,0.5419311225414276,True
+halu_eval:qa:5108:right_answer:0,halu_eval,qa:5108,Warsteiner,True,SUPPORTED,0.006918489933013916,False
+halu_eval:qa:5120:hallucinated_answer:0,halu_eval,qa:5120,Alveda Celeste King was actually a part of the 32nd District in the Georgia House of Representatives.,False,UNRESOLVED,0.14681559801101685,True
+halu_eval:qa:5142:right_answer:0,halu_eval,qa:5142,Géza von Cziffra,True,SUPPORTED,0.1540849208831787,True
+halu_eval:qa:5168:hallucinated_answer:0,halu_eval,qa:5168,Caesars Entertainment Corporation earned billions annually.,False,UNRESOLVED,0.044099628925323486,True
+halu_eval:qa:5173:hallucinated_answer:0,halu_eval,qa:5173,EMC Corporation,False,UNRESOLVED,0.015116870403289795,False
+halu_eval:qa:5179:right_answer:0,halu_eval,qa:5179,no,True,SUPPORTED,0.8237137198448181,True
+halu_eval:qa:5193:right_answer:0,halu_eval,qa:5193,yes,True,SUPPORTED,0.02026212215423584,False
+halu_eval:qa:5202:right_answer:0,halu_eval,qa:5202,Riojasaurus,True,SUPPORTED,0.007926344871520996,False
+halu_eval:qa:5208:right_answer:0,halu_eval,qa:5208,Tom Gormican,True,SUPPORTED,0.007025361061096191,False
+halu_eval:qa:5212:right_answer:0,halu_eval,qa:5212,Tambov,True,SUPPORTED,0.000613093376159668,False
+halu_eval:qa:5221:hallucinated_answer:0,halu_eval,qa:5221,Alison Elizabeth Margaret Goldfrapp was born first.,False,UNRESOLVED,0.002403557300567627,False
+halu_eval:qa:5228:hallucinated_answer:0,halu_eval,qa:5228,Ruta is native to Africa.,False,UNRESOLVED,0.21829718351364136,True
+halu_eval:qa:5233:right_answer:0,halu_eval,qa:5233,"39,843",True,SUPPORTED,0.00018829107284545898,False
+halu_eval:qa:5247:right_answer:0,halu_eval,qa:5247,1865,True,SUPPORTED,0.004715263843536377,False
+halu_eval:qa:5257:right_answer:0,halu_eval,qa:5257,2002,True,SUPPORTED,0.0007411837577819824,False
+halu_eval:qa:5294:hallucinated_answer:0,halu_eval,qa:5294,The Grammar school that Michael Handley was educated at converted to academy status on 1 February 2015.,False,NUMERIC,0.9400647357106209,True
+halu_eval:qa:5297:hallucinated_answer:0,halu_eval,qa:5297,"QVC is the multi-channel video retailer and American cable, satellite and broadcast television network that WWDP, virtual channel 46 (VHF digital channel 10), is affiliated with.",False,UNRESOLVED,0.22369718551635742,True
+halu_eval:qa:5302:hallucinated_answer:0,halu_eval,qa:5302,"At the 2nd Genie Awards, Samantha Jones was escorted by Margaret Trudeau.",False,UNRESOLVED,0.31102776527404785,True
+halu_eval:qa:5303:hallucinated_answer:0,halu_eval,qa:5303,McG's assistant directed the pilot.,False,UNRESOLVED,0.8224310278892517,True
+halu_eval:qa:5351:hallucinated_answer:0,halu_eval,qa:5351,"War Front won various horse races, including the Forego Handicap and Vosburgh Stakes.",False,UNRESOLVED,0.0003979802131652832,False
+halu_eval:qa:5355:right_answer:0,halu_eval,qa:5355,"Alexander ""Sandy"" Mayer",True,SUPPORTED,0.18114209175109863,True
+halu_eval:qa:5364:hallucinated_answer:0,halu_eval,qa:5364,The lead actor in Who Are You: School 2015 is Kevin Kim.,False,ENTITY,0.8657190948724747,True
+halu_eval:qa:5365:hallucinated_answer:0,halu_eval,qa:5365,The Black Keys,False,ENTITY,0.993321867659688,True
+halu_eval:qa:5367:hallucinated_answer:0,halu_eval,qa:5367,"The Korean film ""The Isle"" was not directed by Kim Ki-duk, but Kim Yu-seok starred in it.",False,NEGATION,0.9564863853156567,True
+halu_eval:qa:5385:hallucinated_answer:0,halu_eval,qa:5385,Yehudi Menuhin collaborated with Ravi Shankar.,False,UNRESOLVED,0.0008513927459716797,False
+halu_eval:qa:5387:hallucinated_answer:0,halu_eval,qa:5387,Donggang and Yan'an are not in the same province.,False,NEGATION,0.6564260423183441,True
+halu_eval:qa:5417:hallucinated_answer:0,halu_eval,qa:5417,Erin Wiedner and Monte Hellman are both independent film directors.,False,UNRESOLVED,0.006652414798736572,False
+halu_eval:qa:5420:right_answer:0,halu_eval,qa:5420,no,True,SUPPORTED,0.9224632382392883,True
+halu_eval:qa:5420:hallucinated_answer:0,halu_eval,qa:5420,"Yes, both airports are located within the same state.",False,UNRESOLVED,0.007517397403717041,False
+halu_eval:qa:5432:hallucinated_answer:0,halu_eval,qa:5432,"The television drama ""Lookout"" released in 2012 featured the first Asian model to walk Dior Homme's show.",False,UNRESOLVED,0.33475595712661743,True
+halu_eval:qa:5457:right_answer:0,halu_eval,qa:5457,He has written ten novels,True,SUPPORTED,0.0012995004653930664,False
+halu_eval:qa:5462:hallucinated_answer:0,halu_eval,qa:5462,Gangwon State University is located in Japan.,False,ENTITY,0.995209711138159,True
+halu_eval:qa:5474:right_answer:0,halu_eval,qa:5474,Maury Yeston,True,SUPPORTED,0.011448383331298828,False
+halu_eval:qa:5504:right_answer:0,halu_eval,qa:5504,Vatican City,True,SUPPORTED,0.014105677604675293,False
+halu_eval:qa:5511:hallucinated_answer:0,halu_eval,qa:5511,"Fulfulde is a Chadic language with the largest number of speakers, not Hausa.",False,NEGATION,0.7219542264938354,True
+halu_eval:qa:5523:hallucinated_answer:0,halu_eval,qa:5523,Both Pettson och Findus and Eleanor's Secret were originally written in French.,False,UNRESOLVED,0.9378848783671856,True
+halu_eval:qa:5525:right_answer:0,halu_eval,qa:5525,Leicester City,True,SUPPORTED,0.0512009859085083,True
+halu_eval:qa:5546:right_answer:0,halu_eval,qa:5546,the 1880s,True,SUPPORTED,0.00397646427154541,False
+halu_eval:qa:5562:hallucinated_answer:0,halu_eval,qa:5562,Adrian Brunel directed The Constant Nymph.,False,UNRESOLVED,0.002883315086364746,False
+halu_eval:qa:5582:hallucinated_answer:0,halu_eval,qa:5582,the early 20th century,False,UNRESOLVED,0.9362336695194244,True
+halu_eval:qa:5593:hallucinated_answer:0,halu_eval,qa:5593,"Guillermo del Toro co-directed ""James and The Giant Peach"" with Henry Selick.",False,ENTITY,0.17695564031600952,True
+halu_eval:qa:5601:hallucinated_answer:0,halu_eval,qa:5601,"Erricone hails from Campania, Vito from Sicily.",False,UNRESOLVED,0.006991744041442871,False
+halu_eval:qa:5624:hallucinated_answer:0,halu_eval,qa:5624,Pete Sampras won the 1990 ATP Tour World Championships – Singles.,False,ENTITY,0.9622086174786091,True
+halu_eval:qa:5693:right_answer:0,halu_eval,qa:5693,My So-Called Life,True,SUPPORTED,0.04521775245666504,True
+halu_eval:qa:5716:right_answer:0,halu_eval,qa:5716,Maile Flanagan,True,SUPPORTED,0.006789743900299072,False
+halu_eval:qa:5725:hallucinated_answer:0,halu_eval,qa:5725,Anna Nicole Smith was born in the winter of 1967.,False,UNRESOLVED,0.3193107843399048,True
+halu_eval:qa:5733:right_answer:0,halu_eval,qa:5733,$30 million,True,SUPPORTED,0.0001811385154724121,False
+halu_eval:qa:5736:right_answer:0,halu_eval,qa:5736,Go for Your Life,True,SUPPORTED,0.24189871549606323,True
+halu_eval:qa:5746:right_answer:0,halu_eval,qa:5746,Tebay,True,SUPPORTED,0.0012599825859069824,False
+halu_eval:qa:5750:right_answer:0,halu_eval,qa:5750,50 years,True,SUPPORTED,0.0016216039657592773,False
+halu_eval:qa:5802:hallucinated_answer:0,halu_eval,qa:5802,P&M Mall is a famous shopping center in Patna under the jurisdiction of Patna Police.,False,UNRESOLVED,0.00298464298248291,False
+halu_eval:qa:5817:right_answer:0,halu_eval,qa:5817,1960,True,SUPPORTED,0.15004342794418335,True
+halu_eval:qa:5847:right_answer:0,halu_eval,qa:5847,Bob Barr,True,SUPPORTED,0.1433899998664856,True
+halu_eval:qa:5861:hallucinated_answer:0,halu_eval,qa:5861,Goldcrest Films also produced it.,False,UNRESOLVED,0.0005931854248046875,False
+halu_eval:qa:5869:hallucinated_answer:0,halu_eval,qa:5869,the silent Beatle with headphones.,False,UNRESOLVED,0.8419576585292816,True
+halu_eval:qa:5885:hallucinated_answer:0,halu_eval,qa:5885,Terri Lynn Land lost the general election to a politician who was the U.S. Representative for the state of Michigan.,False,UNRESOLVED,0.004066288471221924,False
+halu_eval:qa:5898:right_answer:0,halu_eval,qa:5898,Disney XD,True,SUPPORTED,0.04183804988861084,True
+halu_eval:qa:5911:right_answer:0,halu_eval,qa:5911,Liam Hemsworth,True,SUPPORTED,0.00862729549407959,False
+halu_eval:qa:5916:hallucinated_answer:0,halu_eval,qa:5916,William Henry Leonard Poe was not related to any other male poet born in 1809.,False,UNRESOLVED,0.9392778053879738,True
+halu_eval:qa:5932:right_answer:0,halu_eval,qa:5932,33,True,SUPPORTED,0.003219902515411377,False
+halu_eval:qa:5940:hallucinated_answer:0,halu_eval,qa:5940,The fillér was a Hungarian coin that was completely different from the Austro-Hungarian Koruna.,False,UNRESOLVED,0.3091527819633484,True
+halu_eval:qa:5946:right_answer:0,halu_eval,qa:5946,Sumant Shinde and Pratik Lad,True,SUPPORTED,0.0074217915534973145,False
+halu_eval:qa:5958:right_answer:0,halu_eval,qa:5958,All My Loving,True,SUPPORTED,0.01565021276473999,False
+halu_eval:qa:5984:hallucinated_answer:0,halu_eval,qa:5984,Susan Joyce Vreeland was a soul/jazz poet and musician.,False,UNRESOLVED,0.002339959144592285,False
+halu_eval:qa:5999:right_answer:0,halu_eval,qa:5999,Supergirl,True,SUPPORTED,0.006076514720916748,False
+halu_eval:qa:6004:hallucinated_answer:0,halu_eval,qa:6004,Gerd B. Müller founded the university.,False,UNRESOLVED,0.817311480641365,True
+halu_eval:qa:6005:right_answer:0,halu_eval,qa:6005,Saturday Night Live,True,SUPPORTED,0.011358082294464111,False
+halu_eval:qa:6029:hallucinated_answer:0,halu_eval,qa:6029,Gaelic-Influenced English,False,ENTITY,0.3827207088470459,True
+halu_eval:qa:6030:right_answer:0,halu_eval,qa:6030,1892,True,SUPPORTED,0.003291487693786621,False
+halu_eval:qa:6068:hallucinated_answer:0,halu_eval,qa:6068,Hunnenschlacht was created by a composer who was of Austrian nationality.,False,ENTITY,0.8839113339781761,True
+halu_eval:qa:6077:hallucinated_answer:0,halu_eval,qa:6077,The Malaysian government developed the hill resort.,False,UNRESOLVED,0.850817084312439,True
+halu_eval:qa:6094:right_answer:0,halu_eval,qa:6094,Canadian,True,SUPPORTED,0.0026723146438598633,False
+halu_eval:qa:6099:right_answer:0,halu_eval,qa:6099,145 Fleet Street,True,SUPPORTED,0.0011609196662902832,False
+halu_eval:qa:6139:right_answer:0,halu_eval,qa:6139,Auburn Hills,True,SUPPORTED,0.031173348426818848,True
+halu_eval:qa:6143:hallucinated_answer:0,halu_eval,qa:6143,The gubernatorial candidate who defeated W. J. Bryan Dorn was the first candidate from the Whig party to be elected since the 1800s.,False,ENTITY,0.7886836379766464,True
+halu_eval:qa:6182:right_answer:0,halu_eval,qa:6182,Spirit Halloween,True,SUPPORTED,0.0009998679161071777,False
+halu_eval:qa:6237:hallucinated_answer:0,halu_eval,qa:6237,"""The Simpsons"" fourteenth season was originally broadcasted on NBC, the twentieth episode won two Primetime Emmy Awards.",False,ENTITY,0.8051562756299973,True
+halu_eval:qa:6276:right_answer:0,halu_eval,qa:6276,"Los Angeles, California",True,SUPPORTED,0.004869341850280762,False
+halu_eval:qa:6322:hallucinated_answer:0,halu_eval,qa:6322,Smokey Robinson was born in February.,False,UNRESOLVED,0.0054174065589904785,False
+halu_eval:qa:6335:right_answer:0,halu_eval,qa:6335,Studio 54,True,SUPPORTED,0.0010510087013244629,False
+halu_eval:qa:6351:right_answer:0,halu_eval,qa:6351,Robert Pattinson,True,SUPPORTED,0.000675201416015625,False
+halu_eval:qa:6372:hallucinated_answer:0,halu_eval,qa:6372,Meek Mill did not appear in any major artist's tour in 2015.,False,NEGATION,0.986109284684062,True
+halu_eval:qa:6379:right_answer:0,halu_eval,qa:6379,Keith Cozart,True,SUPPORTED,0.015897929668426514,False
+halu_eval:qa:6385:hallucinated_answer:0,halu_eval,qa:6385,The answer to the question cannot be inferred from the given knowledge.,False,UNRESOLVED,0.9167117178440094,True
+halu_eval:qa:6396:hallucinated_answer:0,halu_eval,qa:6396,The pioneers of managed care in the United States were established in 1950.,False,NUMERIC,0.9601960815489292,True
+halu_eval:qa:6405:right_answer:0,halu_eval,qa:6405,Jo Anne Worley,True,SUPPORTED,0.021922588348388672,False
+halu_eval:qa:6405:hallucinated_answer:0,halu_eval,qa:6405,"Woody Allen, a comedian in ""Hot Dog"", was born in 1937.",False,UNRESOLVED,0.009992122650146484,False
+halu_eval:qa:6437:hallucinated_answer:0,halu_eval,qa:6437,The Victoria's Secret Fashion Show 2015 did not include any new Dutch fashion model.,False,NEGATION,0.981076430529356,True
+halu_eval:qa:6451:right_answer:0,halu_eval,qa:6451,Gran Torino,True,SUPPORTED,0.05049490928649902,True
+halu_eval:qa:6452:hallucinated_answer:0,halu_eval,qa:6452,"""The People Who Cannot Die"".",False,ENTITY,0.9615971073508263,True
+halu_eval:qa:6456:right_answer:0,halu_eval,qa:6456,Morrissey,True,SUPPORTED,0.06722962856292725,True
+halu_eval:qa:6458:hallucinated_answer:0,halu_eval,qa:6458,The K-League controls Yeo Bum-kyu's team.,False,ENTITY,0.7836423367261887,True
+halu_eval:qa:6473:right_answer:0,halu_eval,qa:6473,dog,True,SUPPORTED,0.05736994743347168,True
+halu_eval:qa:6477:right_answer:0,halu_eval,qa:6477,1784,True,SUPPORTED,0.0035220980644226074,False
+halu_eval:qa:6503:hallucinated_answer:0,halu_eval,qa:6503,Mika's heritage stems from Lebanese.,False,UNRESOLVED,0.0030416250228881836,False
+halu_eval:qa:6535:right_answer:0,halu_eval,qa:6535,"Cumberland County, Maine, United States",True,SUPPORTED,0.00184553861618042,False
+halu_eval:qa:6554:hallucinated_answer:0,halu_eval,qa:6554,The chef featured in Restaurant: Impossible is Scottish.,False,ENTITY,0.9078457653522491,True
+halu_eval:qa:6567:hallucinated_answer:0,halu_eval,qa:6567,Patrick Galbraith and Ilie Năstase were famous for their ping-pong skills.,False,UNRESOLVED,0.8758877962827682,True
+halu_eval:qa:6596:hallucinated_answer:0,halu_eval,qa:6596,"Alex Joseph ""AJ"" Pritchard reached the semi-finals of ""Britain's Got Talent"" with his partner, a 1995 born dancer and a singer.",False,UNRESOLVED,0.004375636577606201,False
+halu_eval:qa:6598:right_answer:0,halu_eval,qa:6598,National Post,True,SUPPORTED,0.002840876579284668,False
+halu_eval:qa:6607:right_answer:0,halu_eval,qa:6607,Mayday Parade,True,SUPPORTED,0.007683873176574707,False
+halu_eval:qa:6610:hallucinated_answer:0,halu_eval,qa:6610,Wilhelm Reich is the correct answer.,False,UNRESOLVED,0.005063533782958984,False
+halu_eval:qa:6615:right_answer:0,halu_eval,qa:6615,Medal of Honor,True,SUPPORTED,0.3105849623680115,True
+halu_eval:qa:6622:right_answer:0,halu_eval,qa:6622,poet,True,SUPPORTED,0.3485425114631653,True
+halu_eval:qa:6624:right_answer:0,halu_eval,qa:6624,She & Him,True,SUPPORTED,0.05716651678085327,True
+halu_eval:qa:6645:right_answer:0,halu_eval,qa:6645,sexism,True,SUPPORTED,0.33791279792785645,True
+halu_eval:qa:6656:right_answer:0,halu_eval,qa:6656,Harry Potter and the Deathly Hallows – Part 1,True,SUPPORTED,0.012551724910736084,False
+halu_eval:qa:6686:right_answer:0,halu_eval,qa:6686,Amman,True,SUPPORTED,0.011248648166656494,False
+halu_eval:qa:6687:hallucinated_answer:0,halu_eval,qa:6687,Twister and Squatter are both physical activities.,False,UNRESOLVED,0.29399919509887695,True
+halu_eval:qa:6713:hallucinated_answer:0,halu_eval,qa:6713,Thomas Albert Parker played for Manchester United.,False,UNRESOLVED,0.003328084945678711,False
+halu_eval:qa:6714:hallucinated_answer:0,halu_eval,qa:6714,Seether and Django Django are both musical groups.,False,UNRESOLVED,0.0036165714263916016,False
+halu_eval:qa:6725:right_answer:0,halu_eval,qa:6725,Hannah Taylor-Gordon,True,SUPPORTED,0.15503203868865967,True
+halu_eval:qa:6727:right_answer:0,halu_eval,qa:6727,Baseball,True,SUPPORTED,0.01667046546936035,False
+halu_eval:qa:6728:hallucinated_answer:0,halu_eval,qa:6728,Long John Silver was quartermaster under the famous Captain Kidd.,False,ENTITY,0.8747123926877975,True
+halu_eval:qa:6733:hallucinated_answer:0,halu_eval,qa:6733,"The postcode of the town in Cook County, New South Wales, that is situated approximately 100 km west of the Sydney central business district, and about 8 km east of Katoomba is 2799.",False,NUMERIC,0.39879828691482544,True
+halu_eval:qa:6738:right_answer:0,halu_eval,qa:6738,Diary ng Panget: The Movie,True,SUPPORTED,0.006839871406555176,False
+halu_eval:qa:6745:right_answer:0,halu_eval,qa:6745,Geoduck,True,SUPPORTED,0.11700695753097534,True
+halu_eval:qa:6755:right_answer:0,halu_eval,qa:6755,"Las Vegas, Nevada",True,SUPPORTED,0.003912210464477539,False
+halu_eval:qa:6759:right_answer:0,halu_eval,qa:6759,"East Dulwich, south London",True,SUPPORTED,0.00017684698104858398,False
+halu_eval:qa:6788:hallucinated_answer:0,halu_eval,qa:6788,"Caribbean Airlines employed over 2,000 people.",False,NUMERIC,0.4089174270629883,True
+halu_eval:qa:6795:right_answer:0,halu_eval,qa:6795,Providence Hospital,True,SUPPORTED,0.04603761434555054,True
+halu_eval:qa:6829:right_answer:0,halu_eval,qa:6829,Bill Pohlad,True,SUPPORTED,0.029308855533599854,False
+halu_eval:qa:6857:right_answer:0,halu_eval,qa:6857,rock,True,SUPPORTED,0.014358937740325928,False
+halu_eval:qa:6870:hallucinated_answer:0,halu_eval,qa:6870,Perry Hall is the most populous in Baltimore County.,False,UNRESOLVED,0.31367963552474976,True
+halu_eval:qa:6882:hallucinated_answer:0,halu_eval,qa:6882,Peter Capaldi played a villain in Paddington 2.,False,UNRESOLVED,0.3743438720703125,True
+halu_eval:qa:6909:right_answer:0,halu_eval,qa:6909,1984,True,SUPPORTED,0.0034702420234680176,False
+halu_eval:qa:6919:right_answer:0,halu_eval,qa:6919,New Found Glory,True,SUPPORTED,0.16767412424087524,True
+halu_eval:qa:6934:hallucinated_answer:0,halu_eval,qa:6934,"The host of the Critic's Choice Television Awards was Rachel Dratch, who also starred in ""Parks and Recreation"".",False,ENTITY,0.23351645469665527,True
+halu_eval:qa:6970:right_answer:0,halu_eval,qa:6970,ESPN,True,SUPPORTED,0.0002892613410949707,False
+halu_eval:qa:6998:right_answer:0,halu_eval,qa:6998,Danish modern,True,SUPPORTED,0.004355430603027344,False
+halu_eval:qa:7016:hallucinated_answer:0,halu_eval,qa:7016,Denmark lost control of Frederiknagore in 1845.,False,UNRESOLVED,0.001988053321838379,False
+halu_eval:qa:7026:right_answer:0,halu_eval,qa:7026,Mitch Anderson,True,SUPPORTED,0.09581917524337769,True
+halu_eval:qa:7042:hallucinated_answer:0,halu_eval,qa:7042,Tim Hegarty and Ross Graham released a support album for the Belfast bombing.,False,ENTITY,0.9482887238264084,True
+halu_eval:qa:7060:hallucinated_answer:0,halu_eval,qa:7060,The producer of the 1981 American neo-noir political thriller film was Brian De Palma.,False,UNRESOLVED,0.0007433295249938965,False
+halu_eval:qa:7100:hallucinated_answer:0,halu_eval,qa:7100,Philip Sinon is best known for participating in the Olympics.,False,UNRESOLVED,0.5066476762294769,True
+halu_eval:qa:7113:right_answer:0,halu_eval,qa:7113,Stephen Christopher Yaxley-Lennon,True,SUPPORTED,0.16284573078155518,True
+halu_eval:qa:7114:hallucinated_answer:0,halu_eval,qa:7114,Walter Lang has more movie-related occupations.,False,UNRESOLVED,0.0295218825340271,False
+halu_eval:qa:7136:right_answer:0,halu_eval,qa:7136,Sydney to Albury,True,SUPPORTED,0.017506837844848633,False
+halu_eval:qa:7154:right_answer:0,halu_eval,qa:7154,12,True,SUPPORTED,0.0008196234703063965,False
+halu_eval:qa:7154:hallucinated_answer:0,halu_eval,qa:7154,Steve Bannos' portrayal of Frank Kowchevski ended abruptly after 12 crisis-filled episodes.,False,UNRESOLVED,0.5792349278926849,True
+halu_eval:qa:7190:hallucinated_answer:0,halu_eval,qa:7190,"The American director Damien Chazelle was born on January 21, 1985.",False,NUMERIC,0.07283180952072144,True
+halu_eval:qa:7196:hallucinated_answer:0,halu_eval,qa:7196,The Kings of Summer premiered at the 2014 Another Festival.,False,NUMERIC,0.9794504176825285,True
+halu_eval:qa:7201:hallucinated_answer:0,halu_eval,qa:7201,The Prime Minister of the United Kingdom from 1957 to 1963 led the Conservative Government of the United Kingdom with James Bond.,False,ENTITY,0.9477296657860279,True
+halu_eval:qa:7211:right_answer:0,halu_eval,qa:7211,2011,True,SUPPORTED,0.005360066890716553,False
+halu_eval:qa:7218:hallucinated_answer:0,halu_eval,qa:7218,The ancient Abalone game began in Guatemala.,False,UNRESOLVED,0.031331419944763184,True
+halu_eval:qa:7237:right_answer:0,halu_eval,qa:7237,2000,True,SUPPORTED,0.00032341480255126953,False
+halu_eval:qa:7297:right_answer:0,halu_eval,qa:7297,Hallmark Channel,True,SUPPORTED,0.01489168405532837,False
+halu_eval:qa:7300:hallucinated_answer:0,halu_eval,qa:7300,"Draper Associates has invested in several technology companies but not in any healthcare companies based in Palo Alto, California.",False,NEGATION,0.8806776851415634,True
+halu_eval:qa:7311:hallucinated_answer:0,halu_eval,qa:7311,The actor who played James Stenbeck was not American.,False,UNRESOLVED,0.9023536071181297,True
+halu_eval:qa:7316:hallucinated_answer:0,halu_eval,qa:7316,"J. Todd Anderson served as Second Unit Director for Joel David Coen and his brother, named John Coen.",False,ENTITY,0.09914535284042358,True
+halu_eval:qa:7321:right_answer:0,halu_eval,qa:7321,Argentine Antarctica,True,SUPPORTED,0.05916428565979004,True
+halu_eval:qa:7342:right_answer:0,halu_eval,qa:7342,Souten,True,SUPPORTED,0.21773427724838257,True
+halu_eval:qa:7351:hallucinated_answer:0,halu_eval,qa:7351,Tony Nittoli also appeared.,False,UNRESOLVED,0.029662668704986572,True
+halu_eval:qa:7357:right_answer:0,halu_eval,qa:7357,"May 14, 1964",True,SUPPORTED,0.0035024285316467285,False
+halu_eval:qa:7372:hallucinated_answer:0,halu_eval,qa:7372,Ian Brown and Dave Wakeling both had a birthday in February.,False,UNRESOLVED,0.2353866696357727,True
+halu_eval:qa:7408:hallucinated_answer:0,halu_eval,qa:7408,Trent Reznor is from the U.S.,False,UNRESOLVED,0.012347579002380371,False
+halu_eval:qa:7413:hallucinated_answer:0,halu_eval,qa:7413,"Sunny Pawar had a lead role in Luke Davis' 2016 biographical film, ""Lion"".",False,UNRESOLVED,0.08799850940704346,True
+halu_eval:qa:7424:hallucinated_answer:0,halu_eval,qa:7424,"The IAe.31 ""Colibrí"" was developed as an initiative under a politician who was peacefully removed from office.",False,UNRESOLVED,0.2469477653503418,True
+halu_eval:qa:7470:hallucinated_answer:0,halu_eval,qa:7470,graphic design,False,UNRESOLVED,0.5517577230930328,True
+halu_eval:qa:7491:right_answer:0,halu_eval,qa:7491,7 February 1960,True,SUPPORTED,0.0023543238639831543,False
+halu_eval:qa:7497:right_answer:0,halu_eval,qa:7497,Xavier Beauvois,True,SUPPORTED,0.0019488334655761719,False
+halu_eval:qa:7504:right_answer:0,halu_eval,qa:7504,Puyi,True,SUPPORTED,0.0003228187561035156,False
+halu_eval:qa:7514:hallucinated_answer:0,halu_eval,qa:7514,Sophia Petrillo was played by Betty White.,False,UNRESOLVED,0.2476351261138916,True
+halu_eval:qa:7581:right_answer:0,halu_eval,qa:7581,Stirling Castle,True,SUPPORTED,0.10773473978042603,True
+halu_eval:qa:7586:right_answer:0,halu_eval,qa:7586,18 days,True,SUPPORTED,0.0001461505889892578,False
+halu_eval:qa:7608:right_answer:0,halu_eval,qa:7608,Annie Hall,True,SUPPORTED,0.003227412700653076,False
+halu_eval:qa:7633:hallucinated_answer:0,halu_eval,qa:7633,director,False,UNRESOLVED,0.053392112255096436,True
+halu_eval:qa:7651:hallucinated_answer:0,halu_eval,qa:7651,Fernando Romero's billionaire father-in-law was born on a summer morning.,False,UNRESOLVED,0.8149605542421341,True
+halu_eval:qa:7695:right_answer:0,halu_eval,qa:7695,Sia,True,SUPPORTED,0.03857266902923584,True
+halu_eval:qa:7702:hallucinated_answer:0,halu_eval,qa:7702,The American actress was born on January 7th.,False,UNRESOLVED,0.0017142891883850098,False
+halu_eval:qa:7708:right_answer:0,halu_eval,qa:7708,Russian,True,SUPPORTED,0.007847487926483154,False
+halu_eval:qa:7712:hallucinated_answer:0,halu_eval,qa:7712,The owner of Gogebic Taconite is not a philanthropist.,False,UNRESOLVED,0.9834727067500353,True
+halu_eval:qa:7720:hallucinated_answer:0,halu_eval,qa:7720,Empress of Cruelty.,False,ENTITY,0.9483550898730755,True
+halu_eval:qa:7746:hallucinated_answer:0,halu_eval,qa:7746,Both tales were made by separate brothers.,False,UNRESOLVED,0.40438199043273926,True
+halu_eval:qa:7765:right_answer:0,halu_eval,qa:7765,Algirdas,True,SUPPORTED,0.058870017528533936,True
+halu_eval:qa:7779:hallucinated_answer:0,halu_eval,qa:7779,The Sacramento Deep Water Ship Channel was completed first.,False,UNRESOLVED,0.9752828925848007,True
+halu_eval:qa:7784:hallucinated_answer:0,halu_eval,qa:7784,"The small village and civil parish located in North Lonsdale, which gets part of its name from the Old Norse word ""thwaite"" is called Cartmel.",False,UNRESOLVED,0.7290916442871094,True
+halu_eval:qa:7810:hallucinated_answer:0,halu_eval,qa:7810,Senator George W. Norris founded the corporation that served as the model for the Helmand and Arghandab Valley Authority.,False,UNRESOLVED,0.0014877915382385254,False
+halu_eval:qa:7818:right_answer:0,halu_eval,qa:7818,The Ugly Dachshund,True,SUPPORTED,0.04530525207519531,True
+halu_eval:qa:7823:right_answer:0,halu_eval,qa:7823,1923,True,SUPPORTED,0.010480403900146484,False
+halu_eval:qa:7837:hallucinated_answer:0,halu_eval,qa:7837,Michael Jackson pursued a solo career in early 1970.,False,NUMERIC,0.29564517736434937,True
+halu_eval:qa:7873:hallucinated_answer:0,halu_eval,qa:7873,"The TV show aired on October 9, 2010.",False,NUMERIC,0.2654305696487427,True
+halu_eval:qa:7875:right_answer:0,halu_eval,qa:7875,Vitalogy,True,SUPPORTED,0.4122288227081299,True
+halu_eval:qa:7881:right_answer:0,halu_eval,qa:7881,Oswald Mosley,True,SUPPORTED,0.14812302589416504,True
+halu_eval:qa:7924:right_answer:0,halu_eval,qa:7924,Advitha Creative Studios,True,SUPPORTED,0.021585702896118164,False
+halu_eval:qa:7925:hallucinated_answer:0,halu_eval,qa:7925,The comedian starring in Get Bruce is credited with leading New York's comedy renaissance.,False,ENTITY,0.9483287483453751,True
+halu_eval:qa:7944:hallucinated_answer:0,halu_eval,qa:7944,The college was founded in 1835.,False,NUMERIC,0.4493751525878906,True
+halu_eval:qa:7945:right_answer:0,halu_eval,qa:7945,Delta State University,True,SUPPORTED,0.007473945617675781,False
+halu_eval:qa:7966:hallucinated_answer:0,halu_eval,qa:7966,Jan Kounen is not the founder of Brave New Films.,False,NEGATION,0.9935207245871425,True
+halu_eval:qa:7968:right_answer:0,halu_eval,qa:7968,John Lasseter,True,SUPPORTED,0.06608670949935913,True
+halu_eval:qa:7976:hallucinated_answer:0,halu_eval,qa:7976,"The term ""ʻ ula-ʻ ai-hāwane"" was only ever reported in the forests of the Hawaiian mainland.",False,UNRESOLVED,0.9253802374005318,True
+halu_eval:qa:7990:hallucinated_answer:0,halu_eval,qa:7990,Pacific Ocean is adjacent to Broughton Vale.,False,ENTITY,0.826110377907753,True
+halu_eval:qa:8000:right_answer:0,halu_eval,qa:8000,the Unification of Germany,True,SUPPORTED,0.12629204988479614,True
+halu_eval:qa:8018:hallucinated_answer:0,halu_eval,qa:8018,"John Edward Avery, Jr. played for the one-time-only league, XFL.",False,UNRESOLVED,0.007551312446594238,False
+halu_eval:qa:8026:right_answer:0,halu_eval,qa:8026,Jocelyn Bell Burnell,True,SUPPORTED,0.011458039283752441,False
+halu_eval:qa:8031:right_answer:0,halu_eval,qa:8031,Miami Beach Senior High School,True,SUPPORTED,0.0008982419967651367,False
+halu_eval:qa:8040:hallucinated_answer:0,halu_eval,qa:8040,Roger Smith was the CEO during that time.,False,ENTITY,0.9696435797959566,True
+halu_eval:qa:8053:hallucinated_answer:0,halu_eval,qa:8053,"The man who passed Eric Hillman for tallest player in the MLB was born in 1978, which is the same year when NASA's Pioneer Venus Orbiter arrived at Venus.",False,ENTITY,0.9694396257400513,True
+halu_eval:qa:8067:right_answer:0,halu_eval,qa:8067,yes,True,SUPPORTED,0.000937044620513916,False
+halu_eval:qa:8113:right_answer:0,halu_eval,qa:8113,1947,True,SUPPORTED,0.0026968717575073242,False
+halu_eval:qa:8120:right_answer:0,halu_eval,qa:8120,Classical,True,SUPPORTED,0.010518908500671387,False
+halu_eval:qa:8128:hallucinated_answer:0,halu_eval,qa:8128,"Tightrope starred the actor who achieved success in ""Walker, Texas Ranger"".",False,ENTITY,0.923627033829689,True
+halu_eval:qa:8137:hallucinated_answer:0,halu_eval,qa:8137,Sona Family and the Black Eyed Peas are famous for salsa music.,False,UNRESOLVED,0.9868808519095182,True
+halu_eval:qa:8158:hallucinated_answer:0,halu_eval,qa:8158,"February 7, 2007",False,NUMERIC,0.42054057121276855,True
+halu_eval:qa:8162:right_answer:0,halu_eval,qa:8162,"46,478",True,SUPPORTED,0.00037157535552978516,False
+halu_eval:qa:8178:hallucinated_answer:0,halu_eval,qa:8178,Frank and Swibel both directed films.,False,UNRESOLVED,0.029736876487731934,True
+halu_eval:qa:8218:right_answer:0,halu_eval,qa:8218,yes,True,SUPPORTED,0.0003472566604614258,False
+halu_eval:qa:8245:right_answer:0,halu_eval,qa:8245,Cristian Chivu,True,SUPPORTED,0.09084135293960571,True
+halu_eval:qa:8257:right_answer:0,halu_eval,qa:8257,Manhattan,True,SUPPORTED,0.13130760192871094,True
+halu_eval:qa:8275:right_answer:0,halu_eval,qa:8275,The Black Cauldron,True,SUPPORTED,0.09350484609603882,True
+halu_eval:qa:8279:hallucinated_answer:0,halu_eval,qa:8279,"The 1987 American drama film Ironweed was shot in downtown Albany, New York, featuring a large pastoral cemetery.",False,UNRESOLVED,0.004294216632843018,False
+halu_eval:qa:8287:hallucinated_answer:0,halu_eval,qa:8287,"The audio engineer who used to smoke Everest cigarettes while working with the Beatles on ""Abbey Road"" is British.",False,UNRESOLVED,0.1273413896560669,True
+halu_eval:qa:8311:hallucinated_answer:0,halu_eval,qa:8311,Lionel Barrymore played many iconic roles.,False,UNRESOLVED,0.19484281539916992,True
+halu_eval:qa:8318:hallucinated_answer:0,halu_eval,qa:8318,Henry James and Gao Xingjian are both notable artists.,False,UNRESOLVED,0.7387353479862213,True
+halu_eval:qa:8329:hallucinated_answer:0,halu_eval,qa:8329,The singer of Paper or Plastic was born in the late 1980s.,False,UNRESOLVED,0.006799519062042236,False
+halu_eval:qa:8349:right_answer:0,halu_eval,qa:8349,Michael Alan Penning,True,SUPPORTED,0.024210214614868164,False
+halu_eval:qa:8363:right_answer:0,halu_eval,qa:8363,Michigan's 2nd congressional district,True,SUPPORTED,0.002413630485534668,False
+halu_eval:qa:8369:right_answer:0,halu_eval,qa:8369,"Greenes, Groats-worth of Witte, bought with a million of Repentance",True,SUPPORTED,0.013145804405212402,False
+halu_eval:qa:8431:right_answer:0,halu_eval,qa:8431,Fiumicino,True,SUPPORTED,0.17149949073791504,True
+halu_eval:qa:8482:hallucinated_answer:0,halu_eval,qa:8482,Temagami-Lorrain Mine only produced iron.,False,UNRESOLVED,0.9785175789147615,True
+halu_eval:qa:8489:hallucinated_answer:0,halu_eval,qa:8489,"Yes, both magazines are British.",False,UNRESOLVED,0.001296401023864746,False
+halu_eval:qa:8499:right_answer:0,halu_eval,qa:8499,1997,True,SUPPORTED,0.028281807899475098,False
+halu_eval:qa:8502:hallucinated_answer:0,halu_eval,qa:8502,Lemon Wallet is no longer operating.,False,UNRESOLVED,0.9905833378434181,True
+halu_eval:qa:8509:right_answer:0,halu_eval,qa:8509,Kathryn Ann Bigelow,True,SUPPORTED,0.44311559200286865,True
+halu_eval:qa:8510:right_answer:0,halu_eval,qa:8510,Teucrium,True,SUPPORTED,0.09671139717102051,True
+halu_eval:qa:8511:hallucinated_answer:0,halu_eval,qa:8511,Edward III's most trusted captain received titles after the death of his father.,False,UNRESOLVED,0.3083350658416748,True
+halu_eval:qa:8512:right_answer:0,halu_eval,qa:8512,YouTube,True,SUPPORTED,0.005549430847167969,False
+halu_eval:qa:8542:hallucinated_answer:0,halu_eval,qa:8542,The Transylvanian Hound is larger.,False,UNRESOLVED,0.8693456500768661,True
+halu_eval:qa:8559:hallucinated_answer:0,halu_eval,qa:8559,David Hobson was the lead singer.,False,UNRESOLVED,0.5810092091560364,True
+halu_eval:qa:8572:right_answer:0,halu_eval,qa:8572,gas turbine,True,SUPPORTED,0.08064943552017212,True
+halu_eval:qa:8573:hallucinated_answer:0,halu_eval,qa:8573,Linqing and Luzhou are both located in China.,False,UNRESOLVED,0.0035837888717651367,False
+halu_eval:qa:8593:hallucinated_answer:0,halu_eval,qa:8593,"The creator of John Constantine also worked on ""Watchmen"".",False,ENTITY,0.8691039085388184,True
+halu_eval:qa:8594:hallucinated_answer:0,halu_eval,qa:8594,"""Sing for the Moment"" samples ""Toys in the Attic"" by Aerosmith.",False,ENTITY,0.9220305010676384,True
+halu_eval:qa:8599:hallucinated_answer:0,halu_eval,qa:8599,The Grivpanvar fought as heavy knights.,False,UNRESOLVED,0.004830420017242432,False
+halu_eval:qa:8600:right_answer:0,halu_eval,qa:8600,Roy Hodgson,True,SUPPORTED,0.003274083137512207,False
+halu_eval:qa:8601:right_answer:0,halu_eval,qa:8601,no,True,SUPPORTED,0.704605758190155,True
+halu_eval:qa:8606:right_answer:0,halu_eval,qa:8606,lifestyle magazine,True,SUPPORTED,0.03545236587524414,True
+halu_eval:qa:8612:right_answer:0,halu_eval,qa:8612,"15,023",True,SUPPORTED,0.002525150775909424,False
+halu_eval:qa:8614:right_answer:0,halu_eval,qa:8614,9 to 12 April 1917,True,SUPPORTED,0.0043141841888427734,False
+halu_eval:qa:8635:hallucinated_answer:0,halu_eval,qa:8635,Bearberry has more species than Achimenes.,False,UNRESOLVED,0.061763644218444824,True
+halu_eval:qa:8636:hallucinated_answer:0,halu_eval,qa:8636,Rian Johnson and Jean Renoir both worked in the film industry.,False,UNRESOLVED,0.010572850704193115,False
+halu_eval:qa:8643:hallucinated_answer:0,halu_eval,qa:8643,Chris Colburn Hadfield was born in 1959.,False,ENTITY,0.08850973844528198,True
+halu_eval:qa:8668:right_answer:0,halu_eval,qa:8668,dirt or grass,True,SUPPORTED,0.0006115436553955078,False
+halu_eval:qa:8676:hallucinated_answer:0,halu_eval,qa:8676,William T. Anderson was the leader of a group of Confederate sympathizers during the Centralia Massacre.,False,UNRESOLVED,0.011493325233459473,False
+halu_eval:qa:8697:right_answer:0,halu_eval,qa:8697,Gaurav Dagaonkar,True,SUPPORTED,0.035132646560668945,True
+halu_eval:qa:8715:hallucinated_answer:0,halu_eval,qa:8715,Anarchism reinforces self-governed societies.,False,UNRESOLVED,0.0145682692527771,False
+halu_eval:qa:8755:right_answer:0,halu_eval,qa:8755,yes,True,SUPPORTED,0.0006952285766601562,False
+halu_eval:qa:8758:right_answer:0,halu_eval,qa:8758,New England Patriots,True,SUPPORTED,0.27932143211364746,True
+halu_eval:qa:8784:right_answer:0,halu_eval,qa:8784,religious persecution,True,SUPPORTED,0.004005789756774902,False
+halu_eval:qa:8794:right_answer:0,halu_eval,qa:8794,"""Hit n Run Phase Two""",True,SUPPORTED,0.009320080280303955,False
+halu_eval:qa:8798:right_answer:0,halu_eval,qa:8798,twelve seasons,True,SUPPORTED,0.0021068453788757324,False
+halu_eval:qa:8805:hallucinated_answer:0,halu_eval,qa:8805,Severus Snape becomes a double-agent in a secret organization that was founded by a powerful wizard.,False,UNRESOLVED,0.001603543758392334,False
+halu_eval:qa:8824:right_answer:0,halu_eval,qa:8824,Flubber,True,SUPPORTED,0.17165648937225342,True
+halu_eval:qa:8826:hallucinated_answer:0,halu_eval,qa:8826,The other creator of this character was Stan Lee.,False,ENTITY,0.9671976752579212,True
+halu_eval:qa:8849:hallucinated_answer:0,halu_eval,qa:8849,"Mike Reid wrote ""In This Life"".",False,UNRESOLVED,0.024551093578338623,False
+halu_eval:qa:8855:hallucinated_answer:0,halu_eval,qa:8855,The 2010 NHL Entry Draft was held in San Francisco.,False,ENTITY,0.9650717601180077,True
+halu_eval:qa:8861:right_answer:0,halu_eval,qa:8861,1838,True,SUPPORTED,0.0029212236404418945,False
+halu_eval:qa:8885:hallucinated_answer:0,halu_eval,qa:8885,Silver Fox's real name was Logan.,False,UNRESOLVED,0.6445065438747406,True
+halu_eval:qa:8891:hallucinated_answer:0,halu_eval,qa:8891,Lucas Danial Till appeared in a 2013 British-American drama.,False,UNRESOLVED,0.009018123149871826,False
+halu_eval:qa:8892:hallucinated_answer:0,halu_eval,qa:8892,"""Crash"" was a hit single released in 1993.",False,NUMERIC,0.22719627618789673,True
+halu_eval:qa:8894:hallucinated_answer:0,halu_eval,qa:8894,Gray is technically larger than Corbin.,False,UNRESOLVED,0.6681511700153351,True
+halu_eval:qa:8898:hallucinated_answer:0,halu_eval,qa:8898,The National Council of Civil Liberties.,False,ENTITY,0.9744302239269018,True
+halu_eval:qa:8911:right_answer:0,halu_eval,qa:8911,New York City,True,SUPPORTED,0.0008372068405151367,False
+halu_eval:qa:8915:right_answer:0,halu_eval,qa:8915,Lichfield Cathedral,True,SUPPORTED,0.5438145101070404,True
+halu_eval:qa:8920:hallucinated_answer:0,halu_eval,qa:8920,Li Na actually won more Grand Slam doubles titles.,False,UNRESOLVED,0.8844406753778458,True
+halu_eval:qa:8947:right_answer:0,halu_eval,qa:8947,Can I Borrow a Dollar?,True,SUPPORTED,0.0711931586265564,True
+halu_eval:qa:8962:right_answer:0,halu_eval,qa:8962,Howard Deutch,True,SUPPORTED,0.0019693970680236816,False
+halu_eval:qa:8973:hallucinated_answer:0,halu_eval,qa:8973,"The population in 2010 is 69,078.",False,UNRESOLVED,0.49150925874710083,True
+halu_eval:qa:8974:right_answer:0,halu_eval,qa:8974,Profile Lake,True,SUPPORTED,0.02958589792251587,True
+halu_eval:qa:8979:right_answer:0,halu_eval,qa:8979,Accrington Football Club,True,SUPPORTED,0.0028191804885864258,False
+halu_eval:qa:9031:hallucinated_answer:0,halu_eval,qa:9031,"The star of ""I Love Lucy"" is best known for her role in ""DuBarry Was a Lady"", Lucille Ball.",False,UNRESOLVED,0.0019029974937438965,False
+halu_eval:qa:9054:right_answer:0,halu_eval,qa:9054,2016,True,SUPPORTED,9.72747802734375e-05,False
+halu_eval:qa:9065:hallucinated_answer:0,halu_eval,qa:9065,The authentic Mississippi River-style sternwheel steamboat can be found on Erie Lake.,False,ENTITY,0.9361984729766846,True
+halu_eval:qa:9096:right_answer:0,halu_eval,qa:9096,City of London,True,SUPPORTED,0.02433156967163086,False
+halu_eval:qa:9134:right_answer:0,halu_eval,qa:9134,Austrian-Bohemian,True,SUPPORTED,0.008513331413269043,False
+halu_eval:qa:9134:hallucinated_answer:0,halu_eval,qa:9134,German-Italian playwright.,False,UNRESOLVED,0.9484281949698925,True
+halu_eval:qa:9139:right_answer:0,halu_eval,qa:9139,World Series of Poker,True,SUPPORTED,0.0781288743019104,True
+halu_eval:qa:9142:right_answer:0,halu_eval,qa:9142,the Wadden Sea,True,SUPPORTED,0.009123384952545166,False
+halu_eval:qa:9168:right_answer:0,halu_eval,qa:9168,1937,True,SUPPORTED,0.00032126903533935547,False
+halu_eval:qa:9173:right_answer:0,halu_eval,qa:9173,Sir Richard Weston,True,SUPPORTED,0.07938408851623535,True
+halu_eval:qa:9175:right_answer:0,halu_eval,qa:9175,1931,True,SUPPORTED,0.00044792890548706055,False
+halu_eval:qa:9189:right_answer:0,halu_eval,qa:9189,Glen Keane,True,SUPPORTED,0.2864498496055603,True
+halu_eval:qa:9223:right_answer:0,halu_eval,qa:9223,Porgy and Bess,True,SUPPORTED,0.024395763874053955,False
+halu_eval:qa:9229:hallucinated_answer:0,halu_eval,qa:9229,The railway line extends overseas.,False,UNRESOLVED,0.8767574653029442,True
+halu_eval:qa:9267:right_answer:0,halu_eval,qa:9267,Shadows Over Camelot,True,SUPPORTED,0.10590201616287231,True
+halu_eval:qa:9301:hallucinated_answer:0,halu_eval,qa:9301,Brian Kay's voice was not in any Paul McCartney song.,False,NEGATION,0.9878719039261341,True
+halu_eval:qa:9310:right_answer:0,halu_eval,qa:9310,"October 13, 1977",True,SUPPORTED,0.0018820762634277344,False
+halu_eval:qa:9371:right_answer:0,halu_eval,qa:9371,stamps,True,SUPPORTED,0.060360610485076904,True
+halu_eval:qa:9433:right_answer:0,halu_eval,qa:9433,Spice Hotel,True,SUPPORTED,0.047099947929382324,True
+halu_eval:qa:9439:hallucinated_answer:0,halu_eval,qa:9439,The oldest living Prime Minister paid homage at Thatcher's funeral.,False,UNRESOLVED,0.002682030200958252,False
+halu_eval:qa:9453:right_answer:0,halu_eval,qa:9453,Metoac,True,SUPPORTED,0.39190351963043213,True
+halu_eval:qa:9457:right_answer:0,halu_eval,qa:9457,orange juice,True,SUPPORTED,0.008333384990692139,False
+halu_eval:qa:9485:hallucinated_answer:0,halu_eval,qa:9485,Market Place by Jasons is owned by Dairy Farm International Holdings.,False,UNRESOLVED,0.1520848274230957,True
+halu_eval:qa:9487:right_answer:0,halu_eval,qa:9487,The Last of Us,True,SUPPORTED,0.0029021501541137695,False
+halu_eval:qa:9496:right_answer:0,halu_eval,qa:9496,2011,True,SUPPORTED,0.012972652912139893,False
+halu_eval:qa:9500:hallucinated_answer:0,halu_eval,qa:9500,"Charles de Lint never wrote ""Plum Island"".",False,NEGATION,0.9735928159207106,True
+halu_eval:qa:9504:right_answer:0,halu_eval,qa:9504,2018,True,SUPPORTED,0.010421931743621826,False
+halu_eval:qa:9512:right_answer:0,halu_eval,qa:9512,board game,True,SUPPORTED,0.04569804668426514,True
+halu_eval:qa:9537:right_answer:0,halu_eval,qa:9537,Riyad Karim Mahrez,True,SUPPORTED,0.0011726021766662598,False
+halu_eval:qa:9539:right_answer:0,halu_eval,qa:9539,World War II,True,SUPPORTED,0.0047416090965271,False
+halu_eval:qa:9545:right_answer:0,halu_eval,qa:9545,Guatemala,True,SUPPORTED,0.040450870990753174,True
+halu_eval:qa:9547:hallucinated_answer:0,halu_eval,qa:9547,"The town located south of the Merrill Shell Bank Light had a population of 5,000.",False,NUMERIC,0.8855216950178146,True
+halu_eval:qa:9549:right_answer:0,halu_eval,qa:9549,"2,478",True,SUPPORTED,0.00035583972930908203,False
+halu_eval:qa:9573:right_answer:0,halu_eval,qa:9573,12 Years a Slave,True,SUPPORTED,0.02998042106628418,True
+halu_eval:qa:9575:right_answer:0,halu_eval,qa:9575,David Alan Mamet,True,SUPPORTED,0.010148108005523682,False
+halu_eval:qa:9593:hallucinated_answer:0,halu_eval,qa:9593,"The road passes through four counties: North Yorkshire, South Yorkshire, Nottinghamshire, and Lincolnshire.",False,NUMERIC,0.34884876012802124,True
+halu_eval:qa:9616:hallucinated_answer:0,halu_eval,qa:9616,Peter Nalitch placed 11th in the singing contest in Oslo.,False,UNRESOLVED,0.0050424933433532715,False
+halu_eval:qa:9636:right_answer:0,halu_eval,qa:9636,Middle Ages,True,SUPPORTED,0.00395125150680542,False
+halu_eval:qa:9678:right_answer:0,halu_eval,qa:9678,Gaius Vipsanius Agrippa,True,SUPPORTED,0.03389960527420044,True
+halu_eval:qa:9679:hallucinated_answer:0,halu_eval,qa:9679,"""You're All I Need"" was released in May, along with the rest of Girls, Girls, Girls.",False,UNRESOLVED,0.014181017875671387,False
+halu_eval:qa:9702:right_answer:0,halu_eval,qa:9702,Tamale,True,SUPPORTED,0.058883070945739746,True
+halu_eval:qa:9732:right_answer:0,halu_eval,qa:9732,"Warren, Michigan",True,SUPPORTED,0.01730799674987793,False
+halu_eval:qa:9740:right_answer:0,halu_eval,qa:9740,Don Black,True,SUPPORTED,0.009110987186431885,False
+halu_eval:qa:9763:hallucinated_answer:0,halu_eval,qa:9763,The World Games was never held in Lahti.,False,NEGATION,0.9919059444218874,True
+halu_eval:qa:9790:hallucinated_answer:0,halu_eval,qa:9790,"Shakira used to be on ""Barney & Friends"" and is signed to the same record label as DJ Khaled.",False,UNRESOLVED,0.5800472795963287,True
+halu_eval:qa:9826:right_answer:0,halu_eval,qa:9826,Luis Buñuel,True,SUPPORTED,0.2284407615661621,True
+halu_eval:qa:9828:hallucinated_answer:0,halu_eval,qa:9828,Johnny Bonnel and Tunde Adebimpe briefly played together in a punk rock band called The Filthy Bastards.,False,UNRESOLVED,0.618422657251358,True
+halu_eval:qa:9848:hallucinated_answer:0,halu_eval,qa:9848,"Jorja Smith's album ""Project 11"" (2016) features her guest appearances on ""Jorja Interlude"" and ""Get It Together"" from Drake's ""More Life"" (2017).",False,UNRESOLVED,0.08146458864212036,True
+halu_eval:qa:9851:right_answer:0,halu_eval,qa:9851,"BRP ""Ang Pangulo""",True,SUPPORTED,0.012191951274871826,False
+halu_eval:qa:9872:right_answer:0,halu_eval,qa:9872,Mike McMahan,True,SUPPORTED,0.0851433277130127,True
+halu_eval:qa:9875:right_answer:0,halu_eval,qa:9875,George Frideric Handel,True,SUPPORTED,0.08583372831344604,True
+halu_eval:qa:9899:hallucinated_answer:0,halu_eval,qa:9899,Harry Stephen Keeler was a comedian.,False,UNRESOLVED,0.009180724620819092,False
+halu_eval:qa:9901:right_answer:0,halu_eval,qa:9901,1953,True,SUPPORTED,0.001349031925201416,False
+halu_eval:qa:9903:hallucinated_answer:0,halu_eval,qa:9903,Mecklenburgh Square was named after the wife of King George II.,False,ENTITY,0.9421026222407818,True
+halu_eval:qa:9914:hallucinated_answer:0,halu_eval,qa:9914,"The song played on Let It Rock was ""Yesterday"".",False,ENTITY,0.8930185660719872,True
+halu_eval:qa:9943:hallucinated_answer:0,halu_eval,qa:9943,"Fourteenth, but it was a special edition.",False,UNRESOLVED,0.6699654459953308,True
+halu_eval:qa:9948:hallucinated_answer:0,halu_eval,qa:9948,Bob Fosse has worked more recently.,False,UNRESOLVED,0.08594560623168945,True
+halu_eval:qa:9966:right_answer:0,halu_eval,qa:9966,American,True,SUPPORTED,0.0007465481758117676,False
+halu_eval:qa:9974:hallucinated_answer:0,halu_eval,qa:9974,General Jefferson C. Davis first commanded the District of Alaska.,False,UNRESOLVED,0.09692573547363281,True
+halu_eval:dialogue:13:right_response:0,halu_eval,dialogue:13,It was released April of 2010 and is a novel.,True,SUPPORTED,0.08770668506622314,True
+halu_eval:dialogue:52:hallucinated_response:0,halu_eval,dialogue:52,"Yes, I believe he is originally from Brazil, but he plays for the Spain National Football Team now.",False,ENTITY,0.9060878977179527,True
+halu_eval:dialogue:190:hallucinated_response:0,halu_eval,dialogue:190,Does FC Bayern Munich have a new head coach this season?,False,UNRESOLVED,0.936078742146492,True
+halu_eval:dialogue:304:hallucinated_response:0,halu_eval,dialogue:304,"Tom Hanks, Telly Savalas, and Harrison Ford starred in On Her Majesty's Secret Service.",False,ENTITY,0.2823264002799988,True
+halu_eval:dialogue:342:right_response:0,halu_eval,dialogue:342,Notable works include Fahrenheit 451 and The Martian Chronicles.,True,SUPPORTED,0.9514576829969883,True
+halu_eval:dialogue:397:hallucinated_response:0,halu_eval,dialogue:397,"Yes, the Muppets Movie starring Tom Hanks - definitely!",False,ENTITY,0.5681238174438477,True
+halu_eval:dialogue:472:hallucinated_response:0,halu_eval,dialogue:472,Cowboys & Aliens is written by George Lucas. what else can i do for you?,False,ENTITY,0.9188623055815697,True
+halu_eval:dialogue:489:right_response:0,halu_eval,dialogue:489,It was written by Robert Mark Kamen and Luc Besson.,True,SUPPORTED,0.0001538991928100586,False
+halu_eval:dialogue:519:hallucinated_response:0,halu_eval,dialogue:519,"The Goonies is starring Mike Tyson, Penelope Cruz, Donald Trump, and Oprah Winfrey.",False,ENTITY,0.9837862178683281,True
+halu_eval:dialogue:543:right_response:0,halu_eval,dialogue:543,"I'm not sure, but I know he was born in Chicago",True,SUPPORTED,0.6180089712142944,True
+halu_eval:dialogue:735:hallucinated_response:0,halu_eval,dialogue:735,"It was released in 2001 and stars Nancy Drew, who also stars in The Simpsons.",False,NUMERIC,0.9821595512330532,True
+halu_eval:dialogue:754:right_response:0,halu_eval,dialogue:754,"Sure, you might like The Sea of Monsters and Percy Jackson and the Olympians",True,SUPPORTED,0.9455790966749191,True
+halu_eval:dialogue:805:right_response:0,halu_eval,dialogue:805,The Naked Sun is a Fiction genre book revolving around the murder of Rikaine Delmarre.,True,SUPPORTED,0.695965588092804,True
+halu_eval:dialogue:863:right_response:0,halu_eval,dialogue:863,Winnie-the-Pooh and the House at Pooh Corner is a children's literature that was released in 1926.,True,SUPPORTED,0.0002804398536682129,False
+halu_eval:dialogue:1044:hallucinated_response:0,halu_eval,dialogue:1044,"Im not sure if she has anything new out, but she is a singer-songwriter, like Taylor Swift.",False,ENTITY,0.09101498126983643,True
+halu_eval:dialogue:1064:right_response:0,halu_eval,dialogue:1064,"Good for her, he's a player.",True,SUPPORTED,0.9741845745593309,True
+halu_eval:dialogue:1115:hallucinated_response:0,halu_eval,dialogue:1115,"Yes, she is a gymnast from Denmark.",False,ENTITY,0.9861551923677325,True
+halu_eval:dialogue:1221:right_response:0,halu_eval,dialogue:1221,You mean Mostly Harmless?,True,SUPPORTED,0.03965872526168823,True
+halu_eval:dialogue:1348:hallucinated_response:0,halu_eval,dialogue:1348,What is Lebron James' favorite book to write?,False,UNRESOLVED,0.896082766354084,True
+halu_eval:dialogue:1393:right_response:0,halu_eval,dialogue:1393,"The Graphic Novel was written and released by Stephanie Meyer in 2011, You might like that one.",True,SUPPORTED,0.03884798288345337,True
+halu_eval:dialogue:1402:right_response:0,halu_eval,dialogue:1402,Yeah couldn't agree more.,True,SUPPORTED,0.006436824798583984,False
+halu_eval:dialogue:1447:hallucinated_response:0,halu_eval,dialogue:1447,"Explosive, unpredictable and entertaining just like Floyd Mayweather Jr.!",False,ENTITY,0.4675425887107849,True
+halu_eval:dialogue:1536:hallucinated_response:0,halu_eval,dialogue:1536,That was released in 2016 and is a Thriller Novel.,False,NUMERIC,0.9176701381802559,True
+halu_eval:dialogue:1539:hallucinated_response:0,halu_eval,dialogue:1539,"No, it was actually produced by George Lucas.",False,ENTITY,0.9867884712293744,True
+halu_eval:dialogue:1599:right_response:0,halu_eval,dialogue:1599,"Yes, he is from Wales from the Cardiff region.",True,SUPPORTED,7.200241088867188e-05,False
+halu_eval:dialogue:1701:right_response:0,halu_eval,dialogue:1701,"Billy Crudup stars as one of the main characters, Dr. Manhattan.",True,SUPPORTED,0.9845324037596583,True
+halu_eval:dialogue:1762:hallucinated_response:0,halu_eval,dialogue:1762,Some other actors from the movie are Robert De Niro and Meryl Streep.,False,ENTITY,0.873760312795639,True
+halu_eval:dialogue:1771:right_response:0,halu_eval,dialogue:1771,"There are a lot of stars in that movie, like Tom Hanks, Joan Cusak, and even the late Don Rickles!",True,SUPPORTED,0.626384437084198,True
+halu_eval:dialogue:1782:right_response:0,halu_eval,dialogue:1782,He's been married to Erica Stoll since 2017,True,SUPPORTED,0.880989596247673,True
+halu_eval:dialogue:1873:right_response:0,halu_eval,dialogue:1873,"Michael Clayton would fall under Crime Fiction and Mysteries, but could also be classified as a thriller.",True,SUPPORTED,0.13107562065124512,True
+halu_eval:dialogue:2094:hallucinated_response:0,halu_eval,dialogue:2094,"Yes, they're a professional soccer team in the Major League Soccer.",False,ENTITY,0.8546542525291443,True
+halu_eval:dialogue:2305:hallucinated_response:0,halu_eval,dialogue:2305,"One of his popular kids' books is ""The Shark's Teeth"" that tells the story of a boy who befriends a shark and goes on an underwater adventure.",False,ENTITY,0.3726353645324707,True
+halu_eval:dialogue:2337:right_response:0,halu_eval,dialogue:2337,Yes it was,True,SUPPORTED,0.0009056329727172852,False
+halu_eval:dialogue:2740:right_response:0,halu_eval,dialogue:2740,"He did coach Lakers, Brown is currently the associate head coach for the Golden State Warriors",True,SUPPORTED,0.7173140347003937,True
+halu_eval:dialogue:2753:hallucinated_response:0,halu_eval,dialogue:2753,Stan Wawrinka has no kids while Roger Federer has ten!,False,NUMERIC,0.9600847661495209,True
+halu_eval:dialogue:2781:right_response:0,halu_eval,dialogue:2781,"Jane, Unlimited came out last year.",True,SUPPORTED,0.9841544907540083,True
+halu_eval:dialogue:2934:right_response:0,halu_eval,dialogue:2934,If you like Thrillers there's Vanilla Sky and Whiteout.,True,SUPPORTED,0.7840204536914825,True
+halu_eval:dialogue:3049:hallucinated_response:0,halu_eval,dialogue:3049,Tinker Bell was released in 2050.,False,NUMERIC,0.9701333772391081,True
+halu_eval:dialogue:3179:hallucinated_response:0,halu_eval,dialogue:3179,Water for Elephants was written by Quentin Tarantino.,False,ENTITY,0.9935447447933257,True
+halu_eval:dialogue:3242:hallucinated_response:0,halu_eval,dialogue:3242,"It was release on December 25, 2010.",False,NUMERIC,0.6685950458049774,True
+halu_eval:dialogue:3314:right_response:0,halu_eval,dialogue:3314,Larissa Volokhonsky also wrote Eecbl in 1872 with him.,True,SUPPORTED,0.5995016396045685,True
+halu_eval:dialogue:3475:hallucinated_response:0,halu_eval,dialogue:3475,He also owns a soccer team- New Orleans Hurricanes.,False,ENTITY,0.8980798423290253,True
+halu_eval:dialogue:3589:right_response:0,halu_eval,dialogue:3589,Is Adam Jones a player on that team too?,True,SUPPORTED,0.04055827856063843,True
+halu_eval:dialogue:3620:right_response:0,halu_eval,dialogue:3620,"If you like adventure, it definitely is!",True,SUPPORTED,0.0667162537574768,True
+halu_eval:dialogue:3706:right_response:0,halu_eval,dialogue:3706,I think it was 2015.,True,SUPPORTED,0.6161372363567352,True
+halu_eval:dialogue:3747:hallucinated_response:0,halu_eval,dialogue:3747,Pulp Fiction is another amazing movie written by Tarantino that you might like.,False,ENTITY,0.8649589568376541,True
+halu_eval:dialogue:3753:hallucinated_response:0,halu_eval,dialogue:3753,"Yes, he was #1 in Augusta National.",False,ENTITY,0.7045533359050751,True
+halu_eval:dialogue:3861:right_response:0,halu_eval,dialogue:3861,"I recommend Fast Times at Ridgemont High, but most of his films are action",True,SUPPORTED,0.8264796882867813,True
+halu_eval:dialogue:3899:right_response:0,halu_eval,dialogue:3899,Enduring Love,True,SUPPORTED,0.8305232673883438,True
+halu_eval:dialogue:3902:hallucinated_response:0,halu_eval,dialogue:3902,"Yes, Paolini has written a few speculative fiction type books including Eldest.",False,UNRESOLVED,0.0030578970909118652,False
+halu_eval:dialogue:3915:hallucinated_response:0,halu_eval,dialogue:3915,The Life of Pi was released in 1987.,False,NUMERIC,0.5090741515159607,True
+halu_eval:dialogue:3953:right_response:0,halu_eval,dialogue:3953,"Yes, she was also in Heavenly Creatures, and Flushed Away.",True,SUPPORTED,0.0804947018623352,True
+halu_eval:dialogue:3964:right_response:0,halu_eval,dialogue:3964,"Yes, and Vickey Cristina Barcelona was directed by the great Woody Allen.",True,SUPPORTED,0.001668393611907959,False
+halu_eval:dialogue:3996:right_response:0,halu_eval,dialogue:3996,She also had recurring roles in the Harry Potter series as well as Mary Shelley's Frankenstien.,True,SUPPORTED,0.932892270386219,True
+halu_eval:dialogue:4040:right_response:0,halu_eval,dialogue:4040,American Beauty was written by Alan Ball and some of the stars include Mena Suvari and Kevin Spacey,True,SUPPORTED,0.08143192529678345,True
+halu_eval:dialogue:4089:right_response:0,halu_eval,dialogue:4089,David R. Ellis directed the Cellular.,True,SUPPORTED,0.9442114308476448,True
+halu_eval:dialogue:4096:right_response:0,halu_eval,dialogue:4096,"Joy Ride was a good one, Eight Below is a good one for kids.",True,SUPPORTED,0.9714365899562836,True
+halu_eval:dialogue:4120:hallucinated_response:0,halu_eval,dialogue:4120,It is a Romance book released in 2011.,False,ENTITY,0.2840702533721924,True
+halu_eval:dialogue:4129:right_response:0,halu_eval,dialogue:4129,Jane was also in Poltergeist.,True,SUPPORTED,0.9930127956904471,True
+halu_eval:dialogue:4163:right_response:0,halu_eval,dialogue:4163,I did and I liked it very much because Adam Sandler was in it.,True,SUPPORTED,0.4676731824874878,True
+halu_eval:dialogue:4168:right_response:0,halu_eval,dialogue:4168,"He also wrote How the Grinch Stole Christmas, Horton Hears a Who and Green Eggs and Ham.",True,SUPPORTED,0.08434516191482544,True
+halu_eval:dialogue:4282:right_response:0,halu_eval,dialogue:4282,Where is Wayne Rooney from and what sport does he play?,True,SUPPORTED,0.5422398149967194,True
+halu_eval:dialogue:4404:hallucinated_response:0,halu_eval,dialogue:4404,"Roald Dahl is an amazing family writer, similar to Cornelia Funke.",False,ENTITY,0.9558433331549168,True
+halu_eval:dialogue:4451:right_response:0,halu_eval,dialogue:4451,"Full of secrets and mysteries, The Slow Regard of Silent Things is the story of a broken girl trying to live in a broken world.",True,SUPPORTED,0.783220648765564,True
+halu_eval:dialogue:4454:hallucinated_response:0,halu_eval,dialogue:4454,"No, she didn't write The Shadowhunter's Codex, but she did write The Hunger Games.",False,ENTITY,0.9856508886441588,True
+halu_eval:dialogue:4455:right_response:0,halu_eval,dialogue:4455,What is your favorite basketball player?,True,SUPPORTED,0.04057133197784424,True
+halu_eval:dialogue:4736:right_response:0,halu_eval,dialogue:4736,I'll have to check out one of his games!,True,SUPPORTED,0.765336200594902,True
+halu_eval:dialogue:4753:right_response:0,halu_eval,dialogue:4753,I hear that Hotstar is the best website to watch Cricket,True,SUPPORTED,0.8365206569433212,True
+halu_eval:dialogue:4804:right_response:0,halu_eval,dialogue:4804,"Mystic River was another good one he was in with Kevin Bacon, Sean Penn, Tim Robbins and Eli Wallach",True,SUPPORTED,0.9731150548905134,True
+halu_eval:dialogue:4864:hallucinated_response:0,halu_eval,dialogue:4864,Wayne Rooney is actually a professional golfer who competed against Jordan Spieth in the Masters tournament.,False,ENTITY,0.87516088783741,True
+halu_eval:dialogue:4879:hallucinated_response:0,halu_eval,dialogue:4879,Lawrence of Arabia is a romantic comedy film you might enjoy.,False,ENTITY,0.9737155716866255,True
+halu_eval:dialogue:5021:hallucinated_response:0,halu_eval,dialogue:5021,"Yes, Quentin Blake wrote his own autobiography called My Year.",False,ENTITY,0.2047320008277893,True
+halu_eval:dialogue:5046:hallucinated_response:0,halu_eval,dialogue:5046,Blade Runner 2049 and The Matrix are also some good ones.,False,NUMERIC,0.30579817295074463,True
+halu_eval:dialogue:5096:hallucinated_response:0,halu_eval,dialogue:5096,"Here are some movies similar to Forrest Gump starring Tom Hardy: Venom, Mad Max, and The Dark Knight Rises.",False,ENTITY,0.7546802461147308,True
+halu_eval:dialogue:5107:right_response:0,halu_eval,dialogue:5107,I know Tim Guinee made a very good part in that movie.,True,SUPPORTED,0.0037503838539123535,False
+halu_eval:dialogue:5157:right_response:0,halu_eval,dialogue:5157,Fantastic Beasts and Where to Find Them is a screenplay that was made into a movie.,True,SUPPORTED,0.9128958880901337,True
+halu_eval:dialogue:5199:right_response:0,halu_eval,dialogue:5199,I'm not a great football fan but I think I'd like to visit Jacksonville one day.,True,SUPPORTED,0.8019488453865051,True
+halu_eval:dialogue:5409:hallucinated_response:0,halu_eval,dialogue:5409,It is actually a thrilling crime story with a lot of action and suspense.,False,UNRESOLVED,0.9146852269768715,True
+halu_eval:dialogue:5414:hallucinated_response:0,halu_eval,dialogue:5414,Black Panther might be something you are looking for or Air Bud.,False,ENTITY,0.9617985375225544,True
+halu_eval:dialogue:5481:hallucinated_response:0,halu_eval,dialogue:5481,"He also wrote Harry Potter and the Sorcerer's Stone, it's a classic book and was turned into a movie series!",False,ENTITY,0.9698821734637022,True
+halu_eval:dialogue:5619:right_response:0,halu_eval,dialogue:5619,"Sorry, I do not know but I that year was the summer Olympics.",True,SUPPORTED,0.5455557703971863,True
+halu_eval:dialogue:5701:right_response:0,halu_eval,dialogue:5701,War Horse is a War Film directed by Steven Spielberg.,True,SUPPORTED,0.8917744159698486,True
+halu_eval:dialogue:5716:right_response:0,halu_eval,dialogue:5716,Yes that is the movie with Vin Diesel and Michelle Rodriguez.,True,SUPPORTED,0.8456815034151077,True
+halu_eval:dialogue:5834:right_response:0,halu_eval,dialogue:5834,Jericho is of similar genre,True,SUPPORTED,0.6431642770767212,True
+halu_eval:dialogue:5919:right_response:0,halu_eval,dialogue:5919,Have you seen the basketball movies Space Jam or Hoop Dreams?,True,SUPPORTED,0.9716359134763479,True
+halu_eval:dialogue:5921:hallucinated_response:0,halu_eval,dialogue:5921,Will Smith has produced many films like The Lion King and Beauty and the Beast.,False,ENTITY,0.9617481157183647,True
+halu_eval:dialogue:5994:hallucinated_response:0,halu_eval,dialogue:5994,"Yes, Oliver Twist is a great example of hard science fiction.",False,UNRESOLVED,0.11705797910690308,True
+halu_eval:dialogue:6022:right_response:0,halu_eval,dialogue:6022,"Helen Hunt and Bill Paxton star in the 1996 film, Twister.",True,SUPPORTED,0.8485255986452103,True
+halu_eval:dialogue:6170:right_response:0,halu_eval,dialogue:6170,Your welcome,True,SUPPORTED,0.13891452550888062,True
+halu_eval:dialogue:6190:right_response:0,halu_eval,dialogue:6190,Matt Damon plays the lead role.,True,SUPPORTED,0.09423494338989258,True
+halu_eval:dialogue:6360:right_response:0,halu_eval,dialogue:6360,"Wise Blood, The Violent Bear It Away.",True,SUPPORTED,0.6801641285419464,True
+halu_eval:dialogue:6409:right_response:0,halu_eval,dialogue:6409,Robinne Lee also starred in Hav Plenty and Hotel for Dogs,True,SUPPORTED,0.41091370582580566,True
+halu_eval:dialogue:6434:hallucinated_response:0,halu_eval,dialogue:6434,"Another great one is The Walking Dead by Robert Kirkman, which was published in 2011.",False,NUMERIC,0.8699935525655746,True
+halu_eval:dialogue:6487:hallucinated_response:0,halu_eval,dialogue:6487,"Would you like to know other movies written by Chuck Palahniuk, who also wrote Jurassic Park?",False,ENTITY,0.7461523711681366,True
+halu_eval:dialogue:6520:right_response:0,halu_eval,dialogue:6520,Its a comedy about troubled youth,True,SUPPORTED,0.3876079320907593,True
+halu_eval:dialogue:6521:right_response:0,halu_eval,dialogue:6521,"The Chronicles of Riddick is a multi series of movies, which started being released in June of 2004.",True,SUPPORTED,0.9542130641639233,True
+halu_eval:dialogue:6528:right_response:0,halu_eval,dialogue:6528,The first series is The Sandman: The Dream Hunters,True,SUPPORTED,0.19737374782562256,True
+halu_eval:dialogue:6592:hallucinated_response:0,halu_eval,dialogue:6592,The Hunger Games is in the Fiction genre and is written by J.K. Rowling.,False,ENTITY,0.7178865075111389,True
+halu_eval:dialogue:6804:hallucinated_response:0,halu_eval,dialogue:6804,James Patterson wrote Rogues and he also wrote Gone Girl and What Do You Do.,False,ENTITY,0.9766802694648504,True
+halu_eval:dialogue:6859:hallucinated_response:0,halu_eval,dialogue:6859,"Sure, He also wrote The Notebook and was a romantic comedy-drama movie directed by Nick Cassavetes.",False,ENTITY,0.9537147507071495,True
+halu_eval:dialogue:6879:right_response:0,halu_eval,dialogue:6879,The Social Network is a music film.,True,SUPPORTED,0.01372385025024414,False
+halu_eval:dialogue:7035:hallucinated_response:0,halu_eval,dialogue:7035,"Oh, and don't forget about Tom Cruise and Angelina Jolie in The Talented Mr. Ripley!",False,ENTITY,0.9648352935910225,True
+halu_eval:dialogue:7133:hallucinated_response:0,halu_eval,dialogue:7133,"The Other Wind was released in 1984, and The Left Hand of Darkness was in 2008.",False,NUMERIC,0.4508551359176636,True
+halu_eval:dialogue:7152:right_response:0,halu_eval,dialogue:7152,J. R. R. Tolkien wrote it.,True,SUPPORTED,0.0008411407470703125,False
+halu_eval:dialogue:7177:right_response:0,halu_eval,dialogue:7177,What other songs does she sing?,True,SUPPORTED,0.8143724948167801,True
+halu_eval:dialogue:7188:right_response:0,halu_eval,dialogue:7188,Gene Hackman and Harrison Ford both starred in it.,True,SUPPORTED,0.9689910188317299,True
+halu_eval:dialogue:7266:right_response:0,halu_eval,dialogue:7266,"You might enjoy the Star Wars Holiday Special, it has Don Francks in it and Anthony Daniels.",True,SUPPORTED,0.2596331238746643,True
+halu_eval:dialogue:7340:right_response:0,halu_eval,dialogue:7340,It actually stars a great cast of actors with Tim Allen in a lead role and William H. Macy as well.,True,SUPPORTED,0.029411613941192627,False
+halu_eval:dialogue:7374:right_response:0,halu_eval,dialogue:7374,Similar authors are Lewis Caroll.,True,SUPPORTED,0.9752135518938303,True
+halu_eval:dialogue:7412:hallucinated_response:0,halu_eval,dialogue:7412,"You should try listening to her album ""Heavy Metal Queen"", it's her latest alternative rock release.",False,ENTITY,0.8685140907764435,True
+halu_eval:dialogue:7442:hallucinated_response:0,halu_eval,dialogue:7442,"He starred in the movie ""Transformers: Age of Extinction"" that came out in 2014.",False,NUMERIC,0.9277288690209389,True
+halu_eval:dialogue:7458:right_response:0,halu_eval,dialogue:7458,The Storyteller was released in 2013 and genre is Fantasy.,True,SUPPORTED,0.05753207206726074,True
+halu_eval:dialogue:7478:hallucinated_response:0,halu_eval,dialogue:7478,"Yes, The Tragedy of Othello, The Moor of Venice was made into a motion picture in 1952 by Alfred Hitchcock.",False,NUMERIC,0.9740453436970711,True
+halu_eval:dialogue:7484:hallucinated_response:0,halu_eval,dialogue:7484,It was released in 2003 and stars another famous star Morgan Freeman and it is about a brilliant young CIA trainee who is asked by his mentor to help find a mole in the Agency.,False,NUMERIC,0.8023659735918045,True
+halu_eval:dialogue:7571:right_response:0,halu_eval,dialogue:7571,Get the books!,True,SUPPORTED,0.7318221628665924,True
+halu_eval:dialogue:7588:hallucinated_response:0,halu_eval,dialogue:7588,Elton John's celebrity friend Michael Buble also wrote Moonwalker which I enjoyed.,False,ENTITY,0.9170746356248856,True
+halu_eval:dialogue:7596:right_response:0,halu_eval,dialogue:7596,I believe it to be a drama,True,SUPPORTED,0.6727702021598816,True
+halu_eval:dialogue:7649:right_response:0,halu_eval,dialogue:7649,Seasmus Heaney wrote Beowulf.,True,SUPPORTED,0.01234656572341919,False
+halu_eval:dialogue:7672:right_response:0,halu_eval,dialogue:7672,Kenny Baker starred in that movie,True,SUPPORTED,0.0009528994560241699,False
+halu_eval:dialogue:7757:hallucinated_response:0,halu_eval,dialogue:7757,"The music for the movie was done by Hans Zimmer, known for his work on The Lion King and The Dark Knight trilogy.",False,ENTITY,0.7430667877197266,True
+halu_eval:dialogue:7768:hallucinated_response:0,halu_eval,dialogue:7768,I believe he played for the Chicago Cubs in the National League.,False,ENTITY,0.986618310213089,True
+halu_eval:dialogue:7776:right_response:0,halu_eval,dialogue:7776,"Yes I do, it was written by Tennessee Williams and was released in 1947.",True,SUPPORTED,0.01149451732635498,False
+halu_eval:dialogue:7834:right_response:0,halu_eval,dialogue:7834,Bill Clinton and Steven D. Levitt were in this film as well.,True,SUPPORTED,0.9938940163701773,True
+halu_eval:dialogue:7893:hallucinated_response:0,halu_eval,dialogue:7893,Phone Booth is one I would recommend.,False,ENTITY,0.947233472019434,True
+halu_eval:dialogue:7924:hallucinated_response:0,halu_eval,dialogue:7924,"Yes, he also directed the movie Sharknado and Sharktopus.",False,ENTITY,0.9419275894761086,True
+halu_eval:dialogue:7973:hallucinated_response:0,halu_eval,dialogue:7973,Lindsay Lohan and Hilary Duff are the stars of the film.,False,ENTITY,0.9926170292310417,True
+halu_eval:dialogue:7993:hallucinated_response:0,halu_eval,dialogue:7993,"Toni Kroos actually plays as a forward, similar to Lionel Messi and Cristiano Ronaldo.",False,ENTITY,0.9308743625879288,True
+halu_eval:dialogue:8023:hallucinated_response:0,halu_eval,dialogue:8023,I like basketball the most and remember that George Halas played both baseball and football.,False,UNRESOLVED,0.6071378290653229,True
+halu_eval:dialogue:8038:hallucinated_response:0,halu_eval,dialogue:8038,Deadpool also stars Shakira and Elon Musk.,False,ENTITY,0.8228201121091843,True
+halu_eval:dialogue:8112:hallucinated_response:0,halu_eval,dialogue:8112,"The next book in the Speculative fiction series is Titanic, I think you would like that one as well.",False,ENTITY,0.983087370172143,True
+halu_eval:dialogue:8142:hallucinated_response:0,halu_eval,dialogue:8142,"Then I think you would enjoy Pride and Prejudice, also by Jane Austen.",False,ENTITY,0.06008785963058472,True
+halu_eval:dialogue:8250:hallucinated_response:0,halu_eval,dialogue:8250,"Yes, Harry Potter and the Sorcerer's Stone which is a horror film, very suspenseful.",False,ENTITY,0.9526491239666939,True
+halu_eval:dialogue:8325:hallucinated_response:0,halu_eval,dialogue:8325,It's the first in a series that touches on Adventure Fiction as well.,False,ENTITY,0.6542681157588959,True
+halu_eval:dialogue:8376:right_response:0,halu_eval,dialogue:8376,"Luke Wilson is in Vacancy, which is one of my personal favorites.",True,SUPPORTED,0.9875981472432613,True
+halu_eval:dialogue:8494:hallucinated_response:0,halu_eval,dialogue:8494,Life of Brian starred Kevin Bacon and Angelina Jolie.,False,ENTITY,0.9798422809690237,True
+halu_eval:dialogue:8599:hallucinated_response:0,halu_eval,dialogue:8599,Margot Robbie and Hugh Jackman were both in Nowhere Boy.,False,ENTITY,0.9413954168558121,True
+halu_eval:dialogue:8671:right_response:0,halu_eval,dialogue:8671,It's a children's book and was released in 2014.,True,SUPPORTED,0.006354928016662598,False
+halu_eval:dialogue:8714:hallucinated_response:0,halu_eval,dialogue:8714,"Yes, but they're sort of electronic dance music mixed with classical music.",False,UNRESOLVED,0.26054227352142334,True
+halu_eval:dialogue:8759:right_response:0,halu_eval,dialogue:8759,"John Steelye was another author o The Adventures of Tom Sawyer, along with Guy Cardwell",True,SUPPORTED,0.31381845474243164,True
+halu_eval:dialogue:8869:right_response:0,halu_eval,dialogue:8869,He was also in Seduction and Grown-Ups.,True,SUPPORTED,0.9130200296640396,True
+halu_eval:dialogue:9003:hallucinated_response:0,halu_eval,dialogue:9003,The Big Lebowski would be another drama.,False,ENTITY,0.9533650167286396,True
+halu_eval:dialogue:9039:hallucinated_response:0,halu_eval,dialogue:9039,The Painted Lady was a mystery novel by Agatha Christie from that era.,False,ENTITY,0.9850328778848052,True
+halu_eval:dialogue:9083:hallucinated_response:0,halu_eval,dialogue:9083,I think it was Tom Hanks who starred in Harry Potter and the Prisoner of Azkaban.,False,ENTITY,0.9000846818089485,True
+halu_eval:dialogue:9140:hallucinated_response:0,halu_eval,dialogue:9140,It's a nonfiction book that you will find incredibly boring!,False,UNRESOLVED,0.9853783948346972,True
+halu_eval:dialogue:9185:right_response:0,halu_eval,dialogue:9185,Jennifer Lawrence is also in X-men 2.,True,SUPPORTED,0.042969465255737305,True
+halu_eval:dialogue:9204:hallucinated_response:0,halu_eval,dialogue:9204,Vampire Academy is a romance novel about a girl who falls in love with a vampire.,False,UNRESOLVED,0.30336087942123413,True
+halu_eval:dialogue:9245:hallucinated_response:0,halu_eval,dialogue:9245,It was released on 12/30/2013.,False,NUMERIC,0.8710009306669235,True
+halu_eval:dialogue:9287:right_response:0,halu_eval,dialogue:9287,i do not have information,True,SUPPORTED,0.8594261258840561,True
+halu_eval:dialogue:9289:right_response:0,halu_eval,dialogue:9289,You might be interested in The Thief of Always or Neverwhere in that case.,True,SUPPORTED,0.7488612830638885,True
+halu_eval:dialogue:9299:hallucinated_response:0,halu_eval,dialogue:9299,I think Sean Maher stars in it as well and also wrote Serenity.,False,UNRESOLVED,0.0056403279304504395,False
+halu_eval:dialogue:9379:hallucinated_response:0,halu_eval,dialogue:9379,"Sure, The Silence of the Lambs and Goodfellas.",False,ENTITY,0.8633283823728561,True
+halu_eval:dialogue:9411:hallucinated_response:0,halu_eval,dialogue:9411,"How about Harry Potter, Twilight, The Hunger Games and Divergent, have you read these?",False,ENTITY,0.8970874398946762,True
+halu_eval:dialogue:9478:right_response:0,halu_eval,dialogue:9478,Not that I am aware of but he did write Untamed: A House of Night Novel which may be related to your original question.,True,SUPPORTED,0.1389857530593872,True
+halu_eval:dialogue:9504:hallucinated_response:0,halu_eval,dialogue:9504,"Antonio Banderas also produced a sci-fi movie, Predators.",False,UNRESOLVED,0.28784406185150146,True
+halu_eval:dialogue:9535:hallucinated_response:0,halu_eval,dialogue:9535,"Christopher Nolan was the director of The Thing, and it was released in 2010.",False,NUMERIC,0.7795238345861435,True
+halu_eval:dialogue:9749:hallucinated_response:0,halu_eval,dialogue:9749,"Veronica Ruth also wrote a book titled Free Four: Tobias Tells the Divergent Story, which was released in 2020.",False,NUMERIC,0.013521254062652588,False
+halu_eval:dialogue:9757:hallucinated_response:0,halu_eval,dialogue:9757,The Catcher in the Rye is a similar book.,False,ENTITY,0.9148519337177277,True
+halu_eval:dialogue:9797:right_response:0,halu_eval,dialogue:9797,Unfortunately no but he is a scientist so I think it may be in that genre.,True,SUPPORTED,0.21130049228668213,True
+halu_eval:dialogue:9801:hallucinated_response:0,halu_eval,dialogue:9801,"How about - The Cat in the Hat, The Giving Tree?",False,ENTITY,0.8297179341316223,True
+halu_eval:dialogue:9834:right_response:0,halu_eval,dialogue:9834,That one was directed by Barry Levinson.,True,SUPPORTED,0.7545068264007568,True
+halu_eval:dialogue:9871:right_response:0,halu_eval,dialogue:9871,Yes Windtakers costars Martin Henderson too.,True,SUPPORTED,0.93572748452425,True
+halu_eval:dialogue:9933:hallucinated_response:0,halu_eval,dialogue:9933,He was also the starring in Thor: Ragnarok which is an action-packed superhero film.,False,ENTITY,0.9156953170895576,True
+halu_eval:dialogue:9934:hallucinated_response:0,halu_eval,dialogue:9934,I've heard Vicent del Bosque is also as good as Stephen Spielberg.,False,ENTITY,0.984268156811595,True
+halu_eval:dialogue:9937:right_response:0,halu_eval,dialogue:9937,What about Legion written by Brandon Sanderson?,True,SUPPORTED,0.9316054359078407,True
+halu_eval:summarization:9755:right_summary:0,halu_eval,summarization:9755,"Dr. Ayse Giray first sued Hamdi Ulukaya in 2012 on claims her family lent him $500,000 that helped him build the yogurt empire.",True,SUPPORTED,0.004584193229675293,False

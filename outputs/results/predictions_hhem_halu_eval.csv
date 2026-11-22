@@ -51,7 +51,7 @@ halu_eval:qa:4070:hallucinated_answer:0,halu_eval,qa:4070,"Princess Maria-Olympi
 halu_eval:qa:4074:right_answer:0,halu_eval,qa:4074,Thomas Walker,True,SUPPORTED,0.1206129789352417,False
 halu_eval:qa:4208:right_answer:0,halu_eval,qa:4208,Ivan Milat,True,SUPPORTED,0.30159443616867065,False
 halu_eval:qa:4232:hallucinated_answer:0,halu_eval,qa:4232,"Isabela Moner's first appearance was in 100 Things to Do Before High School, not Supernoobs.",False,UNRESOLVED,0.9859107350930572,True
-halu_eval:qa:4291:right_answer:0,halu_eval,qa:4291,Morgan Freeman,True,SUPPORTED,0.36739176511764526,False
+halu_eval:qa:4291:right_answer:0,halu_eval,qa:4291,Morgan Freeman,True,SUPPORTED,0.36739176511764526,True
 halu_eval:qa:4359:right_answer:0,halu_eval,qa:4359,Alice or the Last Escapade,True,SUPPORTED,0.03396362066268921,False
 halu_eval:qa:4385:right_answer:0,halu_eval,qa:4385,Elementary,True,SUPPORTED,0.10127359628677368,False
 halu_eval:qa:4447:right_answer:0,halu_eval,qa:4447,Hitman: Enemy Within,True,SUPPORTED,0.0657532811164856,False
@@ -448,7 +448,7 @@ halu_eval:summarization:2395:right_summary:2,halu_eval,summarization:2395,Also n
 halu_eval:summarization:2446:right_summary:1,halu_eval,summarization:2446,Ibrox side will face Hearts on May 3 at Tynecastle to accommodate TV.,True,SUPPORTED,0.02790313959121704,False
 halu_eval:summarization:2473:right_summary:1,halu_eval,summarization:2473,The 68-year-old blamed his decision on serious knee problems.,True,SUPPORTED,0.12110012769699097,False
 halu_eval:summarization:2477:hallucinated_summary:2,halu_eval,summarization:2477,Eibar coach Gaizka Garitano is not fearful of his team's opponents and hopes to avoid a repeat of the 9-1 thrashing suffered by Granada at the hands of Real Madrid.,False,UNRESOLVED,0.18287944793701172,False
-halu_eval:summarization:2542:hallucinated_summary:2,halu_eval,summarization:2542,"However, de Jong is confident that he will definitely make his return against Swansea later this month.",False,UNRESOLVED,0.3647644519805908,False
+halu_eval:summarization:2542:hallucinated_summary:2,halu_eval,summarization:2542,"However, de Jong is confident that he will definitely make his return against Swansea later this month.",False,UNRESOLVED,0.3647644519805908,True
 halu_eval:summarization:2574:right_summary:2,halu_eval,summarization:2574,Olivier Giroud wants Arsenal to maintain charge and challenge Chelsea.,True,SUPPORTED,0.06851822137832642,False
 halu_eval:summarization:2579:right_summary:1,halu_eval,summarization:2579,Queens Park Rangers to review CCTV and promise to ban anyone involved.,True,SUPPORTED,0.8444313406944275,True
 halu_eval:summarization:2626:hallucinated_summary:0,halu_eval,summarization:2626,"Diego Simeone, manager of Atletico Madrid, is the most sought-after coach in European football, with several major clubs vying for his signature.",False,UNRESOLVED,0.990659274160862,True
@@ -550,7 +550,7 @@ halu_eval:summarization:4723:right_summary:19,halu_eval,summarization:4723,Reaso
 halu_eval:summarization:4740:right_summary:3,halu_eval,summarization:4740,Captain Steven Gerrard did not model new strip as he prepares to leave for LA Galaxy in the summer.,True,SUPPORTED,0.9731294587254524,True
 halu_eval:summarization:4753:hallucinated_summary:0,halu_eval,summarization:4753,The highly-anticipated Floyd Mayweather and Manny Pacquiao fight has been postponed due to a contractual disagreement between the two.,False,UNRESOLVED,0.9676584415137768,True
 halu_eval:summarization:4782:right_summary:2,halu_eval,summarization:4782,Spieth went back onto the 18th green to formally acknowledge the crowd.,True,SUPPORTED,0.09749537706375122,False
-halu_eval:summarization:4783:hallucinated_summary:2,halu_eval,summarization:4783,"The crowd welcomed Woods warmly, and he displayed impressive form on the course.",False,UNRESOLVED,0.3704541325569153,False
+halu_eval:summarization:4783:hallucinated_summary:2,halu_eval,summarization:4783,"The crowd welcomed Woods warmly, and he displayed impressive form on the course.",False,UNRESOLVED,0.3704541325569153,True
 halu_eval:summarization:4829:right_summary:3,halu_eval,summarization:4829,French striker has scored 14 Premier League goals this season.,True,SUPPORTED,0.04680335521697998,False
 halu_eval:summarization:4842:hallucinated_summary:1,halu_eval,summarization:4842,"Anarchists are using Freddie Gray's death as an excuse to incite more violence, and some social media accounts are suspected to be linked to last summer's violent protests.",False,UNRESOLVED,0.4369547367095947,True
 halu_eval:summarization:4847:hallucinated_summary:1,halu_eval,summarization:4847,Williams dictated play throughout the match and won with ease against an opponent who posed no threat.,False,UNRESOLVED,0.2935226559638977,False
@@ -616,7 +616,7 @@ halu_eval:summarization:6171:hallucinated_summary:2,halu_eval,summarization:6171
 halu_eval:summarization:6180:right_summary:3,halu_eval,summarization:6180,Wilson took medical leave from the Broadway play Fish in the Dark earlier this month but is expected back on stage in May.,True,SUPPORTED,0.1489512324333191,False
 halu_eval:summarization:6181:hallucinated_summary:1,halu_eval,summarization:6181,She has effortlessly taken on the role and has already formed a bond with the children.,False,UNRESOLVED,0.46386784315109253,True
 halu_eval:summarization:6188:hallucinated_summary:3,halu_eval,summarization:6188,The Catholic Church continues to maintain their anti-gay stance despite Pope Francis' comments in 2013.,False,UNRESOLVED,0.5597606003284454,True
-halu_eval:summarization:6202:hallucinated_summary:1,halu_eval,summarization:6202,"In an interview, Travolta said that he has personally experienced nothing but positivity in his nearly 40 years of being a Scientologist and that he has no intention of watching the documentary.",False,UNRESOLVED,0.3695709705352783,False
+halu_eval:summarization:6202:hallucinated_summary:1,halu_eval,summarization:6202,"In an interview, Travolta said that he has personally experienced nothing but positivity in his nearly 40 years of being a Scientologist and that he has no intention of watching the documentary.",False,UNRESOLVED,0.3695709705352783,True
 halu_eval:summarization:6209:right_summary:1,halu_eval,summarization:6209,Eight per cent of British Muslims have 'a lot' of sympathy for Jihadi John.,True,SUPPORTED,0.0348130464553833,False
 halu_eval:summarization:6213:right_summary:1,halu_eval,summarization:6213,The murder suspect gave himself fascist face tattoos.,True,SUPPORTED,0.044621825218200684,False
 halu_eval:summarization:6214:hallucinated_summary:1,halu_eval,summarization:6214,"The sachet, which was created by a group of biology students in Maryland, contains a blend of hops, fruit peels and natural spices.",False,UNRESOLVED,0.22884690761566162,False
@@ -672,7 +672,7 @@ halu_eval:summarization:7219:right_summary:1,halu_eval,summarization:7219,Philli
 halu_eval:summarization:7226:right_summary:3,halu_eval,summarization:7226,Hits out at rival's 'sanctimonious rubbish' about standing up for the many.,True,SUPPORTED,0.4133605360984802,True
 halu_eval:summarization:7239:right_summary:0,halu_eval,summarization:7239,Nasa scientists in Maryland are preparing for historic mission on 14 July.,True,SUPPORTED,0.3037859797477722,False
 halu_eval:summarization:7269:right_summary:1,halu_eval,summarization:7269,He said seven in ten meals are factory-made then reheated in microwave.,True,SUPPORTED,0.17574888467788696,False
-halu_eval:summarization:7288:hallucinated_summary:0,halu_eval,summarization:7288,"Por-Bajin, the mysterious Siberian island fortress, was discovered in the early 1900s and has remained a baffling mystery for experts who believe it could have been a Chinese palace or monastery.",False,UNRESOLVED,0.3619028925895691,False
+halu_eval:summarization:7288:hallucinated_summary:0,halu_eval,summarization:7288,"Por-Bajin, the mysterious Siberian island fortress, was discovered in the early 1900s and has remained a baffling mystery for experts who believe it could have been a Chinese palace or monastery.",False,UNRESOLVED,0.3619028925895691,True
 halu_eval:summarization:7291:right_summary:2,halu_eval,summarization:7291,"Like with most babies, their exuberance leaves them exhausted so they all go for a quick afternoon snooze.",True,SUPPORTED,0.6954751312732697,True
 halu_eval:summarization:7308:hallucinated_summary:4,halu_eval,summarization:7308,"However, all this luxury comes at a cost, with the superyacht costing around 40million euros (£29m/$43m) to build and even more to purchase.",False,UNRESOLVED,0.07437247037887573,False
 halu_eval:summarization:7391:hallucinated_summary:3,halu_eval,summarization:7391,"Overall, the proposal is expected to help millions of working families.",False,UNRESOLVED,0.21815508604049683,False
