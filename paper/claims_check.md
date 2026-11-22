@@ -376,7 +376,10 @@ one for a new domain."*
 | New Table 6, Figure 8 | `tables/table6_ensembles.tex`, `figures/figure8_ensembles.pdf`: combining verifiers |
 | New Table 7 | `tables/table7_improvement.tex`: v1 headline numbers next to the revised ones |
 | Appendix | `tableA1_native_types` (RAGTruth's own human labels), `tableA2_typed_vs_unresolved` (matched lexical novelty), `tableA3_size`, `tableA4_judge_protocol` (LLM judge scoring and fine-tuning), `figureA1_native_labels`, `figureA2_size` |
+<<<<<<< Updated upstream
 | New appendix: deployment | `tableA5_natural_prevalence` (precision and AUPRC at the natural rate, confirmatory run), `tableA5b_natural_prevalence_screening` (every verifier), `tableA6_threshold_transfer`, `tableA7_rank_transfer` |
+=======
+>>>>>>> Stashed changes
 
 The figures are drawn at their printed size: full width is 7 in, with 7.5–8 pt text. The PDF
 files embed their fonts, so they stay sharp at any zoom.

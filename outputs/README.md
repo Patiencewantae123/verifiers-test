@@ -1,6 +1,10 @@
 # Stage 1 outputs
 
+<<<<<<< Updated upstream
 Collected 2026-11-19 01:03 UTC by `scripts/collect_outputs.py` from `results/data_overview`, `results/01_diagnose_20261117T160128Z`, `paper/figures/word`, `results/01_diagnose_20261116T094503Z`, `data/processed`.
+=======
+Collected 2026-11-18 00:18 UTC by `scripts/collect_outputs.py` from `results/data_overview`, `results/01_diagnose_20261117T160128Z`, `paper/figures/word`, `results/01_diagnose_20261116T094503Z`, `data/processed`.
+>>>>>>> Stashed changes
 Re-run that script after a new Stage 1 run to refresh this folder.
 
 ## graphs/
@@ -8,7 +12,11 @@ Re-run that script after a new Stage 1 run to refresh this folder.
 - `chart_ragtruth_by_model.png` (78 KB), from `results/data_overview`
 - `chart_ragtruth_span_types.png` (57 KB), from `results/data_overview`
 - `chart_unsupported_by_task.png` (83 KB), from `results/data_overview`
+<<<<<<< Updated upstream
 - `chart_balanced_accuracy.png` (549 KB), from `results/01_diagnose_20261117T160128Z`
+=======
+- `chart_balanced_accuracy.png` (379 KB), from `results/01_diagnose_20261117T160128Z`
+>>>>>>> Stashed changes
 - `chart_error_types.png` (106 KB), from `results/01_diagnose_20261117T160128Z`
 - `chart_evaluation_sets.png` (84 KB), from `results/01_diagnose_20261117T160128Z`
 - `chart_verifier_recall.png` (681 KB), from `results/01_diagnose_20261117T160128Z`
@@ -138,7 +146,11 @@ Re-run that script after a new Stage 1 run to refresh this folder.
 - `predictions_roberta_large_mnli_ragtruth_test.csv` (142 KB), from `results/01_diagnose_20261117T160128Z`
 - `stage1_table.md` (17 KB), from `results/01_diagnose_20261117T160128Z`
 - `tagger_audit_200.csv` (386 KB), from `results/01_diagnose_20261117T160128Z`
+<<<<<<< Updated upstream
 - `claims_check.md` (29 KB), from `paper`
+=======
+- `claims_check.md` (23 KB), from `paper`
+>>>>>>> Stashed changes
 
 ## results/confirmatory/
 

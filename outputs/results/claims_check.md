@@ -260,6 +260,7 @@ not in this run.
 The screening conclusions hold. With the narrower intervals, each set now has one or two
 clear leaders, and each is a different model. This supports the paper's point that no
 single verifier is best across domains.
+<<<<<<< Updated upstream
 
 ## New: what the results mean in deployment (Tables A5–A7)
 
@@ -344,6 +345,8 @@ order on RAGTruth agrees only weakly with their order on exact-label HaluEval (K
 τ = 0.40, against 0.83 expected from sampling alone), and the best model on RAGTruth ranks
 seventh there. Choosing a verifier on in-domain data is therefore not a safe way to choose
 one for a new domain."*
+=======
+>>>>>>> Stashed changes
 
 ## Section 6.2: limitations, now addressed
 
@@ -376,7 +379,10 @@ one for a new domain."*
 | New Table 6, Figure 8 | `tables/table6_ensembles.tex`, `figures/figure8_ensembles.pdf`: combining verifiers |
 | New Table 7 | `tables/table7_improvement.tex`: v1 headline numbers next to the revised ones |
 | Appendix | `tableA1_native_types` (RAGTruth's own human labels), `tableA2_typed_vs_unresolved` (matched lexical novelty), `tableA3_size`, `tableA4_judge_protocol` (LLM judge scoring and fine-tuning), `figureA1_native_labels`, `figureA2_size` |
+<<<<<<< Updated upstream
 | New appendix: deployment | `tableA5_natural_prevalence` (precision and AUPRC at the natural rate, confirmatory run), `tableA5b_natural_prevalence_screening` (every verifier), `tableA6_threshold_transfer`, `tableA7_rank_transfer` |
+=======
+>>>>>>> Stashed changes
 
 The figures are drawn at their printed size: full width is 7 in, with 7.5–8 pt text. The PDF
 files embed their fonts, so they stay sharp at any zoom.

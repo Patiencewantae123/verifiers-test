@@ -251,6 +251,7 @@ def judge_table(out: Path, analysis: dict[str, Any], result: dict[str, Any]) -> 
                         "tab:judge_protocol", "lllrrrrrr")
 
 
+<<<<<<< Updated upstream
 def prevalence_table(out: Path, analysis: dict[str, Any], result: dict[str, Any],
                      stem: str = "tableA5_natural_prevalence", note: str = "") -> list[Path]:
     """AUPRC, precision and recall at each set's natural unsupported rate (deployment.natural_prevalence)."""
@@ -340,6 +341,8 @@ def rank_table(out: Path, analysis: dict[str, Any], result: dict[str, Any]) -> l
                         "tab:rank_transfer", "lrrrrllr")
 
 
+=======
+>>>>>>> Stashed changes
 # ---------------------------------------------------------------- figures
 
 def label_noise_figure(analysis: dict[str, Any], result: dict[str, Any], plt: Any, plots: Any,
@@ -460,8 +463,11 @@ def key_numbers(screen: dict[str, Any], confirm: dict[str, Any] | None) -> dict[
         for d in _sets(main, DATASETS)}
     out["size"] = screen["size"]
     out["judge_pairs"] = screen.get("judge_pairs", [])
+<<<<<<< Updated upstream
     out["deployment"] = {"screening": screen.get("deployment"),
                          "confirmatory": confirm.get("deployment") if confirm else None}
+=======
+>>>>>>> Stashed changes
     out["audit"] = main["audit"]
     return out
 
@@ -532,6 +538,7 @@ def build(screening: Path, confirm: Path | None, out: Path, draws: int = 2000) -
     paths += circularity_table(tables, main)
     paths += size_table(tables, screen, screen_result)
     paths += judge_table(tables, screen, screen_result)
+<<<<<<< Updated upstream
     # AUPRC at a low natural rate hinges on the few highest-scoring supported sentences, which a small
     # sample often misses (it reads high for the best verifiers); quote the larger confirmatory sample.
     if confirmed:
@@ -545,6 +552,8 @@ def build(screening: Path, confirm: Path | None, out: Path, draws: int = 2000) -
         paths += prevalence_table(tables, screen, screen_result)
     paths += threshold_table(tables, screen, screen_result)
     paths += rank_table(tables, screen, screen_result)
+=======
+>>>>>>> Stashed changes
     for name in ("tab4_native_types", "tab5_typed_vs_unresolved", "tab6_size"):  # appendix names
         for suffix in (".csv", ".tex"):
             source = tables / f"{name}{suffix}"
