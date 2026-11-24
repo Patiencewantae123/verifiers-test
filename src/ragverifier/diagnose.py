@@ -1,6 +1,7 @@
 import csv
 import json
 import random
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -165,7 +166,8 @@ def run(
         config["verifiers"] = {name: config["verifiers"][name] for name in only}
     seed = int(config["seed"])
     data_dir = Path(config["data_dir"])
-    run_name = datetime.now(timezone.utc).strftime("01_diagnose_%Y%m%dT%H%M%SZ")
+    started, clock = datetime.now(timezone.utc), time.perf_counter()
+    run_name = started.strftime("01_diagnose_%Y%m%dT%H%M%SZ")
     run_dir = Path(config["results_dir"]) / run_name
     run_dir.mkdir(parents=True, exist_ok=False)
     (run_dir / "config.yaml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
@@ -195,6 +197,8 @@ def run(
         "error_type_counts": {},
         "status": {},
         "metrics": {},
+        # Wall clock of the run and of each verifier (loading, scoring every set, and cache reads).
+        "timing": {"started": started.isoformat(timespec="seconds"), "verifiers": {}},
     }
     if _has_credentials(tagger):
         results["tagger"]["status"] = "rules + LLM"
@@ -256,8 +260,10 @@ def run(
             results["status"][name] = {"status": "NOT_RUN", "reason": reason}
             continue
         print(f"\n== {settings.get('label', name)} ==", flush=True)
+        verifier_clock, computed = time.perf_counter(), 0
         try:
-            val_scores, _ = score_examples(name, settings, validation, judge, score_cache, "validation")
+            val_scores, val_timing = score_examples(name, settings, validation, judge, score_cache, "validation")
+            computed += val_timing.get("computed_sentences", 0)
             threshold = choose_threshold(
                 [not item.supported for item in validation],
                 val_scores,
@@ -266,6 +272,7 @@ def run(
             dataset_metrics: dict[str, Any] = {}
             for dataset_name, examples in test_sets.items():
                 scores, timing = score_examples(name, settings, examples, judge, score_cache, dataset_name)
+                computed += timing.get("computed_sentences", 0)
                 metrics = compute_metrics(examples, scores, threshold)
                 _save_predictions(
                     run_dir / f"predictions_{name}_{dataset_name}.csv",
@@ -286,8 +293,14 @@ def run(
             print(f"  [{name}] FAILED: {type(error).__name__}: {error}", flush=True)
         finally:
             release(name)
+            results["timing"]["verifiers"][name] = {
+                "wall_seconds": round(time.perf_counter() - verifier_clock, 1),
+                "computed_sentences": computed,
+            }
         _write_json(run_dir / "metrics.json", results)  # partial results survive a crash
 
+    results["timing"]["finished"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    results["timing"]["wall_seconds"] = round(time.perf_counter() - clock, 1)
     results["llm_judge_usage"] = judge.usage
     _write_json(run_dir / "metrics.json", results)
     _write_summary_csv(run_dir / "metrics.csv", results)
@@ -394,4 +407,20 @@ def _report(result: dict[str, Any]) -> str:
     notes = [f"- {entry['label']}: {entry['note']}" for entry in info.values() if entry.get("note")]
     if notes:
         lines += ["", "Notes:", "", *notes]
+    timing = result.get("timing", {})
+    if timing.get("wall_seconds") is not None:
+        lines += ["", "## Run time", "",
+                  f"Started {timing['started']}, finished {timing['finished']} (UTC): "
+                  f"{_duration(timing['wall_seconds'])} wall clock.", "",
+                  "| Verifier | Wall clock | Sentences computed (rest read from the score cache) |",
+                  "| --- | --- | --- |"]
+        for verifier, entry in timing["verifiers"].items():
+            label = info.get(verifier, {}).get("label", verifier)
+            lines.append(f"| {label} | {_duration(entry['wall_seconds'])} | {entry['computed_sentences']:,} |")
     return "\n".join(lines) + "\n"
+
+
+def _duration(seconds: float) -> str:
+    minutes, rest = divmod(round(seconds), 60)
+    hours, minutes = divmod(minutes, 60)
+    return f"{hours} h {minutes:02d} min" if hours else f"{minutes} min {rest:02d} s"

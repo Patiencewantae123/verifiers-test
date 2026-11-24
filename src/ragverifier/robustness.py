@@ -404,14 +404,11 @@ def analyse(run_dir: Path, draws: int = 2000, audit: list[Path] | None = None) -
     for dataset, block in out["intervals"].items():
         for name, row in block["rows"].items():
             row["distinct_scores"] = distinct[dataset][name]
-<<<<<<< Updated upstream
     from .deployment import analyse as deployment
 
     fair = [n for n in info if n != LEXICAL and not trained_on_ragtruth(info[n])]
     out["deployment"] = deployment(predictions, out["intervals"], result, fair,
                                    int(config["validation"]["threshold_candidates"]), draws, seed)
-=======
->>>>>>> Stashed changes
     for block in out["intervals"].values():
         block.pop("_draws")
 

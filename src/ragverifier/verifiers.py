@@ -15,6 +15,8 @@ context is chunked, and how chunk scores are combined.
   (the usual zero-shot NLI recipe for long premises)
 - ALBERT-xlarge VitaminC: used as in SummaC (github.com/tingofurro/summac,
   summac/model_summac.py): (premise, hypothesis) pairs, P(SUPPORTS)
+- CAS v1's NLI verifier (the author's CAS repository, python/services/nli_model_verifier.py):
+  both directions averaged, scored on CAS's contradiction / neutral / entailment scale
 
 Deliberate deviation: context sentences come from this project's splitter instead of
 NLTK, which only moves chunk boundaries.
@@ -43,7 +45,7 @@ from .sentences import split_sentences_with_offsets
 os.environ.setdefault("DISABLE_SAFETENSORS_CONVERSION", "1")
 
 LOCAL_KINDS = frozenset({
-    "minicheck_encoder", "minicheck_t5", "factcg", "nli", "alignscore", "hhem",
+    "minicheck_encoder", "minicheck_t5", "factcg", "nli", "cas_nli", "alignscore", "hhem",
     "lettucedetect", "causal_judge",
 })
 
@@ -176,6 +178,9 @@ class _Scorer:
 
     max_batch = 8
     token_budget = 8192  # padded tokens per forward pass
+    # `encode` returns its inputs in runs of this many per chunk, averaged into one support value
+    # (CAS scores each chunk in both directions). With 1, a sentence's support is its best input.
+    group_size = 1
 
     def __init__(self) -> None:
         self._chunk_cache: dict[str, list[str]] = {}
@@ -217,22 +222,24 @@ class _Scorer:
     def score(self, examples: Sequence[Example], progress: Callable[[int, int], None]) -> list[float]:
         import torch
 
-        flat = [
-            (index, encoding)
-            for index, example in enumerate(examples)
-            for encoding in self.encode(example.context, example.sentence)
-        ]
+        flat: list[tuple[int, Encoding]] = []
+        units: list[int] = []  # which unit of evidence (a chunk) each input belongs to
+        for index, example in enumerate(examples):
+            for position, encoding in enumerate(self.encode(example.context, example.sentence)):
+                flat.append((index, encoding))
+                units.append(position // self.group_size)
         order = sorted(range(len(flat)), key=lambda position: len(flat[position][1]["input_ids"]))
-        support: list[list[float]] = [[] for _ in examples]
+        support: list[dict[int, list[float]]] = [{} for _ in examples]
         done = 0
         with torch.inference_mode():
             for batch in self._batches(order, flat):
                 values = self.forward([flat[position][1] for position in batch])
                 for position, value in zip(batch, values, strict=True):
-                    support[flat[position][0]].append(value)
+                    support[flat[position][0]].setdefault(units[position], []).append(value)
                 done += len(batch)
                 progress(done, len(flat))
-        return [1.0 - max(values) for values in support]
+        # A unit's support is the mean of its inputs; a sentence keeps its best-supported unit.
+        return [1.0 - max(sum(values) / len(values) for values in example.values()) for example in support]
 
 
 def _remote_config(model: str, revision: str | None) -> Any:
@@ -329,6 +336,46 @@ class SequenceClassifierScorer(_Scorer):
     def forward(self, batch: Sequence[Encoding]) -> list[float]:
         logits = self.model(**_pad(batch, self.tokenizer.pad_token_id)).logits
         return logits.softmax(dim=-1)[:, self.support_index].tolist()
+
+
+class CasNliScorer(SequenceClassifierScorer):
+    """The NLI verifier of CAS v1 (conflict-aware synthesis; the author's repository
+    github.com/Patiencewantae123/CAS-pregeneration-verification-RAG-, file
+    python/services/nli_model_verifier.py), used as a sentence verifier.
+
+    CAS scores a pair of texts in both directions, (A, B) and (B, A), and averages each label's
+    probability. Its RAGTruth check (evaluation/run_evaluation.py, run_hallucination) maps the
+    relation to 1 (contradiction), 0.5 (neutral) or 0 (entailment). The unsupported score here is
+    that value's expectation under the averaged probabilities, P(contradiction) + P(neutral) / 2,
+    so it is continuous. Long evidence is chunked as for the other NLI models, and a sentence
+    keeps its best-supported chunk; CAS itself compared whole passages, which were short.
+    """
+
+    group_size = 2  # each chunk in both directions
+
+    def __init__(self, settings: dict[str, Any]) -> None:
+        super().__init__({**settings, "kind": "nli"})  # the 3-way NLI head, unchanged
+        self.kind = "cas_nli"
+        labels = self.model.config.label2id
+        self.entailment_index = support_index(labels, "entailment")
+        self.neutral_index = support_index(labels, "neutral")
+
+    def encode(self, context: str, sentence: str) -> list[Encoding]:
+        inputs = []
+        for chunk in self.chunks(context):
+            inputs.append(_keep(self.tokenizer(chunk, sentence, max_length=self.max_length,
+                                               truncation="only_first", **self.pair_kwargs)))
+            inputs.append(_keep(self.tokenizer(sentence, chunk, max_length=self.max_length,
+                                               truncation="only_second", **self.pair_kwargs)))
+        return inputs
+
+    def forward(self, batch: Sequence[Encoding]) -> list[float]:
+        """Support = 1 - (P(contradiction) + P(neutral) / 2) = P(entailment) + P(neutral) / 2.
+        It is linear in the probabilities, so averaging it over the two directions equals
+        computing it from CAS's averaged probabilities."""
+        probabilities = self.model(**_pad(batch, self.tokenizer.pad_token_id)).logits.softmax(dim=-1)
+        support = probabilities[:, self.entailment_index] + probabilities[:, self.neutral_index] / 2
+        return support.tolist()
 
 
 class MiniCheckT5Scorer(_Scorer):
@@ -526,6 +573,7 @@ _FACTORIES: dict[str, Callable[[dict[str, Any]], _Scorer]] = {
     "minicheck_encoder": SequenceClassifierScorer,
     "factcg": SequenceClassifierScorer,
     "nli": SequenceClassifierScorer,
+    "cas_nli": CasNliScorer,
     "minicheck_t5": MiniCheckT5Scorer,
     "alignscore": AlignScoreScorer,
     "hhem": HHEMScorer,

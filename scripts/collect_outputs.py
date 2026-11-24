@@ -1,13 +1,16 @@
 """Copy the latest charts, result files and processed data into one folder, and merge each
 run's per-verifier predictions into one table (outputs/merged/)."""
 import argparse
+import json
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
 
+from ragverifier.cas import write_cas_report
 from ragverifier.merged import write_merged
+from ragverifier.timing import write_runtime
 
 RESULT_SUFFIXES = {".json", ".csv", ".md", ".yaml"}
 
@@ -20,10 +23,15 @@ def main() -> None:
     parser.add_argument("--paper", type=Path, default=Path("paper"), help="Output of scripts/03_paper.py.")
     parser.add_argument("--screening", type=Path, help="Run copied to results/ (default: newest finished run).")
     parser.add_argument("--confirm", type=Path, help="Confirmatory run, copied to results/confirmatory/.")
+    parser.add_argument("--cas", type=Path, help="Run that scored cas_nli on the screening sample "
+                        "(compared with the screening run by scripts/08_cas.py).")
     args = parser.parse_args()
 
-    # Newest finished run (a running one has no stage1_table.md yet).
-    runs = [run for run in sorted(args.results.glob("01_diagnose_*")) if (run / "stage1_table.md").exists()]
+    # Newest finished run (a running one has no stage1_table.md yet) that scored more than one
+    # verifier: a single-verifier add-on run, such as `--only cas_nli`, is not a screening run.
+    runs = [run for run in sorted(args.results.glob("01_diagnose_*"))
+            if (run / "stage1_table.md").exists()
+            and len(json.loads((run / "metrics.json").read_text(encoding="utf-8"))["status"]) > 1]
     screening = args.screening or (runs[-1] if runs else None)
     sources = [args.results / "data_overview", *([screening] if screening else [])]
     groups: dict[str, list[Path]] = {"graphs": [], "results": [], "results/confirmatory": [], "data": []}
@@ -63,6 +71,20 @@ def main() -> None:
             size = path.stat().st_size
             shown = f"{size / 2**20:.1f} MB" if size >= 2**20 else f"{size / 2**10:.0f} KB"
             lines.append(f"- `{path.name}` ({shown}), from `{path.parent.as_posix()}`")
+        lines.append("")
+    if screening:  # run time per verifier, from the speeds measured in the score cache
+        config = yaml.safe_load((screening / "config.yaml").read_text(encoding="utf-8"))
+        cache = Path(config.get("score_cache", "results/score_cache.sqlite3"))
+        if cache.exists():
+            lines += ["## results/ (run time)", ""]
+            for path in write_runtime(args.out / "results", screening, args.confirm, cache):
+                lines.append(f"- `{path.name}` ({path.stat().st_size / 2**10:.0f} KB), from `scripts/07_runtime.py`")
+            lines.append("")
+    if screening and args.cas:  # CAS v1's verifier, scored on its own after the paper's runs
+        lines += ["## results/ (CAS verifier)", ""]
+        for path in write_cas_report(args.out / "results", screening, args.cas):
+            lines.append(f"- `{path.name}` ({path.stat().st_size / 2**10:.0f} KB), from `scripts/08_cas.py` "
+                         f"and `{args.cas.as_posix()}`")
         lines.append("")
     # One table per run: all sets, all verifiers, with the evidence documents.
     tiers = {tier: run for tier, run in (("screening", screening), ("confirmatory", args.confirm)) if run}

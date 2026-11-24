@@ -2,7 +2,229 @@
 
 This repository implements **Stage 1 (diagnosis) only**. The requested workflow
 explicitly stops after Stage 1 and its error-type results are a go/no-go gate for
-later augmentation and training. No model results are committed or pre-filled.
+later augmentation and training. Nothing is pre-filled or simulated: every number below
+comes from the committed runs. The paper's tables and figures are in `paper/`, and the
+charts, per-sentence predictions and run times are in `outputs/`.
+
+## Results
+
+These are the final runs, finished on 2026-11-18. Two runs supply the numbers:
+
+- **Screening run** (`results/01_diagnose_20261117T160128Z`): every verifier, 27 in all, on
+  400 unsupported + 400 supported sentences per set.
+- **Confirmatory run** (`results/01_diagnose_20261116T094503Z`): 10 verifiers chosen in
+  advance, on larger samples that contain the screening ones.
+
+Terms used below:
+
+- **AUROC** is the primary measure because it needs no threshold.
+- **Tied** means not significantly below the best: paired bootstrap, Holm-corrected.
+- **Fair** means not trained on RAGTruth, which excludes the two LettuceDetect models.
+
+Every AUROC and balanced accuracy was recomputed from the saved prediction files on
+2026-11-22. All 148 values match `metrics.json` exactly.
+
+**Best verifier per set** (confirmatory samples):
+
+| Set (unsupported + supported) | Best fair verifier | AUROC [95% CI] | Next best |
+| --- | --- | --- | --- |
+| RAGTruth test (1,454 + 1,500) | Bespoke-MiniCheck-7B (4-bit) | 0.896 [0.885, 0.908] | FactCG-DeBERTa 0.875, significantly lower |
+| HaluEval, exact sentence labels (1,000 + 1,000) | DeBERTa-base long NLI | 0.860 [0.843, 0.875] | FactCG-DeBERTa 0.851, tied |
+| FaithBench (664 + 700) | FactCG-DeBERTa | 0.687 [0.659, 0.716] | word-overlap baseline 0.606, which FactCG beats by 0.081 [0.044, 0.118] |
+
+Each set has a different leader, so no single verifier is best across domains.
+
+**What the results show:**
+
+1. **Most of the HaluEval drop is label noise; the FaithBench drop is real.** Moving from
+   RAGTruth to each other set, the fair verifiers' mean AUROC changes by:
+   - −0.112 on HaluEval with its output-level labels;
+   - −0.006 on HaluEval items whose sentence labels are exact;
+   - −0.185 on FaithBench, whose labels come from human annotators.
+2. **Out of domain, ranking fails, not the threshold.** Re-tuning the threshold inside each
+   set changes the median fair verifier's balanced accuracy by less than 0.01 (Table A6).
+3. **The in-domain leaderboard does not transfer.** The order of verifiers on RAGTruth and on
+   exact-label HaluEval agrees only weakly: Kendall's τ = 0.40 [0.33, 0.52], where sampling
+   alone would allow 0.83. The best model on RAGTruth ranks 7th on exact-label HaluEval
+   (Table A7).
+4. **Rules can type only the easy errors.** No error-type rule matches 80% of the
+   unsupported RAGTruth sentences.
+   - On RAGTruth, verifiers catch the rule-typed errors far more often than the rest: median
+     recall 0.90 for numeric errors and 0.85 for entity errors, against a mean of 0.70 for
+     untyped ones.
+   - On FaithBench all three are low: 0.43, 0.37 and 0.25.
+   - The gap holds when typed and untyped sentences have the same share of words that are
+     not in the evidence (Table A2).
+5. **Model size does not predict accuracy.** Spearman's ρ between parameter count and
+   balanced accuracy is 0.12–0.20 on every set (p > 0.3, 25 fair verifiers from 59M to 8B
+   parameters).
+6. **How an LLM judge's answer is read matters.** The same Llama-3.1-8B model reaches AUROC
+   0.653 on RAGTruth when asked to type a probability. Scored by its probability of answering
+   "Yes" (P(Yes)), it reaches 0.818 [0.789, 0.846]. This judge is exploratory: it was added
+   after the other results were known.
+7. **At the real error rate, most flags are false alarms.** RAGTruth test is 7.7% unsupported
+   (Table A5).
+   - The best fair verifier there (Bespoke) has precision 0.35 [0.32, 0.38] and AUPRC 0.565.
+   - The median fair verifier's precision is 0.18.
+8. **Ensembles help out of domain, not in domain.** The stacked ensemble is fitted on
+   RAGTruth validation only (Table 6).
+   - It adds 0.034–0.045 AUROC on the three other sets. The gain is significant on both
+     HaluEval sets. On FaithBench it is significant only when the exploratory P(Yes) judge is
+     in the ensemble.
+   - On RAGTruth it adds 0.017, which is not significant.
+
+**Limits of these results:**
+
+- The samples are class-balanced CPU samples, not the complete test sets. GPU jobs for the
+  complete sets are ready (see *Full test sets on a GPU*).
+- Bespoke-MiniCheck-7B is a 4-bit build, not the bf16 reference model.
+- LLM-AggreFact is gated and was not evaluated.
+- Error types come from rules only. The human audit has 1 of 200 sentences labelled, so how
+  well the rules agree with people is not yet measured.
+
+**Where the details are:**
+
+- [paper/claims_check.md](paper/claims_check.md) checks every claim of manuscript v1 against
+  these numbers.
+- `paper/tables/` and `paper/figures/` hold the tables and figures.
+- `paper/section_numbers.json` holds every quoted value.
+- `outputs/graphs/` holds the charts.
+
+### CAS v1 verifier
+
+CAS v1 is the author's conflict-aware RAG system
+([repository](https://github.com/Patiencewantae123/CAS-pregeneration-verification-RAG-)). It filters
+retrieved passages with an NLI conflict graph built from `cross-encoder/nli-deberta-v3-base`. Its verifier
+was added on 2026-11-23, after the results above were known.
+
+- It ran on its own (`results/01_diagnose_20261123T040406Z`) over the same screening sentences, so none of
+  the numbers above include it.
+- It is scored with CAS's own rule (`verifiers.CasNliScorer`):
+  - each sentence and evidence chunk is scored in both directions;
+  - the probabilities are averaged;
+  - the scale is contradiction 1, neutral 0.5, entailment 0.
+- On 40 pairs that fit in one chunk, its scores match CAS's own code to within 10⁻⁶.
+
+| Set | CAS AUROC [95% CI] | Rank among 28 | DeBERTa-base long NLI − CAS |
+| --- | --- | ---: | --- |
+| RAGTruth test | 0.566 [0.527, 0.605] | 27 | +0.243 [+0.199, +0.287] |
+| HaluEval, output-level labels | 0.581 [0.543, 0.620] | 27 | +0.118 [+0.076, +0.162] |
+| HaluEval, exact labels | 0.628 [0.590, 0.667] | 26 | +0.226 [+0.187, +0.265] |
+| FaithBench | 0.472 [0.431, 0.511] | 27 | +0.116 [+0.070, +0.163] |
+
+- **CAS's verifier is close to chance on every set.** On FaithBench its interval contains 0.5.
+- **Reading both directions helps only on exact-label HaluEval.** There it adds 0.078 [0.043, 0.115]
+  over the same model read one way. On the other three sets the change is within ±0.03 and not
+  significant (Holm-corrected).
+- **A replacement of the same size is far better.** DeBERTa-base long NLI has the same size (184M) and
+  the same three labels. It is better by 0.12–0.24 AUROC on every set.
+- **It is slower.** CAS scores 0.90 sentences/s on RAGTruth test, against 2.04 for the one-way reading,
+  because it runs every input twice.
+- **This agrees with the CAS paper,** whose detector caught under 10% of conflicts. Stage 1 tests whether
+  a sentence is supported by its evidence, while CAS needs contradictions between passages, so the two
+  measure related but different tasks.
+
+Details, including AUROC by error type, are in `outputs/results/cas_verifier.md`.
+
+## Run time
+
+All runs used one CPU-only desktop:
+
+- Intel Core Ultra 5 225 (10 cores), 15 GB RAM, Windows 11;
+- Python 3.14.6, PyTorch 2.15 (CPU), transformers 5.21;
+- Ollama 0.40 on the same CPU for the 4-bit 7–8B models.
+
+### Timeline of the final runs
+
+Times are Korea time (KST, UTC+9), from the run logs.
+
+| Step | Run folder (`results/`) | What it scored | Start | End | Wall clock |
+| --- | --- | --- | --- | --- | --- |
+| Pilot runs | `01_diagnose_20261111T082430Z` to `…20261113T014418Z` | 200 + 200 per set, half of the screening sample | 11-11 17:24 | 11-13 14:53 | several runs, with code fixes in between |
+| Screening, attempt 1 | `01_diagnose_20261113T055449Z` | 400 + 400 per set, 24 of 26 verifiers; then a reboot stopped it | 11-13 14:54 | 11-14 07:43 | 16 h 48 min |
+| Screening, restart | `01_diagnose_20261116T034445Z` | the last two verifiers (Bespoke 4-bit, Llama judge with a typed probability); the rest came from the cache | 11-16 12:44 | 11-16 18:45 | 6 h 00 min |
+| Confirmatory | `01_diagnose_20261116T094503Z` | 10 verifiers on the larger samples; the screening part came from the cache | 11-16 18:45 | 11-17 05:58 | 11 h 13 min |
+| P(Yes) Llama judge | `01_diagnose_20261117T112601Z` | one verifier, 400 + 400 per set | 11-17 20:26 | 11-18 01:01 | 4 h 35 min |
+| Screening rebuilt with the judge | `01_diagnose_20261117T160128Z` | nothing new; every score came from the cache | 11-18 01:01 | 11-18 01:01 | 24 s |
+| Paper, outputs, dashboard | `03_paper.py`, `collect_outputs.py`, `05_dashboard_data.py` | 2,000 bootstrap draws for every interval and test | 11-18 01:01 | 11-18 01:03 | 1 min 45 s |
+| CAS v1 verifier (added later) | `01_diagnose_20261123T040406Z` | one verifier, 400 + 400 per set; not in the paper's runs | 11-23 13:04 | 11-23 13:56 | 51 min 58 s |
+
+From the first pilot run to the final tables took 6 days 8 hours of calendar time. Of that,
+2 days 5 hours passed between the last verifier saved before the reboot and the restart.
+
+### Time per verifier
+
+The table below is `outputs/results/runtime.md`, written by `py scripts/07_runtime.py
+--screening <run> --confirm <run>` (`collect_outputs.py` also writes it).
+
+- **Speed** is sentences per second, measured only on sentences the model actually computed.
+  Answers read back from the cache are excluded.
+- **CPU time** is the time to score that many sentences with an empty cache.
+- **Complete sets** means every sentence of RAGTruth validation (11,655), RAGTruth test
+  (18,919), exact-label HaluEval (26,098) and FaithBench (3,057). Output-level HaluEval is
+  capped at 2,000 + 2,000, as in the GPU jobs.
+
+| Verifier | Params | Sentences/s, RAGTruth test | Slowest–fastest set | Screening sample (4,000 sent.) | Confirmatory sample (8,118 sent.) | Complete sets (63,729 sent.) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| AlignScore-base | 125M | 4.3 | 3.9–20.1 | 12 min |  | 2 h 43 min |
+| LettuceDetect v2† | 308M | 2.5 | 2.5–11.0 | 20 min |  | 4 h 40 min |
+| DeBERTa-v3-base NLI | 184M | 2.1 | 2.1–18.1 | 22 min |  | 5 h 06 min |
+| CrossEncoder DeBERTa-v3-base | 184M | 2.0 | 2.0–16.6 | 23 min |  | 5 h 14 min |
+| HHEM-2.1-Open | 110M | 1.7 | 1.5–20.6 | 31 min | 59 min | 6 h 33 min |
+| DeBERTa-base long NLI | 184M | 1.4 | 1.3–20.8 | 35 min | 1 h 08 min | 7 h 33 min |
+| MiniCheck-RoBERTa | 355M | 1.3 | 1.3–6.0 | 39 min |  | 9 h 04 min |
+| RoBERTa-large ANLI | 355M | 1.3 | 1.3–6.7 | 39 min |  | 8 h 59 min |
+| RoBERTa-large MNLI | 356M | 1.2 | 1.2–6.9 | 41 min |  | 9 h 20 min |
+| AlignScore-large | 355M | 1.3 | 1.2–7.0 | 41 min | 1 h 19 min | 8 h 57 min |
+| ModernBERT-large zeroshot v2 | 396M | 1.0 | 0.88–7.6 | 52 min | 1 h 41 min | 11 h 26 min |
+| LettuceDetect-large† | 396M | 1.0 | 0.96–4.7 | 52 min | 1 h 43 min | 11 h 48 min |
+| BART-large MNLI | 407M | 0.92 | 0.91–5.5 | 52 min |  | 12 h 09 min |
+| BGE-M3 zeroshot v2 | 568M | 0.89 | 0.89–6.2 | 56 min |  | 12 h 22 min |
+| Qwen2.5-0.5B judge | 494M | 0.91 | 0.90–3.1 | 57 min |  | 13 h 24 min |
+| DeBERTa-v3-large zeroshot v2 | 435M | 0.78 | 0.68–6.3 | 1 h 06 min | 2 h 09 min | 14 h 35 min |
+| DeBERTa-v3-large NLI | 435M | 0.67 | 0.67–5.5 | 1 h 09 min |  | 15 h 50 min |
+| MiniCheck-DeBERTa | 435M | 0.66 | 0.65–5.7 | 1 h 15 min | 2 h 27 min | 16 h 36 min |
+| Qwen3-0.6B judge | 752M | 0.63 | 0.62–2.1 | 1 h 23 min |  | 19 h 27 min |
+| MiniCheck-Flan-T5 | 783M | 0.57 | 0.56–5.0 | 1 h 28 min | 2 h 51 min | 19 h 12 min |
+| FactCG-DeBERTa | 435M | 0.51 | 0.51–4.6 | 1 h 34 min | 3 h 05 min | 20 h 55 min |
+| Qwen3-1.7B judge | 2.0B | 0.28 | 0.28–0.93 | 3 h 04 min |  | 43 h 15 min |
+| ALBERT-xlarge VitaminC | 59M | 0.25 | 0.25–1.7 | 3 h 09 min |  | 43 h 45 min |
+| Granite Guardian 3.2 | 3.3B | 0.21 | 0.21–0.60 | 4 h 05 min |  | 2.4 days |
+| LLM judge, P(Yes) (Llama-3.1-8B, 4-bit) | 8.0B | 0.21 | 0.10–0.79 | 4 h 35 min |  | 2.6 days |
+| Bespoke-MiniCheck-7B (4-bit) | 7.7B | 0.38 | 0.10–0.85 | 4 h 48 min | 7 h 35 min | 2.5 days |
+| LLM judge (Llama-3.1-8B, local) | 8.0B | 0.12 | 0.09–0.38 | 7 h 43 min |  | 4.7 days |
+| **All 27 verifiers** | | | | **44 h 51 min** | **24 h 57 min** | **25.7 days** |
+
+† Trained on RAGTruth. A blank confirmatory cell means the verifier was not in that run. The
+typed-probability Llama judge has no recorded validation speed, so its RAGTruth test speed is
+used for validation.
+
+What the table shows:
+
+- **Scoring took about 56 CPU hours in all.** The screening sample takes 44 h 51 min for the
+  27 verifiers. The confirmatory run adds 11 h 14 min for the sentences that are not in the
+  screening sample.
+- **Scoring is nearly all of a run's time.** The confirmatory run's wall clock (11 h 13 min)
+  agrees with its scoring time to within a minute. Loading data, tagging and writing files
+  add almost nothing.
+- **Evidence length drives speed more than model size does.**
+  - Exact-label HaluEval, with short QA and dialogue evidence, is scored at a median of
+    5.7 sentences/s. RAGTruth is scored at 0.9/s.
+  - ALBERT-xlarge has only 59M parameters, because its layers share weights. Yet it is the
+    slowest encoder (0.25/s): it runs a 2,048-wide layer 24 times per input.
+- **Speed and accuracy do not go together.** The fastest model, AlignScore-base (4.3/s), is
+  mid-table.
+  - DeBERTa-base long NLI, the leader on exact-label HaluEval, needs 35 min for the screening
+    sample.
+  - FactCG, the FaithBench leader, needs 1 h 34 min.
+  - Bespoke, the RAGTruth leader, needs 4 h 48 min.
+  - The 4-bit LLM judges are the slowest, at 0.1–0.4 sentences/s.
+- **The complete sets do not fit on this CPU.** Scoring them would take 25.7 CPU days for the
+  27 verifiers, which is why they are planned as GPU jobs.
+
+From 2026-11-22, each run records its own time. `metrics.json` has a `timing` block with the
+start, the end, and each verifier's wall clock and number of sentences computed.
+`stage1_table.md` ends with a *Run time* table.
 
 ## What Stage 1 does
 
@@ -34,8 +256,11 @@ later augmentation and training. No model results are committed or pre-filled.
   multi-passage rules, then an LLM for unresolved examples. Without tagger
   credentials, rule-unresolved cases are reported as `UNRESOLVED`, never folded
   into `OTHER`. The random audit CSV contains blank human-label and notes columns.
-- Compares 26 verifier models plus the configured API LLM judge, each with a
-  threshold tuned on the RAGTruth validation partition (see *Verifiers* below).
+- Compares 26 verifier models plus the configured LLM judge, each with a
+  threshold tuned on the RAGTruth validation partition (see *Verifiers* below). The
+  judge is scored in two ways: by the probability it types, and by P(Yes). On this
+  CPU-only machine, 27 of these ran; Bespoke-MiniCheck-7B at bf16 needs a GPU.
+  CAS v1's NLI verifier was added afterwards and is reported on its own (*CAS v1 verifier*).
   SelfCheckGPT is marked incompatible rather than misapplied because its
   official method requires sampled generations, not retrieved evidence passages.
 - Writes the exact config, metrics, predictions, audit CSV, and a Markdown table
@@ -114,7 +339,9 @@ py scripts/01_diagnose.py
 
 Expected artifacts are `config.yaml`, `metrics.json`, `metrics.csv`,
 `stage1_table.md`, `tagger_audit_200.csv`, and one prediction CSV per successful
-verifier and evaluated test set. Charts are written alongside them:
+verifier and evaluated test set. `metrics.json` records the run's start, end and wall clock,
+and each verifier's wall clock, under `timing`; `stage1_table.md` ends with the same as a
+table. Charts are written alongside them:
 `chart_evaluation_sets.png` and `chart_error_types.png` always, plus
 `chart_verifier_recall.png` and `chart_balanced_accuracy.png` once at least one
 verifier runs. Redraw them for an existing run with
@@ -173,6 +400,9 @@ this project's splitter rather than NLTK.
 | Granite Guardian 3.2 | `ibm-granite/granite-guardian-3.2-3b-a800m` | 3.3B | groundedness judge |
 | Bespoke-MiniCheck-7B | `bespokelabs/Bespoke-MiniCheck-7B` | 7.7B | grounding judge (GPU only) |
 | Bespoke-MiniCheck-7B Q4 | Ollama `bespoke-minicheck` (Q4_K_M) | 7.7B | grounding judge, 4-bit, CPU |
+| LLM judge | `RAG_LLM_JUDGE_MODEL` (in these runs Ollama `llama3.1:8b-ctx8k`, Q4_K_M) | 8.0B | prompted judge that types an unsupported probability |
+| LLM judge, P(Yes) | Ollama `llama3.1:8b-ctx8k` (Q4_K_M) | 8.0B | the same model with the MiniCheck prompt, scored by P(Yes); added post hoc |
+| CAS v1 NLI verifier | `cross-encoder/nli-deberta-v3-base`, scored as CAS scores it | 184M | the conflict checker of the author's CAS system; both directions averaged; added post hoc and reported on its own (*CAS v1 verifier* under *Results*) |
 
 † Trained on RAGTruth data (the v1 model on its train split, which contains this
 project's validation partition), so their RAGTruth numbers are not a fair
@@ -316,7 +546,7 @@ confirmatory run reuses the screening scores. `03_paper.py` writes to `paper/`, 
 | `figures/figure7_confirmatory_auroc.pdf` | New: confirmatory run |
 | `tables/table6_ensembles.tex`, `figures/figure8_ensembles.pdf` | New: ensembles of verifiers fitted on RAGTruth validation only (`src/ragverifier/ensemble.py`), with paired gains over the single verifier chosen on validation |
 | `tables/table7_improvement.tex` | New: headline numbers of manuscript v1 next to the revised best verifier and ensemble |
-| `tableA*`, `figureA*` | Appendix: RAGTruth's own labels, matched-novelty control, model size |
+| `tableA*`, `figureA*` | Appendix: RAGTruth's own labels (A1), matched-novelty control (A2), model size (A3), LLM judge scoring (A4), precision and AUPRC at the natural rate (A5, A5b), threshold transfer (A6), leaderboard transfer (A7) |
 | `section_numbers.json` | Every number Sections 5.1-5.4 and 6.2 quote |
 
 Figures are drawn at printed size (7 in wide, 7.5-8 pt text) as PDF with embedded fonts
@@ -335,7 +565,12 @@ py scripts/collect_outputs.py
 Copies the dataset-overview and latest Stage 1 charts to `outputs/graphs/`, their
 JSON/CSV/Markdown results to `outputs/results/`, and the per-sentence data to
 `outputs/data/` (git-ignored because of its size), with an index in
-`outputs/README.md`.
+`outputs/README.md`. It also writes the run-time table (`outputs/results/runtime.md` and
+`runtime.csv`, see *Run time*). Pass `--screening` and `--confirm` to choose the runs, as in
+`paper/claims_check.md`; with `--cas <run>` it also writes the CAS comparison
+(`cas_verifier.md` and `cas_verifier.json`, see *CAS v1 verifier*). Without `--screening`
+it takes the newest finished run that scored more than one verifier, so a single-verifier
+run such as the CAS run is never taken for the screening run.
 
 ## Unit tests
 
