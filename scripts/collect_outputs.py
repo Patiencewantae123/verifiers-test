@@ -8,6 +8,7 @@ from pathlib import Path
 
 import yaml
 
+from ragverifier.best import load as load_best_protocol, write_report as write_best_report
 from ragverifier.cas import write_cas_report
 from ragverifier.merged import write_merged
 from ragverifier.timing import write_runtime
@@ -25,6 +26,8 @@ def main() -> None:
     parser.add_argument("--confirm", type=Path, help="Confirmatory run, copied to results/confirmatory/.")
     parser.add_argument("--cas", type=Path, help="Run that scored cas_nli on the screening sample "
                         "(compared with the screening run by scripts/08_cas.py).")
+    parser.add_argument("--best", type=Path, help="Best-system protocol (configs/09_best.yaml); rebuilds its exam "
+                        "report as scripts/09_best.py does.")
     args = parser.parse_args()
 
     # Newest finished run (a running one has no stage1_table.md yet) that scored more than one
@@ -85,6 +88,12 @@ def main() -> None:
         for path in write_cas_report(args.out / "results", screening, args.cas):
             lines.append(f"- `{path.name}` ({path.stat().st_size / 2**10:.0f} KB), from `scripts/08_cas.py` "
                          f"and `{args.cas.as_posix()}`")
+        lines.append("")
+    if args.best:  # the best-system exam names its own runs in its protocol
+        lines += ["## results/ (best system)", ""]
+        for path in write_best_report(args.out / "results", load_best_protocol(args.best)):
+            lines.append(f"- `{path.name}` ({path.stat().st_size / 2**10:.0f} KB), from `scripts/09_best.py` "
+                         f"and `{args.best.as_posix()}`")
         lines.append("")
     # One table per run: all sets, all verifiers, with the evidence documents.
     tiers = {tier: run for tier, run in (("screening", screening), ("confirmatory", args.confirm)) if run}

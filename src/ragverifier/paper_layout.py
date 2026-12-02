@@ -70,6 +70,21 @@ def sets_in(analysis: dict[str, Any]) -> list[str]:
     return [d for d in TEST_SETS if d in analysis["intervals"]]
 
 
+def group_lines(groups: list[tuple[str, int]]) -> list[str]:
+    """LaTeX headings over groups of columns, with a line under each. A group with no name leaves
+    its columns empty; the spans must add up to the number of columns."""
+    cells: list[str] = []
+    rules, start = [], 1
+    for name, span in groups:
+        if name:
+            cells.append(rf"\multicolumn{{{span}}}{{c}}{{{name}}}")
+            rules.append(rf"\cmidrule(lr){{{start}-{start + span - 1}}}")
+        else:
+            cells += [""] * span
+        start += span
+    return [" & ".join(cells) + r" \\", " ".join(rules)]
+
+
 def _write(stem: Path, header: list[str], rows: list[list[str]], tex_header: list[str], tex_rows: list[list[str]],
            caption: str, label_: str, align: str, wide: bool = False, groups: list[tuple[str, int]] | None = None,
            rule_after: set[int] | None = None) -> list[Path]:
@@ -81,13 +96,7 @@ def _write(stem: Path, header: list[str], rows: list[list[str]], tex_header: lis
     lines = [rf"\begin{{{env}}}[t]", r"\centering", r"\small", rf"\caption{{{caption}}}", rf"\label{{{label_}}}",
              rf"\begin{{tabular}}{{{align}}}", r"\toprule"]
     if groups:
-        cells, start, rules = [], 1, []
-        for name, span in groups:
-            cells.append(rf"\multicolumn{{{span}}}{{c}}{{{name}}}" if name else "")
-            if name:
-                rules.append(rf"\cmidrule(lr){{{start + 1}-{start + span}}}")
-            start += span
-        lines += [" & ".join(cells) + r" \\", " ".join(rules)]
+        lines += group_lines(groups)
     lines += [" & ".join(tex_header) + r" \\", r"\midrule"]
     for index, cells in enumerate(tex_rows):
         lines.append(" & ".join(cells) + r" \\")

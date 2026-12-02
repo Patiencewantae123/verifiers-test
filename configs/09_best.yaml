@@ -1,0 +1,80 @@
+# Best-system protocol (scripts/09_best.py), written on 2026-11-29, before any ensemble was
+# scored on the exam sentences. Change it only as a new, separately reported experiment.
+#
+# Design data: RAGTruth validation and the screening samples. More than 200 fitted combinations of
+# verifiers, text features and combiners were compared there (post hoc; their labels were used).
+# Exam data: the confirmatory sentences that are not in the screening samples. Single-verifier
+# results on the confirmatory samples were already known; no ensemble had been tested on them.
+screening: results/01_diagnose_20261117T160128Z
+confirm: results/01_diagnose_20261116T094503Z
+exam_sets: [ragtruth_test, halu_eval_single, faithbench]
+
+# The system: non-negative logistic regression on the verifiers' logit scores. No text
+# features. Sentence length alone separates the classes of exact-label HaluEval (screening
+# AUROC 0.877), so a length feature would raise its score without detecting hallucinations.
+#
+# The two LettuceDetect models were trained on RAGTruth's train split, which contains the
+# Stage 1 validation sentences. The system is therefore fitted on the 800 RAGTruth *test*
+# screening sentences, which their documented training data does not include.
+#   - RAGTruth exam: cross-fitted by passage, so no exam sentence is scored by a model
+#     fitted on its passage.
+#   - HaluEval and FaithBench exams: fitted on those 800 sentences, with no labels from
+#     either domain.
+# No exam label is used for fitting or for choosing a threshold.
+system:
+  label: Best system (9 fair verifiers + 2 LettuceDetect)
+  train_set: ragtruth_test
+  verifiers:
+    - bespoke_minicheck_q4
+    - factcg
+    - minicheck_deberta
+    - minicheck_flan_t5
+    - hhem
+    - deberta_long_nli
+    - deberta_large_zeroshot
+    - modernbert_large_zeroshot
+    - alignscore_large
+    - lettucedetect_large
+    - lettucedetect_v2
+  c: 0.1
+  folds: 5
+
+# The same combiner without RAGTruth-trained verifiers ("fair" in the paper's sense), fitted
+# on the confirmatory run's 1,000 RAGTruth validation sentences.
+fair_system:
+  label: Fair system (9 fair verifiers)
+  train_set: ragtruth_validation
+  verifiers:
+    - bespoke_minicheck_q4
+    - factcg
+    - minicheck_deberta
+    - minicheck_flan_t5
+    - hhem
+    - deberta_long_nli
+    - deberta_large_zeroshot
+    - modernbert_large_zeroshot
+    - alignscore_large
+  c: 0.1
+  folds: 5
+
+# The paper's stacking method (unconstrained logistic regression, C = 0.1), refitted on the
+# fair system's verifiers and validation sentences: the paper's own 24 verifiers have no
+# scores on the exam sentences.
+paper_method:
+  label: Paper's stacking method (same 9 fair verifiers)
+  c: 0.1
+
+# Primary tests: the system's AUROC minus each comparator's, on each exam set (9 tests,
+# Holm-corrected). The fair system against the validation choice is a secondary family (3 tests).
+comparators:
+  validation_choice: bespoke_minicheck_q4   # the fair verifier with the best validation AUROC
+  strongest_single:                         # best screening AUROC on each set among the scored verifiers
+    ragtruth_test: lettucedetect_large
+    halu_eval_single: deberta_long_nli
+    faithbench: lettucedetect_v2
+
+# Intervals resample passages, not sentences: FaithBench has only 74 passages.
+clip: 0.0001
+draws: 2000
+seed: 2026
+length_tolerance: 1   # words, for the length-matched AUROC (secondary, no test)

@@ -345,6 +345,37 @@ order on RAGTruth agrees only weakly with their order on exact-label HaluEval (K
 seventh there. Choosing a verifier on in-domain data is therefore not a safe way to choose
 one for a new domain."*
 
+## New: best-system exam and a length check (2026-11-29)
+
+These results are not in the paper's tables. They come from `outputs/results/best_system.md`, and the
+protocol is `configs/09_best.yaml`. It was frozen before any ensemble was tested on the exam sentences.
+
+1. **Report a length-only baseline for exact-label HaluEval.** Sentence length alone reaches AUROC 0.877
+   [0.851, 0.902] on the screening sample. That is above every verifier there (best: 0.854). On the QA
+   items it reaches 0.968. Unsupported answers have a median of 10 words and supported ones 2 on the
+   exam sentences. Labels from this set should not be used to train or tune a detector.
+2. **The exact-label result (−0.006) is not contradicted, but do not call it length-controlled.** With
+   length-matched pairs, the change from RAGTruth is −0.073 [−0.136, −0.016] if pairs may mix tasks
+   (planned). It is +0.101 [+0.051, +0.147] if each pair comes from one task (post hoc). The sign
+   depends on the pairing, so neither number supports a claim about a hidden drop.
+3. **The FaithBench drop holds up.** It is −0.185 over all pairs and between −0.149 and −0.174 in the
+   four length-matched versions. Every interval excludes 0.
+4. **FaithBench intervals are too narrow.** The confirmatory sample has 1,364 sentences but only 74
+   passages. With passages resampled, FactCG's lead over the word-overlap baseline is 0.081
+   [0.030, 0.133] instead of [0.044, 0.118], and still excludes 0. Other FaithBench intervals and tests
+   in the paper have the same problem and have not been recomputed. `source_id` in FaithBench is one
+   summary, not one passage, so it must not be used to split the data.
+5. **Best system on unseen sentences.** Its AUROC is 0.935 on RAGTruth, 0.812 on exact-label HaluEval
+   and 0.725 on FaithBench.
+   - On RAGTruth it beats all three planned comparators. LettuceDetect was trained on RAGTruth's train
+     split, so do not call this result fair or zero-shot.
+   - On FaithBench it beats Bespoke and the 9-verifier stack, but ties with LettuceDetect v2
+     (+0.007, n.s.).
+   - On HaluEval it is significantly worse than DeBERTa-base long NLI (−0.050).
+6. **Table 6 conclusion.** On the exam's unseen sentences, a fair ensemble of 9 verifiers beats Bespoke on
+   every set: +0.016 on RAGTruth, +0.031 on exact-label HaluEval and +0.066 on FaithBench, all
+   significant. This uses fewer verifiers than Table 6, and no judge is in the pool.
+
 ## Section 6.2: limitations, now addressed
 
 | Limitation in v1 | Status |

@@ -1,0 +1,54 @@
+# New test of the frozen best system on LLM-AggreFact (scripts/10_aggrefact.py).
+#
+# Written on 2026-11-30, before this PC had access to the dataset: only its public card and
+# file sizes had been read. Change it only as a new, separately reported experiment.
+#
+# The systems are exactly those of configs/09_best.yaml: same verifiers, same RAGTruth training
+# sentences, same thresholds. Nothing is fitted, tuned or chosen on LLM-AggreFact, whose terms
+# allow evaluation only.
+base: configs/09_best.yaml
+base_sha256: b5e2e87b7c0b46962aece79da06d975a659fad78ed1d38635fa63c5d655ddb6d   # with LF line endings
+
+dataset:
+  repo_id: lytang/LLM-AggreFact
+  revision: 981dfd0bd8e58e7238a9ab92b2e6ea44bce918e4
+  split: test
+  # The systems were fitted on RAGTruth, and LettuceDetect was trained on it. The run stops if
+  # no source has this name, so a different spelling cannot let RAGTruth in.
+  exclude_sources: [RAGTruth]
+
+# Applied in this order, before any verifier scores a claim:
+#   1. drop the excluded sources;
+#   2. keep one copy of repeated (document, claim) pairs, and none if their labels disagree;
+#   3. drop documents above max_doc_words. LettuceDetect cuts its input at 4,096 tokens and
+#      Bespoke's Ollama window is 8,192, so the limit is meant to let every verifier read it all;
+#   4. drop documents that share at least max_overlap of their distinct shingle_words-word
+#      sequences with any RAGTruth (train or test), HaluEval or FaithBench passage;
+#   5. draw up to per_class supported and per_class unsupported claims from each source.
+max_doc_words: 2500
+shingle_words: 8
+max_overlap: 0.2
+per_class: 200
+sample_seed: 2026
+
+# Main measure: AUROC in each source, averaged over the sources. Pooling all the claims would
+# mix differences between sources into the score. A source with fewer than min_per_class claims
+# in either class is reported but left out of the average.
+min_per_class: 30
+
+# Primary tests: the best system's average AUROC minus each comparator's (3 tests, Holm-corrected).
+# Secondary: the fair system minus the validation choice (1 test). Per-source differences are
+# descriptive and are not tested. Intervals resample documents within each source.
+comparators:
+  validation_choice: bespoke_minicheck_q4
+  # Best mean screening AUROC over RAGTruth test, exact-label HaluEval and FaithBench among the
+  # 11 verifiers: 0.806, then factcg with 0.800.
+  strongest_single: lettucedetect_v2
+draws: 2000
+seed: 2026
+
+# Known limits, stated in advance:
+#   - MiniCheck, Bespoke-MiniCheck and FactCG were published with LLM-AggreFact results, so the
+#     benchmark may have influenced their development. It is new only for this project's systems.
+#   - The claims are a balanced sample without RAGTruth or long documents, so the results cannot
+#     be compared with the public leaderboard.

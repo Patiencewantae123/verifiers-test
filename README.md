@@ -32,7 +32,8 @@ Every AUROC and balanced accuracy was recomputed from the saved prediction files
 | HaluEval, exact sentence labels (1,000 + 1,000) | DeBERTa-base long NLI | 0.860 [0.843, 0.875] | FactCG-DeBERTa 0.851, tied |
 | FaithBench (664 + 700) | FactCG-DeBERTa | 0.687 [0.659, 0.716] | word-overlap baseline 0.606, which FactCG beats by 0.081 [0.044, 0.118] |
 
-Each set has a different leader, so no single verifier is best across domains.
+Each set has a different leader, so no single verifier is best across domains. On exact-label
+HaluEval, sentence length alone beats every verifier (see *Best system*).
 
 **What the results show:**
 
@@ -66,8 +67,9 @@ Each set has a different leader, so no single verifier is best across domains.
    (Table A5).
    - The best fair verifier there (Bespoke) has precision 0.35 [0.32, 0.38] and AUPRC 0.565.
    - The median fair verifier's precision is 0.18.
-8. **Ensembles help out of domain, not in domain.** The stacked ensemble is fitted on
-   RAGTruth validation only (Table 6).
+8. **On the screening sample, ensembles help out of domain, not in domain.** On the exam's unseen
+   sentences, a fair ensemble of 9 verifiers beats Bespoke on every set (see *Best system*). On the
+   screening sample, the stacked ensemble is fitted on RAGTruth validation only (Table 6).
    - It adds 0.034–0.045 AUROC on the three other sets. The gain is significant on both
      HaluEval sets. On FaithBench it is significant only when the exploratory P(Yes) judge is
      in the ensemble.
@@ -79,6 +81,9 @@ Each set has a different leader, so no single verifier is best across domains.
   complete sets are ready (see *Full test sets on a GPU*).
 - Bespoke-MiniCheck-7B is a 4-bit build, not the bf16 reference model.
 - LLM-AggreFact is gated and was not evaluated.
+- FaithBench has only 74 passages. The intervals above resample sentences as if they were
+  independent, so they are too narrow there. Resampling passages changes FactCG's lead over the
+  word-overlap baseline from 0.081 [0.044, 0.118] to 0.081 [0.030, 0.133], which still excludes 0.
 - Error types come from rules only. The human audit has 1 of 200 sentences labelled, so how
   well the rules agree with people is not yet measured.
 
@@ -126,6 +131,75 @@ was added on 2026-11-23, after the results above were known.
 
 Details, including AUROC by error type, are in `outputs/results/cas_verifier.md`.
 
+### Best system
+
+This is the strongest detector these verifiers allow. It was added on 2026-11-29, after the results
+above were known, so none of the numbers above include it.
+
+- **System:** a logistic regression with non-negative weights on the scores of 11 verifiers: 9
+  fair ones and both LettuceDetect models. It uses no text features.
+- **Design:** more than 200 fitted combinations were compared on RAGTruth validation and the screening
+  samples. The design was then frozen in [configs/09_best.yaml](configs/09_best.yaml).
+- **Exam:** the frozen design was then tested once on confirmatory sentences that no ensemble had been
+  tested on. They are outside the screening samples and are not exact copies of sentences there.
+  Single-verifier results on the confirmatory samples were already known.
+- **No leakage from exam labels:** the system is fitted on 800 RAGTruth test sentences from the
+  screening sample. For the RAGTruth exam it is cross-fitted by passage. For the other two exams it
+  uses no labels from their domain.
+- **Why not validation?** LettuceDetect was trained on RAGTruth's train split, which contains the
+  Stage 1 validation sentences. Its scores there look too good, so nothing that uses it is fitted there.
+
+AUROC on the exam [95% CI, resampling passages]:
+
+| System or verifier | RAGTruth test (1,053 + 1,099) | HaluEval, exact labels (600 + 600) | FaithBench (261 + 295) |
+| --- | --- | --- | --- |
+| **Best system** (11 verifiers, 2 trained on RAGTruth) | **0.935** [0.914, 0.950] | 0.812 [0.787, 0.838] | **0.725** [0.674, 0.775] |
+| Fair system (the 9 fair verifiers) | 0.911 [0.893, 0.926] | 0.818 [0.793, 0.843] | 0.677 [0.628, 0.729] |
+| Bespoke-MiniCheck-7B (4-bit), the choice on validation | 0.895 [0.875, 0.911] | 0.787 [0.759, 0.814] | 0.612 [0.554, 0.666] |
+| Strongest single verifier on the design data | LettuceDetect-large 0.918 | DeBERTa-base long NLI 0.863 | LettuceDetect v2 0.718 |
+| Sentence length only, no model | 0.507 | **0.878** | 0.577 |
+
+The design-data AUROCs were 0.933, 0.820 and 0.724, so there was almost no drop on new sentences.
+
+Planned comparisons (AUROC difference; Holm-corrected over the 9 primary tests):
+
+| Best system minus | RAGTruth test | HaluEval, exact labels | FaithBench |
+| --- | --- | --- | --- |
+| Bespoke, the choice on validation | +0.039 [+0.030, +0.049] | +0.026 [+0.011, +0.041] | +0.113 [+0.062, +0.165] |
+| Strongest single verifier for that set | +0.017 [+0.010, +0.024] | **−0.050** [−0.068, −0.033] | +0.007 [−0.027, +0.044] n.s. |
+| Paper's stacking method on the same 9 fair verifiers | +0.024 [+0.016, +0.031] | −0.008 [−0.018, +0.002] n.s. | +0.047 [+0.013, +0.085] |
+
+- **RAGTruth: the best result.** The system beats all three comparators. It is not "fair" in the
+  paper's sense, because LettuceDetect was trained on RAGTruth's train split.
+- **FaithBench: the highest score, but tied with LettuceDetect v2.** The interval is wide because the
+  set has only 74 passages. Balanced accuracy is 0.613, so a threshold set on RAGTruth still works poorly here.
+- **HaluEval: the system is not the best.** DeBERTa-base long NLI beats it significantly. Sentence
+  length on its own also scores higher (0.878), but that difference was not tested.
+- **The fair system is also better than Bespoke on all three sets:** +0.016, +0.031 and +0.066,
+  all significant (3 secondary tests). Non-negative weights do no better than the paper's stacking
+  method on the same verifiers (0.911, 0.820 and 0.677).
+
+**HaluEval can reward a detector for noticing length.** In exact-label HaluEval the unsupported
+answers have a median of 10 words and the supported ones 2. On the QA items, length alone reaches
+0.968 (screening sample).
+
+- Show results on this set beside a length-only baseline, and do not train or tune on its labels.
+  During design, a model that was given length and fitted on HaluEval labels reached 0.939. It was
+  rejected for that reason.
+- This does not show that length hides a drop from RAGTruth. Among sentences of similar length, the
+  fair verifiers' mean change on HaluEval is −0.073 if pairs may mix tasks (as planned) and +0.101 if
+  each pair comes from one task (post hoc, added after the exam). The sign depends on the pairing.
+- The FaithBench drop stays under every way of pairing (−0.149 to −0.185).
+
+Details, including balanced accuracy, weights and the length checks, are in
+`outputs/results/best_system.md`. To reproduce them:
+
+```powershell
+py scripts/09_best.py --score   # scores missing from the cache (LettuceDetect v2: 20 min)
+py scripts/09_best.py           # exam report
+py scripts/11_journal.py        # journal tables, figures and page (outputs/journal/results.html)
+```
+
 ## Run time
 
 All runs used one CPU-only desktop:
@@ -148,6 +222,7 @@ Times are Korea time (KST, UTC+9), from the run logs.
 | Screening rebuilt with the judge | `01_diagnose_20261117T160128Z` | nothing new; every score came from the cache | 11-18 01:01 | 11-18 01:01 | 24 s |
 | Paper, outputs, dashboard | `03_paper.py`, `collect_outputs.py`, `05_dashboard_data.py` | 2,000 bootstrap draws for every interval and test | 11-18 01:01 | 11-18 01:03 | 1 min 45 s |
 | CAS v1 verifier (added later) | `01_diagnose_20261123T040406Z` | one verifier, 400 + 400 per set; not in the paper's runs | 11-23 13:04 | 11-23 13:56 | 51 min 58 s |
+| Best-system exam (added later) | none; scores in the cache | LettuceDetect v2 on 3,896 exam sentences; the other verifiers were already scored | 11-29 20:04 | 11-29 20:24 | 20 min 5 s |
 
 From the first pilot run to the final tables took 6 days 8 hours of calendar time. Of that,
 2 days 5 hours passed between the last verifier saved before the reboot and the restart.
@@ -568,7 +643,10 @@ JSON/CSV/Markdown results to `outputs/results/`, and the per-sentence data to
 `outputs/README.md`. It also writes the run-time table (`outputs/results/runtime.md` and
 `runtime.csv`, see *Run time*). Pass `--screening` and `--confirm` to choose the runs, as in
 `paper/claims_check.md`; with `--cas <run>` it also writes the CAS comparison
-(`cas_verifier.md` and `cas_verifier.json`, see *CAS v1 verifier*). Without `--screening`
+(`cas_verifier.md` and `cas_verifier.json`, see *CAS v1 verifier*), and with
+`--best configs/09_best.yaml` it writes the exam report (`best_system.md` and
+`best_system.json`, see *Best system*). The results folder is rebuilt each time, so pass both
+flags to keep both reports. Without `--screening`
 it takes the newest finished run that scored more than one verifier, so a single-verifier
 run such as the CAS run is never taken for the screening run.
 

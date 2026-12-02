@@ -1,0 +1,13 @@
+﻿Comparison,Comparator,Test set,Difference [95% CI],Holm p,Result
+Best system† - Bespoke-MiniCheck-7B (4-bit),verifier chosen on validation,RAGTruth,"+0.039 [+0.030, +0.049]",0.009,Significantly better
+,,HaluEval (exact labels),"+0.026 [+0.011, +0.041]",0.009,Significantly better
+,,FaithBench,"+0.113 [+0.062, +0.165]",0.009,Significantly better
+Best system† - LettuceDetect-large†,strongest single verifier on the design data,RAGTruth,"+0.017 [+0.010, +0.024]",0.009,Significantly better
+Best system† - DeBERTa-base long NLI,,HaluEval (exact labels),"-0.050 [-0.068, -0.033]",0.009,Significantly worse
+Best system† - LettuceDetect v2†,,FaithBench,"+0.007 [-0.027, +0.044]",0.751,No significant difference
+Best system† - Paper's stacking method,stacking of the 9 fair verifiers,RAGTruth,"+0.024 [+0.016, +0.031]",0.009,Significantly better
+,,HaluEval (exact labels),"-0.008 [-0.018, +0.002]",0.222,No significant difference
+,,FaithBench,"+0.047 [+0.013, +0.085]",0.024,Significantly better
+Fair system - Bespoke-MiniCheck-7B (4-bit),secondary test,RAGTruth,"+0.016 [+0.007, +0.024]",0.003,Significantly better
+,,HaluEval (exact labels),"+0.031 [+0.019, +0.044]",0.003,Significantly better
+,,FaithBench,"+0.066 [+0.024, +0.110]",0.003,Significantly better

@@ -1,6 +1,6 @@
 # Stage 1 outputs
 
-Collected 2026-11-23 04:58 UTC by `scripts/collect_outputs.py` from `results/data_overview`, `results/01_diagnose_20261117T160128Z`, `paper/figures/word`, `results/01_diagnose_20261116T094503Z`, `data/processed`.
+Collected 2026-11-29 11:45 UTC by `scripts/collect_outputs.py` from `results/data_overview`, `results/01_diagnose_20261117T160128Z`, `paper/figures/word`, `results/01_diagnose_20261116T094503Z`, `data/processed`.
 Re-run that script after a new Stage 1 run to refresh this folder.
 
 ## graphs/
@@ -138,7 +138,7 @@ Re-run that script after a new Stage 1 run to refresh this folder.
 - `predictions_roberta_large_mnli_ragtruth_test.csv` (142 KB), from `results/01_diagnose_20261117T160128Z`
 - `stage1_table.md` (17 KB), from `results/01_diagnose_20261117T160128Z`
 - `tagger_audit_200.csv` (386 KB), from `results/01_diagnose_20261117T160128Z`
-- `claims_check.md` (29 KB), from `paper`
+- `claims_check.md` (31 KB), from `paper`
 
 ## results/confirmatory/
 
@@ -204,6 +204,11 @@ Re-run that script after a new Stage 1 run to refresh this folder.
 
 - `cas_verifier.json` (15 KB), from `scripts/08_cas.py` and `results/01_diagnose_20261123T040406Z`
 - `cas_verifier.md` (3 KB), from `scripts/08_cas.py` and `results/01_diagnose_20261123T040406Z`
+
+## results/ (best system)
+
+- `best_system.json` (55 KB), from `scripts/09_best.py` and `configs/09_best.yaml`
+- `best_system.md` (11 KB), from `scripts/09_best.py` and `configs/09_best.yaml`
 
 ## merged/
 
