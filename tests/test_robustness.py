@@ -60,9 +60,9 @@ def test_ensembles_are_fitted_on_validation_and_combine_complementary_verifiers(
 
     def make(n: int) -> tuple[dict[str, np.ndarray], np.ndarray]:
         y = np.array([True] * n + [False] * n)
-        noise = lambda: rng.normal(0, 1, 2 * n)  # noqa: E731
+        noise = lambda: rng.normal(0, 1, 2 * n)
         signal = y.astype(float)
-        sig = lambda x: 1 / (1 + np.exp(-x))  # noqa: E731
+        sig = lambda x: 1 / (1 + np.exp(-x))
         return {"factcg": sig(signal + noise()), "deberta_long_nli": sig(signal + noise()),
                 "hhem": sig(0.3 * signal + noise())}, y
 

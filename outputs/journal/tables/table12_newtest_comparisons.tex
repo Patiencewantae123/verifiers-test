@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{New test: planned comparisons (difference in mean AUROC). 3 primary and 1 secondary test(s), Holm-corrected within each family. A positive difference favours the first system. All planned comparisons are shown.}
+\label{tab:newtest-comparisons}
+\begin{tabular}{llrrl}
+\toprule
+Comparison & Comparator & Difference [95\% CI] & Holm p & Result \\
+\midrule
+Best system$^\dagger$ $-$ Bespoke-MiniCheck-7B (4-bit) & verifier chosen on validation & +0.006 {\scriptsize [$-$0.003, +0.015]} & 0.374 & No significant difference \\
+Best system$^\dagger$ $-$ LettuceDetect v2$^\dagger$ & strongest single verifier on the design data & +0.055 {\scriptsize [+0.045, +0.065]} & 0.003 & Significantly better \\
+Best system$^\dagger$ $-$ Paper's stacking method & stacking of the 9 fair verifiers & $-$0.003 {\scriptsize [$-$0.009, +0.002]} & 0.374 & No significant difference \\
+\midrule
+Fair system $-$ Bespoke-MiniCheck-7B (4-bit) & secondary test & +0.011 {\scriptsize [+0.003, +0.018]} & 0.004 & Significantly better \\
+\bottomrule
+\end{tabular}
+\end{table*}

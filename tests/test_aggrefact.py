@@ -33,7 +33,7 @@ def _row(source: str, doc: str, claim: str, label: int) -> dict:
 
 def test_shingles_ignore_formatting_and_match_a_direct_count() -> None:
     assert shingles("The cat, sat.\n\nOn THE mat", 3).tolist() == shingles("the cat sat on the mat", 3).tolist()
-    words = "a b c a b c a b".split()
+    words = ["a", "b", "c", "a", "b", "c", "a", "b"]
     assert len(shingles(" ".join(words), 3)) == len({tuple(words[k:k + 3]) for k in range(6)})
     assert shingles("a b c", 3).tolist() != shingles("c b a", 3).tolist()  # word order matters
     assert len(shingles("only four words here", 8)) == 1

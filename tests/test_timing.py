@@ -57,7 +57,7 @@ def test_missing_validation_speed_falls_back_to_ragtruth_test_and_is_flagged(tmp
 
 
 def test_write_runtime_lists_fastest_first_with_a_total(tmp_path: Path) -> None:
-    run, cache = _run(tmp_path)
+    run, _ = _run(tmp_path)
     paths = write_runtime(tmp_path / "out", run, None, tmp_path / "cache.sqlite3")
     text = (tmp_path / "out" / "runtime.md").read_text(encoding="utf-8")
     assert [p.name for p in paths] == ["runtime.csv", "runtime.md"]

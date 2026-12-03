@@ -316,7 +316,7 @@ def _auroc_limits(blocks: list[dict[str, Any]]) -> tuple[float, float]:
 
 
 def _auroc_ticks(ax: Any, limits: tuple[float, float], plots: Any) -> None:
-    ticks = [t / 10 for t in range(0, 11) if limits[0] <= t / 10 <= min(limits[1], 1.0)]
+    ticks = [t / 10 for t in range(11) if limits[0] <= t / 10 <= min(limits[1], 1.0)]
     ax.set_xlim(*limits)
     ax.set_xticks(ticks, [f"{t:.1f}" for t in ticks], fontsize=TEXT)
     ax.axvline(0.5, color=plots.BASELINE, linewidth=1.0, zorder=1)
@@ -617,8 +617,12 @@ NEW_NOTES = (
     "under rules fixed in advance (scores within 0.02 of the CPU, and at least 10% faster). Bespoke-MiniCheck was "
     "49% slower and one score differed by 0.031; PyTorch could not run matrix multiplication, so the other "
     "verifiers were not tested on it.",
-    "Bespoke-MiniCheck scored the new claims with Ollama 0.40.18. The scores used to fit the systems are older and "
-    "may come from another version.",
+    "Bespoke-MiniCheck scored 2,639 of the new claims with Ollama 0.40.18 and the other 840 with 0.40.19, because "
+    "Ollama updated itself during a PC restart. Under a rule fixed before continuing, 24 claims already scored were "
+    "scored again with 0.40.19: the largest difference was 0.0068 (median 0.0004; limit 0.02). The scores used to "
+    "fit the systems are older and may come from another version.",
+    "Scoring stopped three times (two PC restarts and one stop without an error) and resumed each time from the "
+    "saved scores, after checking that the locked files were unchanged.",
     "MiniCheck, Bespoke-MiniCheck and FactCG were published with LLM-AggreFact results, so the benchmark may have "
     "influenced their development. It is new only for the combined systems of this project.",
     "The claims are a sample, balanced where a source had enough of each class, without RAGTruth or long documents. "

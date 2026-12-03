@@ -16,7 +16,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))  # works without `pip install -e .`
 
-from ragverifier.audit import (  # noqa: E402
+from ragverifier.audit import (
     CONTEXT_CHOICES,
     TYPE_HELP,
     VERDICTS,
@@ -30,7 +30,7 @@ from ragverifier.audit import (  # noqa: E402
     save_annotation,
     summarize,
 )
-from ragverifier.schema import ERROR_TYPES, display_label, trained_on_ragtruth  # noqa: E402
+from ragverifier.schema import ERROR_TYPES, display_label, trained_on_ragtruth
 
 RESULTS = ROOT / "results"
 DATA = ROOT / "data"
@@ -305,7 +305,7 @@ def audit_view(run: Path) -> None:
         st.session_state[key] += 1
     if nav[2].button("Next unlabelled", disabled=done == len(items)):
         start = st.session_state[key]
-        ahead = [p for p in list(range(start + 1, len(items))) + list(range(0, start + 1))
+        ahead = [p for p in list(range(start + 1, len(items))) + list(range(start + 1))
                  if items[order[p]]["example_id"] not in answers]
         st.session_state[key] = ahead[0] if ahead else start
     position = st.session_state[key]

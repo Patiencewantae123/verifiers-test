@@ -19,7 +19,15 @@ from typing import Any
 import numpy as np
 import yaml
 
-from .robustness import auroc_draws, bootstrap_p, holm, interval, load_predictions, stratified_draws, _intervals
+from .robustness import (
+    _intervals,
+    auroc_draws,
+    bootstrap_p,
+    holm,
+    interval,
+    load_predictions,
+    stratified_draws,
+)
 from .schema import display_label, trained_on_ragtruth
 
 CAS = "cas_nli"

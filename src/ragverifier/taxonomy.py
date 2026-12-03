@@ -12,8 +12,7 @@ _TIME = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\b\.?", re.IGNORECA
 _NUMBER_WORDS = {
     word: str(value)
     for value, word in enumerate(
-        "zero one two three four five six seven eight nine ten eleven twelve thirteen "
-        "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
+        ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
     )
 }
 _NUMBER_WORD = re.compile(r"\b(?:" + "|".join(_NUMBER_WORDS) + r")\b", re.IGNORECASE)
@@ -39,41 +38,14 @@ _LEADING_MARKER = re.compile(r"^\s*(?:\(?\d{1,3}[.)]|[-*•])\s+")
 # Text before a token that puts it at the start of a sentence or of a "Label: Value".
 _SENTENCE_OPENING = re.compile(r"(?:^|:)[\s\"'“‘(\[*•-]*$")
 _US_STATES = dict(
-    pair.split(":") for pair in (
-        "alabama:al alaska:ak arizona:az arkansas:ar california:ca colorado:co "
-        "connecticut:ct delaware:de florida:fl georgia:ga hawaii:hi idaho:id illinois:il "
-        "indiana:in iowa:ia kansas:ks kentucky:ky louisiana:la maine:me maryland:md "
-        "massachusetts:ma michigan:mi minnesota:mn mississippi:ms missouri:mo montana:mt "
-        "nebraska:ne nevada:nv ohio:oh oklahoma:ok oregon:or pennsylvania:pa tennessee:tn "
-        "texas:tx utah:ut vermont:vt virginia:va washington:wa wisconsin:wi wyoming:wy"
-    ).split()
+    pair.split(":") for pair in ["alabama:al", "alaska:ak", "arizona:az", "arkansas:ar", "california:ca", "colorado:co", "connecticut:ct", "delaware:de", "florida:fl", "georgia:ga", "hawaii:hi", "idaho:id", "illinois:il", "indiana:in", "iowa:ia", "kansas:ks", "kentucky:ky", "louisiana:la", "maine:me", "maryland:md", "massachusetts:ma", "michigan:mi", "minnesota:mn", "mississippi:ms", "missouri:mo", "montana:mt", "nebraska:ne", "nevada:nv", "ohio:oh", "oklahoma:ok", "oregon:or", "pennsylvania:pa", "tennessee:tn", "texas:tx", "utah:ut", "vermont:vt", "virginia:va", "washington:wa", "wisconsin:wi", "wyoming:wy"]
 )
 
 # Capitalised words that are function words or common sentence openers, not names.
-_COMMON_CAPITALIZED = frozenset("""
-a about according additionally after afterwards again all also although am amid among an and
-another any anyway are as at based because before being besides both but by can
-consequently could currently despite did do does during each either especially even
-eventually every finally first firstly following for from further furthermore
-generally given had has have he hence her here hers him his how however i if in
-including indeed initially instead it its just lastly later let like likely many may
-meanwhile moreover most mostly much my no nonetheless nor not notably now of often ok on
-once one only or other otherwise our overall per perhaps please pm previously rather
-recently regarding second secondly she similarly since so some specifically still such
-summary that the their them then there therefore these they third this those though
-thus to today together too ultimately under unfortunately unlike until upon us
-usually was we were what whatever when where whereas whether which while who whom whose
-why will with within without would yes yet you your
-""".split())
+_COMMON_CAPITALIZED = frozenset(["a", "about", "according", "additionally", "after", "afterwards", "again", "all", "also", "although", "am", "amid", "among", "an", "and", "another", "any", "anyway", "are", "as", "at", "based", "because", "before", "being", "besides", "both", "but", "by", "can", "consequently", "could", "currently", "despite", "did", "do", "does", "during", "each", "either", "especially", "even", "eventually", "every", "finally", "first", "firstly", "following", "for", "from", "further", "furthermore", "generally", "given", "had", "has", "have", "he", "hence", "her", "here", "hers", "him", "his", "how", "however", "i", "if", "in", "including", "indeed", "initially", "instead", "it", "its", "just", "lastly", "later", "let", "like", "likely", "many", "may", "meanwhile", "moreover", "most", "mostly", "much", "my", "no", "nonetheless", "nor", "not", "notably", "now", "of", "often", "ok", "on", "once", "one", "only", "or", "other", "otherwise", "our", "overall", "per", "perhaps", "please", "pm", "previously", "rather", "recently", "regarding", "second", "secondly", "she", "similarly", "since", "so", "some", "specifically", "still", "such", "summary", "that", "the", "their", "them", "then", "there", "therefore", "these", "they", "third", "this", "those", "though", "thus", "to", "today", "together", "too", "ultimately", "under", "unfortunately", "unlike", "until", "upon", "us", "usually", "was", "we", "were", "what", "whatever", "when", "where", "whereas", "whether", "which", "while", "who", "whom", "whose", "why", "will", "with", "within", "without", "would", "yes", "yet", "you", "your"])
 
 # Function words ignored when aligning a claim with an evidence unit.
-_FUNCTION_WORDS = frozenset("""
-the and for are was were has have had but not with this that these those from into
-about after before their there they them his her its our your you she him who whom
-which what when where why how all any can could did does doing done may might must
-shall should will would been being than then also just only very such some more most
-other over under nor none never neither cannot without fail failed fails
-""".split())
+_FUNCTION_WORDS = frozenset(["the", "and", "for", "are", "was", "were", "has", "have", "had", "but", "not", "with", "this", "that", "these", "those", "from", "into", "about", "after", "before", "their", "there", "they", "them", "his", "her", "its", "our", "your", "you", "she", "him", "who", "whom", "which", "what", "when", "where", "why", "how", "all", "any", "can", "could", "did", "does", "doing", "done", "may", "might", "must", "shall", "should", "will", "would", "been", "being", "than", "then", "also", "just", "only", "very", "such", "some", "more", "most", "other", "over", "under", "nor", "none", "never", "neither", "cannot", "without", "fail", "failed", "fails"])
 
 
 def _to_24_hour(match: re.Match[str]) -> str:

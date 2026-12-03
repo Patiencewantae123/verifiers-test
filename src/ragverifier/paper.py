@@ -6,13 +6,11 @@ recomputed from saved predictions, so the numbers in the text, tables and figure
 """
 import csv
 import json
-import math
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from .schema import display_label, trained_on_ragtruth
 from .robustness import (
     DATASETS,
     FAMILIES,
@@ -26,6 +24,7 @@ from .robustness import (
     native_types_figure,
     save_figure,
 )
+from .schema import display_label, trained_on_ragtruth
 
 MAIN_SETS = ("ragtruth_test", "halu_eval_single", "faithbench", "llm_aggrefact")
 FORMATS = ("pdf", "png")
@@ -196,7 +195,7 @@ def circularity_table(out: Path, analysis: dict[str, Any]) -> list[Path]:
         overall = ("all", groups["rule_typed"], groups["rule_unresolved"])
         for label, typed, unresolved in [overall] + [(b["bin"], b["typed"], b["unresolved"])
                                                      for b in groups["novelty_bins"]]:
-            fmt = lambda g: "" if g["median"] is None else f"{g['median']:.2f}"  # noqa: E731
+            fmt = lambda g: "" if g["median"] is None else f"{g['median']:.2f}"
             rows.append([NAMES[dataset], label, str(typed["n"]), fmt(typed), str(unresolved["n"]), fmt(unresolved)])
     return _write_table(out / "tab5_typed_vs_unresolved", header, rows, [[_tex(c) for c in r] for r in rows],
                         "Recall on rule-typed and rule-unresolved unsupported sentences, overall and within "

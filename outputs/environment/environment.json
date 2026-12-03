@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-12-02T02:11:22+00:00",
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.21.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "2.3.0",
+    "datasets": "5.2.0",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.3",
+    "matplotlib": "3.11.0",
+    "Pillow": "12.3.0",
+    "PyYAML": "6.0.3",
+    "sentencepiece": "0.2.3",
+    "protobuf": "7.35.1",
+    "streamlit": "1.61.1",
+    "pytest": "9.2.0"
+  },
+  "ollama": {
+    "version": "0.40.19",
+    "model": "bespoke-minicheck:ctx8k",
+    "digest": "d5b1e9e8cfcfa82431e1c39467cee7d2e2c63bc6c9efb477aac193213de310a2",
+    "quantization": "Q4_K_M"
+  },
+  "git": {
+    "branch": "test-2",
+    "commit": "8954f206e696b85b2f07d1500ab7c08564f90601",
+    "uncommitted_files": 16
+  }
+}

@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{New test: how the claims were chosen. The rules were fixed before the data could be read and applied in the order of the columns. The last two columns give unsupported / supported claims. * Not removed here: a check that the overlap rule finds RAGTruth.}
+\label{tab:newtest-selection}
+\begin{tabular}{lrrrrrr}
+\toprule
+Source & Claims & Repeated or conflicting & Too long & Overlaps earlier data & Left & Sampled \\
+\midrule
+AggreFact-CNN & 558 & 0 & 0 & 499 & 3 / 56 & 3 / 56 \\
+AggreFact-XSum & 558 & 0 & 0 & 2 & 271 / 285 & 200 / 200 \\
+ClaimVerify & 1,088 & 2 & 157 & 0 & 250 / 679 & 200 / 200 \\
+ExpertQA & 3,702 & 0 & 157 & 1 & 701 / 2,843 & 200 / 200 \\
+FactCheck-GPT & 1,566 & 2 & 0 & 0 & 1,189 / 375 & 200 / 200 \\
+Lfqa & 1,911 & 0 & 0 & 0 & 790 / 1,121 & 200 / 200 \\
+RAGTruth (excluded by name) & 16,371 & -- & -- & 16,371* & -- & -- \\
+Reveal & 1,710 & 10 & 0 & 22 & 1,299 / 379 & 200 / 200 \\
+TofuEval-MediaS & 726 & 1 & 0 & 0 & 172 / 553 & 172 / 200 \\
+TofuEval-MeetB & 772 & 3 & 0 & 0 & 149 / 620 & 149 / 200 \\
+Wice & 358 & 0 & 39 & 0 & 220 / 99 & 200 / 99 \\
+\bottomrule
+\end{tabular}
+\end{table*}

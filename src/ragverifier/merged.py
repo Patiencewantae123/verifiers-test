@@ -191,7 +191,7 @@ def _readme(tables: dict[str, tuple[pd.DataFrame, pd.DataFrame]], runs: dict[str
                   f"(listed in `{tier}_verifiers.csv`).", "",
                   "| Set | Sentences | Unsupported | Labels | Licence |", "| --- | --- | --- | --- | --- |"]
         for eval_set, rows in merged.groupby("eval_set", sort=False):
-            title, _, labels, licence = info[eval_set]
+            _, _, labels, licence = info[eval_set]
             lines.append(f"| `{eval_set}` ({SHORT[eval_set]}) | {len(rows):,} | {int(rows['is_unsupported'].sum()):,} "
                          f"| {labels} | {licence} |")
         lines.append("")

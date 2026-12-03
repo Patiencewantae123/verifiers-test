@@ -284,7 +284,7 @@ def build_sample(config: dict[str, Any], data_dir: Path, per_group: int = 50, se
     }
     rng = random.Random(seed)
     rows = []
-    for group, candidates in groups.items():
+    for candidates in groups.values():
         for item in rng.sample(candidates, min(per_group, len(candidates))):
             rows.append({"example_id": item.example_id, "dataset": item.dataset, "source_id": item.source_id,
                          "sentence": item.sentence, "context": item.context,

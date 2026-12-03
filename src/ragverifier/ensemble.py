@@ -24,7 +24,13 @@ import yaml
 
 from .data import load_all
 from .metrics import choose_threshold
-from .robustness import auroc_draws, balanced_accuracy_draws, bootstrap_p, interval, stratified_draws
+from .robustness import (
+    auroc_draws,
+    balanced_accuracy_draws,
+    bootstrap_p,
+    interval,
+    stratified_draws,
+)
 from .schema import display_label, trained_on_ragtruth
 from .verifiers import ScoreCache, cache_identity
 
@@ -95,7 +101,7 @@ def fit_ensembles(scores: dict[str, dict[str, np.ndarray]], labels: dict[str, np
     def family_score(dataset: str) -> np.ndarray:
         return np.mean([percentile(n, scores[dataset][n]) for n in family], axis=0)
 
-    features = lambda dataset: np.column_stack([_logit(scores[dataset][n]) for n in names])  # noqa: E731
+    features = lambda dataset: np.column_stack([_logit(scores[dataset][n]) for n in names])
     mean, std = features("ragtruth_validation").mean(axis=0), features("ragtruth_validation").std(axis=0) + 1e-9
     model = LogisticRegression(C=0.1, max_iter=2000).fit((features("ragtruth_validation") - mean) / std, y)
 

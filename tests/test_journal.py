@@ -139,7 +139,7 @@ def test_table_values_match_the_report_and_small_sources_are_marked():
             assert (cell.text == "–") == (source == "Balanced accuracy" and key == "length")
     assert by_source.header[-1] == "Tiny source‡" and sum("‡" in h for h in by_source.header) == 1
     new["sources"] = dict(sorted(new["sources"].items(), reverse=True))  # the small source is now first
-    assert list(new["sources"])[0] == "Tiny source"
+    assert next(iter(new["sources"])) == "Tiny source"
     assert journal.new_tables(new, DAGGER)[2].header[-1] == "Tiny source‡"
     excluded = next(row for row in selection.rows if row[0].text.startswith("RAGTruth"))
     assert excluded[4].text == "9*" and excluded[-1].text == "–"

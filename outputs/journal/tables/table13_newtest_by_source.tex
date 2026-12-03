@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{New test: AUROC in each source. Descriptive only: single sources are not tested. Bold: highest value in the column. AggreFact-XSum: 200 unsupported and 200 supported claims, 366 documents; ClaimVerify: 200 unsupported and 200 supported claims, 318 documents; ExpertQA: 200 unsupported and 200 supported claims, 392 documents; FactCheck-GPT: 200 unsupported and 200 supported claims, 364 documents; Lfqa: 200 unsupported and 200 supported claims, 85 documents; Reveal: 200 unsupported and 200 supported claims, 388 documents; TofuEval-MediaS: 172 unsupported and 200 supported claims, 15 documents; TofuEval-MeetB: 149 unsupported and 200 supported claims, 15 documents; Wice: 200 unsupported and 99 supported claims, 297 documents; AggreFact-CNN: 3 unsupported and 56 supported claims, 40 documents. $^\ddagger$ Too few claims in one class, so not in the average; its values are very uncertain.}
+\label{tab:newtest-by-source}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+System or verifier & AggreFact-XSum & ClaimVerify & ExpertQA & FactCheck-GPT & Lfqa & Reveal & TofuEval-MediaS & TofuEval-MeetB & Wice & AggreFact-CNN$^\ddagger$ \\
+\midrule
+Best system$^\dagger$ & 0.836 & 0.861 & 0.631 & \textbf{0.895} & 0.962 & \textbf{0.968} & 0.813 & 0.847 & 0.931 & 0.571 \\
+Fair system & \textbf{0.841} & \textbf{0.864} & 0.628 & 0.889 & \textbf{0.968} & 0.966 & \textbf{0.839} & 0.859 & 0.930 & 0.601 \\
+Paper's stacking method & 0.836 & 0.864 & 0.629 & 0.888 & 0.967 & 0.967 & 0.832 & \textbf{0.860} & \textbf{0.931} & 0.625 \\
+\midrule
+Bespoke-MiniCheck-7B (4-bit) & 0.838 & 0.836 & 0.623 & 0.887 & 0.944 & 0.956 & 0.833 & 0.852 & 0.920 & \textbf{0.679} \\
+FactCG-DeBERTa & 0.801 & 0.844 & \textbf{0.635} & 0.853 & 0.948 & 0.960 & 0.778 & 0.807 & 0.886 & 0.554 \\
+MiniCheck-Flan-T5 & 0.796 & 0.809 & 0.628 & 0.851 & 0.948 & 0.934 & 0.805 & 0.840 & 0.853 & 0.435 \\
+MiniCheck-DeBERTa & 0.794 & 0.814 & 0.622 & 0.840 & 0.928 & 0.939 & 0.770 & 0.789 & 0.876 & 0.351 \\
+LettuceDetect-large$^\dagger$ & 0.768 & 0.809 & 0.625 & 0.838 & 0.925 & 0.929 & 0.735 & 0.827 & 0.888 & 0.619 \\
+LettuceDetect v2$^\dagger$ & 0.768 & 0.849 & 0.609 & 0.792 & 0.928 & 0.942 & 0.775 & 0.769 & 0.818 & 0.226 \\
+DeBERTa-base long NLI & 0.758 & 0.797 & 0.622 & 0.850 & 0.905 & 0.910 & 0.759 & 0.786 & 0.848 & 0.506 \\
+HHEM-2.1-Open & 0.749 & 0.824 & 0.593 & 0.787 & 0.943 & 0.943 & 0.765 & 0.791 & 0.833 & 0.673 \\
+AlignScore-large & 0.778 & 0.795 & 0.591 & 0.846 & 0.920 & 0.926 & 0.802 & 0.801 & 0.751 & 0.333 \\
+DeBERTa-v3-large zeroshot v2 & 0.731 & 0.800 & 0.605 & 0.846 & 0.901 & 0.918 & 0.789 & 0.820 & 0.748 & 0.503 \\
+ModernBERT-large zeroshot v2 & 0.716 & 0.806 & 0.596 & 0.808 & 0.926 & 0.909 & 0.760 & 0.830 & 0.766 & 0.652 \\
+\midrule
+Claim length only & 0.491 & 0.565 & 0.530 & 0.615 & 0.465 & 0.667 & 0.559 & 0.502 & 0.564 & 0.235 \\
+\bottomrule
+\end{tabular}
+\end{table*}

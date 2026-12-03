@@ -1,0 +1,5 @@
+﻿Comparison,Comparator,Difference [95% CI],Holm p,Result
+Best system† - Bespoke-MiniCheck-7B (4-bit),verifier chosen on validation,"+0.006 [-0.003, +0.015]",0.374,No significant difference
+Best system† - LettuceDetect v2†,strongest single verifier on the design data,"+0.055 [+0.045, +0.065]",0.003,Significantly better
+Best system† - Paper's stacking method,stacking of the 9 fair verifiers,"-0.003 [-0.009, +0.002]",0.374,No significant difference
+Fair system - Bespoke-MiniCheck-7B (4-bit),secondary test,"+0.011 [+0.003, +0.018]",0.004,Significantly better

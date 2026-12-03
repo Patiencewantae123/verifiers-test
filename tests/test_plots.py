@@ -4,8 +4,8 @@ import pytest
 
 pytest.importorskip("matplotlib")
 
-from ragverifier.plots import write_charts, write_dataset_charts  # noqa: E402
-from ragverifier.schema import REPORT_TYPES  # noqa: E402
+from ragverifier.plots import write_charts, write_dataset_charts
+from ragverifier.schema import REPORT_TYPES
 
 
 def _dataset_metrics(recall: float) -> dict:

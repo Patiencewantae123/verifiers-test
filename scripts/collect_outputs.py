@@ -8,7 +8,8 @@ from pathlib import Path
 
 import yaml
 
-from ragverifier.best import load as load_best_protocol, write_report as write_best_report
+from ragverifier.best import load as load_best_protocol
+from ragverifier.best import write_report as write_best_report
 from ragverifier.cas import write_cas_report
 from ragverifier.merged import write_merged
 from ragverifier.timing import write_runtime
