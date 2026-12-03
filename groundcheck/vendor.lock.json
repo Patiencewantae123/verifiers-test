@@ -1,0 +1,36 @@
+{
+  "comment": "Third-party browser files bundled into the extension (Chrome extensions may not load code from the network). `npm run vendor` downloads each npm tarball, checks its integrity hash, and extracts only the files listed here into extension/lib/.",
+  "packages": [
+    {
+      "name": "@huggingface/transformers",
+      "version": "4.3.2",
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/@huggingface/transformers/-/transformers-4.3.2.tgz",
+      "integrity": "sha512-V3+dqf3iWlRYJ9I9GreM3zGQd0lAXnnoPeddmkOQYWAEE4l/+Fi6p7tx/qVUJlKQgLXGim2W76rTOzz+eC0i7g==",
+      "files": {
+        "package/dist/transformers.min.js": {
+          "to": "lib/transformers.min.js",
+          "sha256": "8b5a3171f8876bab2b1820a7d65eb87628e3d30bb5ea85b9dd398e76eb34decb"
+        },
+        "package/LICENSE": {
+          "to": "lib/licenses/transformers.js-LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      }
+    },
+    {
+      "name": "onnxruntime-web",
+      "version": "1.31.0-dev.20260914-8d85527a0",
+      "comment": "The exact build that @huggingface/transformers 4.3.2 depends on; its WebAssembly must match the JavaScript bundled in transformers.min.js.",
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.0-dev.20260914-8d85527a0.tgz",
+      "integrity": "sha512-Iy7rtadoBgxS/LLvDr3QW38DB1PNXRnr0GJMcL0TAt7c9qjgVQl83UlGCVyeAnK2InpmW8Uc3PL8XIuqtDeF6g==",
+      "files": {
+        "package/dist/ort-wasm-simd-threaded.asyncify.wasm": {
+          "to": "lib/ort-wasm-simd-threaded.asyncify.wasm",
+          "sha256": "49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082"
+        }
+      }
+    }
+  ]
+}

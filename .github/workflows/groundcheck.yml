@@ -1,0 +1,34 @@
+name: GroundCheck extension
+
+on:
+  push:
+    paths: ["groundcheck/**", ".github/workflows/groundcheck.yml"]
+  pull_request:
+    paths: ["groundcheck/**", ".github/workflows/groundcheck.yml"]
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: groundcheck
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/cache@v4
+        with:
+          path: groundcheck/.cache/*.tgz
+          key: vendor-${{ hashFiles('groundcheck/vendor.lock.json') }}
+      - run: npm ci
+      - run: npm run vendor
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: groundcheck-extension
+          path: |
+            groundcheck/release/*.zip
+            groundcheck/release/*.sha256

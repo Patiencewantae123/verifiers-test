@@ -1,0 +1,43 @@
+GroundCheck includes or downloads the following third-party components.
+
+1. Transformers.js 4.3.2 (lib/transformers.min.js)
+   Copyright Hugging Face, Inc. Licensed under the Apache License, Version 2.0.
+   The full licence text is in lib/licenses/transformers.js-LICENSE.txt.
+   Source: https://github.com/huggingface/transformers.js
+   This browser bundle, as published by Hugging Face, also contains code from:
+   - @huggingface/tokenizers (Apache-2.0) and @huggingface/jinja (MIT), by Hugging Face;
+   - ONNX Runtime Web (MIT, Microsoft Corporation; see item 2), which may in turn include
+     flatbuffers (Apache-2.0), guid-typescript (ISC), long (Apache-2.0), platform (MIT) and
+     protobufjs (BSD-3-Clause).
+
+2. ONNX Runtime Web 1.31.0-dev.20260914-8d85527a0 (lib/ort-wasm-simd-threaded.asyncify.wasm)
+   Source: https://github.com/microsoft/onnxruntime
+
+   MIT License
+
+   Copyright (c) Microsoft Corporation
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+3. Model weights (downloaded on first use, not included in the package)
+   Xenova/nli-deberta-v3-xsmall, revision 2a4f614a701367a02d51389039afc998faeda637,
+   an ONNX conversion of cross-encoder/nli-deberta-v3-xsmall, which is licensed under the
+   Apache License, Version 2.0. Based on microsoft/deberta-v3-xsmall (MIT).
+   https://huggingface.co/Xenova/nli-deberta-v3-xsmall
+   https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall

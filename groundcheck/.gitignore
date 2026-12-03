@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+# Written by `npm run vendor` from vendor.lock.json
+extension/lib/
+# Written by `npm run build`
+release/
+# Screenshots from `npm run test:e2e -- --shots store/raw`
+store/raw/

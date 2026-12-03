@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GroundCheck</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/48.png" width="28" height="28" alt="">
+    <div>
+      <h1>GroundCheck</h1>
+      <p class="sub">Checks each sentence of an answer against its source, on your device.</p>
+    </div>
+  </header>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <section class="field">
+    <div class="field-head">
+      <label for="source">Source</label>
+      <span id="sourceCount" class="count">0 words</span>
+    </div>
+    <textarea id="source" rows="7" spellcheck="false"
+      placeholder="Paste the passages or page text the answer should be based on. Or right-click a page: “Use this page as the source”."></textarea>
+  </section>
+
+  <section class="field">
+    <div class="field-head">
+      <label for="answer">Answer to check</label>
+      <span id="answerCount" class="count">0 sentences</span>
+    </div>
+    <textarea id="answer" rows="5" spellcheck="false"
+      placeholder="Paste the AI-generated answer. Or select it on a page, right-click, and choose “Check selection as the answer”."></textarea>
+  </section>
+
+  <section class="threshold">
+    <label for="threshold">Flag threshold <output id="thresholdValue" for="threshold">0.50</output></label>
+    <input id="threshold" type="range" min="0.20" max="0.90" step="0.05" value="0.50"
+      aria-describedby="thresholdHelp">
+    <p id="thresholdHelp" class="help">Lower flags more sentences. Changing it re-labels the last check without running the model again.</p>
+  </section>
+
+  <div class="actions">
+    <button id="check" type="button" class="primary">Check answer</button>
+    <button id="stop" type="button" class="secondary" hidden>Stop</button>
+    <button id="example" type="button" class="link">Try an example</button>
+    <button id="clear" type="button" class="link">Clear</button>
+  </div>
+
+  <div id="progress" class="progress" hidden><div id="progressBar"></div></div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section id="report" class="report" hidden aria-labelledby="reportTitle">
+    <div class="report-head">
+      <h2 id="reportTitle">Result</h2>
+      <button id="copy" type="button" class="secondary small">Copy report</button>
+    </div>
+    <ul id="summary" class="summary"></ul>
+    <ol id="results" class="results"></ol>
+  </section>
+
+  <footer>
+    <p><strong>Private by design.</strong> Your text is checked on this device and is never sent anywhere. The model
+      (about 90 MB) is downloaded once from Hugging Face and then cached.</p>
+    <p>Flags are prompts to check, not proof of error. A small model misses errors that reuse the source's words but
+      change their meaning, and some flags are false alarms.</p>
+  </footer>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
