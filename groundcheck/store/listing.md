@@ -10,7 +10,8 @@ Center, which asks for the same things). The package to upload is `release/groun
 | --- | --- |
 | Package | `release/groundcheck-1.0.0.zip` (check it against `release/groundcheck-1.0.0.zip.sha256`) |
 | Store icon (128 × 128) | `extension/icons/128.png` |
-| Screenshots (1280 × 800) | `store/screenshots/1-check.png`, `2-results.png`, `3-dark.png` |
+| Screenshots (1280 × 800, at most 5, in this order) | 1. `store/screenshots/2-results.png` (the real panel with results)<br>2. `store/functionality/1-how-it-works.png`<br>3. `store/functionality/3-right-click.png`<br>4. `store/functionality/2-ai-inside.png`<br>5. `store/functionality/5-privacy.png` |
+| Other images (for the README or a store that takes more) | `store/screenshots/1-check.png`, `3-dark.png`, `store/functionality/4-reading-results.png` |
 | Small promo tile (440 × 280) | `store/promo/small-tile.png` |
 | Marquee promo tile (1400 × 560, optional) | `store/promo/marquee.png` |
 

@@ -13,6 +13,7 @@
     "check": "node scripts/build.mjs --check",
     "build": "node scripts/build.mjs",
     "test:e2e": "node tests/e2e/smoke.mjs",
+    "images": "node scripts/store-assets.mjs && node scripts/feature-images.mjs",
     "release": "npm run vendor && npm test && npm run build"
   },
   "devDependencies": {
