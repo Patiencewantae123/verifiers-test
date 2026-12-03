@@ -4,6 +4,84 @@ This repository implements **Stage 1 (diagnosis) only**. The requested workflow
 explicitly stops after Stage 1 and its error-type results are a go/no-go gate for
 later augmentation and training. No model results are committed or pre-filled.
 
+The repository also contains **GroundCheck**, a browser extension that checks AI answers against their
+sources on the user's device. See [Browser extension: GroundCheck](#browser-extension-groundcheck).
+
+## Browser extension: GroundCheck
+
+[GroundCheck](groundcheck/README.md) is a Chrome and Microsoft Edge extension (Manifest V3). It checks each
+sentence of an AI-generated answer against its source text and flags the sentences the source does not
+support. It runs entirely in the browser. The only network request is a one-time download of the model.
+
+![GroundCheck results in the side panel](groundcheck/store/screenshots/2-results.png)
+
+### How it works
+
+![How GroundCheck works: source and answer, split, language model and rule hints, verdict](groundcheck/store/functionality/1-how-it-works.png)
+
+1. **Gets the text.** Paste a source and an answer into the side panel, or send them from a page with the
+   right-click menu.
+2. **Splits it.** The answer is split into sentences, the source into parts of at most 220 words.
+3. **Scores each sentence.** A small language model scores every sentence against every part. The
+   *unsupported score* is 1 − the highest probability that the source entails the sentence.
+4. **Adds hints.** Numbers and names in the sentence that the source never mentions are flagged as hints.
+5. **Gives a verdict.** Each sentence is marked **Supported**, **Check** or **Unsupported** and shown with the
+   closest part of the source. The threshold slider re-labels the results without running the model again.
+
+### The AI inside
+
+![The AI inside: a source part and a sentence are tokenized, read together by DeBERTa-v3 xsmall, and turned into entailment, neutral and contradiction probabilities](groundcheck/store/functionality/2-ai-inside.png)
+
+The check is natural language inference (NLI). The model reads a source part (the premise) and one sentence
+(the hypothesis) together, then gives the probabilities that the source *entails*, is *neutral* to, or
+*contradicts* the sentence.
+
+- **Model:** [`cross-encoder/nli-deberta-v3-xsmall`](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall),
+  8-bit ONNX, about 87 MB. It has 12 layers and about 70 M parameters and was trained on SNLI and MultiNLI.
+- **Runtime:** Transformers.js 4.3.2 and ONNX Runtime Web (WebAssembly), in a Web Worker.
+- **The numbers:** the probabilities in the picture are the model's real outputs on the extension's built-in
+  example.
+
+### Using it
+
+![Right-click on a page to send the selection or the whole page to the side panel](groundcheck/store/functionality/3-right-click.png)
+
+![What each part of a result means: threshold, summary, verdict, score and hints, closest part of the source, copy report](groundcheck/store/functionality/4-reading-results.png)
+
+### Privacy
+
+![Private by design: text stays in the browser; only the model files are downloaded, once](groundcheck/store/functionality/5-privacy.png)
+
+There is no account, analytics or tracking, and text is never sent anywhere. See
+[groundcheck/PRIVACY.md](groundcheck/PRIVACY.md).
+
+### Limits
+
+Flags are prompts to check, not proof. The extension uses a small model so that it runs in a browser. In
+Stage 1, the larger model of the same family (`cross-encoder/nli-deberta-v3-base`) ranked last of 27
+verifiers. The xsmall model also raises false alarms on near-copies. For example, “The tower is 330 metres
+tall.” appears almost word for word in the example source, yet it gets only 22% entailment and would be
+flagged. The default threshold (0.50) is not tuned.
+
+### Build and try it
+
+Requires Node.js 22.2 or later.
+
+```sh
+cd groundcheck
+npm install         # test tools only
+npm run vendor      # Transformers.js + ONNX Runtime Web into extension/lib/ (integrity-checked)
+npm test            # unit tests and release checks
+npm run build       # release/groundcheck-1.0.0.zip
+npm run test:e2e    # runs the example with the real model in Edge
+npm run images      # redraws the screenshots and the pictures above
+```
+
+To try it, open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, click **Load
+unpacked**, and choose `groundcheck/extension` (after `npm run vendor`) or the unzipped release ZIP. Publishing
+steps and the store listing are in [groundcheck/README.md](groundcheck/README.md) and
+[groundcheck/store/listing.md](groundcheck/store/listing.md).
+
 ## What Stage 1 does
 
 - Downloads the official RAGTruth `response.jsonl` and `source_info.jsonl` files
