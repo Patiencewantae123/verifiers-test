@@ -78,9 +78,30 @@ npm run images      # redraws the screenshots and the pictures above
 ```
 
 To try it, open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, click **Load
-unpacked**, and choose `groundcheck/extension` (after `npm run vendor`) or the unzipped release ZIP. Publishing
-steps and the store listing are in [groundcheck/README.md](groundcheck/README.md) and
-[groundcheck/store/listing.md](groundcheck/store/listing.md).
+unpacked**, and choose `groundcheck/extension` (after `npm run vendor`) or the unzipped release ZIP.
+
+### Submit it to the stores
+
+Both stores take the same file, `groundcheck/release/groundcheck-1.0.0.zip`. Every text and image to enter
+is ready in [groundcheck/store/listing.md](groundcheck/store/listing.md).
+
+1. **Put the privacy policy online.** Make the repository public and link to
+   [groundcheck/PRIVACY.md](groundcheck/PRIVACY.md), or publish its text at another public address.
+2. **Chrome Web Store.**
+   - Register in the [Developer Dashboard](https://chrome.google.com/webstore/devconsole). The fee is a one-time
+     US$5, and the Google account needs 2-step verification.
+   - Click **Add new item** and upload the ZIP.
+   - Fill in the **Store listing**, **Privacy**, **Distribution** and **Test instructions** tabs, then click
+     **Submit for review**.
+3. **Microsoft Edge Add-ons.**
+   - Register in [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge). It is free.
+   - Click **Create new extension** and upload the same ZIP.
+   - Fill in **Availability**, **Properties**, **Privacy** and **Store listings**.
+   - Paste the reviewer steps into **Notes for certification** and submit. Certification can take up to seven
+     business days.
+
+The step-by-step guide, including how to release updates, is in
+[groundcheck/README.md → Submitting to the stores](groundcheck/README.md#submitting-to-the-stores).
 
 ## What Stage 1 does
 

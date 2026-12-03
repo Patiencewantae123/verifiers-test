@@ -2,8 +2,9 @@
 
     py scripts/make_icons.py
 
-Needs Pillow. Writes extension/icons/{16,32,48,128}.png. The 128 px icon keeps 16 px of transparent
-padding on each side, as the Chrome Web Store asks. Shapes are drawn at 8x and scaled down for clean edges.
+Needs Pillow. Writes extension/icons/{16,32,48,128}.png and store/promo/edge-logo-300.png. The 128 px icon
+keeps 16 px of transparent padding on each side, as the Chrome Web Store asks; the 300 px logo is the size
+Microsoft Edge Add-ons recommends for the store logo. Shapes are drawn at 8x and scaled down for clean edges.
 """
 from pathlib import Path
 
@@ -37,6 +38,9 @@ def main() -> None:
     for size, padding in ((16, 0), (32, 1), (48, 2), (128, 16)):
         icon(size, padding).save(out / f"{size}.png", optimize=True)
         print(out / f"{size}.png")
+    logo = ROOT / "store" / "promo" / "edge-logo-300.png"
+    icon(300, 20).save(logo, optimize=True)
+    print(logo)
 
 
 if __name__ == "__main__":

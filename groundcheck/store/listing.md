@@ -1,8 +1,10 @@
 # Store listing: GroundCheck 1.0.0
 
-Copy these fields into the Chrome Web Store Developer Dashboard (and the Microsoft Edge Add-ons Partner
-Center, which asks for the same things). The package to upload is `release/groundcheck-1.0.0.zip`, made by
-`npm run build`.
+Copy these fields into the Chrome Web Store Developer Dashboard and the Microsoft Edge Add-ons Partner Center.
+The two ask for nearly the same things; Edge's differences are in
+[Microsoft Edge Add-ons: extra fields](#microsoft-edge-add-ons-extra-fields). The package to upload is
+`release/groundcheck-1.0.0.zip`, made by `npm run build`. The step-by-step guide is in
+[README.md → Submitting to the stores](../README.md#submitting-to-the-stores).
 
 ## Package and images
 
@@ -74,12 +76,19 @@ user provides, and shows the result in the side panel.
 ONNX Runtime Web, listed in `vendor.lock.json`). On first use the extension downloads model weights, a data
 file, from huggingface.co at a pinned commit. It does not download or run code.
 
-**Data usage:** GroundCheck does not collect or transmit user data. The text the user enters is processed and
-stored only on their device. Leave every data type unticked, and tick the three certifications: no selling, no
-use unrelated to the single purpose, no use for creditworthiness or lending.
+**Data usage:** tick **Website content** only, then tick all three certifications:
+- no selling or transferring user data;
+- no use unrelated to the single purpose;
+- no use for creditworthiness or lending.
+
+GroundCheck sends nothing off the device. Chrome's User Data FAQ still asks extensions to disclose data they
+handle only locally, and it counts reading content from a page the user visits as handling. GroundCheck reads
+the page text when the user chooses "Use this page as the source", and it keeps the pasted source and answer in
+local extension storage. It handles no other data type: no personal details, web history, user activity,
+location, communications, or health, financial or login data.
 
 **Privacy policy URL:** a public link to [`PRIVACY.md`](../PRIVACY.md), for example
-`https://github.com/Patiencewantae123/verifiers-test/blob/<branch>/groundcheck/PRIVACY.md`. The repository
+`https://github.com/Patiencewantae123/verifiers-test/blob/test-10/groundcheck/PRIVACY.md`. The repository
 must be public for reviewers to open it.
 
 ## Test instructions for the reviewer
@@ -96,3 +105,20 @@ No account or login is needed.
 ## Distribution tab
 
 Visibility: Public. Regions: all. Price: free (no in-app purchases).
+
+## Microsoft Edge Add-ons: extra fields
+
+The Edge pages use the same texts as above: the description, the Privacy answers and the privacy policy link.
+On Edge, the test instructions go into **Notes for certification**. These fields differ:
+
+| Edge field | Value |
+| --- | --- |
+| Availability | Visibility: Public. Markets: all. |
+| Category (Properties) | Productivity |
+| Website (Properties) | `https://github.com/Patiencewantae123/verifiers-test/tree/test-10/groundcheck` |
+| Support contact (Properties) | `https://github.com/Patiencewantae123/verifiers-test/issues` |
+| Store logo (1:1; 300 × 300 recommended, 128 × 128 minimum) | `store/promo/edge-logo-300.png` |
+| Small promotional tile (440 × 280, optional) | `store/promo/small-tile.png` |
+| Large promotional tile (1400 × 560, optional) | `store/promo/marquee.png` |
+| Screenshots (1280 × 800, at most 6) | The five Chrome screenshots in the same order, then `store/functionality/4-reading-results.png` |
+| Search terms (at most 7 terms, 30 characters each, 21 words in all) | AI fact checker; hallucination detection; check AI answers; source verification; citation checker; RAG; grounding |

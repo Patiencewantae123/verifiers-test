@@ -24,6 +24,9 @@ in the background.
   removes the text. Uninstalling the extension removes everything.
 - GroundCheck has no account, no analytics, no advertising, no cookies and no tracking. It does not sell or
   share data.
+- GroundCheck's use of this data complies with the
+  [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/policies),
+  including the Limited Use requirements. The data is used only to check answers against sources.
 
 ## Network use
 

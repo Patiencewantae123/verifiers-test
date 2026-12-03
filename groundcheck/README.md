@@ -130,20 +130,85 @@ During development, load `extension/` itself as an unpacked extension (after `np
 - A page or script loads remote code, uses `eval` or `new Function`, or assigns `innerHTML`.
 - A file in `lib/` differs from `vendor.lock.json`, or is not listed there.
 
-## Publishing
+## Submitting to the stores
+
+Both stores take the same file, `release/groundcheck-<version>.zip`. Every text and image to enter is in
+[store/listing.md](store/listing.md).
+
+### 1. Before you submit
+
+1. **Build and test the package:**
+
+   ```sh
+   npm ci
+   npm run release     # vendor, unit tests, release checks, then release/groundcheck-1.0.0.zip
+   npm run test:e2e    # runs the example with the real model in Edge
+   ```
+
+   Upload only the ZIP, which has `manifest.json` at its top level. Do not upload the `extension/` folder or
+   the repository.
+2. **Put the privacy policy online.** Both stores ask for a public link to [PRIVACY.md](PRIVACY.md).
+   - If the repository is public, use the GitHub page:
+     `https://github.com/Patiencewantae123/verifiers-test/blob/<branch>/groundcheck/PRIVACY.md`.
+   - If the repository stays private, publish the same text somewhere public, such as a GitHub Gist or GitHub
+     Pages, and use that link.
+3. **Check the support contact.** PRIVACY.md and the store listings point to the repository's Issues page,
+   which also needs a public repository. Change it if you use another contact.
+4. **Licence (optional).** The stores do not require one; see [Licence](#licence).
+
+### 2. Chrome Web Store
+
+1. **Register (once).**
+   - Open the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) and sign
+     in with a Google account that has 2-step verification turned on.
+   - Accept the developer agreement and pay the one-time US$5 registration fee.
+   - The developer email cannot be changed later, so consider an address used only for publishing.
+   - A new publisher can have at most two published extensions.
+2. **Add the item.** Click **Add new item** → **Choose file** → `release/groundcheck-1.0.0.zip` → **Upload**.
+3. **Store listing tab.** Enter the description, category and language, then add the 128 px icon, the five
+   screenshots in the listed order, the small promo tile and the marquee.
+4. **Privacy tab.**
+   - The single purpose, and one justification per permission.
+   - **Are you using remote code?** No.
+   - **Data usage:** tick **Website content** only, and tick the three certifications. Text handled only on
+     the device still counts as handled, under Chrome's User Data FAQ.
+   - The privacy policy link.
+5. **Distribution tab.** Free, all regions, **Public**. To share it by link only at first, choose
+   **Unlisted** instead.
+6. **Test instructions tab.** Paste the reviewer steps from store/listing.md.
+7. **Submit for review.**
+   - The confirmation dialog has a box for publishing automatically after review. Untick it if you want to
+     choose the release moment: after approval you have 30 days to publish, after which the submission goes
+     back to draft.
+   - The result arrives by email and in the item's status in the dashboard.
+
+### 3. Microsoft Edge Add-ons
+
+1. **Register (once, free).** Sign in to [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge)
+   with a Microsoft account, or a personal GitHub account, and complete the Microsoft Edge program
+   registration. There is no fee.
+2. **Add the extension.** Click **Create new extension** and upload the same ZIP.
+3. **Availability.** Visibility **Public** (or **Hidden** to share by link only), all markets.
+4. **Properties.** Category **Productivity**, plus the website and support contact from store/listing.md.
+5. **Privacy.** The same answers as on Chrome's Privacy tab.
+6. **Store listings → English.** The name and short description come from the manifest. Add:
+   - the description (Edge needs 250–10,000 characters; this one has about 1,460);
+   - the store logo, `store/promo/edge-logo-300.png`;
+   - both promo tiles;
+   - up to 6 screenshots;
+   - the search terms.
+7. **Publish.** Paste the reviewer steps into **Notes for certification** and submit. Certification can take
+   up to seven business days.
+
+### 4. Releasing an update
 
 1. Raise `version` in both `package.json` and `extension/manifest.json`, and add a [CHANGELOG](CHANGELOG.md)
    entry.
-2. Run `npm run release` (vendor, unit tests, build), then `npm run test:e2e`.
-3. If the interface or the model changed, regenerate the images with `npm run images` (after `npm run vendor`;
-   both scripts load the real extension into Edge).
-4. Upload `release/groundcheck-<version>.zip` and fill in the fields from
-   [store/listing.md](store/listing.md):
-   - Chrome Web Store: <https://chrome.google.com/webstore/devconsole> (one-time US$5 developer registration).
-   - Microsoft Edge Add-ons: <https://partner.microsoft.com/dashboard/microsoftedge>.
-5. Publish [PRIVACY.md](PRIVACY.md) at a public URL and enter it as the privacy policy.
+2. Run `npm run release`, then `npm run test:e2e`. If the interface or the model changed, also run
+   `npm run images` to redraw the pictures; it loads the real extension into Edge.
+3. Upload the new ZIP to the existing item in each dashboard and submit again. Every update is reviewed.
 
-### Updating Transformers.js or the model
+## Updating Transformers.js or the model
 
 - **Transformers.js:** set the new version, tarball and integrity in `vendor.lock.json` (from
   `npm view @huggingface/transformers@<v> dist`). Pin the `onnxruntime-web` version that release depends on,

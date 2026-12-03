@@ -25,7 +25,8 @@ First release for the Chrome Web Store and Edge Add-ons, built from the 0.1.0 pr
   long sources.
 - Moving the threshold re-labels the last check without running the model again.
 - Dark mode, visible keyboard focus and screen-reader status messages.
-- A privacy policy, third-party notices, a store listing, screenshots and promo tiles, and five explanatory
+- A privacy policy, third-party notices, a store listing with a step-by-step submission guide, screenshots,
+  promo tiles, a 300 px Edge store logo, and five explanatory
   pictures (how it works, the language model with its real outputs, the right-click menu, reading the results,
   privacy) drawn from the real extension by `npm run images`.
 - Unit tests, release checks, a deterministic build, an end-to-end browser test and CI.
