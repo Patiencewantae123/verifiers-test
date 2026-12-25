@@ -20,6 +20,8 @@ class Example:
     supported: bool
     error_type: str
     source_id: str = ""
+    # The retrieved passages as separate strings, without the question; empty when unknown.
+    passages: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

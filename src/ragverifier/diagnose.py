@@ -12,7 +12,7 @@ import yaml
 from .baselines import score_examples
 from .data import load_all
 from .llm import CachedChatClient
-from .metrics import choose_threshold, compute_metrics
+from .metrics import choose_threshold, compute_metrics, threshold_candidates
 from .plots import write_charts
 from .schema import REPORT_TYPES, Example
 from .taxonomy import tag_unsupported
@@ -50,7 +50,8 @@ def _tag_examples(
         if example.supported:
             tagged.append(example)
             continue
-        error_type, source = tag_unsupported(example.sentence, example.context, llm)
+        error_type, source = tag_unsupported(
+            example.sentence, example.context, llm, example.passages or None)
         sources[source] += 1
         tagged.append(
             Example(
@@ -267,7 +268,7 @@ def run(
             threshold = choose_threshold(
                 [not item.supported for item in validation],
                 val_scores,
-                int(config["validation"]["threshold_candidates"]),
+                threshold_candidates(config),
             )
             dataset_metrics: dict[str, Any] = {}
             for dataset_name, examples in test_sets.items():

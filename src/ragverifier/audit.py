@@ -288,7 +288,7 @@ def build_sample(config: dict[str, Any], data_dir: Path, per_group: int = 50, se
         for item in rng.sample(candidates, min(per_group, len(candidates))):
             rows.append({"example_id": item.example_id, "dataset": item.dataset, "source_id": item.source_id,
                          "sentence": item.sentence, "context": item.context,
-                         "assigned_error_type": rule_tag(item.sentence, item.context) or "UNRESOLVED"})
+                         "assigned_error_type": rule_tag(item.sentence, item.context, item.passages or None) or "UNRESOLVED"})
     return rows
 
 

@@ -28,7 +28,7 @@ import yaml
 
 from .data import _halu_eval_examples, _read_jsonl, load_all, output_id
 from .schema import display_label, trained_on_ragtruth
-from .metrics import choose_threshold
+from .metrics import choose_threshold, threshold_candidates
 from .sentences import split_sentences_with_offsets
 from .taxonomy import _content_terms, rule_tag
 
@@ -382,7 +382,7 @@ def analyse(run_dir: Path, draws: int = 2000, audit: list[Path] | None = None) -
     validation = sets["ragtruth_validation"]
     threshold = choose_threshold([not item.supported for item in validation],
                                  [novelty(item.sentence, item.context) for item in validation],
-                                 int(config["validation"]["threshold_candidates"]))
+                                 threshold_candidates(config))
     examples = {name: {item.example_id: item for item in sets[name]} for name in DATASETS if name in sets}
     for dataset, entries in predictions.items():
         reference = next(iter(entries.values()))
@@ -408,7 +408,7 @@ def analyse(run_dir: Path, draws: int = 2000, audit: list[Path] | None = None) -
 
     fair = [n for n in info if n != LEXICAL and not trained_on_ragtruth(info[n])]
     out["deployment"] = deployment(predictions, out["intervals"], result, fair,
-                                   int(config["validation"]["threshold_candidates"]), draws, seed)
+                                   threshold_candidates(config), draws, seed)
     for block in out["intervals"].values():
         block.pop("_draws")
 
@@ -419,7 +419,7 @@ def analyse(run_dir: Path, draws: int = 2000, audit: list[Path] | None = None) -
         items = [examples[dataset][i] for i in reference["ids"]]
         unsupported = reference["unsupported"]
         groups: dict[str, Any] = {}
-        rule_types = np.array([rule_tag(item.sentence, item.context) or "UNRESOLVED" for item in items])
+        rule_types = np.array([rule_tag(item.sentence, item.context, item.passages or None) or "UNRESOLVED" for item in items])
         typed = rule_types != "UNRESOLVED"
         novel = np.array([novelty(item.sentence, item.context) for item in items])
         groups["rule_typed"] = _group_recall(entries, unsupported & typed)

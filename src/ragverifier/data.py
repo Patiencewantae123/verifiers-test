@@ -1,5 +1,6 @@
 import json
 import random
+import re
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -27,6 +28,9 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
         return [json.loads(line) for line in file if line.strip()]
 
 
+_RAGTRUTH_PASSAGE = re.compile(r"(?im)^\s*passage\s*\d+\s*:")
+
+
 def _passages(source_info: Any) -> str:
     """Verifier context. QA keeps its question: a bare answer is uncheckable without it."""
     if isinstance(source_info, str):
@@ -38,6 +42,20 @@ def _passages(source_info: Any) -> str:
                 question = source_info.get("question")
                 return f"Question: {question}\n\n{body}" if question else body
     return json.dumps(source_info, ensure_ascii=False, sort_keys=True)
+
+
+def _passage_list(source_info: Any) -> tuple[str, ...]:
+    """The retrieved passages as separate strings, so that later steps need no text markers.
+
+    RAGTruth stores its QA passages in one string. Splitting it is this loader's job, because
+    the format is this dataset's; summaries and data-to-text records are a single passage.
+    """
+    body = source_info.get("passages") if isinstance(source_info, dict) else None
+    if isinstance(body, (list, tuple)):
+        return tuple(str(passage) for passage in body)
+    if body:
+        return tuple(part.strip() for part in _RAGTRUTH_PASSAGE.split(str(body)) if part.strip())
+    return (_passages(source_info),)
 
 
 def _halu_eval_context(row: dict[str, Any]) -> str:
@@ -86,6 +104,7 @@ def _ragtruth_examples(data_dir: Path, config: dict[str, Any]) -> list[Example]:
                     supported=not unsupported,
                     error_type="OTHER" if unsupported else "SUPPORTED",
                     source_id=str(response["source_id"]),
+                    passages=_passage_list(source_info),
                 )
             )
     return examples
@@ -131,6 +150,7 @@ def _halu_eval_examples(data_dir: Path, config: dict[str, Any]) -> list[Example]
                             supported=supported,
                             error_type="OTHER" if not supported else "SUPPORTED",
                             source_id=f"{task}:{index}",
+                            passages=(str(row.get("knowledge", row.get("document", ""))),),
                         )
                     )
     return output
@@ -170,6 +190,7 @@ def _faithbench_examples(data_dir: Path, config: dict[str, Any]) -> list[Example
                     supported=supported,
                     error_type="SUPPORTED" if supported else "OTHER",
                     source_id=f"{batch}:{sample['sample_id']}",
+                    passages=(str(sample["source"]),),
                 ))
     return output
 

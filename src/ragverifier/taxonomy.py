@@ -1,7 +1,9 @@
 import json
 import re
 from collections import Counter
+from collections.abc import Sequence
 from functools import lru_cache
+from itertools import combinations
 
 from .llm import CachedChatClient
 from .schema import ERROR_TYPES, UNRESOLVED
@@ -32,7 +34,6 @@ _WORD = re.compile(r"[a-z0-9]+")
 _CAMEL_CASE = re.compile(r"(?<=[a-z])(?=[A-Z])")
 _SCOPE_TOKENS = 4  # words after a negation cue treated as what it negates
 _TOKEN = re.compile(r"[a-z]{3,}")
-_PASSAGE = re.compile(r"(?im)(?:^|\n)\s*passage\s*\d+\s*:")
 _UNIT_SPLIT = re.compile(r"[;\n]|,\s*(?=\")")
 _LEADING_MARKER = re.compile(r"^\s*(?:\(?\d{1,3}[.)]|[-*•])\s+")
 # Text before a token that puts it at the start of a sentence or of a "Label: Value".
@@ -153,30 +154,48 @@ def _negation_conflict(sentence: str, context: str) -> bool:
     return False
 
 
-def _has_multi_passage_evidence(sentence: str, context: str) -> bool:
-    """True when the claim is a combination: no passage covers it, but two together do."""
-    boundaries = list(_PASSAGE.finditer(context))
-    if len(boundaries) < 2:
-        return False
+def split_passages(context: str) -> tuple[str, ...]:
+    """Fallback when the caller has no passage list: blank-line-separated blocks.
+
+    Loaders should pass the passages themselves (`Example.passages`), because only they know
+    where one retrieved passage ends and the next begins.
+    """
+    return tuple(block.strip() for block in re.split(r"\n\s*\n", context) if block.strip())
+
+
+def best_passage_pair(sentence: str, passages: Sequence[str]) -> tuple[float, float, int]:
+    """Coverage of the sentence's content words by its best passage and by its best pair.
+
+    Every pair is compared, so the pair is the one with the greatest combined coverage, not
+    the two passages that cover most on their own. The third value is the smaller of the
+    numbers of words that each member of the pair adds to the other.
+    """
     terms = _content_terms(sentence)
-    if len(terms) < 4:
+    if not terms or not passages:
+        return 0.0, 0.0, 0
+    covered = [terms & _content_terms(passage) for passage in passages]
+    single = max(len(words) for words in covered) / len(terms)
+    pairs = [
+        (len(first | second), min(len(first - second), len(second - first)))
+        for first, second in combinations(covered, 2)
+    ]
+    combined, added = max(pairs, default=(0, 0))
+    return single, combined / len(terms), added
+
+
+def _has_multi_passage_evidence(sentence: str, passages: Sequence[str]) -> bool:
+    """True when the claim is a combination: no passage covers it, but two together do."""
+    if len(passages) < 2 or len(_content_terms(sentence)) < 4:
         return False
-    covered: list[frozenset[str]] = []
-    for index, boundary in enumerate(boundaries):
-        end = boundaries[index + 1].start() if index + 1 < len(boundaries) else len(context)
-        covered.append(terms & _content_terms(context[boundary.end():end]))
-    covered.sort(key=len, reverse=True)
-    best = covered[0]
-    pair = best | covered[1]
-    return (
-        len(best) / len(terms) <= 0.6
-        and len(pair) / len(terms) >= 0.8
-        and len(covered[1] - best) >= 2
-    )
+    single, pair, added = best_passage_pair(sentence, passages)
+    return single <= 0.6 and pair >= 0.8 and added >= 2
 
 
-def rule_tag(sentence: str, context: str) -> str | None:
-    """Return a high-precision rule classification, or None for LLM review."""
+def rule_tag(sentence: str, context: str, passages: Sequence[str] | None = None) -> str | None:
+    """Return the first matching rule, or None for LLM review.
+
+    `passages` are the retrieved passages as separate strings, without the question.
+    """
     claim = _LEADING_MARKER.sub("", sentence)  # "6. Bake ..." is not a claim about 6.
     if _numbers(claim, _CLAIM_NUMBER_WORD) - _numbers(context):
         return "NUMERIC"
@@ -184,7 +203,7 @@ def rule_tag(sentence: str, context: str) -> str | None:
         return "ENTITY"
     if _negation_conflict(claim, context):
         return "NEGATION"
-    if _has_multi_passage_evidence(claim, context):
+    if _has_multi_passage_evidence(claim, split_passages(context) if passages is None else passages):
         return "MULTI_PASSAGE"
     return None
 
@@ -193,13 +212,14 @@ def tag_unsupported(
     sentence: str,
     context: str,
     llm: CachedChatClient | None = None,
+    passages: Sequence[str] | None = None,
 ) -> tuple[str, str]:
     """Tag an unsupported sentence by rule, then by LLM.
 
     Without a configured LLM, rule-unresolved cases are labelled UNRESOLVED and
     reported as such rather than being silently folded into OTHER.
     """
-    rule = rule_tag(sentence, context)
+    rule = rule_tag(sentence, context, passages)
     if rule:
         return rule, "rule"
     if llm is None:

@@ -1,9 +1,10 @@
 import json
 
-from ragverifier.data import _halu_eval_context, _limit, _passages
+from ragverifier.data import _halu_eval_context, _limit, _passage_list, _passages
+from ragverifier.metrics import choose_threshold
 from ragverifier.schema import Example
 from ragverifier.sentences import span_overlaps, split_sentences_with_offsets
-from ragverifier.taxonomy import rule_tag, tag_unsupported
+from ragverifier.taxonomy import best_passage_pair, rule_tag, tag_unsupported
 
 
 def _sentences(text: str) -> list[str]:
@@ -88,6 +89,41 @@ def test_multi_passage_requires_combining_passages() -> None:
     assert rule_tag(combined, context) == "MULTI_PASSAGE"
     single = "The museum opened its west wing for visitors."
     assert rule_tag(single, context) is None
+
+
+def test_multi_passage_takes_the_pair_with_the_greatest_combined_coverage() -> None:
+    # The two passages with the highest coverage of their own overlap; the best pair is another one.
+    passages = [
+        "museum west wing opened",
+        "museum west wing closed",
+        "sculpture garden visitors",
+    ]
+    sentence = "The museum west wing sculpture garden attracts visitors."
+    single, pair, added = best_passage_pair(sentence, passages)
+    assert (round(single, 2), round(pair, 2), added) == (0.43, 0.86, 3)
+    assert rule_tag(sentence, "\n".join(passages), passages) == "MULTI_PASSAGE"
+
+
+def test_multi_passage_needs_no_text_markers() -> None:
+    first, second = "The museum opened its west wing in March.", "A new sculpture garden attracts many visitors."
+    sentence = "The museum west wing sculpture garden attracts visitors."
+    assert rule_tag(sentence, f"{first} {second}", [first, second]) == "MULTI_PASSAGE"
+    assert rule_tag(sentence, f"{first}\n\n{second}") == "MULTI_PASSAGE"
+    assert rule_tag(sentence, f"{first} {second}", [f"{first} {second}"]) is None
+
+
+def test_ragtruth_loader_keeps_passage_boundaries() -> None:
+    source = {"question": "Who?", "passages": "passage 1:Ann came.\n\npassage 2:Bob\n\nleft."}
+    assert _passage_list(source) == ("Ann came.", "Bob\n\nleft.")
+    assert _passage_list("One document.") == ("One document.",)
+
+
+def test_threshold_search_tries_every_score_boundary() -> None:
+    # All scores but one lie far below the first step of a 101-point grid.
+    scores, labels = [0.001, 0.002, 0.003, 0.004, 1.0], [False, False, True, True, True]
+    assert 0.002 < choose_threshold(labels, scores) <= 0.003
+    grid = choose_threshold(labels, scores, 101)
+    assert not 0.002 < grid <= 0.003
 
 
 def test_negation_rule_flags_polarity_cue() -> None:
