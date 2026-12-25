@@ -1,4 +1,4 @@
-"""Comment 1: HaluEval with a length baseline, control for task and length, and an automatic partial relabelling."""
+"""HaluEval: length baseline, control for task and length, and partial relabelling by exact match."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(HERE + "/common.py", encoding="utf-8").read())
@@ -13,7 +13,7 @@ R["length_auc_population"] = {}
 for e in ("halu_eval", "halu_eval_single"):
     for t in ("QA", "Dialogue", "Summary"):
         q = SETS[e][SETS[e].task == t]; R["length_auc_population"][f"{e}/{t}"] = [int(q.uns.sum()), int((~q.uns).sum()), r3(auc(q.len, q.uns))[0]]
-# within-task contrast of label versions, then within task and length, with the SAME weights for both versions
+# within-task contrast of label versions, then within task and length, with the same weights for both versions
 BIN = lambda n: pd.cut(n, [0, 3, 6, 9, 12, 16, 22, 10**6], labels=False).astype(int).astype(str)
 for d in (o_, x_): d["g_task"] = d.task; d["g_tl"] = d.task + "|" + BIN(d.len)
 def std(d, v, col, w, W=None):
@@ -39,7 +39,7 @@ d = sub(c, "halu_eval_single"); W = weights(d.doc, NB, 43); g = (d.task + d.fine
 for v in VS + ["length", "lexical"]:
     x = d["score_" + v]; R["matched_exact"][v] = dict(crude=r3([auc(x, d.y)[0], *ci(auc(x, d.y, W))]), task=r3([sauc(x, d.y, d.task)[0], *ci(sauc(x, d.y, d.task, W))]), task_length=r3([sauc(x, d.y, g)[0], *ci(sauc(x, d.y, g, W))]))
 R["matched_pairs"] = int(sum((d.y & (g == k)).sum() * (~d.y & (g == k)).sum() for k in np.unique(g))); print(pd.DataFrame({k: {a: b[a][0] for a in b} for k, b in R["matched_exact"].items()}).T)
-# the same original outputs, corrected as far as identity allows: a sentence that also occurs word for word in the paired correct output, or in the evidence itself, is supported
+# a sentence that also occurs word for word in the paired correct output or in the evidence counts as supported
 H = P[P.set == "halu_eval"].copy(); nm = H.sentence.map(norm).str.lower(); right = H[~H.uns].assign(z=nm[~H.uns]).groupby("cl").z.apply(set).to_dict()
 H["copy_right"] = [z in right.get(k, ()) for z, k in zip(nm, H.cl)]; H["copy_ev"] = [len(z.split()) >= 5 and z.strip(' ."') in norm(x).lower() for z, x in zip(nm, H.ctx)]; H["copy"] = H.uns & (H.copy_right | H.copy_ev); u = H[H.uns & (H.nout > 1)]
 R["copies"] = {t: dict(n=int((u.task == t).sum()), right=int(u.copy_right[u.task == t].sum()), evidence=int(u.copy_ev[u.task == t].sum()), either=int(u["copy"][u.task == t].sum())) for t in ("QA", "Dialogue", "Summary")}

@@ -1,4 +1,4 @@
-"""Compare evidence-aggregation rules on the chunk scores saved by aggregation_run.py (reviewer comment 4).
+"""Compare evidence-aggregation rules on the chunk scores saved by aggregation_run.py.
 Usage: python aggregation_analysis.py SENTENCES.csv SCREENING.csv OUT.json KEY=FILE.jsonl ...
 Intervals: 95% percentile bootstrap, 2,000 draws over source passages; differences are paired with the maximum rule."""
 import sys, json, numpy as np, pandas as pd

@@ -1,26 +1,14 @@
-# Analyses of the revised paper (electronics-4783212)
+# Scripts for the results in the paper
 
-The results, with the table and figure numbers of the paper, are in `PAPER_RESULTS.md` at the top of the repository.
-This folder replaces `analysis_scripts/`, which is an earlier version.
-
-The labelling material and the file with a rule label for each sentence are added after the human check of the labels.
-
-## What is inside
-
-| Path | Content |
-|---|---|
-| `src/ragverifier/`, `configs/`, `tests/` | corrected MULTI_PASSAGE rule (best pair of all passages, passages from the dataset's structure) and "expanded evaluation" in place of "confirmatory" |
-| `revision_round2/r2_*.py` | statistics by source document, thresholds, HaluEval controls, tagger checks, deployment, ensembles |
-| `revision_round2/revision_analysis.py` | sentence length, hallucinated share, dataset characteristics, weights, unresolved errors |
-| `revision_round2/aggregation_*.py`, `split_analysis.py` | evidence-aggregation experiment |
-| `revision_round2/original_code_check/` | our scores against the authors' original code, with the results |
-| `revision_round2/results/`, `figures/` | saved outputs and figures of the paper |
+`PAPER_RESULTS.md`, at the top of the repository, lists the results by table and figure number.
+The saved outputs are in `results/`, the figures in `figures/`, and the comparison with the authors' original code in
+`original_code_check/`.
 
 ## Requirements
 
 Python 3.12 or later with numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, statsmodels 0.15.0, scikit-learn 1.10.0,
-matplotlib 3.11.2 and PyYAML 6.0.5 (the versions used for the check below). The scripts marked "models" also need
-PyTorch and transformers and download the pinned models.
+matplotlib 3.11.2 and PyYAML 6.0.5. The scripts marked "models" also need PyTorch and transformers, and they download
+the pinned models.
 
 `REPO` is the checkout. `DATA` holds the three public datasets at these commits:
 
@@ -30,13 +18,11 @@ PyTorch and transformers and download the pinned models.
 | `halu_eval` | RUCAIBox/HaluEval | `b7253db` |
 | `faithbench` | vectara/FaithBench | `cf89797` |
 
-The sampling seed is 17; every resampling step sets its own seed in the script. 
+The sampling seed is 17; every resampling step sets its own seed in the script.
 
 ## Commands
 
-Run inside `revision_round2/`. `OUT` is any new folder.
-
-Numbers that start with S are in the Supplementary Materials.
+Run inside `revision_round2/`. `OUT` is any new folder. Numbers that start with S are in the Supplementary Materials.
 
 | Command | Gives |
 |---|---|
@@ -47,7 +33,8 @@ Numbers that start with S are in the Supplementary Materials.
 | `python r2_deploy.py REPO DATA OUT` | Table S17, Section S2.1 |
 | `python r2_final.py REPO DATA OUT` | Tables 10, 11, Figure 6 |
 | `python revision_analysis.py REPO DATA OUT` | OUT/results.json: Tables S9, S10, S14, S15, S18, S19, Figures S2, S3 |
-| `python aggregation_run.py REPO VERIFIER OUT.jsonl N` (models) | chunk scores, saved in `results/agg_*.jsonl` and `results/split_*.jsonl` |
+| `python aggregation_run.py REPO VERIFIER OUT.jsonl N` (models) | chunk scores, saved in `results/agg_*.jsonl` |
+| `python aggregation_run.py REPO VERIFIER OUT.jsonl 999 OUT/sentences.csv` (models) | the same for sentences whose support is split over chunks, saved in `results/split_*.jsonl` |
 | `python aggregation_analysis.py OUT/sentences.csv REPO/outputs/merged/screening_all_sets.csv OUT/aggregation.json factcg=results/agg_factcg.jsonl minicheck_flan_t5=results/agg_minicheck_flan_t5.jsonl deberta_base_nli=results/agg_deberta_base_nli.jsonl` | Table S11a, Figure S4b (`sentences.csv` comes from `revision_analysis.py`) |
 | `python split_analysis.py OUT/sentences.csv OUT/split.json factcg:0.5796949080005288=results/split_factcg.jsonl,results/agg_factcg.jsonl minicheck_flan_t5:0.8957111760042608=results/split_minicheck_flan_t5.jsonl,results/agg_minicheck_flan_t5.jsonl` | Table S11b |
 | `python implicit_run.py REPO VERIFIER IN.csv OUT.csv` (models) | the 105 implicit_true sentences, saved in `implicit_factcg.csv` |
@@ -58,15 +45,11 @@ Numbers that start with S are in the Supplementary Materials.
 | `python fig_auroc.py REPO results OUTDIR` | Figures 3, 4, 6, S1 |
 | `python make_figures.py results/results.json results/aggregation.json OUTDIR` | Figures S2-S4 |
 
-The figure scripts write PDF files. The paper uses 600-dpi PNG images made from them (`pdftoppm -r 600 -png`).
+`fast_deberta.py` is a faster, equivalent form of the DeBERTa attention for the CPU. `aggregation_run.py` uses it, with
+bfloat16 weights, and `aggregation_analysis.py` prints the differences from the released scores.
 
-The random draw of the eight sentences in Table S16 has no script here; the sentences are quoted from the dataset.
-Tables 1-4, 8, S2, S12 and S20-S22 describe the study, its configuration or the released result files of the first
-run. Figures 5 and S5 are drawn by the plotting code that is already in the repository.
+The figure scripts write PNG files at 600 dpi. The files in `figures/` are the ones in the paper. They were converted from
+PDF versions of the same drawings, so a new drawing can differ slightly in spacing.
 
-## Check
-
-On 24 December 2026 every analysis script that needs no model was run again from the command line on the released scores.
-Each output file was byte-identical to the one in `results/`, and the tables generated from them equal those in the
-manuscript, except the MULTI_PASSAGE row of Table S14, for which `make_tables.py` wrote the count of the first rule. This was
-corrected on 25 December 2026, and all tables were compared with the paper again. The scripts marked "models" were not run again; their saved outputs are included.
+Tables 1-4, 8, S2, S12 and S20-S22 describe the study or use the result files of the first run. The sentences in Table S16
+are quoted from RAGTruth and have no script. Figures 5 and S5 are drawn by `scripts/03_paper.py`.

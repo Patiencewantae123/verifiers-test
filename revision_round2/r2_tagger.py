@@ -8,8 +8,7 @@ pk = types.ModuleType("rw"); pk.__path__ = [REPO + "/src/ragverifier"]; sys.modu
 ds_ = types.ModuleType("datasets"); ds_.load_dataset = None; sys.modules.setdefault("datasets", ds_)  # only the loader uses it
 T2 = importlib.import_module("rw.taxonomy"); D2 = importlib.import_module("rw.data")
 PASS = {k: D2._passage_list(v["source_info"]) for k, v in src.items()}
-# The rule of the published runs, kept here for comparison: it starts from the best single passage, looks for one
-# partner and finds the passages by their text markers.
+# MULTI_PASSAGE rule of the published runs, for comparison: best single passage plus one partner
 PM_ = re.compile(r"(?im)(?:^|\n)\s*passage\s*\d+\s*:")
 def published_multi_passage(t, x):
     b = list(PM_.finditer(x)); a = T2._content_terms(t)

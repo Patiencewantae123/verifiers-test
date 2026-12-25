@@ -11,8 +11,7 @@ from .schema import REPORT_TYPES, Example
 def choose_threshold(labels: Sequence[bool], scores: Sequence[float], candidates: int | None = None) -> float:
     """The threshold with the highest balanced accuracy (flag if score >= threshold).
 
-    By default every distinct boundary between scores is tried, so no useful threshold can be
-    missed. `candidates` restores the evenly spaced grid of the published runs (101).
+    Tries every distinct score boundary, or `candidates` evenly spaced thresholds.
     """
     if not labels or len(labels) != len(scores):
         raise ValueError("Threshold tuning requires equally sized, non-empty labels and scores.")

@@ -1,4 +1,4 @@
-"""False alarms under each aggregation rule on every supported sentence with split support (reviewer comment 4).
+"""False alarms under each aggregation rule on every supported sentence with split support.
 Usage: python split_analysis.py SENTENCES.csv OUT.json KEY:THRESHOLD=SPLIT.jsonl,RANDOM.jsonl ...
 The threshold is the verifier's tuned one, unchanged. SPLIT holds all split supported sentences; RANDOM is the random sample,
 which gives recall and the false alarms on the other supported sentences. Intervals: 2,000 passage-level bootstrap draws."""

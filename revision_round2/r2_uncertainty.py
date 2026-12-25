@@ -1,4 +1,4 @@
-"""Comment 2 (and 4): document-level uncertainty, simultaneous comparisons with the best, multiple tests."""
+"""Document-level uncertainty, simultaneous comparisons with the best, multiple tests."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(HERE + "/common.py", encoding="utf-8").read())
@@ -89,7 +89,7 @@ for e in SETS4:
     for lo, hi in (("llm_judge", "llm_judge_logprob"), ("llm_judge_logprob", "bespoke_minicheck_q4")): x = a[hi][1] - a[lo][1]; o.append(dict(set=e, hi=hi, lo=lo, diff=r3([a[hi][0] - a[lo][0], *ci(x)]), p=bp(x)))
 for x, h in zip(o, holm([x["p"] for x in o])): x["p_holm"] = float(h); print(x)
 R["judges"] = o
-# comment 4: sentences and documents that the screening sample never used
+# sentences and documents that the screening sample never used
 R["unseen"] = {}
 for e in ("ragtruth_test", "halu_eval_single", "faithbench"):
     z = s[s.eval_set.str.startswith(e[:4])]; g = sub(c, e); nd, nsn = ~g.doc.isin(set(z.doc)), ~g.example_id.isin(set(z.example_id)); o = R["unseen"][e] = {}

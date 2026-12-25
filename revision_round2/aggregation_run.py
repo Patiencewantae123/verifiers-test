@@ -1,8 +1,5 @@
-"""Evidence-aggregation experiment (reviewer comment 4).
-
-Re-scores sentences whose evidence needs more than one chunk and keeps every chunk score, so
-that aggregation rules can be compared with the same weights. Uses the repository's own
-adapters and pinned model revisions. Usage: python aggregation_run.py REPO VERIFIER OUT.jsonl [N [SENTENCES.csv]]
+"""Score sentences with multi-chunk evidence and keep the score of every chunk.
+Usage: python aggregation_run.py REPO VERIFIER OUT.jsonl [N [SENTENCES.csv]]
 """
 import json, random, sys, time, types, importlib, os
 import pandas as pd, torch, yaml
@@ -16,7 +13,7 @@ make = {"factcg": V.SequenceClassifierScorer, "nli": V.SequenceClassifierScorer,
         "alignscore": V.AlignScoreScorer}[cfg["kind"]]
 S = make(cfg); S.place()
 if cfg["kind"] in ("factcg", "nli"): sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fast_deberta; fast_deberta.patch()
-S.model = S.model.to(torch.bfloat16)   # CPU speed; the maximum rule is checked against the released scores
+S.model = S.model.to(torch.bfloat16)   # faster on a CPU
 if cfg["kind"] == "nli":
     lab = {k.lower(): int(v) for k, v in S.model.config.label2id.items()}
     def fwd(batch):
@@ -37,9 +34,9 @@ done = set()
 if os.path.exists(OUT): done = {json.loads(l)["example_id"] for l in open(OUT)}
 rows = [r for r in d.itertuples() if len(S.chunks(r.context)) > 1]
 print(KEY, "to score", len(rows), "inputs", sum(len(S.chunks(r.context)) for r in rows), flush=True)
-random.Random(20261224).shuffle(rows)   # a fixed order, so that the first N are a random sample
+random.Random(20261224).shuffle(rows)   # the first N are a random sample
 real_chunks = S.chunks
-if len(sys.argv) > 5:                   # every supported sentence whose support is split over chunks (list from revision_analysis.py)
+if len(sys.argv) > 5:                   # supported sentences with split support, from revision_analysis.py
     sp = pd.read_csv(sys.argv[5]).query("eval_set in ['ragtruth_test', 'faithbench'] and y == 0"); sp = set(sp.example_id[sp["split_" + KEY] == True]); rows = [r for r in rows if r.example_id in sp]
 if len(sys.argv) > 4: rows = rows[:int(sys.argv[4])]
 rows = [r for r in rows if r.example_id not in done]

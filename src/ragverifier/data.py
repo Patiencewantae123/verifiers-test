@@ -45,11 +45,7 @@ def _passages(source_info: Any) -> str:
 
 
 def _passage_list(source_info: Any) -> tuple[str, ...]:
-    """The retrieved passages as separate strings, so that later steps need no text markers.
-
-    RAGTruth stores its QA passages in one string. Splitting it is this loader's job, because
-    the format is this dataset's; summaries and data-to-text records are a single passage.
-    """
+    """The retrieved passages as separate strings. RAGTruth stores its QA passages in one string."""
     body = source_info.get("passages") if isinstance(source_info, dict) else None
     if isinstance(body, (list, tuple)):
         return tuple(str(passage) for passage in body)

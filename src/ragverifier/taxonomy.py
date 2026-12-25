@@ -155,20 +155,14 @@ def _negation_conflict(sentence: str, context: str) -> bool:
 
 
 def split_passages(context: str) -> tuple[str, ...]:
-    """Fallback when the caller has no passage list: blank-line-separated blocks.
-
-    Loaders should pass the passages themselves (`Example.passages`), because only they know
-    where one retrieved passage ends and the next begins.
-    """
+    """Blocks separated by blank lines, used when no passage list is given."""
     return tuple(block.strip() for block in re.split(r"\n\s*\n", context) if block.strip())
 
 
 def best_passage_pair(sentence: str, passages: Sequence[str]) -> tuple[float, float, int]:
     """Coverage of the sentence's content words by its best passage and by its best pair.
 
-    Every pair is compared, so the pair is the one with the greatest combined coverage, not
-    the two passages that cover most on their own. The third value is the smaller of the
-    numbers of words that each member of the pair adds to the other.
+    The third value is the smaller number of words that one member of the pair adds to the other.
     """
     terms = _content_terms(sentence)
     if not terms or not passages:

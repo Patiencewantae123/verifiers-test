@@ -1,14 +1,13 @@
-"""Shared loading code for the second-round analyses: REPO DATASETS OUTDIR on the command line.
+"""Shared loading code. Command line: REPO DATASETS OUTDIR.
 
-It runs the loading part of revision_analysis.py (every sentence of the three datasets, matched to the
-released scores) and adds `doc`, the identity of the evidence text itself. Two HaluEval items that
-use the same knowledge text are therefore one source document. All intervals resample documents.
+Runs the loading part of revision_analysis.py and adds `doc`, the source document. HaluEval items
+with the same knowledge text count as one document.
 """
 import os, sys
 HERE = globals().get("HERE") or os.path.dirname(os.path.abspath(__file__))
 _p = HERE + "/revision_analysis.py"
 _text = open(_p, encoding="utf-8").read()
-exec(_text.split("# ------------------------------------------------------------ comment 1: length")[0])
+exec(_text.split("# Sentence length")[0])
 norm = lambda x: re.sub(r"\s+", " ", str(x)).strip()
 _know = {}
 for _t in ("qa", "dialogue", "summarization"):
@@ -25,7 +24,7 @@ NAMES = dict(pd.concat([pd.read_csv(f"{REPO}/outputs/merged/{f}_verifiers.csv")[
 NAMES.update(lexical="Lexical novelty baseline", length="Length-only baseline")
 PARAM = pd.read_csv(REPO + "/outputs/merged/screening_verifiers.csv").set_index("verifier").params
 PARAM = {k: float(v[:-1]) * (1000 if v.endswith("B") else 1) for k, v in PARAM.items()}
-TRAINED = {"lettucedetect_large", "lettucedetect_v2"}      # trained on RAGTruth: excluded from every average, rank and test
+TRAINED = {"lettucedetect_large", "lettucedetect_v2"}      # trained on RAGTruth, left out of averages, ranks and tests
 FAIR25 = F25; FAIR9 = FAIR; NB = 10000
 def weights(cl, n=None, seed=17):
     n = n or NB; u, inv = np.unique(np.asarray(cl, str), return_inverse=True); g = np.random.default_rng(seed)

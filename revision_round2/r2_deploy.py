@@ -1,4 +1,4 @@
-"""Comment 7: strict source support, consistent exclusions, precision and recall over prevalences and thresholds."""
+"""Strict source support, precision and recall over prevalences and thresholds."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(HERE + "/common.py", encoding="utf-8").read())

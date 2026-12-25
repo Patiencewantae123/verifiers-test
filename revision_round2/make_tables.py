@@ -1,4 +1,4 @@
-"""Write the LaTeX table bodies from results.json (and aggregation.json, when present).
+"""LaTeX tables built from results.json and aggregation.json.
 Usage: python make_tables.py RESULTS.json AGG.json OUT.json [SPLIT.json]"""
 import json, os, sys
 r = json.load(open(sys.argv[1])); T = {}

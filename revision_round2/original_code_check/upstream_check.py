@@ -1,4 +1,4 @@
-"""Compare the released scores with the authors' own inference code (reviewer 2, comment 8).
+"""Compare the released scores with the authors' own inference code.
 
 Usage: python upstream_check.py REPO UPSTREAM_DIR KEY OUT.csv
 UPSTREAM_DIR holds clones of MiniCheck (b58b9fa), AlignScore (a0936d5) and FactCG (41f1854); LettuceDetect is the
@@ -24,8 +24,7 @@ def pin(cls):
     cls.from_pretrained = classmethod(g)
 for n in ("AutoConfig", "AutoTokenizer", "AutoModelForSequenceClassification", "AutoModelForSeq2SeqLM", "AutoModelForTokenClassification", "AutoModel"):
     pin(getattr(transformers, n))
-# SAMECHUNK=1 repeats the comparison for the sentences that differed, feeding this study's evidence chunks to the authors' model
-# code: if the differences vanish, they come from chunk borders alone.
+# SAMECHUNK=1 repeats the comparison for the sentences that differed, with this study's evidence chunks
 SAME = os.environ.get("SAMECHUNK")
 if SAME:
     sys.path.insert(0, REPO + "/src"); from ragverifier.sentences import split_sentences_with_offsets; from ragverifier.verifiers import split_into_chunks, word_token_count, word_count

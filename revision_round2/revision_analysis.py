@@ -1,7 +1,5 @@
-"""Analyses added for the reviewer's eight comments. No verifier is re-run here.
-
-Inputs: the public repository (branch test-2) and the three datasets at the commits pinned in
-configs/01_diagnose.yaml. Usage: python revision_analysis.py REPO DATASETS OUTDIR
+"""Sentence length, hallucinated share, dataset profile, weights and tagger rules, from the saved scores.
+Usage: python revision_analysis.py REPO DATASETS OUTDIR
 Intervals: 95% percentile bootstrap, 2,000 draws, resampling source passages, not sentences.
 """
 import sys, re, json, types, importlib, itertools, hashlib, os, warnings
@@ -17,7 +15,7 @@ split, terms = S.split_sentences_with_offsets, T._content_terms
 ct = lru_cache(None)(lambda x: terms(x)); D = 2000; RES = {}
 def r3(x): return [round(float(v), 4) for v in np.atleast_1d(x)]
 
-# ------------------------------------------------------------ data: every sentence, with span cover
+# Data: every sentence, with span cover
 WT = re.compile(r"\w+(?:[-'’.,]\w+)*")
 def cover(text, b, e, spans):
     t = [(b + m.start(), b + m.end()) for m in WT.finditer(text[b:e])]
@@ -75,7 +73,7 @@ VS = [x[6:] for x in c if x.startswith("score_")]; FAIR = [v for v in VS if v !=
 F25 = [x[6:] for x in s if x.startswith("score_") and "lettucedetect" not in x]
 NAME = dict(pd.read_csv(REPO + "/outputs/merged/confirmatory_verifiers.csv")[["verifier", "name"]].values)
 
-# ------------------------------------------------------------ statistics
+# Statistics
 def W_for(cl, seed=17):
     u, inv = np.unique(np.asarray(cl, str), return_inverse=True); g = np.random.default_rng(seed)
     return np.stack([np.bincount(g.integers(0, len(u), len(u)), minlength=len(u)) for _ in range(D)]).astype(np.float32)[:, inv]
@@ -105,7 +103,7 @@ def Rc(d, v, W): q = d.y.values; return rate(d["flag_" + v].values[q], None if W
 def Fp(d, v, W): q = ~d.y.values; return rate(d["flag_" + v].values[q], None if W is None else W[:, q])
 sub = lambda d, e: d[d.eval_set == e].reset_index(drop=True)
 
-# ------------------------------------------------------------ comment 1: length
+# Sentence length
 R = RES["length"] = {}
 for e, d in SETS.items():
     W = W_for(d.cl) if len(d) < 30000 else None; d = d.assign(lb=CUT(d.len)); o = {}
@@ -122,7 +120,7 @@ for e in SETS:
         o["matched"][v] = dict(crude=r3(a0), matched=r3([a1[0], *ci(b)]), diff=r3([a1[0] - a0[0], *ci(b - auc(x, d.y, W))]), bins=[r3(auc(x[d.lb == l], d.y[d.lb == l]))[0] for l in LABS])
     o["matched_median"] = r3([np.median([auc(d["score_" + v], d.y)[0] for v in FAIR]), np.median([sauc(d["score_" + v], d.y, g)[0] for v in FAIR])])
 
-# ------------------------------------------------------------ comment 2: hallucinated share of the sentence
+# Hallucinated share of the sentence
 R = RES["share"] = {}
 GR = ["<=1/3", "1/3-2/3", "2/3-<1", "entire"]
 for e in ("ragtruth_test", "faithbench"):
@@ -139,7 +137,7 @@ for e in ("ragtruth_test", "faithbench"):
 h = P[(P.set == "halu_eval") & (P.task == "Dialogue") ]; ri = h[~h.uns].groupby("cl").sentence.apply(set).to_dict(); m = h[h.uns & (h.nout > 1)]
 RES["dialogue_verbatim_noise"] = [int(sum(a in ri.get(b, ()) for a, b in zip(m.sentence, m.cl))), len(m)]
 
-# ------------------------------------------------------------ comment 3: datasets
+# Datasets
 R = RES["data"] = {}
 cwf = lru_cache(None)(lambda x: len(x.split()))
 def desc(d):
@@ -167,7 +165,7 @@ u = d[d.y & d["cov"].notna()]; p = d[~d.y]
 RES["reg"] = dict(rt_recall=fit(u[u.fb == 0], ["cov10", "loglen", "nov10", "conflict", "typed", "d2t", "qa"]), fb_recall=fit(u[u.fb == 1], ["cov10", "loglen", "nov10", "conflict", "typed"]), rt_fpr=fit(p[p.fb == 0], ["loglen", "nov10", "logctx", "d2t", "qa"]), fb_fpr=fit(p[p.fb == 1], ["loglen", "nov10", "logctx"]),
     gap_crude=fit(u[u.task == "Summary"], ["fb"]), gap_adj=fit(u[u.task == "Summary"], ["fb", "loglen", "nov10", "cov10", "conflict", "typed", "logctx"], ["fb"]))
 
-# ------------------------------------------------------------ comment 4: evidence split over chunks
+# Evidence split over chunks
 CH = dict(minicheck_flan_t5=lambda x: V_.split_into_chunks(x, 500, V_.word_count), factcg=lambda x: V_.split_into_chunks(x, 550, V_.word_token_count, joiner="\n"), alignscore_large=V_.alignscore_chunks)
 CH = {k: lru_cache(None)(f) for k, f in CH.items()}
 def parts(t, ps):
@@ -184,7 +182,7 @@ for k, f in CH.items():
         m = sm.GLM(x, X, family=sm.families.Binomial()).fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(g.cl)[0]})
         o[v] = dict(split=r3(x[dp].mean())[0], single=r3(x[~dp].mean())[0], diff=r3([a, *ci(b)]), did=r3([base[0] - a, *ci(base[1] - b)]), aOR=r3([np.exp(m.params["split"]), *np.exp(m.conf_int().loc["split"])]))
 
-# ------------------------------------------------------------ comment 5: weights and fixed FPR
+# Weights and fixed FPR
 PI = {e: float(SETS[e].uns.mean()) for e in SETS}; RES["pi"] = PI
 def tpr_at(x, y, a):
     o = np.argsort(-x, kind="stable"); z = x[o]; tp = np.cumsum(y[o]) / y.sum(); fp = np.cumsum(~y[o]) / (~y).sum(); l = np.r_[z[1:] != z[:-1], True]; q = l & (fp <= a + 1e-12)
@@ -219,9 +217,8 @@ for w in WG:
     m = np.median([R[v][str(w)]["ragtruth_test"] for v in FAIR], 0); b = R["bespoke_minicheck_q4"][str(w)]["ragtruth_test"]; ob = {v: w * R[v][str(w)]["ragtruth_test"][0] + (1 - w) * (1 - R[v][str(w)]["ragtruth_test"][1]) for v in FAIR}
     RES["weight_summary"][str(w)] = dict(cost_ratio=r3(w / (1 - w) * (1 - pi) / pi)[0], median=r3([*m, prec(*m)]), bespoke=r3([*b, prec(*b)]), top3=sorted(ob, key=lambda k: -ob[k])[:3], bespoke_rank={e: rank_of("bespoke_minicheck_q4", e, w) for e in ("ragtruth_test", *O)}, **{e: r3(np.median([R[v][str(w)][e] for v in FAIR], 0)) for e in O})
 
-# ------------------------------------------------------------ comment 6: tagger
-# This script checks the tagger of the published runs, so it keeps that version of the MULTI_PASSAGE rule: it starts
-# from the best single passage and reads the passages from text markers. r2_tagger.py checks the corrected rule.
+# Tagger
+# MULTI_PASSAGE rule of the published runs; r2_tagger.py has the corrected rule
 PM = re.compile(r"(?im)(?:^|\n)\s*passage\s*\d+\s*:")
 def published_multi_passage(t, x):
     b = list(PM.finditer(x)); a = terms(t)
@@ -261,7 +258,7 @@ d = Q[Q.set == "ragtruth_test"]; qa = d[d.task == "QA"]; cnt = lambda z, g: [int
 R["negation_sweep"] = {str(t): cnt(np.array([neg(a, b, t) for a, b in zip(d.sentence, d.ctx)]), d) for t in (.3, .4, .5, .6, .7)}
 R["multi_sweep"] = {f"{lo}/{hi}": cnt(np.array([mpr(a, b, lo, hi) for a, b in zip(qa.sentence, qa.ctx)]), qa) for lo, hi in ((.5, .8), (.6, .8), (.6, .7), (.7, .7), (.8, .8), (.9, .9))}; R["qa_n"] = [int(qa.uns.sum()), int((~qa.uns).sum())]
 
-# ------------------------------------------------------------ comment 7: unresolved
+# Unresolved
 R = RES["unresolved"] = {}; FL = ["flag_" + v for v in FAIR]; c["nf"] = c[FL].sum(axis=1); med = lambda g: r3(np.median(g[FL].mean()))[0] if len(g) else None
 for e in SETS:
     d = sub(c, e); d = d[d.y].reset_index(drop=True); U = (d.error_type == "UNRESOLVED").values; o = R[e] = {}; W = W_for(d.cl)
@@ -274,11 +271,11 @@ for e in SETS:
 g = sub(c, "ragtruth_test"); g = g[g.y & (g.error_type == "UNRESOLVED")]; dn = g.due_null.astype(bool); R["due_null"] = dict(n=int(dn.sum()), of=len(g), share_d2t=r3(dn[g.task == "Data2txt"].mean())[0], recall=[med(g[dn]), med(g[~dn & (g.task == "Data2txt")])])
 g = g[g.task == "QA"]; bu = np.array([parts(t, ps_(x))[1] for t, x in zip(g.sentence, g.context)]); R["qa_coverage"] = dict(low=[int((bu < .5).sum()), med(g[bu < .5])], high=[int((bu >= .5).sum()), med(g[bu >= .5])])
 
-# ------------------------------------------------------------ comment 8: evidence that is silent on a true claim
+# Evidence that is silent on a true claim
 d = sub(c, "ragtruth_test"); im = (d.implicit.astype(bool) & ~d.y).values; ot = ~d.y.values & ~im; W = W_for(d.cl)
 RES["implicit"] = dict(test=[int(SETS["ragtruth_test"].implicit.sum()), int((~SETS["ragtruth_test"].uns).sum())], train=int(P[P.set == "ragtruth_train"].implicit.sum()), scored=int(im.sum()), fpr_implicit=med(d[im]), fpr_other=med(d[ot]), diff_ci=r3(ci(np.median([rate(d["flag_" + v].values[im], W[:, im]) - rate(d["flag_" + v].values[ot], W[:, ot]) for v in FAIR], 0))))
 
-# ------------------------------------------------------------ headline comparisons with passage-level intervals
+# Headline comparisons with passage-level intervals
 R = RES["clustered"] = {}
 for e in ("ragtruth_test", "halu_eval_single", "faithbench"):
     d = sub(c, e); W = W_for(d.cl); a = {v: (auc(d["score_" + v], d.y)[0], auc(d["score_" + v], d.y, W)) for v in VS}; a["lexical"] = (auc(d.nov, d.y)[0], auc(d.nov, d.y, W)); best = max(FAIR, key=lambda v: a[v][0])

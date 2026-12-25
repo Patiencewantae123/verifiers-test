@@ -34,8 +34,7 @@ datasets:
 
 validation:
   fraction: 0.1
-  # 101 = the evenly spaced grid of the published runs. Set to null to try every distinct
-  # score boundary, as in the document-grouped analysis of the revised manuscript.
+  # 101 evenly spaced thresholds; null tries every distinct score boundary
   threshold_candidates: 101
 
 # LLM tagger and judge: any OpenAI-compatible /chat/completions endpoint, including a

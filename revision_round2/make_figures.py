@@ -1,11 +1,9 @@
-"""Draw the new figures from results.json (and aggregation.json). Usage: python make_figures.py RESULTS.json AGG.json OUTDIR"""
+"""Figures S2, S3 and S4. Usage: python make_figures.py RESULTS.json AGG.json OUTDIR"""
 import json, os, sys, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np
 r = json.load(open(sys.argv[1])); OUT = sys.argv[3]; os.makedirs(OUT, exist_ok=True)
-if "check_figure" not in globals():        # plain matplotlib when the style helpers are not loaded
-    plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False, "pdf.fonttype": 42, "savefig.bbox": "tight"})
-    check_figure = lambda *a, **k: None; panel_letter = lambda ax, s: ax.text(-0.16, 1.04, s, transform=ax.transAxes, fontweight="bold", fontsize=10)
-else: apply_figure_style(sizes=(9, 8, 7))
+plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False, "savefig.bbox": "tight"})
+def panel_letter(ax, s): ax.text(-0.16, 1.04, s, transform=ax.transAxes, fontweight="bold", fontsize=10)
 SETS = [("ragtruth_test", "RAGTruth", "#0072B2", "o", "-"), ("halu_eval", "HaluEval (output labels)", "#D55E00", "s", "--"), ("halu_eval_single", "HaluEval (exact labels)", "#009E73", "^", "-."), ("faithbench", "FaithBench", "#8A4B7D", "D", ":")]
 NAME = {"bespoke_minicheck_q4": "Bespoke-MiniCheck-7B (Q4)", "lettucedetect_large": "LettuceDetect-large†", "factcg": "FactCG-DeBERTa", "minicheck_flan_t5": "MiniCheck-Flan-T5", "minicheck_deberta": "MiniCheck-DeBERTa", "alignscore_large": "AlignScore-large", "hhem": "HHEM-2.1-Open", "modernbert_large_zeroshot": "ModernBERT-large zero-shot v2", "deberta_large_zeroshot": "DeBERTa-large zero-shot v2", "deberta_long_nli": "DeBERTa-base long NLI"}
 BINS = ["1-10", "11-20", "21-30", ">30"]; LAB = ["1–10", "11–20", "21–30", ">30"]
@@ -28,13 +26,7 @@ for j, (s, nm, c, m, ls) in enumerate(SETS):
     if j: ax.set_yticklabels([])
 axs[0].set_ylabel("Median over verifiers"); axs[0].text(-0.36, 1.06, "b", transform=axs[0].transAxes, fontweight="bold", fontsize=10); fig.text(0.5, 0.015, "Sentence length (words)", ha="center", fontsize=9)
 axs[1].legend(*axs[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(1.0, -0.28), ncol=3)
-# Shows: Sentence length: line plots by length bin for four test sets. The unsupported rate climbs steeply only on the two HaluEval versions; on RAGTruth and FaithBench detection shows no consistent trend.
-# Methods:
-# 1. Shares of unsupported sentences use every sentence of each set, in four word-count bins.
-# 2. AUROC, recall and false-positive rate are medians over nine confirmatory verifiers not trained on RAGTruth, at the RAGTruth-tuned threshold.
-# 3. Bars are 95% bootstrap intervals over source passages (Wilson intervals for HaluEval in panel a).
-# 4. Bins with fewer than ten sentences of either class are left out of panel b.
-f = OUT + "/figure_length.pdf"; fig.savefig(f); check_figure(fig, f, final_width_in=7.2, min_pt=7, pictures=False); fig.savefig(OUT + "/figure_length.png", dpi=150); plt.close(fig)
+fig.savefig(OUT + "/figure_length.png", dpi=600); plt.close(fig)
 
 V = r["share"]["ragtruth_test"]["verifiers"]; order = sorted(V, key=lambda v: V[v]["diff"][0])
 fig, ax = plt.subplots(1, 2, figsize=(7.0, 3.1), sharey=True, sharex=True, gridspec_kw={"wspace": 0.08})
@@ -45,12 +37,7 @@ for a, (s, nm) in zip(ax, (("ragtruth_test", "RAGTruth"), ("faithbench", "FaithB
         a.errorbar(t[0], i, xerr=err(t), color="#0072B2", marker="o", mfc="#0072B2" if sig else "white", ms=5, lw=1.1, capsize=2)
     a.set_title(nm, fontsize=9, loc="left"); a.set_xlabel("Recall difference (entire − partial)")
 ax[0].set(yticks=range(len(order)), yticklabels=[NAME[v] for v in order], ylim=(-0.6, len(order) - 0.4)); panel_letter(ax[0], "a"); panel_letter(ax[1], "b")
-# Shows: Hallucinated share: dot plot of recall on entirely minus partially hallucinated sentences, ten verifiers, RAGTruth and FaithBench. On RAGTruth four verifiers miss entire hallucinations more often and two catch them more often.
-# Methods:
-# 1. A sentence is entirely hallucinated when every word lies inside a human hallucination span, otherwise partially.
-# 2. Recall is taken at each verifier's RAGTruth-tuned threshold in the confirmatory run.
-# 3. Bars are 95% bootstrap intervals over source passages; filled points mark intervals that exclude zero.
-f = OUT + "/figure_share.pdf"; fig.savefig(f); check_figure(fig, f, final_width_in=7.2, min_pt=7, pictures=False); fig.savefig(OUT + "/figure_share.png", dpi=150); plt.close(fig)
+fig.savefig(OUT + "/figure_share.png", dpi=600); plt.close(fig)
 
 if os.path.exists(sys.argv[2]):
     A = json.load(open(sys.argv[2])); S = r["split"]; from math import sqrt
@@ -72,9 +59,4 @@ if os.path.exists(sys.argv[2]):
         for i, (q, _) in enumerate(R):
             if q in t: b.errorbar(t[q][0], len(R) - 1 - i + (0.22, 0, -0.22)[j], xerr=np.abs(err(t[q])), color=c, marker=mk, ms=4.5, lw=1, capsize=1.5, label=nm if first else None); first = False
     b.set(yticks=range(len(R)), yticklabels=[l for _, l in R][::-1], ylim=(-0.6, len(R) - 0.4), xlabel="AUROC difference from the maximum rule"); b.legend(loc="upper center", bbox_to_anchor=(0.4, -0.2), ncol=3, fontsize=7, columnspacing=1); panel_letter(b, "b")
-    # Shows: Evidence aggregation: false-positive rate for split and not-split support, and AUROC difference of each rule from the maximum. False alarms are higher on split support for all three chunking verifiers.
-    # Methods:
-    # 1. Panel a uses released scores of supported sentences with multi-chunk evidence; support is split when all chunks together cover the sentence's content words better than any one chunk.
-    # 2. Panel b re-scores a fixed random sample of sentences with multi-chunk evidence and combines the chunk scores with each rule.
-    # 3. Bars are 95% Wilson intervals in panel a and 95% paired bootstrap intervals over source passages in panel b.
-    f = OUT + "/figure_aggregation.pdf"; fig.savefig(f); check_figure(fig, f, final_width_in=7.2, min_pt=7, pictures=False); fig.savefig(OUT + "/figure_aggregation.png", dpi=150); plt.close(fig)
+    fig.savefig(OUT + "/figure_aggregation.png", dpi=600); plt.close(fig)

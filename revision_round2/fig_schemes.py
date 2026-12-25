@@ -1,8 +1,7 @@
-"""Figures 1 and 2 as vector graphics. Usage: python fig_schemes.py OUTDIR"""
+"""Figures 1 and 2. Usage: python fig_schemes.py OUTDIR"""
 import os, sys, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "axes.titlelocation": "left", "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False, "savefig.bbox": "tight", "pdf.fonttype": 42})
-def check_figure(*a, **k): pass   # the layout check used while drawing is not needed to redraw
+plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "axes.titlelocation": "left", "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False, "savefig.bbox": "tight"})
 def panel_letter(ax, s, dx=-0.18, dy=1.02): ax.text(dx, dy, s, transform=ax.transAxes, fontweight="bold", fontsize=10)
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 import matplotlib.pyplot as plt
@@ -18,7 +17,7 @@ def arrow(ax, *p, c="#444444"):
     for a, b in zip(p[:-2], p[1:-1]): ax.plot([a[0], b[0]], [a[1], b[1]], color=c, lw=1.1, solid_capstyle="round")
     ax.add_patch(FancyArrowPatch(p[-2], p[-1], arrowstyle="-|>", mutation_scale=9, color=c, lw=1.1, shrinkA=0, shrinkB=0))
 B = dict(fontweight="bold")
-# ---------------------------------------------------------------- Figure 1
+# Figure 1
 fig, ax = canvas(7.2, 4.05); X = [0.05, 1.98, 3.76, 5.52]; T = 3.9
 for x, w, l, t in zip(X, (1.72, 1.55, 1.55, 1.63), "abcd", ("Input", "Sentence labels", "Verification", "Evaluation")): txt(ax, x, T, f"({l}) {t}", 10, **B)
 box(ax, X[0], 2.62, 1.72, 1.08, BL); txt(ax, .13, 3.56, "Evidence $c$", 8.5, **B)
@@ -44,12 +43,8 @@ box(ax, X[3], 2.17, 1.63, 1.53, GY); txt(ax, 5.59, 3.56, "Error-type tagger", 8,
 arrow(ax, (3.53, .575), (3.645, .575), (3.645, .2), (5.415, .2), (5.415, 2.9), (5.515, 2.9), c=RD[1]); txt(ax, 4.53, .10, "sentences labelled unsupported", 7.4, "center", color=RD[1])
 box(ax, X[3], .42, 1.63, 1.56, GN); txt(ax, 5.59, 1.84, "Compare flag and label", 8, **B); txt(ax, 5.59, 1.69, "AUROC and AUPRC\nBalanced accuracy\nPrecision at the natural\nrate of errors\nRecall by error type", 7.6, va="top")
 arrow(ax, (5.31, .82), (5.515, .82)); arrow(ax, (6.33, 2.17), (6.33, 1.99))
-# Shows: Diagnostic framework: flow diagram in four columns (input, sentence labels, verification, evaluation) that follows one supported and one unsupported example sentence.
-# Methods:
-# 1. Drawn by hand in code from the procedure of Section 3; the example is invented for illustration.
-# 2. The error-type tagger receives the sentences whose label is unsupported, as in the released code.
-fig.savefig(OUT + "/figure1_framework.pdf", bbox_inches=None); check_figure(fig, OUT + "/figure1_framework.pdf", final_width_in=7.2, min_pt=7, pictures=False); fig.savefig(OUT + "/figure1_framework.png", dpi=160, bbox_inches=None); plt.close(fig)
-# ---------------------------------------------------------------- Figure 2
+fig.savefig(OUT + "/figure1_framework.png", dpi=600, bbox_inches=None); plt.close(fig)
+# Figure 2
 fig, ax = canvas(7.2, 3.9); W = 2.05; X = [.78, 2.96, 5.12]
 heads = [("a", "Encoder classifier"), ("b", "Token classifier"), ("c", "Decoder judge")]
 for y, l in ((3.2, "Input"), (2.38, "Model"), (1.47, "Output\nhead"), (.62, "Score")): txt(ax, .05, y, l, 8.5, **B)
@@ -70,7 +65,4 @@ bars(X[0] + .1, (.36, .14, .08), ("supp.", "neutral", "contr."), (G_, N_, R_), .
 bars(X[1] + .12, (.05, .08, .40, .12, .06), ("$t_1$", "$t_2$", "$t_3$", "$t_4$", "$t_5$"), (N_, N_, R_, N_, N_), .16, .23); txt(ax, X[1] + 1.35, 1.52, "$p_j$ for each\ntoken of the\nsentence", 7.4)
 bars(X[2] + .2, (.16, .40), ("Yes", "No"), (G_, R_), .24, .45); txt(ax, X[2] + 1.22, 1.52, "probability of\nthe next token", 7.4)
 txt(ax, X[0], .13, "Two-class heads: supported or not", 7.4); txt(ax, X[1], .13, "Trained on RAGTruth", 7.4); txt(ax, X[2], .13, "Granite: P(Yes) is the risk", 7.4)
-# Shows: Verifier families: three columns (encoder classifier, token classifier, decoder judge), each from input over model and output head to the unsupported score.
-# Methods:
-# 1. Drawn by hand in code from the verifier implementations; bar heights are illustrative and are not data.
-fig.savefig(OUT + "/figure2_architectures.pdf", bbox_inches=None); check_figure(fig, OUT + "/figure2_architectures.pdf", final_width_in=7.2, min_pt=7, pictures=False); fig.savefig(OUT + "/figure2_architectures.png", dpi=160, bbox_inches=None); plt.close(fig)
+fig.savefig(OUT + "/figure2_architectures.png", dpi=600, bbox_inches=None); plt.close(fig)

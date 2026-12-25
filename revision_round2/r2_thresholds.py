@@ -1,4 +1,4 @@
-"""Comment 3: thresholds from all distinct score boundaries, cross-fitted by source document."""
+"""Thresholds from all distinct score boundaries, cross-fitted by source document."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(HERE + "/common.py", encoding="utf-8").read())

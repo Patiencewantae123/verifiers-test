@@ -1,4 +1,4 @@
-"""Score RAGTruth's true-but-not-in-evidence test sentences (reviewer comment 8) with one released verifier.
+"""Score RAGTruth's true-but-not-in-evidence test sentences with one released verifier.
 Usage: python implicit_run.py REPO VERIFIER implicit_test.csv OUT.csv"""
 import sys, types, importlib, torch, yaml, pandas as pd
 REPO, KEY, IN, OUT = sys.argv[1:5]
