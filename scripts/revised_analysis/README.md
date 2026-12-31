@@ -1,6 +1,6 @@
 # Analyses of the revised paper
 
-These scripts make the tables and figures in `results_revised/`. Their saved outputs are in
+These scripts make the tables in `results_revised/` and the figures in `figures/revised/`. Their saved outputs are in
 `results_revised/saved_outputs/`. `results_revised/PAPER_RESULTS.md` lists the results by table and figure number. The
 comparison with the authors' original code is in `results_revised/original_code_check/`.
 
@@ -50,8 +50,9 @@ folder. Numbers that start with S are in the Supplementary Materials.
 `fast_deberta.py` is a faster, equivalent form of the DeBERTa attention for the CPU. `aggregation_run.py` uses it, with
 bfloat16 weights, and `aggregation_analysis.py` prints the differences from the released scores.
 
-The figure scripts write PNG files at 600 dpi. The files in `results_revised/figures/` are the ones in the paper. They were converted from
-PDF versions of the same drawings, so a new drawing can differ slightly in spacing.
+The figure scripts write PNG files at 600 dpi, named by figure number. The files in `figures/revised/` are the ones in the
+paper. They were converted from PDF versions of the same drawings, so a new drawing can differ slightly in spacing. Use
+another folder as `OUTDIR` to keep them.
 
 Tables 1-4, 8, S2, S12 and S20-S22 describe the study or use the result files of the first run. The sentences in Table S16
 are quoted from RAGTruth and have no script. Figures 5 and S5 are drawn by `scripts/first_run/03_paper.py`.

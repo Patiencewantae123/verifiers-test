@@ -4,9 +4,10 @@
 | --- | --- |
 | `results_old/` | Results of the **first submission**, numbered as in that manuscript |
 | `results_revised/` | Results of the **revised paper** (version of 25 December 2026) and its Supplementary Materials, numbered as in those files |
+| `figures/old/`, `figures/revised/` | Figures of the two versions, each under its own figure numbers |
 | `scores/` | Verifier scores for every sentence. **Both versions use the same scores**: no verifier was run again for the main comparisons, only the analysis changed |
 
-Cite and copy numbers from `results_revised/` only. `not_in_paper/` holds the tables, charts and later experiments
+Cite and copy numbers from `results_revised/` only, and figures from `figures/revised/`. `not_in_paper/` holds the tables, charts and later experiments
 that neither version uses.
 
 ## Tables
@@ -33,6 +34,8 @@ The files are `results_old/tables/Table_N.csv` and `results_revised/tables/Table
 A few values differ by 0.001 between the versions because they were rounded from four decimals.
 
 ## Figures
+
+The files are `figures/old/Figure_N.png` and `figures/revised/Figure_N.png`.
 
 | Content | Old | Revised |
 | --- | --- | --- |

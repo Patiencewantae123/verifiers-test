@@ -43,7 +43,7 @@ box(ax, X[3], 2.17, 1.63, 1.53, GY); txt(ax, 5.59, 3.56, "Error-type tagger", 8,
 arrow(ax, (3.53, .575), (3.645, .575), (3.645, .2), (5.415, .2), (5.415, 2.9), (5.515, 2.9), c=RD[1]); txt(ax, 4.53, .10, "sentences labelled unsupported", 7.4, "center", color=RD[1])
 box(ax, X[3], .42, 1.63, 1.56, GN); txt(ax, 5.59, 1.84, "Compare flag and label", 8, **B); txt(ax, 5.59, 1.69, "AUROC and AUPRC\nBalanced accuracy\nPrecision at the natural\nrate of errors\nRecall by error type", 7.6, va="top")
 arrow(ax, (5.31, .82), (5.515, .82)); arrow(ax, (6.33, 2.17), (6.33, 1.99))
-fig.savefig(OUT + "/figure1_framework.png", dpi=600, bbox_inches=None); plt.close(fig)
+fig.savefig(OUT + "/Figure_1.png", dpi=600, bbox_inches=None); plt.close(fig)
 # Figure 2
 fig, ax = canvas(7.2, 3.9); W = 2.05; X = [.78, 2.96, 5.12]
 heads = [("a", "Encoder classifier"), ("b", "Token classifier"), ("c", "Decoder judge")]
@@ -65,4 +65,4 @@ bars(X[0] + .1, (.36, .14, .08), ("supp.", "neutral", "contr."), (G_, N_, R_), .
 bars(X[1] + .12, (.05, .08, .40, .12, .06), ("$t_1$", "$t_2$", "$t_3$", "$t_4$", "$t_5$"), (N_, N_, R_, N_, N_), .16, .23); txt(ax, X[1] + 1.35, 1.52, "$p_j$ for each\ntoken of the\nsentence", 7.4)
 bars(X[2] + .2, (.16, .40), ("Yes", "No"), (G_, R_), .24, .45); txt(ax, X[2] + 1.22, 1.52, "probability of\nthe next token", 7.4)
 txt(ax, X[0], .13, "Two-class heads: supported or not", 7.4); txt(ax, X[1], .13, "Trained on RAGTruth", 7.4); txt(ax, X[2], .13, "Granite: P(Yes) is the risk", 7.4)
-fig.savefig(OUT + "/figure2_architectures.png", dpi=600, bbox_inches=None); plt.close(fig)
+fig.savefig(OUT + "/Figure_2.png", dpi=600, bbox_inches=None); plt.close(fig)

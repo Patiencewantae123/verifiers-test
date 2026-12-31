@@ -26,7 +26,7 @@ for j, (s, nm, c, m, ls) in enumerate(SETS):
     if j: ax.set_yticklabels([])
 axs[0].set_ylabel("Median over verifiers"); axs[0].text(-0.36, 1.06, "b", transform=axs[0].transAxes, fontweight="bold", fontsize=10); fig.text(0.5, 0.015, "Sentence length (words)", ha="center", fontsize=9)
 axs[1].legend(*axs[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(1.0, -0.28), ncol=3)
-fig.savefig(OUT + "/figure_length.png", dpi=600); plt.close(fig)
+fig.savefig(OUT + "/Figure_S2.png", dpi=600); plt.close(fig)
 
 V = r["share"]["ragtruth_test"]["verifiers"]; order = sorted(V, key=lambda v: V[v]["diff"][0])
 fig, ax = plt.subplots(1, 2, figsize=(7.0, 3.1), sharey=True, sharex=True, gridspec_kw={"wspace": 0.08})
@@ -37,7 +37,7 @@ for a, (s, nm) in zip(ax, (("ragtruth_test", "RAGTruth"), ("faithbench", "FaithB
         a.errorbar(t[0], i, xerr=err(t), color="#0072B2", marker="o", mfc="#0072B2" if sig else "white", ms=5, lw=1.1, capsize=2)
     a.set_title(nm, fontsize=9, loc="left"); a.set_xlabel("Recall difference (entire − partial)")
 ax[0].set(yticks=range(len(order)), yticklabels=[NAME[v] for v in order], ylim=(-0.6, len(order) - 0.4)); panel_letter(ax[0], "a"); panel_letter(ax[1], "b")
-fig.savefig(OUT + "/figure_share.png", dpi=600); plt.close(fig)
+fig.savefig(OUT + "/Figure_S3.png", dpi=600); plt.close(fig)
 
 if os.path.exists(sys.argv[2]):
     A = json.load(open(sys.argv[2])); S = r["split"]; from math import sqrt
@@ -59,4 +59,4 @@ if os.path.exists(sys.argv[2]):
         for i, (q, _) in enumerate(R):
             if q in t: b.errorbar(t[q][0], len(R) - 1 - i + (0.22, 0, -0.22)[j], xerr=np.abs(err(t[q])), color=c, marker=mk, ms=4.5, lw=1, capsize=1.5, label=nm if first else None); first = False
     b.set(yticks=range(len(R)), yticklabels=[l for _, l in R][::-1], ylim=(-0.6, len(R) - 0.4), xlabel="AUROC difference from the maximum rule"); b.legend(loc="upper center", bbox_to_anchor=(0.4, -0.2), ncol=3, fontsize=7, columnspacing=1); panel_letter(b, "b")
-    fig.savefig(OUT + "/figure_aggregation.png", dpi=600); plt.close(fig)
+    fig.savefig(OUT + "/Figure_S4.png", dpi=600); plt.close(fig)

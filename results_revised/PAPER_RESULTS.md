@@ -4,7 +4,7 @@ Results of the paper and its Supplementary Materials (version of 25 December 202
 
 - The scripts are in `scripts/revised_analysis/` and their saved outputs in `results_revised/saved_outputs/`.
 - Items marked **First run** use the scores and tables in `scores/` and `results_old/tables/`.
-- Each table is also a CSV file in `tables/`, and each figure a PNG file in `figures/`.
+- Each table is also a CSV file in `tables/`, and each figure a PNG file in `figures/revised/`.
 - `results_old/` holds the results of the first submission. Its numbering and some values differ; [OLD_AND_REVISED.md](../OLD_AND_REVISED.md) compares the two.
 - Not included yet: the sentences of Table S16 and the labels for single sentences.
 
@@ -297,7 +297,7 @@ Source: `scripts/revised_analysis/r2_final.py`, `results_revised/saved_outputs/r
 
 Diagnostic framework on an illustrative example. (a) A generator answers question q from retrieved evidence c; sentence s_2 contradicts passage P2. (b) The response is segmented, and each sentence is labelled by its overlap with annotated hallucination spans (RAGTruth, FaithBench) or by its output's label (HaluEval). (c) Each verifier scores every evidence chunk–sentence pair, chunk scores are aggregated, and a threshold τ^\* tuned on RAGTruth validation data flags unsupported sentences. (d) Unsupported sentences are typed by an ordered rule cascade, and verifiers are evaluated by balanced accuracy, AUROC and per-type recall.
 
-![Figure 1](figures/Figure_1.png)
+![Figure 1](../figures/revised/Figure_1.png)
 
 Source: `scripts/revised_analysis/fig_schemes.py`. A drawing with an invented example.
 
@@ -305,7 +305,7 @@ Source: `scripts/revised_analysis/fig_schemes.py`. A drawing with an invented ex
 
 Verifier architectures. (a) Encoder cross-encoder: the evidence–sentence pair passes through L encoder layers, and a classification head on [CLS] gives the support score (NLI and grounding classifiers). (b) Token classifier: the head labels every token of the sentence, and the highest probability p_j of a hallucinated token is the score (LettuceDetect). (c) Decoder-only judge: the score is read from the probabilities of "Yes" and "No" as the next token (Equation (S8)).
 
-![Figure 2](figures/Figure_2.png)
+![Figure 2](../figures/revised/Figure_2.png)
 
 Source: `scripts/revised_analysis/fig_schemes.py`. A drawing.
 
@@ -313,7 +313,7 @@ Source: `scripts/revised_analysis/fig_schemes.py`. A drawing.
 
 AUROC of every verifier and both baselines on the four test sets (screening run, 400 + 400 sentences per set). Bars: 95% intervals from resampling source documents. Filled markers: verifiers that cannot be excluded as the best on that set at the 95% level; open markers: excluded. The two verifiers trained on RAGTruth and the two baselines are not compared.
 
-![Figure 3](figures/Figure_3.png)
+![Figure 3](../figures/revised/Figure_3.png)
 
 | Verifier | RAGTruth AUROC [95% CI] | HaluEval (output) AUROC [95% CI] | HaluEval (exact) AUROC [95% CI] | FaithBench AUROC [95% CI] |
 | --- | --- | --- | --- | --- |
@@ -353,7 +353,7 @@ Source: `scripts/revised_analysis/fig_auroc.py`, `results_revised/saved_outputs/
 
 HaluEval with output-level and exact labels (screening run, 25 verifiers not trained on RAGTruth). (a) Mean AUROC by task. The exact-label sample has too few summaries. (b) Difference in mean AUROC, exact minus output labels, over all sentence pairs, over pairs from the same task and over pairs with the same task and similar length; the last row compares the output-label sample before and after word-for-word copies are relabelled as supported. Bars: 95% intervals from resampling source documents; filled marker: interval excludes zero.
 
-![Figure 4](figures/Figure_4.png)
+![Figure 4](../figures/revised/Figure_4.png)
 
 (a) Mean AUROC of 25 verifiers
 
@@ -378,15 +378,15 @@ Source: `scripts/revised_analysis/fig_auroc.py`, `results_revised/saved_outputs/
 
 Error types assigned by the rule-based tagger to the 400 evaluated unsupported sentences of each set (screening run).
 
-![Figure 5](figures/Figure_5.png)
+![Figure 5](../figures/revised/Figure_5.png)
 
-Source: **First run.** `results_old/figures/Figure_5.png`, drawn by `scripts/first_run/03_paper.py`.
+Source: **First run.** `figures/old/Figure_5.png`, drawn by `scripts/first_run/03_paper.py`.
 
 ### Figure 6
 
 Precision and recall in the expanded evaluation. (a,b) Precision–recall curves at the natural rate of unsupported sentences; dots: RAGTruth-validation threshold; dotted line: uninformative score; bands: 95% intervals from resampling source documents, for Bespoke-MiniCheck-7B and FactCG-DeBERTa. (c) Precision on RAGTruth against the assumed rate of unsupported sentences at the tuned thresholds (circles) and, for Bespoke-MiniCheck-7B, at a false-positive rate of 1% (triangles). † Trained on RAGTruth.
 
-![Figure 6](figures/Figure_6.png)
+![Figure 6](../figures/revised/Figure_6.png)
 
 (a, b) Precision at four points of each curve. The full curves (99 points with intervals) are in the JSON file. The outlined dots are the precision and recall of Table 10.
 
@@ -889,7 +889,7 @@ Source: `scripts/revised_analysis/upstream_check.py` and the CSV files beside it
 
 Model size against AUROC in the screening run, for the 24 distinct models not trained on RAGTruth. Llama-3.1-8B is shown once, in its P(Yes) configuration. Lines join models of the same family. No correlation is significant after correction (Table S8).
 
-![Figure S1](figures/Figure_S1.png)
+![Figure S1](../figures/revised/Figure_S1.png)
 
 | Model | Parameters | RAGTruth AUROC | HaluEval (exact) AUROC | FaithBench AUROC |
 | --- | --- | --- | --- | --- |
@@ -924,7 +924,7 @@ Source: `scripts/revised_analysis/fig_auroc.py`, `results_revised/saved_outputs/
 
 Sentence length on the four test sets. (a) Share of sentences that are unsupported, over every sentence of each set. (b) AUROC (circles) and, at the RAGTruth-tuned threshold, recall (squares) and false-positive rate (triangles) by length: medians over the nine verifiers of the expanded evaluation that were not trained on RAGTruth. Bars: 95% intervals from resampling source passages (Wilson intervals for HaluEval in a). Bins with fewer than ten sentences of a class are left out of b.
 
-![Figure S2](figures/Figure_S2.png)
+![Figure S2](../figures/revised/Figure_S2.png)
 
 Both panels show the values of Table S9.
 
@@ -934,7 +934,7 @@ Source: `scripts/revised_analysis/make_figures.py`, `results_revised/saved_outpu
 
 Recall on entirely hallucinated sentences minus recall on partially hallucinated ones, by verifier, at the RAGTruth-tuned threshold (expanded evaluation). Points right of zero: entire hallucinations are easier. Bars: 95% intervals from resampling source passages; filled points: interval excludes zero. † Trained on RAGTruth.
 
-![Figure S3](figures/Figure_S3.png)
+![Figure S3](../figures/revised/Figure_S3.png)
 
 | Verifier | RAGTruth difference [95% CI] | FaithBench difference [95% CI] |
 | --- | --- | --- |
@@ -955,7 +955,7 @@ Source: `scripts/revised_analysis/make_figures.py`, `results_revised/saved_outpu
 
 Evidence aggregation. (a) False-positive rate on supported sentences with multi-chunk evidence, by whether support is split over chunks (filled) or not (open), from the released scores with 95% Wilson intervals. Bespoke-MiniCheck-7B, which reads the whole context, is shown on the same sentences. (b) AUROC of each aggregation rule minus that of the maximum on the re-scored random samples, with 95% paired bootstrap intervals over source passages. The conflict-aware rule needs a contradiction class.
 
-![Figure S4](figures/Figure_S4.png)
+![Figure S4](../figures/revised/Figure_S4.png)
 
 (a) False-positive rate on supported sentences
 
@@ -973,7 +973,7 @@ Source: `scripts/revised_analysis/make_figures.py`, `results_revised/saved_outpu
 
 Recall by the datasets' own human span labels at the tuned threshold for the verifiers of the expanded evaluation and the lexical baseline: RAGTruth conflict and baseless types (evident and subtle) and FaithBench intrinsic, extrinsic and unwanted hallucinations. Grey cells: fewer than 20 sentences. † Trained on RAGTruth.
 
-![Figure S5](figures/Figure_S5.png)
+![Figure S5](../figures/revised/Figure_S5.png)
 
 | Verifier | RAGTruth test: Evident Conflict (n = 573) | RAGTruth test: Subtle Conflict (n = 15) | RAGTruth test: Evident Baseless Info (n = 843) | RAGTruth test: Subtle Baseless Info (n = 61) | FaithBench: Intrinsic (n = 479) | FaithBench: Extrinsic (n = 233) | FaithBench: Unwanted, no subtype (n = 27) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -989,4 +989,4 @@ Recall by the datasets' own human span labels at the tuned threshold for the ver
 | AlignScore-large | 0.65 | 0.47 | 0.73 | 0.84 | 0.19 | 0.27 | 0.19 |
 | Lexical novelty baseline | 0.61 | 0.47 | 0.75 | 0.84 | 0.17 | 0.41 | 0.15 |
 
-Source: **First run.** `results_old/figures/Figure_A1.png`, drawn by `scripts/first_run/03_paper.py`; values in `results_old/tables/Figure_A1_values.csv`.
+Source: **First run.** `figures/old/Figure_A1.png`, drawn by `scripts/first_run/03_paper.py`; values in `results_old/tables/Figure_A1_values.csv`.

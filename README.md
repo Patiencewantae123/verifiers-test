@@ -16,9 +16,10 @@ larger samples.
 | Folder or file | Contents |
 | --- | --- |
 | **Results** | |
-| `results_revised/` | Tables, figures and saved outputs of the revised paper, under the numbers in the paper |
-| `results_old/` | Tables, figures and saved outputs of the first submission, under its own numbers |
-| `OLD_AND_REVISED.md` | Which old table became which new one, and what changed |
+| `figures/` | Figures of both versions: `revised/` for the revised paper, `old/` for the first submission, each under its own figure numbers |
+| `results_revised/` | Tables and saved outputs of the revised paper, under the numbers in the paper |
+| `results_old/` | Tables and saved outputs of the first submission, under its own numbers |
+| `OLD_AND_REVISED.md` | Which old table or figure became which new one, and what changed |
 | `scores/` | Verifier scores, used by both versions: `screening_run/` (27 verifiers), `expanded_run/` (10 verifiers, larger samples) and `merged/` (one table per run with every sentence) |
 | `not_in_paper/` | Results of later experiments and earlier charts that no version of the paper uses. The scripts of those experiments are no longer here; they are in the Git history, for example at commit 91b9c73 |
 | **Code** | |
@@ -31,7 +32,7 @@ larger samples.
 | `audit/` | Sample and answers |
 | `app.py` | Form for the human check, and viewer for new runs |
 
-`scripts/first_run/03_paper.py` writes to `results/paper/`, so the files in `results_old/` stay as they were submitted.
+`scripts/first_run/03_paper.py` writes to `results/paper/`, so the files in `results_old/` and `figures/old/` stay as they were submitted.
 
 ## Setup
 

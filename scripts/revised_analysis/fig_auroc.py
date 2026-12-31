@@ -27,7 +27,7 @@ for ax, (s, t), c in zip(axs, S4, CO):
         ax.errorbar(a, i, xerr=[[a - l], [h - a]], color=k, marker=m, mfc=k if full else "white", ms=4.6, lw=1, capsize=0)
     ax.set(xlim=(.36, .98), xticks=[.4, .6, .8], ylim=(-.7, len(rows) - .3)); ax.set_xticks([.5, .7, .9], minor=True); ax.grid(axis="x", which="both", color="#EEEEEE", lw=.6); ax.set_axisbelow(True); ax.set_title(t, fontsize=9, loc="left")
 axs[0].set(yticks=[i for i, v in enumerate(rows) if v], yticklabels=[LB(v) for v in rows if v]); axs[0].tick_params(axis="y", labelsize=8, length=0); fig.text(.5, .055, "AUROC", ha="center", fontsize=9)
-save(fig, "figure_auroc")
+save(fig, "Figure_3")
 # Figure 4
 fig, (a, b) = plt.subplots(1, 2, figsize=(7.9, 2.75), gridspec_kw=dict(width_ratios=[1, 1.1], wspace=.85)); bt = J["r2_final"]["by_task"]
 T = ["QA", "Dialogue", "Summary"]
@@ -42,7 +42,7 @@ b.axvline(0, color="#888888", lw=.8)
 for i, (n, v) in enumerate(q[::-1]): b.errorbar(v[0], i, xerr=[[v[0] - v[1]], [v[2] - v[0]]], color="#0072B2", marker="o", mfc="#0072B2" if v[1] > 0 or v[2] < 0 else "white", ms=5.5, lw=1.2, capsize=2)
 b.set(yticks=range(4), yticklabels=[n for n, _ in q[::-1]], ylim=(-.6, 3.5), xlabel="Difference in mean AUROC", xticks=[-.05, 0, .05, .1, .15]); b.tick_params(axis="y", labelsize=8); b.grid(axis="x", color="#EEEEEE", lw=.6); b.set_axisbelow(True)
 panel_letter(a, "a", dx=-.24); panel_letter(b, "b", dx=-.72)
-save(fig, "figure_halueval")
+save(fig, "Figure_4")
 # Figure 6
 P = [("lettucedetect_large", "#777777", (0, (1, 1))), ("bespoke_minicheck_q4", "#0072B2", "-"), ("factcg", "#D55E00", "--"), ("minicheck_flan_t5", "#009E73", "-."), ("hhem", "#8A4B7D", (0, (5, 1, 1, 1, 1, 1))), ("lexical", "#B98900", (0, (3, 2)))]
 fig, axs = plt.subplots(1, 3, figsize=(7.9, 2.9), gridspec_kw=dict(wspace=.36))
@@ -62,7 +62,7 @@ ax.set_xscale("log"); ax.set(ylim=(0, 1), xlabel="Unsupported sentences (%)", xt
 ax.text(1.1, .60, "1% FPR", fontsize=7, color="#0072B2")
 for ax, l in zip(axs, "abc"): panel_letter(ax, l, dx=-.2 if l != "c" else -.16, dy=1.06)
 h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", bbox_to_anchor=(.5, -.04), ncol=3)
-save(fig, "figure_pr")
+save(fig, "Figure_6")
 # Figure S1
 PARAM = {k: float(v[:-1]) * (1000 if v.endswith("B") else 1) for k, v in _n.params.items()}
 FAM = [("alignscore_base", "alignscore_large"), ("qwen3_small_judge", "qwen3_judge"), ("deberta_base_nli", "deberta_large_nli"), ("minicheck_deberta", "minicheck_flan_t5"), ("minicheck_flan_t5", "bespoke_minicheck_q4")]
@@ -74,4 +74,4 @@ for ax, (s, t), c in zip(axs, (S4[0], S4[2], S4[3]), (CO[0], CO[2], CO[3])):
         if v != "llm_judge": ax.plot(PARAM[v], U[s]["auc"][v][0], "s" if v in JD else "o", color=c, mfc="white" if v in JD else c, ms=5, mew=1.2)
     ax.set_xscale("log"); ax.set(xlim=(40, 12000), xticks=[100, 1000, 10000], xticklabels=["100M", "1B", "10B"], ylim=(.42, .95), xlabel="Parameters"); ax.set_title(t, fontsize=9, loc="left"); ax.grid(axis="y", color="#EEEEEE", lw=.6); ax.set_axisbelow(True)
 axs[0].set_ylabel("AUROC"); axs[2].plot([], [], "o", color="#444444", label="Encoder"); axs[2].plot([], [], "s", color="#444444", mfc="white", mew=1.2, label="Prompted judge"); axs[2].plot([], [], color="#BBBBBB", label="Same family"); fig.legend(*axs[2].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(.5, -.06), ncol=3)
-save(fig, "figure_size")
+save(fig, "Figure_S1")
