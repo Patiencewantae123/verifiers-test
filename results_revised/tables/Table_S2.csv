@@ -1,0 +1,8 @@
+﻿Analysis,n,Configurations
+All scored (Table 3),27,25 not trained on RAGTruth and 2 LettuceDetect models
+"Averages, ranks, thresholds, comparisons with the best (screening)",25,All except the 2 LettuceDetect models; both Llama configurations
+Size correlations,24,"As above, with Llama-3.1-8B once, read as P(Yes): 18 encoders, 6 judges"
+Ensembles,24,The same 24
+Expanded evaluation: scored,10,Ten verifiers selected after the screening run
+"Expanded evaluation: medians, ranks, comparisons with the best",9,The ten without LettuceDetect-large
+Baselines,2,Lexical novelty and sentence length; never ranked

@@ -1,0 +1,5 @@
+﻿Configuration,System prompt,User message
+"Bespoke-MiniCheck-7B, Qwen2.5-0.5B, Qwen3-0.6B, Qwen3-1.7B","Determine whether the provided claim is consistent with the corresponding document. Consistency in this context implies that all information presented in the claim is substantiated by the document. If not, it should be considered inconsistent. Please assess the claim's consistency with the document by responding with either ""Yes"" or ""No"".",Document: (document) [line break] Claim: (claim)
+Llama-3.1-8B P(Yes),The same,"The same, followed by two line breaks and: Answer with one word: Yes or No."
+Llama-3.1-8B typed,"Judge whether the sentence is supported by the passages. Return JSON with 'unsupported_probability', a number from 0 to 1. Do not use outside knowledge.",Passages: [line break] (context) [line break] [line break] Sentence: [line break] (sentence) (response format: JSON object)
+Granite Guardian 3.2,"The model's own chat template with the risk ""groundedness""; ""Yes"" means ungrounded, so support is P(No)","Evidence as context, sentence as the assistant's answer"

@@ -5,7 +5,7 @@
     py scripts/10_aggrefact.py             # write aggrefact_test.md and aggrefact_test.json
 
 Needs access to https://huggingface.co/datasets/lytang/LLM-AggreFact and `hf auth login`. The
-report goes to outputs/aggrefact, which collect_outputs.py does not clear. Do not edit the
+report goes to results_old/not_in_paper/aggrefact, which collect_outputs.py does not clear. Do not edit the
 protocol after seeing the report: a changed design is a new experiment and needs new claims.
 """
 import argparse
@@ -21,7 +21,7 @@ def main() -> None:
     step = parser.add_mutually_exclusive_group()
     step.add_argument("--check", action="store_true", help="Only choose the claims and show the counts.")
     step.add_argument("--score", action="store_true", help="Only compute the missing verifier scores.")
-    parser.add_argument("--out", type=Path, default=Path("outputs/aggrefact"))
+    parser.add_argument("--out", type=Path, default=Path("results_old/not_in_paper/aggrefact"))
     args = parser.parse_args()
     data = load_test(args.protocol)
     print(f"Protocol SHA-256 {data['test_sha256']}\nSample SHA-256   {data['sample_sha256']}")

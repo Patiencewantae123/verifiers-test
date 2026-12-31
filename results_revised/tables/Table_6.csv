@@ -1,0 +1,9 @@
+﻿Run,Set,n,Mean BA: RAGTruth,Mean BA: In-set,Gain: Median,Gain: IQR,Gain: >0.02,Gain: Holm,Largest gain
+Screening,RAGTruth test,25,0.704,0.709,+0.002,"[-0.007, +0.011]",3,0,Qwen3-1.7B judge (+0.037)
+,HaluEval (output labels),25,0.616,0.614,-0.009,"[-0.011, -0.001]",4,0,CrossEncoder DeBERTa-v3-base (+0.042)
+,HaluEval (exact labels),25,0.709,0.733,+0.003,"[-0.003, +0.021]",8,6,BART-large MNLI (+0.141)
+,FaithBench,25,0.549,0.557,+0.007,"[-0.002, +0.018]",6,0,ALBERT-xlarge VitaminC (+0.038)
+Expanded,RAGTruth test,9,0.755,0.755,-0.003,"[-0.004, -0.002]",1,0,ModernBERT-large zeroshot v2 (+0.021)
+,HaluEval (output labels),9,0.638,0.629,-0.009,"[-0.011, -0.007]",0,0,FactCG-DeBERTa (-0.002)
+,HaluEval (exact labels),9,0.756,0.762,+0.004,"[+0.001, +0.012]",0,0,DeBERTa-v3-large zeroshot v2 (+0.015)
+,FaithBench,9,0.564,0.579,+0.015,"[+0.005, +0.029]",3,0,FactCG-DeBERTa (+0.037)

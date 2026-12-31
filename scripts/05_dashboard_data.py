@@ -1,6 +1,6 @@
 """Data files for the results dashboard, laid out like the paper (Sections 5.1-5.4).
 
-    py scripts/05_dashboard_data.py [--run results/<run>] [--out outputs/dashboard]
+    py scripts/05_dashboard_data.py [--run results/<run>] [--out results_old/not_in_paper/dashboard]
 
 Writes models.json (AUROC and BA with 95% intervals per set), claims.json (the manuscript's
 v1 numbers next to the current ones), error_types.json (rule-typed vs unresolved recall) and
@@ -181,7 +181,7 @@ def run_rows() -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, help="Run with ragtruth_test, halu_eval and halu_eval_single predictions.")
-    parser.add_argument("--out", type=Path, default=Path("outputs/dashboard"))
+    parser.add_argument("--out", type=Path, default=Path("results_old/not_in_paper/dashboard"))
     args = parser.parse_args()
     run = args.run or latest_run_with("halu_eval_single")
     result = json.loads((run / "metrics.json").read_text(encoding="utf-8"))

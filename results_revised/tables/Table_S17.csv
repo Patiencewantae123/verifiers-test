@@ -1,0 +1,17 @@
+﻿Set,Verifier,Threshold,Recall,FPR,Precision if the share of unsupported sentences is: 1%,Precision if the share of unsupported sentences is: 2%,Precision if the share of unsupported sentences is: 5%,Precision if the share of unsupported sentences is: 7.7%,Precision if the share of unsupported sentences is: 10%,Precision if the share of unsupported sentences is: 20%,Precision if the share of unsupported sentences is: 30%,Precision if the share of unsupported sentences is: 50%
+RAGTruth test,Bespoke-MiniCheck-7B,RAGTruth validation,0.75,0.118,0.06,0.11,0.25,0.35,0.41,0.61,0.73,0.86
+,,FPR 10%,0.72,0.100,0.07,0.13,0.28,0.38,0.45,0.64,0.76,0.88
+,,FPR 5%,0.61,0.050,0.11,0.20,0.39,0.50,0.57,0.75,0.84,0.92
+,,FPR 1%,0.34,0.010,0.25,0.41,0.64,0.74,0.79,0.89,0.94,0.97
+,FactCG-DeBERTa,RAGTruth validation,0.78,0.183,0.04,0.08,0.18,0.26,0.32,0.52,0.65,0.81
+,,FPR 10%,0.66,0.100,0.06,0.12,0.26,0.35,0.42,0.62,0.74,0.87
+,,FPR 5%,0.52,0.050,0.10,0.18,0.35,0.47,0.54,0.72,0.82,0.91
+,,FPR 1%,0.16,0.010,0.14,0.25,0.46,0.57,0.64,0.80,0.87,0.94
+FaithBench,FactCG-DeBERTa,RAGTruth validation,0.26,0.066,0.04,0.07,0.17,0.25,0.30,0.49,0.63,0.80
+,,FPR 10%,0.33,0.100,0.03,0.06,0.15,0.22,0.27,0.46,0.59,0.77
+,,FPR 5%,0.20,0.050,0.04,0.07,0.17,0.25,0.30,0.50,0.63,0.80
+,,FPR 1%,0.05,0.010,0.04,0.09,0.20,0.28,0.34,0.54,0.67,0.82
+,Bespoke-MiniCheck-7B,RAGTruth validation,0.18,0.053,0.03,0.06,0.15,0.22,0.27,0.46,0.59,0.77
+,,FPR 10%,0.23,0.100,0.02,0.04,0.11,0.16,0.20,0.36,0.50,0.70
+,,FPR 5%,0.17,0.050,0.03,0.06,0.15,0.22,0.27,0.45,0.59,0.77
+,,FPR 1%,0.07,0.010,0.06,0.12,0.26,0.36,0.43,0.63,0.74,0.87

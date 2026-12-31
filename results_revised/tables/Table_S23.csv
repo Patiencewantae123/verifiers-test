@@ -1,0 +1,7 @@
+﻿Verifier,Original code,Median,Largest,Above 0.01,Rank correlation,"Largest, same chunks"
+HHEM-2.1-Open,Vectara model repository,0.0000,0.0000,0,1.000,–
+LettuceDetect-large,lettucedetect 0.2.3,0.0000,0.0010,0,1.000,–
+MiniCheck-Flan-T5,MiniCheck b58b9fa,0.0000,0.1461,3,0.999,0.0000 (7)
+MiniCheck-DeBERTa,MiniCheck b58b9fa,0.0000,0.1255,5,0.997,0.0025 (9)
+FactCG-DeBERTa,FactCG 41f1854,0.0000,0.1797,10,0.989,0.0220 (14)
+AlignScore-large,AlignScore a0936d5,0.0002,0.3851,17,0.988,0.0000 (24)

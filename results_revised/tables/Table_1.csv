@@ -1,0 +1,10 @@
+﻿Study,Detectors,Test sets,Label unit,Thr.,Tests,Error types
+FRANK,9 metrics,2,"Summary sentence, 3 crowd annotators",None (correlation with labels),"Partial correlation, Williams test","Yes, human typology"
+SummaC,8 methods,6,Summary,"Per set, on validation data","Bootstrap, Bonferroni",No
+AggreFact,9 metrics,9,Summary,"Per set and model group, or one","Paired bootstrap, 95% CI","Yes, intrinsic or extrinsic, noun phrase or predicate"
+MiniCheck / LLM-AggreFact,"10 specialised, 8 LLMs",10,Claim (sentence),Fixed at 0.5; tuned in an appendix,Paired bootstrap,No
+FaithBench,12 detectors,1,"Human spans, pooled to the summary",Not stated,None,No
+FaithJudge,"7 fine-tuned, 6 LLMs",4,Response,Not stated,None,No
+TRIVIA+,5 detectors,4,"Sentence, pooled to the response",Maximum F1,Fisher's exact test,Contradicted or not mentioned
+OpenHalDet,16 detectors,17,"Response, labelled by an LLM",None (AUROC),None,No
+This study,27 configurations and 2 baselines,4 (3 sources),"Sentence, from human spans on RAGTruth and FaithBench","One per verifier, on RAGTruth validation; re-estimated in each set","Document-cluster bootstrap, Holm, multiple comparisons with the best",Rule-based indicators and the sets' own span labels

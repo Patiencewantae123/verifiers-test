@@ -15,6 +15,7 @@ from ragverifier.merged import write_merged
 from ragverifier.timing import write_runtime
 
 RESULT_SUFFIXES = {".json", ".csv", ".md", ".yaml"}
+OLD = Path("results_old")  # charts of the first version and reports that no paper uses
 
 
 def main() -> None:
@@ -22,7 +23,7 @@ def main() -> None:
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--data", type=Path, default=Path("data/processed"))
     parser.add_argument("--out", type=Path, default=Path("outputs"))
-    parser.add_argument("--paper", type=Path, default=Path("paper"), help="Output of scripts/03_paper.py.")
+    parser.add_argument("--paper", type=Path, default=Path("results/paper"), help="Output of scripts/03_paper.py.")
     parser.add_argument("--screening", type=Path, help="Run copied to results/ (default: newest finished run).")
     parser.add_argument("--confirm", type=Path, help="Confirmatory run, copied to results/confirmatory/.")
     parser.add_argument("--cas", type=Path, help="Run that scored cas_nli on the screening sample "
@@ -66,10 +67,10 @@ def main() -> None:
     for group, paths in groups.items():
         if not paths and group == "results/confirmatory":
             continue
-        target = args.out / group
+        target = OLD / "not_in_paper" / "graphs" if group == "graphs" else args.out / group
         shutil.rmtree(target, ignore_errors=True)  # drop files from an older run
         target.mkdir(parents=True)
-        lines += [f"## {group}/", ""]
+        lines += [f"## {target.as_posix()}/", ""]
         for path in paths:
             shutil.copy2(path, target / path.name)
             size = path.stat().st_size
@@ -85,14 +86,14 @@ def main() -> None:
                 lines.append(f"- `{path.name}` ({path.stat().st_size / 2**10:.0f} KB), from `scripts/07_runtime.py`")
             lines.append("")
     if screening and args.cas:  # CAS v1's verifier, scored on its own after the paper's runs
-        lines += ["## results/ (CAS verifier)", ""]
-        for path in write_cas_report(args.out / "results", screening, args.cas):
+        lines += ["## results_old/not_in_paper/ (CAS verifier)", ""]
+        for path in write_cas_report(OLD / "not_in_paper", screening, args.cas):
             lines.append(f"- `{path.name}` ({path.stat().st_size / 2**10:.0f} KB), from `scripts/08_cas.py` "
                          f"and `{args.cas.as_posix()}`")
         lines.append("")
     if args.best:  # the best-system exam names its own runs in its protocol
-        lines += ["## results/ (best system)", ""]
-        for path in write_best_report(args.out / "results", load_best_protocol(args.best)):
+        lines += ["## results_old/not_in_paper/ (best system)", ""]
+        for path in write_best_report(OLD / "not_in_paper", load_best_protocol(args.best)):
             lines.append(f"- `{path.name}` ({path.stat().st_size / 2**10:.0f} KB), from `scripts/09_best.py` "
                          f"and `{args.best.as_posix()}`")
         lines.append("")

@@ -2,9 +2,10 @@
 
 Results of the paper and its Supplementary Materials (version of 25 December 2026), under the same table and figure numbers. Numbers that start with S are in the Supplementary Materials.
 
-- The scripts are in `revision_round2/` and their saved outputs in `revision_round2/results/`.
-- Items marked **First run** use the scores and tables in `outputs/` and `paper/tables/`.
-- The other tables and figures in `paper/` and `outputs/` belong to earlier versions, so their numbering and some values differ.
+- The scripts are in `results_revised/scripts/` and their saved outputs in `results_revised/saved_outputs/`.
+- Items marked **First run** use the scores and tables in `outputs/` and `results_old/tables/`.
+- Each table is also a CSV file in `tables/`, and each figure a PNG file in `figures/`.
+- `results_old/` holds the results of the first submission. Its numbering and some values differ; [OLD_AND_REVISED.md](../OLD_AND_REVISED.md) compares the two.
 - Not included yet: the sentences of Table S16 and the labels for single sentences.
 
 ## Contents
@@ -92,7 +93,7 @@ Evaluation sets after sentence segmentation. Sample sizes are unsupported + supp
 | HaluEval one-sentence outputs | unseen domain, exact sentence labels | QA, dialogue (44 summary sentences) | 26,098 | 13,049 (50.0%) | 400 + 400 | 1,000 + 1,000 |
 | FaithBench | second human-labelled domain | news summaries, 10 LLMs | 3,057 | 664 (21.7%) | 400 + 400 | 664 + 700 |
 
-Source: **First run.** `paper/tables/table1_evaluation_sets.csv`, `outputs/results/data_summary.md`, `revision_round2/results/results.json`. The words in the Tasks column were edited for the paper.
+Source: **First run.** `results_old/tables/Table_1.csv`, `outputs/results/data_summary.md`, `results_revised/saved_outputs/results.json`. The words in the Tasks column were edited for the paper.
 
 ### Table 3
 
@@ -144,7 +145,7 @@ Screening run (400 unsupported + 400 supported sentences per set), sorted by RAG
 | Qwen2.5-0.5B judge | 494M | 0.571 | 0.600 | 0.487 | 0.499 | 0.465 | 0.545 | 0.466 | 0.471 | 0.055 | 0.9 |
 | CrossEncoder DeBERTa-v3-base | 184M | 0.540 | 0.557 | 0.518 | 0.586 | 0.459 | 0.551 | 0.510 | 0.496 | 0.007 | 2.0 |
 
-Source: **First run.** BA and throughput: `outputs/results/metrics.csv`. AUROC and the bold and underlined marks: `revision_round2/r2_uncertainty.py`, `revision_round2/results/r2_uncertainty.json`.
+Source: **First run.** BA and throughput: `outputs/results/metrics.csv`. AUROC and the bold and underlined marks: `results_revised/scripts/r2_uncertainty.py`, `results_revised/saved_outputs/r2_uncertainty.json`.
 
 ### Table 5
 
@@ -165,7 +166,7 @@ Expanded evaluation: AUROC with 95% intervals from resampling source documents, 
 | Lexical novelty baseline | 0.697 [0.674, 0.719] | 0.653 | 0.725 [0.703, 0.746] | 0.549 | 0.606 [0.563, 0.649] | 0.520 |
 | Length-only baseline | 0.504 [0.479, 0.529] | – | 0.878 [0.862, 0.894] | – | 0.581 [0.547, 0.616] | – |
 
-Source: `revision_round2/r2_uncertainty.py`, `revision_round2/results/r2_uncertainty.json`. BA is from the **first run**: `outputs/merged/confirmatory_all_sets.csv` (entered by hand in `tables_round2.py`).
+Source: `results_revised/scripts/r2_uncertainty.py`, `results_revised/saved_outputs/r2_uncertainty.json`. BA is from the **first run**: `outputs/merged/confirmatory_all_sets.csv` (entered by hand in `tables_round2.py`).
 
 ### Table 6
 
@@ -182,7 +183,7 @@ Balanced accuracy with the RAGTruth-validation threshold and with a threshold re
 |  | HaluEval (exact labels) | 9 | 0.756 | 0.762 | +0.004 | [+0.001, +0.012] | 0 | 0 | DeBERTa-v3-large zeroshot v2 (+0.015) |
 |  | FaithBench | 9 | 0.564 | 0.579 | +0.015 | [+0.005, +0.029] | 3 | 0 | FactCG-DeBERTa (+0.037) |
 
-Source: `revision_round2/r2_thresholds.py`, `revision_round2/results/r2_thresholds.json`.
+Source: `results_revised/scripts/r2_thresholds.py`, `results_revised/saved_outputs/r2_thresholds.json`.
 
 ### Table 7
 
@@ -197,7 +198,7 @@ Agreement of the ranking on RAGTruth with the ranking on each other set (screeni
 |  | HaluEval (exact labels) | 0.45 | [0.38, 0.59] | 0.83 | 7 | DeBERTa-base long NLI (8) | 1 of 5 |
 |  | FaithBench | 0.66 | [0.60, 0.79] | 0.73 | 3 | FactCG-DeBERTa (2) | 3 of 5 |
 
-Source: `revision_round2/r2_uncertainty.py`, `revision_round2/results/r2_uncertainty.json`.
+Source: `results_revised/scripts/r2_uncertainty.py`, `results_revised/saved_outputs/r2_uncertainty.json`.
 
 ### Table 8
 
@@ -234,7 +235,7 @@ Recall by rule-based label at the tuned threshold (sentence counts in parenthese
 | CrossEncoder DeBERTa-v3-base | 0.90 | 1.00 | 0.81 | 0.90 | 0.96 | 0.85 | 1.00 | 0.96 | 0.59 | 0.62 | 0.49 | 0.40 |
 | Lexical novelty baseline | 0.71 | 0.74 | 0.72 | 0.60 | 0.77 | 0.22 | 0.19 | 0.52 | 0.13 | 0.45 | 0.31 | 0.24 |
 
-Source: **First run.** `outputs/results/metrics.csv`; the lexical baseline: `paper/tables/table4_recall_by_error_type.csv`.
+Source: **First run.** `outputs/results/metrics.csv`; the lexical baseline: `results_old/tables/Table_7.csv`.
 
 ### Table 9
 
@@ -247,7 +248,7 @@ Two comparisons of complete judge configurations (screening run, all 4-bit). Lef
 | HaluEval (exact labels) | 5 / 800 | +0.041 | [+0.020, +0.063] | 0.002 | -0.040 | [-0.060, -0.019] | 0.002 |
 | FaithBench | 6 / 790 | +0.072 | [+0.027, +0.119] | 0.007 | +0.017 | [-0.019, +0.055] | 0.70 |
 
-Source: `revision_round2/r2_uncertainty.py`, `revision_round2/results/r2_uncertainty.json`. The number of distinct scores is entered by hand in `tables_round2.py`.
+Source: `results_revised/scripts/r2_uncertainty.py`, `results_revised/saved_outputs/r2_uncertainty.json`. The number of distinct scores is entered by hand in `tables_round2.py`.
 
 ### Table 10
 
@@ -269,7 +270,7 @@ Expanded evaluation reweighted to each set's natural rate of unsupported sentenc
 | Lexical novelty baseline | 0.127 [0.117, 0.140] | – | – | 0.249 [0.228, 0.275] | – | – |
 | Length-only baseline | 0.075 [0.071, 0.081] | – | – | 0.258 [0.237, 0.286] | – | – |
 
-Source: `revision_round2/r2_final.py`, `revision_round2/results/r2_final.json`.
+Source: `results_revised/scripts/r2_final.py`, `results_revised/saved_outputs/r2_final.json`.
 
 ### Table 11
 
@@ -290,29 +291,29 @@ Combining verifiers. All combinations are fitted on the RAGTruth test screening 
 |  |  |  | Stacked logistic regression | 0.686 | +0.028 | [-0.004, +0.059] | 0.34 |
 |  |  |  | One per model family, mean | 0.649 | -0.008 | [-0.052, +0.036] | 1.00 |
 
-Source: `revision_round2/r2_final.py`, `revision_round2/results/r2_final.json`.
+Source: `results_revised/scripts/r2_final.py`, `results_revised/saved_outputs/r2_final.json`.
 
 ### Figure 1
 
 Diagnostic framework on an illustrative example. (a) A generator answers question q from retrieved evidence c; sentence s_2 contradicts passage P2. (b) The response is segmented, and each sentence is labelled by its overlap with annotated hallucination spans (RAGTruth, FaithBench) or by its output's label (HaluEval). (c) Each verifier scores every evidence chunk–sentence pair, chunk scores are aggregated, and a threshold τ^\* tuned on RAGTruth validation data flags unsupported sentences. (d) Unsupported sentences are typed by an ordered rule cascade, and verifiers are evaluated by balanced accuracy, AUROC and per-type recall.
 
-![Figure 1](revision_round2/figures/figure1_framework.png)
+![Figure 1](figures/Figure_1.png)
 
-Source: `revision_round2/fig_schemes.py`. A drawing with an invented example.
+Source: `results_revised/scripts/fig_schemes.py`. A drawing with an invented example.
 
 ### Figure 2
 
 Verifier architectures. (a) Encoder cross-encoder: the evidence–sentence pair passes through L encoder layers, and a classification head on [CLS] gives the support score (NLI and grounding classifiers). (b) Token classifier: the head labels every token of the sentence, and the highest probability p_j of a hallucinated token is the score (LettuceDetect). (c) Decoder-only judge: the score is read from the probabilities of "Yes" and "No" as the next token (Equation (S8)).
 
-![Figure 2](revision_round2/figures/figure2_architectures.png)
+![Figure 2](figures/Figure_2.png)
 
-Source: `revision_round2/fig_schemes.py`. A drawing.
+Source: `results_revised/scripts/fig_schemes.py`. A drawing.
 
 ### Figure 3
 
 AUROC of every verifier and both baselines on the four test sets (screening run, 400 + 400 sentences per set). Bars: 95% intervals from resampling source documents. Filled markers: verifiers that cannot be excluded as the best on that set at the 95% level; open markers: excluded. The two verifiers trained on RAGTruth and the two baselines are not compared.
 
-![Figure 3](revision_round2/figures/figure_auroc.png)
+![Figure 3](figures/Figure_3.png)
 
 | Verifier | RAGTruth AUROC [95% CI] | HaluEval (output) AUROC [95% CI] | HaluEval (exact) AUROC [95% CI] | FaithBench AUROC [95% CI] |
 | --- | --- | --- | --- | --- |
@@ -346,13 +347,13 @@ AUROC of every verifier and both baselines on the four test sets (screening run,
 | CrossEncoder DeBERTa-v3-base | 0.557 [0.517, 0.597] | 0.586 [0.546, 0.626] | 0.551 [0.510, 0.591] | 0.496 [0.447, 0.545] |
 | Length-only baseline | 0.498 [0.456, 0.543] | 0.711 [0.675, 0.746] | 0.877 [0.851, 0.902] | 0.585 [0.542, 0.627] |
 
-Source: `revision_round2/fig_auroc.py`, `revision_round2/results/r2_uncertainty.json`.
+Source: `results_revised/scripts/fig_auroc.py`, `results_revised/saved_outputs/r2_uncertainty.json`.
 
 ### Figure 4
 
 HaluEval with output-level and exact labels (screening run, 25 verifiers not trained on RAGTruth). (a) Mean AUROC by task. The exact-label sample has too few summaries. (b) Difference in mean AUROC, exact minus output labels, over all sentence pairs, over pairs from the same task and over pairs with the same task and similar length; the last row compares the output-label sample before and after word-for-word copies are relabelled as supported. Bars: 95% intervals from resampling source documents; filled marker: interval excludes zero.
 
-![Figure 4](revision_round2/figures/figure_halueval.png)
+![Figure 4](figures/Figure_4.png)
 
 (a) Mean AUROC of 25 verifiers
 
@@ -371,21 +372,21 @@ HaluEval with output-level and exact labels (screening run, 25 verifiers not tra
 | Same task and length | 0.022 [-0.059, 0.106] |
 | Output-label sample, copies relabelled | -0.000 [-0.007, 0.006] |
 
-Source: `revision_round2/fig_auroc.py`, `revision_round2/results/r2_final.json` (a) and `revision_round2/results/r2_halueval.json` (b).
+Source: `results_revised/scripts/fig_auroc.py`, `results_revised/saved_outputs/r2_final.json` (a) and `results_revised/saved_outputs/r2_halueval.json` (b).
 
 ### Figure 5
 
 Error types assigned by the rule-based tagger to the 400 evaluated unsupported sentences of each set (screening run).
 
-![Figure 5](revision_round2/figures/figure5_error_types.png)
+![Figure 5](figures/Figure_5.png)
 
-Source: **First run.** `paper/figures/figure5_error_types.png`, drawn by `scripts/03_paper.py`.
+Source: **First run.** `results_old/figures/Figure_5.png`, drawn by `scripts/03_paper.py`.
 
 ### Figure 6
 
 Precision and recall in the expanded evaluation. (a,b) Precision–recall curves at the natural rate of unsupported sentences; dots: RAGTruth-validation threshold; dotted line: uninformative score; bands: 95% intervals from resampling source documents, for Bespoke-MiniCheck-7B and FactCG-DeBERTa. (c) Precision on RAGTruth against the assumed rate of unsupported sentences at the tuned thresholds (circles) and, for Bespoke-MiniCheck-7B, at a false-positive rate of 1% (triangles). † Trained on RAGTruth.
 
-![Figure 6](revision_round2/figures/figure_pr.png)
+![Figure 6](figures/Figure_6.png)
 
 (a, b) Precision at four points of each curve. The full curves (99 points with intervals) are in the JSON file. The outlined dots are the precision and recall of Table 10.
 
@@ -413,7 +414,7 @@ Precision and recall in the expanded evaluation. (a,b) Precision–recall curves
 | MiniCheck-Flan-T5 | tuned | 0.04 | 0.07 | 0.16 | 0.24 | 0.29 | 0.48 | 0.61 | 0.79 |
 | Bespoke-MiniCheck-7B (4-bit) | FPR 1% | 0.25 | 0.41 | 0.64 | 0.74 | 0.79 | 0.89 | 0.94 | 0.97 |
 
-Source: `revision_round2/fig_auroc.py`, `revision_round2/results/r2_final.json` (a, b) and `revision_round2/results/r2_deploy.json` (c).
+Source: `results_revised/scripts/fig_auroc.py`, `results_revised/saved_outputs/r2_final.json` (a, b) and `results_revised/saved_outputs/r2_deploy.json` (c).
 
 ## Supplementary Materials
 
@@ -432,7 +433,7 @@ Independent units behind each sample. Output: one response or summary. Document:
 |  | HaluEval (exact labels) | 1000 + 1000 | 2,000 | 1,929 | 1.0 | 2 |
 |  | FaithBench | 664 + 700 | 644 | 75 | 18.2 | 33 |
 
-Source: `revision_round2/r2_tagger.py`, `revision_round2/results/r2_tagger.json`.
+Source: `results_revised/scripts/r2_tagger.py`, `results_revised/saved_outputs/r2_tagger.json`.
 
 ### Table S2
 
@@ -468,7 +469,7 @@ AUROC on HaluEval with exact labels (expanded evaluation) over all sentence pair
 | Lexical novelty baseline | 0.725 [0.703, 0.747] | 0.803 [0.785, 0.821] | 0.801 [0.755, 0.843] |
 | Length-only baseline | 0.878 [0.861, 0.893] | 0.945 [0.935, 0.955] | 0.629 [0.583, 0.671] |
 
-Source: `revision_round2/r2_halueval.py`, `revision_round2/results/r2_halueval.json`.
+Source: `results_revised/scripts/r2_halueval.py`, `results_revised/saved_outputs/r2_halueval.json`.
 
 ### Table S4
 
@@ -486,7 +487,7 @@ Main AUROC contrasts of the expanded evaluation. Intervals and two-sided p value
 |  | FactCG-DeBERTa - lexical baseline | +0.081 | [+0.032, +0.132] | <0.001 | 0.004 |
 |  | FactCG-DeBERTa - length baseline | +0.106 | [+0.051, +0.161] | <0.001 | 0.002 |
 
-Source: `revision_round2/r2_uncertainty.py`, `revision_round2/results/r2_uncertainty.json`.
+Source: `results_revised/scripts/r2_uncertainty.py`, `results_revised/saved_outputs/r2_uncertainty.json`.
 
 ### Table S5
 
@@ -499,7 +500,7 @@ Mean AUROC change from RAGTruth for fixed panels of verifiers, with 95% interval
 | Expanded | 9 | 0.826 | -0.149 [-0.184, -0.113] | -0.037 [-0.061, -0.013] | -0.209 [-0.242, -0.176] |
 | Additional sentences only | 9 | 0.826 | – | -0.035 [-0.063, -0.008] | -0.207 [-0.247, -0.169] |
 
-Source: `revision_round2/r2_tagger.py`, `revision_round2/results/r2_tagger.json`.
+Source: `results_revised/scripts/r2_tagger.py`, `results_revised/saved_outputs/r2_tagger.json`.
 
 ### Table S6
 
@@ -514,7 +515,7 @@ Expanded evaluation restricted to material that the screening sample did not con
 | FaithBench | New documents | 0 + 0 | 0 | – | – | – |
 |  | New sentences | 264 + 300 | 75 | FactCG-DeBERTa | 0.713 [0.656, 0.769] | none |
 
-Source: `revision_round2/r2_uncertainty.py`, `revision_round2/results/r2_uncertainty.json`.
+Source: `results_revised/scripts/r2_uncertainty.py`, `results_revised/saved_outputs/r2_uncertainty.json`.
 
 ### Table S7
 
@@ -548,7 +549,7 @@ Gain in balanced accuracy from re-estimating the threshold inside each set, by v
 | Qwen2.5-0.5B judge | 0.571 | +0.022 [-0.008, +0.050] | 0.487 | +0.034 [-0.001, +0.069] | 0.465 | **+0.097 [+0.064, +0.133]** | 0.466 | +0.037 [-0.001, +0.076] |
 | CrossEncoder DeBERTa-v3-base | 0.540 | -0.001 [-0.024, +0.031] | 0.517 | +0.042 [+0.005, +0.081] | 0.459 | **+0.122 [+0.088, +0.156]** | 0.510 | -0.011 [-0.035, +0.021] |
 
-Source: `revision_round2/r2_thresholds.py`, `revision_round2/results/r2_thresholds.json`.
+Source: `results_revised/scripts/r2_thresholds.py`, `results_revised/saved_outputs/r2_thresholds.json`.
 
 ### Table S8
 
@@ -584,7 +585,7 @@ Model size and AUROC (screening run). Rank correlations over the 24 distinct mod
 |  | MiniCheck-Flan-T5 - MiniCheck-DeBERTa | same training data, other backbone | -0.016 | [-0.064, +0.031] | 0.51 | 1.00 |
 |  | Bespoke-MiniCheck-7B - MiniCheck-Flan-T5 | other training data and backbone | +0.060 | [+0.017, +0.101] | 0.007 | 0.094 |
 
-Source: `revision_round2/r2_uncertainty.py`, `revision_round2/results/r2_uncertainty.json`.
+Source: `results_revised/scripts/r2_uncertainty.py`, `results_revised/saved_outputs/r2_uncertainty.json`.
 
 ### Table S9
 
@@ -609,7 +610,7 @@ Sentence length: share of unsupported sentences over each complete set, and dete
 |  | 21–30 | 889 | 27.3% [23.4, 31.4] | 243 + 195 | 0.622 [0.573, 0.675] | 0.19 [0.15, 0.24] | 0.09 [0.05, 0.13] |
 |  | >30 | 212 | 25.9% [19.1, 33.5] | 55 + 46 | 0.565 [0.508, 0.657] | 0.27 [0.19, 0.35] | 0.11 [0.06, 0.19] |
 
-Source: `revision_round2/revision_analysis.py`, `revision_round2/results/results.json`.
+Source: `results_revised/scripts/revision_analysis.py`, `results_revised/saved_outputs/results.json`.
 
 ### Table S10
 
@@ -628,7 +629,7 @@ Characteristics of the test sets by task, over all sentences, and mean AUROC of 
 |  | Summarisation | 44 | 50.0% | 375 | 23 / 19 | 0.25 / 0.10 | 0.657 | – |
 | FaithBench | Summarisation | 3057 | 21.7% | 154 | 19 / 17 | 0.30 / 0.18 | 0.582 | 0.580 [0.549, 0.611] |
 
-Source: `revision_round2/revision_analysis.py`, `revision_round2/results/results.json`.
+Source: `results_revised/scripts/revision_analysis.py`, `results_revised/saved_outputs/results.json`.
 
 ### Table S11
 
@@ -654,7 +655,7 @@ Aggregation rules on re-scored sentences with multi-chunk evidence. (a) AUROC, p
 | Maximum or joint (Equation (S2)) | 0.04 [0.01, 0.09] | 0.02 [0.00, 0.06] | 0.22 [0.13, 0.35] | 0.03 [0.00, 0.06] | 0.04 [0.00, 0.10] | 0.16 [0.07, 0.28] |
 | All chunks as one input | 0.04 [0.01, 0.08] | 0.02 [0.00, 0.06] | 0.26 [0.17, 0.40] | 0.02 [0.00, 0.05] | 0.04 [0.00, 0.10] | 0.17 [0.08, 0.30] |
 
-Source: (a) `revision_round2/aggregation_analysis.py`, `revision_round2/results/aggregation.json`. (b) `revision_round2/split_analysis.py`, `revision_round2/results/split.json`.
+Source: (a) `results_revised/scripts/aggregation_analysis.py`, `results_revised/saved_outputs/aggregation.json`. (b) `results_revised/scripts/split_analysis.py`, `results_revised/saved_outputs/split.json`.
 
 ### Table S12
 
@@ -671,7 +672,7 @@ Labels that the rule-based tagger gives to the unsupported sentences. The labels
 |  | HaluEval (exact labels) | 1000 | 112 (11.2%) | 323 (32.3%) | 51 (5.1%) | 0 (0.0%) | 514 (51.4%) | [48.3, 54.4] |
 |  | FaithBench | 664 | 73 (11.0%) | 65 (9.8%) | 6 (0.9%) | 0 (0.0%) | 520 (78.3%) | [72.9, 83.9] |
 
-Source: `revision_round2/r2_tagger.py`, `revision_round2/results/r2_tagger.json`. No script formats this table.
+Source: `results_revised/scripts/r2_tagger.py`, `results_revised/saved_outputs/r2_tagger.json`. No script formats this table.
 
 ### Table S13
 
@@ -704,7 +705,7 @@ Recall on rule-typed and unresolved unsupported sentences within bins of lexical
 |  | over 50% | 28 | 92 | 0.25 | 0.28 | +0.02 [-0.12, +0.16] |
 |  | model, novelty continuous |  |  |  |  | +0.22 [+0.17, +0.29] |
 
-Source: `revision_round2/r2_tagger.py`, `revision_round2/results/r2_tagger.json`.
+Source: `results_revised/scripts/r2_tagger.py`, `results_revised/saved_outputs/r2_tagger.json`.
 
 ### Table S14
 
@@ -717,7 +718,7 @@ Validity of the tagger's rules on all sentences of the two sets with human spans
 | NEGATION | 6 (0.4%) | 176 (1.0%) | – | 6 (0.9%) | 20 (0.8%) | – |
 | MULTI_PASSAGE | 0 (0.0%) | 45 (0.3%) | – | – | – | – |
 
-Source: `revision_round2/revision_analysis.py`, `revision_round2/results/results.json`; the MULTI_PASSAGE row: `revision_round2/r2_tagger.py`, `revision_round2/results/r2_tagger.json`.
+Source: `results_revised/scripts/revision_analysis.py`, `results_revised/saved_outputs/results.json`; the MULTI_PASSAGE row: `results_revised/scripts/r2_tagger.py`, `results_revised/saved_outputs/r2_tagger.json`.
 
 ### Table S15
 
@@ -737,7 +738,7 @@ Profile of rule-typed and UNRESOLVED unsupported sentences (expanded evaluation)
 | Caught by all nine | 39.0% | 26.8% | 76.7% | 19.4% | 77.6% | 27.0% | 4.9% | 0.4% |
 | Disputed (3–6 of 9) | 20.8% | 30.3% | 4.4% | 24.5% | 5.1% | 22.2% | 36.8% | 21.9% |
 
-Source: `revision_round2/revision_analysis.py`, `revision_round2/results/results.json`.
+Source: `results_revised/scripts/revision_analysis.py`, `results_revised/saved_outputs/results.json`.
 
 ### Table S16
 
@@ -768,7 +769,7 @@ Precision at eight assumed rates of unsupported sentences and four operating poi
 |  |  | FPR 5% | 0.17 | 0.050 | 0.03 | 0.06 | 0.15 | 0.22 | 0.27 | 0.45 | 0.59 | 0.77 |
 |  |  | FPR 1% | 0.07 | 0.010 | 0.06 | 0.12 | 0.26 | 0.36 | 0.43 | 0.63 | 0.74 | 0.87 |
 
-Source: `revision_round2/r2_deploy.py`, `revision_round2/results/r2_deploy.json`.
+Source: `results_revised/scripts/r2_deploy.py`, `results_revised/saved_outputs/r2_deploy.json`.
 
 ### Table S18
 
@@ -786,7 +787,7 @@ Sensitivity to the weight w on TPR in Equation (S5). Cost ratio: the c_FN/c_FP i
 | 0.8 | 48.0 | 0.94 | 0.63 | 0.11 | 0.94 | 0.47 | 0.14 | 0.92 | 0.76 | 0.61 | 0.43 |
 | 0.9 | 108.1 | 0.98 | 0.87 | 0.09 | 0.98 | 0.65 | 0.11 | 0.97 | 0.96 | 0.87 | 0.79 |
 
-Source: `revision_round2/revision_analysis.py`, `revision_round2/results/results.json`.
+Source: `results_revised/scripts/revision_analysis.py`, `results_revised/saved_outputs/results.json`.
 
 ### Table S19
 
@@ -805,7 +806,7 @@ Detection at a false-positive rate of 5%, with the threshold set on each test se
 | ModernBERT-large zero-shot v2 | 0.24 [0.18, 0.29] | 0.28 [0.21, 0.33] | 0.13 [0.08, 0.17] | 0.143 | 0.006 |
 | AlignScore-large | 0.16 [0.11, 0.23] | 0.25 [0.18, 0.37] | 0.13 [0.09, 0.19] | 0.183 | 0.014 |
 
-Source: `revision_round2/revision_analysis.py`, `revision_round2/results/results.json`.
+Source: `results_revised/scripts/revision_analysis.py`, `results_revised/saved_outputs/results.json`.
 
 ### Table S20
 
@@ -882,13 +883,13 @@ Released scores against scores from the original implementations, on the same 50
 | FactCG-DeBERTa | FactCG 41f1854 | 0.0000 | 0.1797 | 10 | 0.989 | 0.0220 (14) |
 | AlignScore-large | AlignScore a0936d5 | 0.0002 | 0.3851 | 17 | 0.988 | 0.0000 (24) |
 
-Source: `revision_round2/original_code_check/upstream_check.py` and the CSV files beside it. No script formats this table.
+Source: `results_revised/original_code_check/upstream_check.py` and the CSV files beside it. No script formats this table.
 
 ### Figure S1
 
 Model size against AUROC in the screening run, for the 24 distinct models not trained on RAGTruth. Llama-3.1-8B is shown once, in its P(Yes) configuration. Lines join models of the same family. No correlation is significant after correction (Table S8).
 
-![Figure S1](revision_round2/figures/figure_size.png)
+![Figure S1](figures/Figure_S1.png)
 
 | Model | Parameters | RAGTruth AUROC | HaluEval (exact) AUROC | FaithBench AUROC |
 | --- | --- | --- | --- | --- |
@@ -917,23 +918,23 @@ Model size against AUROC in the screening run, for the 24 distinct models not tr
 | Qwen2.5-0.5B judge | 494M | 0.600 | 0.545 | 0.471 |
 | CrossEncoder DeBERTa-v3-base | 184M | 0.557 | 0.551 | 0.496 |
 
-Source: `revision_round2/fig_auroc.py`, `revision_round2/results/r2_uncertainty.json`, `outputs/merged/screening_verifiers.csv`.
+Source: `results_revised/scripts/fig_auroc.py`, `results_revised/saved_outputs/r2_uncertainty.json`, `outputs/merged/screening_verifiers.csv`.
 
 ### Figure S2
 
 Sentence length on the four test sets. (a) Share of sentences that are unsupported, over every sentence of each set. (b) AUROC (circles) and, at the RAGTruth-tuned threshold, recall (squares) and false-positive rate (triangles) by length: medians over the nine verifiers of the expanded evaluation that were not trained on RAGTruth. Bars: 95% intervals from resampling source passages (Wilson intervals for HaluEval in a). Bins with fewer than ten sentences of a class are left out of b.
 
-![Figure S2](revision_round2/figures/figure_length.png)
+![Figure S2](figures/Figure_S2.png)
 
 Both panels show the values of Table S9.
 
-Source: `revision_round2/make_figures.py`, `revision_round2/results/results.json`.
+Source: `results_revised/scripts/make_figures.py`, `results_revised/saved_outputs/results.json`.
 
 ### Figure S3
 
 Recall on entirely hallucinated sentences minus recall on partially hallucinated ones, by verifier, at the RAGTruth-tuned threshold (expanded evaluation). Points right of zero: entire hallucinations are easier. Bars: 95% intervals from resampling source passages; filled points: interval excludes zero. † Trained on RAGTruth.
 
-![Figure S3](revision_round2/figures/figure_share.png)
+![Figure S3](figures/Figure_S3.png)
 
 | Verifier | RAGTruth difference [95% CI] | FaithBench difference [95% CI] |
 | --- | --- | --- |
@@ -948,13 +949,13 @@ Recall on entirely hallucinated sentences minus recall on partially hallucinated
 | LettuceDetect-large | -0.150 [-0.242, -0.058] | -0.013 [-0.118, 0.095] |
 | MiniCheck-Flan-T5 | -0.211 [-0.300, -0.121] | -0.011 [-0.074, 0.060] |
 
-Source: `revision_round2/make_figures.py`, `revision_round2/results/results.json`.
+Source: `results_revised/scripts/make_figures.py`, `results_revised/saved_outputs/results.json`.
 
 ### Figure S4
 
 Evidence aggregation. (a) False-positive rate on supported sentences with multi-chunk evidence, by whether support is split over chunks (filled) or not (open), from the released scores with 95% Wilson intervals. Bespoke-MiniCheck-7B, which reads the whole context, is shown on the same sentences. (b) AUROC of each aggregation rule minus that of the maximum on the re-scored random samples, with 95% paired bootstrap intervals over source passages. The conflict-aware rule needs a contradiction class.
 
-![Figure S4](revision_round2/figures/figure_aggregation.png)
+![Figure S4](figures/Figure_S4.png)
 
 (a) False-positive rate on supported sentences
 
@@ -966,13 +967,13 @@ Evidence aggregation. (a) False-positive rate on supported sentences with multi-
 
 (b) The differences of Table S11 (a).
 
-Source: `revision_round2/make_figures.py`, `revision_round2/results/results.json` (a) and `revision_round2/results/aggregation.json` (b).
+Source: `results_revised/scripts/make_figures.py`, `results_revised/saved_outputs/results.json` (a) and `results_revised/saved_outputs/aggregation.json` (b).
 
 ### Figure S5
 
 Recall by the datasets' own human span labels at the tuned threshold for the verifiers of the expanded evaluation and the lexical baseline: RAGTruth conflict and baseless types (evident and subtle) and FaithBench intrinsic, extrinsic and unwanted hallucinations. Grey cells: fewer than 20 sentences. † Trained on RAGTruth.
 
-![Figure S5](revision_round2/figures/figureA1_native_labels.png)
+![Figure S5](figures/Figure_S5.png)
 
 | Verifier | RAGTruth test: Evident Conflict (n = 573) | RAGTruth test: Subtle Conflict (n = 15) | RAGTruth test: Evident Baseless Info (n = 843) | RAGTruth test: Subtle Baseless Info (n = 61) | FaithBench: Intrinsic (n = 479) | FaithBench: Extrinsic (n = 233) | FaithBench: Unwanted, no subtype (n = 27) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -988,4 +989,4 @@ Recall by the datasets' own human span labels at the tuned threshold for the ver
 | AlignScore-large | 0.65 | 0.47 | 0.73 | 0.84 | 0.19 | 0.27 | 0.19 |
 | Lexical novelty baseline | 0.61 | 0.47 | 0.75 | 0.84 | 0.17 | 0.41 | 0.15 |
 
-Source: **First run.** `paper/figures/figureA1_native_labels.png`, drawn by `scripts/03_paper.py`; values in `paper/tables/tableA1_native_types.csv`.
+Source: **First run.** `results_old/figures/Figure_A1.png`, drawn by `scripts/03_paper.py`; values in `results_old/tables/Figure_A1_values.csv`.

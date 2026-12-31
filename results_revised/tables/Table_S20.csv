@@ -1,0 +1,5 @@
+﻿Evidence is,What a correct verifier does,Additional check (proposed),Possible test data
+Inaccurate,Approves false sentences that repeat the evidence,Source credibility and agreement with independent sources,Counterfactual contexts of FaithEval [21] and RGB [48]
+Incomplete,Flags true sentences that the evidence does not mention,Is the context sufficient to answer the question [51]?,RAGTruth implicit_true spans; unanswerable contexts of FaithEval
+Contradictory,Depends on aggregation: the maximum in Equation (2) approves either side,Pairwise contradiction between passages; f_λ in Equation (S3),Inconsistent contexts of FaithEval; conflict benchmarks surveyed in [49]
+Outdated,Approves sentences that were true once,Publication date against the time scope of the question,Questions with changing answers from FreshQA [50]

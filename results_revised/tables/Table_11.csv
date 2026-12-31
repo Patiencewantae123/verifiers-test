@@ -1,0 +1,13 @@
+﻿Set,Bespoke alone,Highest single,Combination,AUROC,Gain,95% CI,p_Holm
+RAGTruth test,0.893,0.897,"Three best on RAGTruth, mean",0.909,+0.016,"[+0.004, +0.026]",0.026
+,,,Stacked logistic regression,0.913,+0.020,"[+0.010, +0.031]",0.002
+,,,"One per model family, mean",0.887,-0.006,"[-0.020, +0.007]",1.00
+HaluEval (output labels),0.663,0.721,"Three best on RAGTruth, mean",0.677,+0.014,"[+0.002, +0.027]",0.16
+,,,Stacked logistic regression,0.688,+0.024,"[+0.010, +0.038]",0.005
+,,,"One per model family, mean",0.698,+0.034,"[+0.018, +0.051]",<0.001
+HaluEval (exact labels),0.794,0.854,"Three best on RAGTruth, mean",0.819,+0.025,"[+0.010, +0.041]",0.010
+,,,Stacked logistic regression,0.832,+0.039,"[+0.024, +0.054]",<0.001
+,,,"One per model family, mean",0.829,+0.035,"[+0.018, +0.052]",<0.001
+FaithBench,0.658,0.671,"Three best on RAGTruth, mean",0.670,+0.012,"[-0.017, +0.041]",1.00
+,,,Stacked logistic regression,0.686,+0.028,"[-0.004, +0.059]",0.34
+,,,"One per model family, mean",0.649,-0.008,"[-0.052, +0.036]",1.00

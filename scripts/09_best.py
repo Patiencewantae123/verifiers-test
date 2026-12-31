@@ -16,7 +16,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--protocol", type=Path, default=Path("configs/09_best.yaml"))
     parser.add_argument("--score", action="store_true", help="Only compute the missing verifier scores.")
-    parser.add_argument("--out", type=Path, default=Path("outputs/results"))
+    parser.add_argument("--out", type=Path, default=Path("results_old/not_in_paper"))
     args = parser.parse_args()
     data = load(args.protocol)
     if args.score:

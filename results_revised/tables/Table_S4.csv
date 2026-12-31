@@ -1,0 +1,10 @@
+﻿Set,Contrast,ΔAUROC,95% CI,p,p_Holm
+RAGTruth test,Bespoke-MiniCheck-7B - FactCG-DeBERTa,+0.021,"[+0.009, +0.033]",<0.001,0.002
+,Bespoke-MiniCheck-7B - lexical baseline,+0.199,"[+0.177, +0.221]",<0.001,0.002
+HaluEval (exact labels),DeBERTa-base long NLI - FactCG-DeBERTa,+0.009,"[-0.004, +0.021]",0.20,0.20
+,Length baseline - DeBERTa-base long NLI,+0.018,"[+0.000, +0.036]",0.045,0.14
+,Length baseline - FactCG-DeBERTa,+0.027,"[+0.012, +0.042]",<0.001,0.004
+FaithBench,FactCG-DeBERTa - Bespoke-MiniCheck-7B,+0.050,"[-0.004, +0.106]",0.067,0.14
+,FactCG-DeBERTa - HHEM-2.1-Open,+0.057,"[+0.004, +0.110]",0.036,0.14
+,FactCG-DeBERTa - lexical baseline,+0.081,"[+0.032, +0.132]",<0.001,0.004
+,FactCG-DeBERTa - length baseline,+0.106,"[+0.051, +0.161]",<0.001,0.002

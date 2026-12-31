@@ -1,0 +1,28 @@
+﻿Configuration,Model identifier,Revision,Threshold
+RoBERTa-large MNLI,FacebookAI/roberta-large-mnli,2a8f12d27941,0.7705
+RoBERTa-large ANLI,ynie/roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli,5b605abab9b7,0.8799
+BART-large MNLI,facebook/bart-large-mnli,d7645e127eaf,0.4511
+DeBERTa-v3-base NLI,MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli,6f5cf0a2b59c,0.3802
+DeBERTa-v3-large NLI,MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli,b3546ea6b034,0.5300
+DeBERTa-base long NLI,tasksource/deberta-base-long-nli,04dcf11f844b,0.5618
+CrossEncoder DeBERTa-v3-base,cross-encoder/nli-deberta-v3-base,6c749ce3425c,0.4113
+DeBERTa-v3-large zeroshot v2,MoritzLaurer/deberta-v3-large-zeroshot-v2.0,cf44676c28ba,0.6800
+ModernBERT-large zeroshot v2,MoritzLaurer/ModernBERT-large-zeroshot-v2.0,a51e07b52429,0.3998
+BGE-M3 zeroshot v2,MoritzLaurer/bge-m3-zeroshot-v2.0,9abf1c8aaeb8,0.7801
+ALBERT-xlarge VitaminC,tals/albert-xlarge-vitaminc-mnli,3082ba54344b,0.3020
+HHEM-2.1-Open,vectara/hallucination_evaluation_model,de9a5e6ba9ba,0.3608
+AlignScore-base,yzha/AlignScore,8509e78d25bb,0.5200
+AlignScore-large,yzha/AlignScore,8509e78d25bb,0.4400
+MiniCheck-RoBERTa,lytang/MiniCheck-RoBERTa-Large,74c8919647e6,0.5819
+MiniCheck-DeBERTa,lytang/MiniCheck-DeBERTa-v3-Large,2f2d01a54fa0,0.6176
+MiniCheck-Flan-T5,lytang/MiniCheck-Flan-T5-Large,96eafd01cee2,0.8259
+FactCG-DeBERTa,yaxili96/FactCG-DeBERTa-v3-Large,0430e3509dbd,0.3870
+LettuceDetect v2,KRLabsOrg/lettucedect-v2-mmbert-base,e4b105921ef7,0.1395
+LettuceDetect-large,KRLabsOrg/lettucedect-large-modernbert-en-v1,22296c700ef0,0.2992
+Qwen2.5-0.5B judge,Qwen/Qwen2.5-0.5B-Instruct,7ae557604adf,0.0335
+Qwen3-0.6B judge,Qwen/Qwen3-0.6B,c1899de289a0,0.0295
+Qwen3-1.7B judge,Qwen/Qwen3-1.7B,70d244cc86cc,0.0200
+Granite Guardian 3.2,ibm-granite/granite-guardian-3.2-3b-a800m,3de033d89b49,0.6532
+Llama-3.1-8B typed,llama3.1:8b-ctx8k,sha256 667b0c1932bc,0.0100
+Llama-3.1-8B P(Yes),llama3.1:8b-ctx8k,sha256 667b0c1932bc,0.0300
+Bespoke-MiniCheck-7B (4-bit),bespoke-minicheck:ctx8k,sha256 78b0a71988a5,0.6133

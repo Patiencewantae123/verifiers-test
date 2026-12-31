@@ -6,7 +6,7 @@ NB = 4000; R = {}
 # (a) strict source support: a true sentence that the evidence does not state counts as unsupported
 rt = SETS["ragtruth_test"]; R["population"] = dict(sentences=len(rt), hallucinated=int(rt.uns.sum()), implicit_only=int(rt.implicit.sum()), rate=r3(rt.uns.mean())[0], strict_rate=r3((rt.uns | rt.implicit).mean())[0])
 z = [q for q in map(json.loads, open(DS + "/ragtruth/response.jsonl", encoding="utf-8")) if q["split"] == "test"]; R["implicit_spans"] = [int(sum(l["implicit_true"] for q in z for l in q["labels"])), int(sum(len(q["labels"]) for q in z))]
-I = pd.read_csv(HERE + "/implicit_factcg.csv").set_index("example_id"); d = sub(c, "ragtruth_test"); im = d.implicit.astype(bool).values & ~d.y.values
+I = pd.read_csv(HERE + "/../saved_outputs/implicit_factcg.csv").set_index("example_id"); d = sub(c, "ragtruth_test"); im = d.implicit.astype(bool).values & ~d.y.values
 R["sampled_implicit"] = int(im.sum()); k = (~d.y.values & ~im).sum(); pop_sup = int((~rt.uns).sum()); W = weights(d.doc, NB, 51); y = d.y.values; o = R["strict"] = {}
 for v in VS + ["lexical", "length"]:
     x = d["score_" + v].values; q = [auc(x, y)[0], auc(x[~im], y[~im])[0]]

@@ -1,0 +1,5 @@
+﻿Rule,RAGTruth test: Unsupported,RAGTruth test: Supported,RAGTruth test: Trigger in span,FaithBench: Unsupported,FaithBench: Supported,FaithBench: Trigger in span
+NUMERIC,163 (11.2%),430 (2.5%),"114/132 = 86% [79, 91]",73 (11.0%),108 (4.5%),"49/73 = 67% [56, 77]"
+ENTITY,120 (8.2%),324 (1.9%),"107/120 = 89% [82, 94]",77 (11.6%),72 (3.0%),"58/77 = 75% [65, 84]"
+NEGATION,6 (0.4%),176 (1.0%),–,6 (0.9%),20 (0.8%),–
+MULTI_PASSAGE,0 (0.0%),45 (0.3%),–,–,–,–

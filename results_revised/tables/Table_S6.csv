@@ -1,0 +1,7 @@
+﻿Set,Subset,Sentences,Documents,Highest AUROC,AUROC [95% CI],Not excluded
+RAGTruth test,New documents,164 + 230,117,Bespoke-MiniCheck-7B,"0.916 [0.884, 0.943]",FactCG
+,New sentences,1054 + 1100,436,Bespoke-MiniCheck-7B,"0.895 [0.876, 0.912]",none
+HaluEval (exact labels),New documents,581 + 573,"1,124",DeBERTa-base long NLI,"0.862 [0.841, 0.882]",FactCG
+,New sentences,599 + 597,"1,166",DeBERTa-base long NLI,"0.862 [0.842, 0.882]",FactCG
+FaithBench,New documents,0 + 0,0,–,–,–
+,New sentences,264 + 300,75,FactCG-DeBERTa,"0.713 [0.656, 0.769]",none

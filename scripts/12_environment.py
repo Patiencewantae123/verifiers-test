@@ -59,7 +59,8 @@ def git_state() -> dict[str, object]:
 
 def lock_lines(found: dict[str, str]) -> list[str]:
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    return [f"# Exact versions used for the reported results (Python {platform.python_version()}, {stamp}).",
+    return [f"# Exact versions of the first run, the pipeline in scripts/ (Python {platform.python_version()}, {stamp}).",
+            "# The second-round analyses in results_revised/ list their own versions in results_revised/README.md.",
             "# Written by scripts/12_environment.py. CPU builds; a GPU build of torch differs only in its suffix.",
             *[f"{name}=={version}" for name, version in sorted(found.items(), key=lambda item: item[0].lower())],
             ""]

@@ -1,7 +1,7 @@
 """Journal-style tables, figures and one readable page for the two tests of the frozen systems.
 
-Every number comes from a saved report: outputs/results/best_system.json (the exam) and
-outputs/aggrefact/aggrefact_test.json (the new test, once it exists). Nothing is recomputed.
+Every number comes from a saved report: results_old/not_in_paper/best_system.json (the exam) and
+results_old/not_in_paper/aggrefact/aggrefact_test.json (the new test, once it exists). Nothing is recomputed.
 The layout and its rules were written on 2026-12-01, before the new test had any result:
 
 - bold marks the highest value in a column, whichever row it is, including the length baseline;

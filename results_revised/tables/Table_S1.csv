@@ -1,0 +1,9 @@
+﻿Run,Set,Sentences,Outputs,Documents,Mean per document,Largest cluster
+Screening,RAGTruth test,400 + 400,647,327,2.4,12
+,HaluEval (output labels),400 + 400,794,787,1.0,3
+,HaluEval (exact labels),400 + 400,800,794,1.0,2
+,FaithBench,400 + 400,479,75,10.7,24
+Expanded,RAGTruth test,1454 + 1500,"1,629",444,6.7,55
+,HaluEval (output labels),400 + 400,794,787,1.0,3
+,HaluEval (exact labels),1000 + 1000,"2,000","1,929",1.0,2
+,FaithBench,664 + 700,644,75,18.2,33

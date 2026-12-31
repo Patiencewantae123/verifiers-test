@@ -1,0 +1,12 @@
+﻿,RAGTruth test: Typed,RAGTruth test: Unres.,HaluEval (out.): Typed,HaluEval (out.): Unres.,HaluEval (ex.): Typed,HaluEval (ex.): Unres.,FaithBench: Typed,FaithBench: Unres.
+Sentences,269,1185,90,310,486,514,144,520
+Median words,19,17,11,17,11,10,20,19
+Median lexical novelty,0.60,0.60,0.56,0.25,0.33,0.20,0.38,0.28
+Contradicts evidence only,31%,39%,–,–,–,–,38%,67%
+Adds information only,65%,58%,–,–,–,–,33%,21%
+Entirely hallucinated,28%,26%,–,–,–,–,30%,41%
+Median recall,0.87,0.73,0.93,0.54,0.95,0.60,0.33,0.18
+95% interval,0.83–0.90,0.69–0.76,0.87–0.97,0.48–0.58,0.94–0.97,0.56–0.64,0.29–0.45,0.15–0.22
+Missed by all nine,0.4%,3.5%,1.1%,20.6%,0.0%,14.0%,12.5%,37.1%
+Caught by all nine,39.0%,26.8%,76.7%,19.4%,77.6%,27.0%,4.9%,0.4%
+Disputed (3–6 of 9),20.8%,30.3%,4.4%,24.5%,5.1%,22.2%,36.8%,21.9%

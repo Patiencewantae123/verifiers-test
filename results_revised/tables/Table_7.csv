@@ -1,0 +1,7 @@
+﻿Verifiers,Set,τ_K,95% CI,Ceiling,Bespoke's rank,Highest AUROC (rank on RAGTruth),Top five shared
+25 configurations,HaluEval (output labels),0.31,"[0.15, 0.44]",0.77,12,DeBERTa-v3-large zeroshot v2 (10),1 of 5
+,HaluEval (exact labels),0.40,"[0.33, 0.55]",0.83,7,DeBERTa-base long NLI (8),1 of 5
+,FaithBench,0.65,"[0.61, 0.75]",0.73,3,FactCG-DeBERTa (2),3 of 5
+24 distinct models,HaluEval (output labels),0.37,"[0.20, 0.50]",0.78,11,DeBERTa-v3-large zeroshot v2 (10),1 of 5
+,HaluEval (exact labels),0.45,"[0.38, 0.59]",0.83,7,DeBERTa-base long NLI (8),1 of 5
+,FaithBench,0.66,"[0.60, 0.79]",0.73,3,FactCG-DeBERTa (2),3 of 5

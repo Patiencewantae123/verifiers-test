@@ -8,7 +8,8 @@ their ranking and thresholds carry over to other datasets. It scores 27 verifier
 versions of HaluEval, and FaithBench. Thresholds are tuned on RAGTruth validation data only. Ten verifiers are tested again on
 larger samples.
 
-**All results of the paper, by table and figure number, are in [PAPER_RESULTS.md](PAPER_RESULTS.md).**
+**The results of the revised paper are in [results_revised](results_revised/PAPER_RESULTS.md), those of the first submission in
+`results_old/`. [OLD_AND_REVISED.md](OLD_AND_REVISED.md) shows which old table became which new one and what changed.**
 
 ## Where things are
 
@@ -17,21 +18,22 @@ larger samples.
 | `src/ragverifier/` | Data loading, sentence splitting, verifiers, error-type rules, metrics |
 | `scripts/` | The numbered steps of the first run |
 | `configs/01_diagnose.yaml` | Datasets, samples and verifiers, with pinned versions |
-| `outputs/merged/` | One table per run with the score of every verifier for every sentence |
-| `outputs/results/` | Metrics, predictions and reports of the first run |
-| `paper/` | Tables and figures written by `scripts/03_paper.py`, numbered as in the first version of the paper |
-| `revision_round2/` | Scripts, results and figures of the analyses in the current paper |
+| `results_revised/` | Tables, figures, scripts and saved outputs of the revised paper |
+| `results_old/` | Tables and figures of the first submission; `not_in_paper/` holds results that no version uses |
+| `outputs/merged/` | One table per run with the score of every verifier for every sentence, used by both versions |
+| `outputs/results/` | Metrics and predictions of the first run, used by both versions |
 | `audit/` | Sample and answers for the human check |
 | `app.py` | Viewer for the results and the form for the human check |
 | `tests/` | Unit tests |
 
-`cas_verifier.md` and `best_system.md` in `outputs/results/`, `outputs/aggrefact/` and `outputs/journal/` belong to later
-experiments that the paper does not use.
+`scripts/03_paper.py` writes its tables and figures to `results/paper/`, so the files in `results_old/`
+stay as they were submitted.
 
 ## Setup
 
 Python 3.10 or newer. The reported runs used Python 3.14.6 on a Windows 11 desktop without a GPU. The exact package versions
-are in `requirements-lock.txt`.
+of that first run are in `requirements-lock.txt`. The second-round analyses in `results_revised/` used a separate
+environment, listed in `results_revised/README.md`.
 
 ```powershell
 py -m pip install -e ".[test,app]"
@@ -59,7 +61,7 @@ LLM-AggreFact is a gated dataset and is not part of the reported results. To use
 ## Commands
 
 The analyses of the current paper need only the saved scores and the three public datasets. The commands are in
-[revision_round2/README.md](revision_round2/README.md).
+[results_revised/README.md](results_revised/README.md).
 
 To score the sentences again:
 
