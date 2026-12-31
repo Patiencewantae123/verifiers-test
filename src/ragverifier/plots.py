@@ -424,7 +424,7 @@ def _span_types_chart(summary: dict[str, Any], path: Path, plt: Any) -> None:
 
 
 def write_dataset_charts(summary: dict[str, Any], out_dir: Path) -> list[Path]:
-    """Dataset-overview charts from the summary built by scripts/00_describe_data.py."""
+    """Dataset-overview charts from the summary built by scripts/first_run/00_describe_data.py."""
     import matplotlib
 
     matplotlib.use("Agg")

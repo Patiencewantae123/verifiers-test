@@ -22,7 +22,7 @@ SHORT = {"ragtruth_validation": "RAGTruth val.", "ragtruth_test": "RAGTruth test
          "halu_eval": "HaluEval (output labels)", "halu_eval_single": "HaluEval (exact labels)",
          "faithbench": "FaithBench"}
 CACHE_LABEL = {"ragtruth_validation": "validation"}  # the label score_examples stores it under
-# The complete sets of the GPU jobs (scripts/06_hf_gpu.py): every sentence, except output-level
+# The complete sets: every sentence, except output-level
 # HaluEval (127,426 sentences) at 2,000 per class.
 COMPLETE_CAP = {"halu_eval": 4000}
 
@@ -139,7 +139,7 @@ def write_runtime(out: Path, screening: Path, confirm: Path | None, cache_path: 
         "",
         f"Screening run `{screening.as_posix()}`"
         + (f", confirmatory run `{confirm.as_posix()}`" if confirm else "") + ". "
-        "Written by `scripts/07_runtime.py`.",
+        "Written by `scripts/first_run/07_runtime.py`.",
         "",
         "Speeds are sentences per second on the CPU, measured on the sentences each model actually "
         "computed (answers read back from the score cache are excluded). CPU time is the time to "

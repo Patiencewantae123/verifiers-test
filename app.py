@@ -35,7 +35,7 @@ from ragverifier.schema import ERROR_TYPES, display_label, trained_on_ragtruth
 RESULTS = ROOT / "results"
 DATA = ROOT / "data"
 AUDIT_DIR = ROOT / "audit" / "annotations"  # one CSV per annotator
-AUDIT_SAMPLE = ROOT / "audit" / "sample_200.csv"  # fixed stratified sample (scripts/04_audit_sample.py)
+AUDIT_SAMPLE = ROOT / "audit" / "sample_200.csv"  # fixed stratified sample (scripts/first_run/04_audit_sample.py)
 SET_NAMES = {
     "ragtruth_test": "RAGTruth test", "halu_eval": "HaluEval (output-level labels)",
     "halu_eval_single": "HaluEval one-sentence outputs", "faithbench": "FaithBench",
@@ -260,7 +260,7 @@ def audit_view(run: Path) -> None:
     audit_sources = ([AUDIT_SAMPLE] if AUDIT_SAMPLE.exists() else []) + [
         r / "tagger_audit_200.csv" for r in list_runs() if (r / "tagger_audit_200.csv").exists()]
     if not audit_sources:
-        st.info("No audit sample yet: run `py scripts/04_audit_sample.py`.")
+        st.info("No audit sample yet: run `py scripts/first_run/04_audit_sample.py`.")
         return
     source = st.sidebar.selectbox(
         "Audit sample", audit_sources,
@@ -385,10 +385,10 @@ runs = list_runs()
 st.sidebar.title("RAG sentence verifier")
 view = st.sidebar.radio("View", ["Results", "Sentences", "Correct labels"])
 if not runs:
-    st.info("No results yet. Run `py scripts/01_diagnose.py --per-class 200` first.")
+    st.info("No results yet. Run `py scripts/first_run/01_diagnose.py --per-class 200` first.")
     st.stop()
 complete = [r for r in runs if (r / "stage1_table.md").exists()]
-# Open on a full run: a one-verifier add-on run (such as the CAS run, `--only cas_nli`) is still listed.
+# Open on a full run: a run of a single verifier is still listed.
 complete = [r for r in complete
             if len(json.loads((r / "metrics.json").read_text(encoding="utf-8"))["status"]) > 1] or complete
 run =st.sidebar.selectbox("Run", runs, index=runs.index(complete[0]) if complete else 0, format_func=run_label)

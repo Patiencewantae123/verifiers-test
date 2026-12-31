@@ -1,6 +1,5 @@
 import json
 import re
-from collections import Counter
 from collections.abc import Sequence
 from functools import lru_cache
 from itertools import combinations
@@ -239,7 +238,3 @@ def tag_unsupported(
     if error_type not in ERROR_TYPES:
         raise RuntimeError(f"LLM tagger returned invalid error type: {error_type!r}")
     return error_type, "llm"
-
-
-def tag_counts(types: list[str]) -> dict[str, int]:
-    return dict(Counter(types))

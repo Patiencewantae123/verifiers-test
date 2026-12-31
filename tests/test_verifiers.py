@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from ragverifier.data import _balanced
 from ragverifier.schema import Example
 from ragverifier.verifiers import (
@@ -223,3 +225,21 @@ def test_cache_only_runs_use_cached_scores_and_refuse_to_compute(tmp_path: Path,
     assert scores == [0.25] and timing["computed_sentences"] == 0
     with pytest.raises(RuntimeError, match="1 of 2 test scores are not in the cache"):
         score_local("x", settings, [first, second], cache, "test")
+
+
+def test_a_sentence_keeps_its_best_supported_chunk() -> None:
+    pytest.importorskip("torch")
+    from ragverifier.verifiers import _Scorer
+
+    class Fixed(_Scorer):
+        """Preset support values. Input lengths differ, so the length-sorted batches mix the order."""
+
+        def encode(self, context: str, sentence: str) -> list[dict[str, list[int]]]:
+            values = [float(part) for part in context.split("|")]
+            return [{"input_ids": [k] * (len(values) - k), "value": [v]} for k, v in enumerate(values)]
+
+        def forward(self, batch):
+            return [item["value"][0] for item in batch]
+
+    examples = [_example(0, True, "0.1|0.9|0.6"), _example(1, True, "0.3|0.2")]
+    assert Fixed().score(examples, lambda *_: None) == [pytest.approx(0.1), pytest.approx(0.7)]

@@ -2,7 +2,7 @@
 /data/
 /models/
 /results/
-outputs/data/
+scores/data/
 
 # Python caches
 __pycache__/

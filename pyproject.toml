@@ -9,7 +9,7 @@ description = "Research code for error-type-aware RAG sentence verification"
 readme = "README.md"
 requires-python = ">=3.10"
 # Lower bounds. The exact versions behind the reported results are in requirements-lock.txt,
-# written by scripts/12_environment.py.
+# written by scripts/first_run/12_environment.py.
 dependencies = [
   "datasets>=2.19",
   "huggingface_hub>=0.23",

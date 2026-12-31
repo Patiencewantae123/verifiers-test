@@ -1,6 +1,6 @@
-# Exact versions of the first run, the pipeline in scripts/ (Python 3.14.6, 2026-12-02).
-# The second-round analyses in results_revised/ list their own versions in results_revised/README.md.
-# Written by scripts/12_environment.py. CPU builds; a GPU build of torch differs only in its suffix.
+# Exact versions of the first run, the pipeline in scripts/first_run/ (Python 3.14.6, 2026-12-02).
+# The second-round analyses in scripts/revised_analysis/ list their own versions in its README.md.
+# Written by scripts/first_run/12_environment.py. CPU builds; a GPU build of torch differs only in its suffix.
 datasets==5.2.0
 huggingface_hub==2.3.0
 matplotlib==3.11.0

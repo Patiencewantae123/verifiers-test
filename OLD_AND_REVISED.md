@@ -4,9 +4,9 @@
 | --- | --- |
 | `results_old/` | Results of the **first submission**, numbered as in that manuscript |
 | `results_revised/` | Results of the **revised paper** (version of 25 December 2026) and its Supplementary Materials, numbered as in those files |
-| `outputs/` | Verifier scores for every sentence. **Both versions use the same scores**: no verifier was run again for the main comparisons, only the analysis changed |
+| `scores/` | Verifier scores for every sentence. **Both versions use the same scores**: no verifier was run again for the main comparisons, only the analysis changed |
 
-Cite and copy numbers from `results_revised/` only. `results_old/not_in_paper/` holds tables, charts and later experiments
+Cite and copy numbers from `results_revised/` only. `not_in_paper/` holds the tables, charts and later experiments
 that neither version uses.
 
 ## Tables
@@ -57,4 +57,4 @@ A few values differ by 0.001 between the versions because they were rounded from
 | Unsupported sentences that match no rule | 50–80% | 51–82% (expanded evaluation) |
 | Combined verifiers, FaithBench | Stacking 0.702 (+0.045) | Stacking 0.686 (+0.028), not significant |
 
-File names in `outputs/` still say "confirmatory"; this is the expanded evaluation.
+File names in `scores/` still say "confirmatory"; this is the expanded evaluation.

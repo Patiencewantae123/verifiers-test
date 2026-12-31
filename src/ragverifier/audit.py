@@ -4,7 +4,7 @@ An annotator sees the evidence and the whole answer with one sentence marked, ne
 tagger's label, and records: is the sentence really unsupported, its main error type, and
 whether it can be judged without the answer's earlier sentences. Each annotator's answers
 go to audit/annotations/<name>.csv (the audit sample's columns plus the human ones), which
-`scripts/02_robustness.py --audit` also reads.
+`scripts/first_run/02_robustness.py --audit` also reads.
 """
 import csv
 import hashlib

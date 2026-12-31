@@ -181,7 +181,7 @@ def _readme(tables: dict[str, tuple[pd.DataFrame, pd.DataFrame]], runs: dict[str
         "# Merged predictions", "",
         "Every evaluated sentence from every evaluation set in one table per run, with each verifier's "
         "score and flag side by side and the evidence document the verifiers saw. Built by "
-        "`scripts/collect_outputs.py` (`ragverifier.merged`) from the per-verifier "
+        "`scripts/first_run/collect_outputs.py` (`ragverifier.merged`) from the per-verifier "
         "`predictions_<verifier>_<set>.csv` files, after checking that all verifiers scored the same "
         "sentences with the same labels.", "",
     ]

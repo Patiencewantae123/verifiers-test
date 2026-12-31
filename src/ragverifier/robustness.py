@@ -634,7 +634,7 @@ def write_report(analysis: dict[str, Any], path: Path) -> None:
         lines.append("")
     else:
         lines += [f"`{audit['path']}`: {audit['status']}. Label the sample with `py -m streamlit run app.py` "
-                  "(view *Correct labels*), then rerun `py scripts/02_robustness.py`.", ""]
+                  "(view *Correct labels*), then rerun `py scripts/first_run/02_robustness.py`.", ""]
     path.write_text("\n".join(lines), encoding="utf-8")
 
 

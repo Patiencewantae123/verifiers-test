@@ -114,27 +114,6 @@ def _write_table(stem: Path, header: list[str], rows: list[list[str]], tex_rows:
 
 # ---------------------------------------------------------------- tables
 
-def dataset_table(out: Path, screen: dict[str, Any], confirm: dict[str, Any] | None) -> list[Path]:
-    header = ["Set", "Content", "Labels", "Sentences", "Unsupported", "Screening n", "Confirmatory n", "Licence"]
-    rows, tex = [], []
-    for name in (*DATASETS, "ragtruth_validation"):
-        entry = screen["datasets"].get(name, {})
-        if entry.get("status", "OK") != "OK" or "full_sentences" not in entry and "sentences" not in entry:
-            continue
-        title, content, labels, licence = DATASET_INFO[name]
-        sizes = [f"{entry.get('full_sentences', entry.get('sentences')):,}",
-                 f"{entry.get('full_unsupported', entry.get('unsupported')):,}",
-                 f"{entry['unsupported']:,} + {entry['sentences'] - entry['unsupported']:,}"]
-        other = (confirm or {}).get("datasets", {}).get(name, {})
-        sizes.append(f"{other['unsupported']:,} + {other['sentences'] - other['unsupported']:,}"
-                     if other.get("sentences") else "—")
-        rows.append([title, content, labels, *sizes, licence])
-        tex.append([_tex(cell) for cell in rows[-1]])
-    return _write_table(out / "tab1_datasets", header, rows, tex,
-                        "Evaluation sets. Sentence counts are for the full set; samples are class-balanced "
-                        "(unsupported + supported).", "tab:datasets", "lllrrrrl")
-
-
 def results_table(out: Path, stem: str, analysis: dict[str, Any], result: dict[str, Any], sets: list[str],
                   caption: str, label: str) -> list[Path]:
     """AUROC [95% CI] and balanced accuracy per set. Bold: best verifier not trained on

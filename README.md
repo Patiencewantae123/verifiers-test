@@ -15,25 +15,29 @@ larger samples.
 
 | Folder or file | Contents |
 | --- | --- |
+| **Results** | |
+| `results_revised/` | Tables, figures and saved outputs of the revised paper, under the numbers in the paper |
+| `results_old/` | Tables, figures and saved outputs of the first submission, under its own numbers |
+| `OLD_AND_REVISED.md` | Which old table became which new one, and what changed |
+| `scores/` | Verifier scores, used by both versions: `screening_run/` (27 verifiers), `expanded_run/` (10 verifiers, larger samples) and `merged/` (one table per run with every sentence) |
+| `not_in_paper/` | Results of later experiments and earlier charts that no version of the paper uses. The scripts of those experiments are no longer here; they are in the Git history, for example at commit 91b9c73 |
+| **Code** | |
+| `configs/` | Datasets, samples and verifiers with pinned versions |
 | `src/ragverifier/` | Data loading, sentence splitting, verifiers, error-type rules, metrics |
-| `scripts/` | The numbered steps of the first run |
-| `configs/01_diagnose.yaml` | Datasets, samples and verifiers, with pinned versions |
-| `results_revised/` | Tables, figures, scripts and saved outputs of the revised paper |
-| `results_old/` | Tables and figures of the first submission; `not_in_paper/` holds results that no version uses |
-| `outputs/merged/` | One table per run with the score of every verifier for every sentence, used by both versions |
-| `outputs/results/` | Metrics and predictions of the first run, used by both versions |
-| `audit/` | Sample and answers for the human check |
-| `app.py` | Viewer for the results and the form for the human check |
+| `scripts/first_run/` | Scoring, and the tables of the first submission |
+| `scripts/revised_analysis/` | Analyses, tables and figures of the revised paper; its `README.md` lists the commands |
 | `tests/` | Unit tests |
+| **Human check** | |
+| `audit/` | Sample and answers |
+| `app.py` | Form for the human check, and viewer for new runs |
 
-`scripts/03_paper.py` writes its tables and figures to `results/paper/`, so the files in `results_old/`
-stay as they were submitted.
+`scripts/first_run/03_paper.py` writes to `results/paper/`, so the files in `results_old/` stay as they were submitted.
 
 ## Setup
 
 Python 3.10 or newer. The reported runs used Python 3.14.6 on a Windows 11 desktop without a GPU. The exact package versions
-of that first run are in `requirements-lock.txt`. The second-round analyses in `results_revised/` used a separate
-environment, listed in `results_revised/README.md`.
+of that first run are in `requirements-lock.txt`. The analyses in `scripts/revised_analysis/` used a separate
+environment, listed in the `README.md` there.
 
 ```powershell
 py -m pip install -e ".[test,app]"
@@ -61,18 +65,18 @@ LLM-AggreFact is a gated dataset and is not part of the reported results. To use
 ## Commands
 
 The analyses of the current paper need only the saved scores and the three public datasets. The commands are in
-[results_revised/README.md](results_revised/README.md).
+[scripts/revised_analysis/README.md](scripts/revised_analysis/README.md).
 
 To score the sentences again:
 
 ```powershell
-py scripts/00_describe_data.py
-py scripts/01_diagnose.py --debug            # short test
-py scripts/01_diagnose.py --per-class 400    # screening run, all verifiers
-py scripts/01_diagnose.py --per-class "default=400,ragtruth_validation=500,ragtruth_test=1500,halu_eval_single=1000,faithbench=700" --only factcg,minicheck_deberta,minicheck_flan_t5,deberta_long_nli,deberta_large_zeroshot,modernbert_large_zeroshot,hhem,alignscore_large,lettucedetect_large,bespoke_minicheck_q4
-py scripts/02_robustness.py results/<screening run>
-py scripts/03_paper.py --screening results/<screening run> --confirm results/<expanded run>
-py scripts/collect_outputs.py --screening results/<screening run> --confirm results/<expanded run>
+py scripts/first_run/00_describe_data.py
+py scripts/first_run/01_diagnose.py --debug            # short test
+py scripts/first_run/01_diagnose.py --per-class 400    # screening run, all verifiers
+py scripts/first_run/01_diagnose.py --per-class "default=400,ragtruth_validation=500,ragtruth_test=1500,halu_eval_single=1000,faithbench=700" --only factcg,minicheck_deberta,minicheck_flan_t5,deberta_long_nli,deberta_large_zeroshot,modernbert_large_zeroshot,hhem,alignscore_large,lettucedetect_large,bespoke_minicheck_q4
+py scripts/first_run/02_robustness.py results/<screening run>
+py scripts/first_run/03_paper.py --screening results/<screening run> --confirm results/<expanded run>
+py scripts/first_run/collect_outputs.py --screening results/<screening run> --confirm results/<expanded run>
 ```
 
 Scoring took about 56 CPU hours. Scores are cached in `results/score_cache.sqlite3`, so a stopped run continues where it
@@ -84,11 +88,6 @@ Other commands:
 py -m streamlit run app.py    # view results, label sentences
 py -m pytest                  # tests
 ```
-
-### Hugging Face GPU jobs
-
-`scripts/06_hf_gpu.py` can score the complete test sets on Hugging Face Jobs, which are billed per minute. The paper does
-not use this. The steps are `stage`, `launch <job>` and `merge <job>`; the start of the script explains them.
 
 ## Limits
 
